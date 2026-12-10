@@ -3,6 +3,8 @@
    Copyright 1993, 1994, 2008, 2010 Karl Berry.
    Copyright 1999, 2005 Olaf Weber.
 
+   BangTex modification, 2026-12-10: declare the optional failed-TFM cache API.
+
    This library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Lesser General Public
    License as published by the Free Software Foundation; either

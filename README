@@ -1,3 +1,25 @@
+BangTex 0.1.0
+============
+
+BangTex 是基于 XeTeX 0.999992 二次开发的独立排版引擎，不是 XeTeX 或 TeX Live 的官方发行版。
+
+BangTex is an independent, performance-oriented fork of XeTeX. It retains
+XeTeX's Unicode, font layout and macro interfaces. The downstream changes
+include a glyph advance cache, an opt-in failed-font-generation cache and a
+shaper memory fix, with optional PGO and format-cache tools. It is not a
+multithreaded engine.
+
+Upstream: https://github.com/TeX-Live/xetex
+Base:     bc89c789954895be24c4ca0a042a5d5a184db566 (XeTeX 0.999992)
+Fork:     bangtex, based on the local performance branch at 434f9f89.
+
+Read NOTICE.md for credits, license boundaries and redistribution notes.
+COPYING is the original XeTeX notice; it is not a single license for the
+whole tree. See INSTALL to build and run ./build/bangtex alongside XeTeX.
+
+About the upstream engine
+-------------------------
+
 XeTeX is an extension of TeX that integrates TeX's typesetting capabilities
 with (a) the Unicode text encoding standard (supporting most of the world’s
 scripts) and (b) modern font technologies (TrueType and OpenType) and text

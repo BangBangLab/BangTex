@@ -3,6 +3,8 @@
    Copyright 1993, 1994, 1995, 1996, 1997, 2008-2013 Karl Berry.
    Copyright 1997, 1998, 2001-05 Olaf Weber.
 
+   BangTex modification, 2026-12-10: optionally cache failed TFM generation.
+
    This library is free software; you can redistribute it and/or
    modify it under the terms of the GNU Lesser General Public
    License as published by the Free Software Foundation; either
