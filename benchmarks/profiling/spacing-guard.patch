@@ -1,0 +1,46 @@
+diff --git a/source/texk/web2c/xetexdir/XeTeX_ext.c b/source/texk/web2c/xetexdir/XeTeX_ext.c
+index 04a634ec..4d28b63f 100644
+--- a/source/texk/web2c/xetexdir/XeTeX_ext.c
++++ b/source/texk/web2c/xetexdir/XeTeX_ext.c
+@@ -2007,0 +2008 @@ measure_native_node(void* pNode, int use_glyph_metrics)
++        Fixed lsUnit = fontletterspace[f];
+@@ -2042 +2043,4 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-                run->advances = xcalloc(run->count, sizeof(*run->advances));
++                if (lsUnit != 0) {
++                    run->advances = xcalloc(run->count, sizeof(*run->advances));
++                    getGlyphAdvances(engine, run->advances);
++                }
+@@ -2045 +2048,0 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-                getGlyphAdvances(engine, run->advances);
+@@ -2054 +2057,2 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-                glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
++                if (lsUnit != 0)
++                    glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
+@@ -2066 +2070,2 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-                        glyphAdvances[totalGlyphCount] = D2Fix(run->advances[i]);
++                        if (lsUnit != 0)
++                            glyphAdvances[totalGlyphCount] = D2Fix(run->advances[i]);
+@@ -2084 +2089 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-            float* advances;
++            float* advances = NULL;
+@@ -2091 +2096,4 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-            advances = (float*) xcalloc(totalGlyphCount, sizeof(float));
++            if (lsUnit != 0) {
++                advances = (float*) xcalloc(totalGlyphCount, sizeof(float));
++                getGlyphAdvances(engine, advances);
++            }
+@@ -2094 +2101,0 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-            getGlyphAdvances(engine, advances);
+@@ -2102 +2109,2 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-                glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
++                if (lsUnit != 0)
++                    glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
+@@ -2105 +2113,2 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-                    glyphAdvances[i] = D2Fix(advances[i]);
++                    if (lsUnit != 0)
++                        glyphAdvances[i] = D2Fix(advances[i]);
+@@ -2124 +2133 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-        if (fontletterspace[f] != 0) {
++        if (lsUnit != 0) {
+@@ -2126 +2134,0 @@ measure_native_node(void* pNode, int use_glyph_metrics)
+-            Fixed lsUnit = fontletterspace[f];

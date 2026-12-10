@@ -29,17 +29,17 @@ printf "LAYOUT-CALLS:%d\\n", $n
 """
 
 
-def compile_or_count(engine, fmt, iterations, count=False):
-    fixture = Path(__file__).with_suffix(".tex")
+def compile_or_count(engine, fmt, iterations, count=False, *,
+                     fixture=Path(__file__).with_suffix(".tex"), prefix="", symbol="layoutChars"):
     with tempfile.TemporaryDirectory(prefix="bangtex-bidi-") as temp:
         job = Path(temp)
         shutil.copyfile(fixture, job / "main.tex")
         argv = [engine, "-progname=xelatex", f"-fmt={fmt}", "-no-pdf", "-no-shell-escape",
                 "-halt-on-error", "-interaction=nonstopmode", "-jobname=main",
-                rf"\def\BidiIterations{{{iterations}}}\input main"]
+                prefix + rf"\def\BidiIterations{{{iterations}}}\input main"]
         if count:
             commands = job / "count.gdb"
-            commands.write_text(SCRIPT)
+            commands.write_text(SCRIPT.replace("break layoutChars", "break " + symbol))
             log = subprocess.check_output(["gdb", "-nx", "-batch", "-x", str(commands),
                                            "--args", *argv], cwd=job, stderr=subprocess.STDOUT,
                                           env={**os.environ, **bench.FIXED_ENV}, timeout=180)
