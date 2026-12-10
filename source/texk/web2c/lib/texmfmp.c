@@ -45,6 +45,7 @@
 #ifdef TeX
 #if defined(XeTeX)
 #define IS_eTeX 1
+#include <kpathsea/tex-make.h>
 #include <xetexdir/xetexextra.h>
 #elif defined (eTeX)
 #define IS_eTeX 1
@@ -781,6 +782,12 @@ maininit (int ac, string *av)
 
   /* FIXME: gather engine names in a single spot. */
   xputenv ("engine", TEXMFENGINENAME);
+#if defined(XeTeX) && defined(KPSE_HAS_FAILED_TFM_CACHE)
+  {
+    const char *option = getenv ("XETEX_CACHE_FAILED_TFM");
+    kpse_set_failed_tfm_cache (option && STREQ (option, "1"));
+  }
+#endif
   
   /* Were we given a simple filename? */
   main_input_file = get_input_file_name ();

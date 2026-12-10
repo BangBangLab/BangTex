@@ -1417,6 +1417,10 @@ kpathsea_reset_program_name (kpathsea kpse, const_string progname)
   if (STREQ(kpse->program_name, progname))
     return;
 
+#if defined (KPSE_COMPAT_API)
+  if (kpse == kpse_def)
+    kpse_clear_failed_tfm_cache ();
+#endif
   free (kpse->program_name);
   kpse->program_name = xstrdup (progname);
   kpathsea_xputenv(kpse, "progname", kpse->program_name);

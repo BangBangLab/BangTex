@@ -404,6 +404,31 @@ maketex (kpathsea kpse, kpse_file_format_type format, string* args)
 
 
 
+#if defined (KPSE_COMPAT_API)
+#define FAILED_TFM_LIMIT 128
+static boolean cache_failed_tfm;
+static string failed_tfm[FAILED_TFM_LIMIT];
+static unsigned failed_tfm_count, failed_tfm_next;
+
+void
+kpse_clear_failed_tfm_cache (void)
+{
+  unsigned i;
+  for (i = 0; i < failed_tfm_count; ++i) {
+    free (failed_tfm[i]);
+    failed_tfm[i] = NULL;
+  }
+  failed_tfm_count = failed_tfm_next = 0;
+}
+
+void
+kpse_set_failed_tfm_cache (boolean enabled)
+{
+  kpse_clear_failed_tfm_cache ();
+  cache_failed_tfm = enabled;
+}
+#endif
+
 /* Create BASE in FORMAT and return the generated filename, or
    return NULL.  */
 
@@ -423,10 +448,14 @@ kpathsea_make_tex (kpathsea kpse, kpse_file_format_type format,
   if (spec.program && spec.program_enabled_p) {
     /* See the documentation for the envvars we're dealing with here.  */
     /* Number of arguments is spec.argc + 1, plus the trailing NULL. */
-    string *args = XTALLOC (spec.argc + 2, string);
+    string *args;
     /* Helpers */
     int argnum;
     int i;
+#if defined (KPSE_COMPAT_API)
+    boolean remember = kpse == kpse_def && cache_failed_tfm
+      && format == kpse_tfm_format && strlen (base) <= 1024;
+#endif
 
     /* FIXME
      * Check whether the name we were given is likely to be a problem.
@@ -455,6 +484,15 @@ kpathsea_make_tex (kpathsea kpse, kpse_file_format_type format,
       }
     }
 
+#if defined (KPSE_COMPAT_API)
+    /* Normal path searches have already run. Only suppress the helper. */
+    if (remember) {
+      unsigned n;
+      for (n = 0; n < failed_tfm_count; ++n)
+        if (STREQ (failed_tfm[n], base))
+          return NULL;
+    }
+#endif
     if (format == kpse_gf_format
         || format == kpse_pk_format
         || format == kpse_any_glyph_format)
@@ -472,6 +510,7 @@ kpathsea_make_tex (kpathsea kpse, kpse_file_format_type format,
        devices with the same resolution can find the right fonts; but
        such sites are uncommon, so they shouldn't make things harder
        for everyone else.  */
+    args = XTALLOC (spec.argc + 2, string);
     for (argnum = 0; argnum < spec.argc; argnum++) {
         args[argnum] = kpathsea_var_expand (kpse, spec.argv[argnum]);
     }
@@ -479,6 +518,15 @@ kpathsea_make_tex (kpathsea kpse, kpse_file_format_type format,
     args[argnum] = NULL;
 
     ret = maketex (kpse, format, args);
+#if defined (KPSE_COMPAT_API)
+    if (remember && !ret) {
+      free (failed_tfm[failed_tfm_next]);
+      failed_tfm[failed_tfm_next] = xstrdup (base);
+      failed_tfm_next = (failed_tfm_next + 1) % FAILED_TFM_LIMIT;
+      if (failed_tfm_count < FAILED_TFM_LIMIT)
+        ++failed_tfm_count;
+    }
+#endif
 
     for (argnum = 0; args[argnum] != NULL; argnum++)
       free (args[argnum]);

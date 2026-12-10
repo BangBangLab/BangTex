@@ -41,6 +41,15 @@ opt-in preflight for known fonts, or a job-local negative lookup cache with
 clear invalidation when search paths or generated files change, is a safer
 prototype. The remaining 10.96 s is not a measurement of shaping alone.
 
+**Branch follow-up: opt-in TFM cache.** The [paired candidate run](profiling/patch-tfm.json)
+enabled only `XETEX_CACHE_FAILED_TFM=1`, never `-no-mktex=tfm`. On the
+same candidate binary (A/B, B/A), missfont entries fell from 24 to 18 and
+the two-pass median from 59.06 s to 46.73 s. All 33 projects matched the
+original reference with the option on. This is not the 5.33x ablation above.
+The FIFO retains at most 128 failed names per process (names over 1024 bytes
+are not retained); normal searches can still find files created afterward.
+It is off by default because a helper can fail transiently.
+
 ## Engine versus PDF conversion
 
 The [split-stage experiment](profiling/original-split.json) used one warmup

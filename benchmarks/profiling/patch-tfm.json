@@ -1,0 +1,98 @@
+{
+  "patch": "tfm",
+  "pairs": 2,
+  "baseline_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "engines": {
+    "before": "f2ec673193595f1e8ed836fe3a6a46c71132c153dc604629e82dc37e06d0dd15",
+    "after": "f2ec673193595f1e8ed836fe3a6a46c71132c153dc604629e82dc37e06d0dd15"
+  },
+  "cases": {
+    "homework-cn": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 58.49545155465603,
+            "pass_wall_s": [
+              29.225288106128573,
+              29.270163448527455
+            ],
+            "missfont_log": {
+              "mktextfm SourceHanSerifSC-Regular": 4,
+              "mktextfm SourceHanSansSC-Regular": 4,
+              "mktextfm SourceHanMonoSC-Regular": 4,
+              "mktextfm SourceHanSerifTC-Regular": 2,
+              "mktextfm SourceHanSansTC-Regular": 2,
+              "mktextfm SourceHanMonoTC-Regular": 2,
+              "mktextfm SourceHanSerif-Regular": 2,
+              "mktextfm SourceHanSans-Regular": 2,
+              "mktextfm SourceHanMono-Regular": 2
+            }
+          },
+          {
+            "wall_s": 59.623786830343306,
+            "pass_wall_s": [
+              29.191936898976564,
+              30.43184993136674
+            ],
+            "missfont_log": {
+              "mktextfm SourceHanSerifSC-Regular": 4,
+              "mktextfm SourceHanSansSC-Regular": 4,
+              "mktextfm SourceHanMonoSC-Regular": 4,
+              "mktextfm SourceHanSerifTC-Regular": 2,
+              "mktextfm SourceHanSansTC-Regular": 2,
+              "mktextfm SourceHanMonoTC-Regular": 2,
+              "mktextfm SourceHanSerif-Regular": 2,
+              "mktextfm SourceHanSans-Regular": 2,
+              "mktextfm SourceHanMono-Regular": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 46.63785420358181,
+            "pass_wall_s": [
+              23.327583530917764,
+              23.310270672664046
+            ],
+            "missfont_log": {
+              "mktextfm SourceHanSerifSC-Regular": 2,
+              "mktextfm SourceHanSansSC-Regular": 2,
+              "mktextfm SourceHanMonoSC-Regular": 2,
+              "mktextfm SourceHanSerifTC-Regular": 2,
+              "mktextfm SourceHanSansTC-Regular": 2,
+              "mktextfm SourceHanMonoTC-Regular": 2,
+              "mktextfm SourceHanSerif-Regular": 2,
+              "mktextfm SourceHanSans-Regular": 2,
+              "mktextfm SourceHanMono-Regular": 2
+            }
+          },
+          {
+            "wall_s": 46.815707283094525,
+            "pass_wall_s": [
+              23.350575231015682,
+              23.465132052078843
+            ],
+            "missfont_log": {
+              "mktextfm SourceHanSerifSC-Regular": 2,
+              "mktextfm SourceHanSansSC-Regular": 2,
+              "mktextfm SourceHanMonoSC-Regular": 2,
+              "mktextfm SourceHanSerifTC-Regular": 2,
+              "mktextfm SourceHanSansTC-Regular": 2,
+              "mktextfm SourceHanMonoTC-Regular": 2,
+              "mktextfm SourceHanSerif-Regular": 2,
+              "mktextfm SourceHanSans-Regular": 2,
+              "mktextfm SourceHanMono-Regular": 2
+            }
+          }
+        ]
+      },
+      "inputs_sha256": "68ffc0bc429565f758bfd8ef88b13950d0158b817e0ff0abc0f2ffd7ea84f12b",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 59.05961919249967,
+        "after": 46.72678074333817
+      }
+    }
+  }
+}

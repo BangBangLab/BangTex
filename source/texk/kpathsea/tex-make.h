@@ -37,6 +37,12 @@ extern KPSEDLL string kpathsea_make_tex (kpathsea kpse,
                                  const_string base_file);
 
 #if defined (KPSE_COMPAT_API)
+#define KPSE_HAS_FAILED_TFM_CACHE 1
+/* Opt in for the default instance only; setting the policy starts a new job. */
+extern KPSEDLL void kpse_set_failed_tfm_cache (boolean enabled);
+#ifdef MAKE_KPSE_DLL
+extern void kpse_clear_failed_tfm_cache (void);
+#endif
 extern KPSEDLL string kpse_make_tex (kpse_file_format_type format,
                              const_string base_file);
 #endif
