@@ -1,0 +1,33 @@
+\documentclass{article}
+\font\sans="[DejaVuSans.ttf]/OT" at 10pt
+\font\serif="[DejaVuSerif.ttf]/OT" at 10pt
+\font\largesans="[DejaVuSans.ttf]/OT" at 20pt
+\font\verticalfont="[FandolSong-Regular.otf]/OT:vertical" at 10pt
+\font\horizontalfont="[FandolSong-Regular.otf]/OT" at 10pt
+\def\checkwidth#1#2{%
+  \setbox0=\hbox{#1}%
+  \ifdim\wd0=#2sp\relax\else
+    \errmessage{Wrong advance for \detokenize{#1}: got \number\wd0 sp, expected #2 sp}%
+  \fi}
+\begin{document}
+% DejaVu's UPEM is 2048, i.e. 320sp per font unit at 10pt.
+% Slots 36 and 292 collide; glyph 690 is the zero-advance combining acute.
+\newcount\iteration
+\loop
+  \checkwidth{\sans\XeTeXglyph36}{448320}%
+  \checkwidth{\serif\XeTeXglyph36}{473280}%
+  \checkwidth{\largesans\XeTeXglyph36}{896640}%
+  \checkwidth{\sans\XeTeXglyph292}{400320}%
+  \checkwidth{\sans A}{448320}%
+  \checkwidth{\sans\XeTeXglyph690}{0}%
+  \checkwidth{\sans\XeTeXglyph690}{0}%
+  % Fandol's 'A' has horizontal advance 750 and vertical advance 1000 per em.
+  % A direct glyph uses horizontal metrics even on the vertical font face.
+  \checkwidth{\horizontalfont A}{491520}%
+  \checkwidth{\verticalfont A}{655360}%
+  \checkwidth{\verticalfont\XeTeXglyph\XeTeXcharglyph65}{491520}%
+  \checkwidth{\verticalfont A}{655360}%
+  \advance\iteration by 1
+\ifnum\iteration<32 \repeat
+\typeout{ADVANCE-CHECKS-PASSED}
+\end{document}

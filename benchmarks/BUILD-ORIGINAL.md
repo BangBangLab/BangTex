@@ -72,6 +72,12 @@ its format was `fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e
 These identify this build, not portable reproducible-build targets: paths,
 toolchain, macro tree, and format-generation environment matter.
 
+For a candidate build, use the same Build recipe with
+`rev=$(git rev-parse HEAD)` and a **new** output directory such as
+`out="$PWD/build/candidate"`. Keep the original build intact. These two
+cache patches do not change the format layout, so use the original format
+when comparing this branch to the unmodified engine.
+
 ## Historical tests
 
 The new `xetex-write-order.test` is registered for future builds. To check

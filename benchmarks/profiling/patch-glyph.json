@@ -1,0 +1,370 @@
+{
+  "patch": "glyph",
+  "pairs": 4,
+  "baseline_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "engines": {
+    "before": "f2ec673193595f1e8ed836fe3a6a46c71132c153dc604629e82dc37e06d0dd15",
+    "after": "144dfc78d6757c246610e3bd1a1b7dcf43ee8d073d18f8b9b2108de190c22fd6"
+  },
+  "cases": {
+    "font-metrics": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 1.4853818966075778,
+            "pass_wall_s": [
+              1.4853818966075778
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.4921972677111626,
+            "pass_wall_s": [
+              1.4921972677111626
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.4840757716447115,
+            "pass_wall_s": [
+              1.4840757716447115
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.4808228919282556,
+            "pass_wall_s": [
+              1.4808228919282556
+            ],
+            "missfont_log": {}
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 1.1896667769178748,
+            "pass_wall_s": [
+              1.1896667769178748
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.1909029530361295,
+            "pass_wall_s": [
+              1.1909029530361295
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.198416163213551,
+            "pass_wall_s": [
+              1.198416163213551
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.1893873624503613,
+            "pass_wall_s": [
+              1.1893873624503613
+            ],
+            "missfont_log": {}
+          }
+        ]
+      },
+      "inputs_sha256": "4e901e71a3932823a03b9bad12df860f0b808c89cfdbbc19061656b67185b9e1",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 1.4847288341261446,
+        "after": 1.1902848649770021
+      }
+    },
+    "shaping-isolation": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 0.7355476710945368,
+            "pass_wall_s": [
+              0.7355476710945368
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7413423573598266,
+            "pass_wall_s": [
+              0.7413423573598266
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7387025291100144,
+            "pass_wall_s": [
+              0.7387025291100144
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7458158293738961,
+            "pass_wall_s": [
+              0.7458158293738961
+            ],
+            "missfont_log": {}
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 0.7380228862166405,
+            "pass_wall_s": [
+              0.7380228862166405
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7373631522059441,
+            "pass_wall_s": [
+              0.7373631522059441
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7395467637106776,
+            "pass_wall_s": [
+              0.7395467637106776
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7405536137521267,
+            "pass_wall_s": [
+              0.7405536137521267
+            ],
+            "missfont_log": {}
+          }
+        ]
+      },
+      "inputs_sha256": "14cdf512d538fffbf68d4ff796acbcf130285ab5ad2eec3991da204e92e42d7e",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 0.7400224432349205,
+        "after": 0.738784824963659
+      }
+    },
+    "paragraph-breaks": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 0.8249310608953238,
+            "pass_wall_s": [
+              0.8249310608953238
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.8233396718278527,
+            "pass_wall_s": [
+              0.8233396718278527
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.8221906395629048,
+            "pass_wall_s": [
+              0.8221906395629048
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.8223634334281087,
+            "pass_wall_s": [
+              0.8223634334281087
+            ],
+            "missfont_log": {}
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 0.696222391910851,
+            "pass_wall_s": [
+              0.696222391910851
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7137142568826675,
+            "pass_wall_s": [
+              0.7137142568826675
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.7042390517890453,
+            "pass_wall_s": [
+              0.7042390517890453
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 0.6962166083976626,
+            "pass_wall_s": [
+              0.6962166083976626
+            ],
+            "missfont_log": {}
+          }
+        ]
+      },
+      "inputs_sha256": "5649f62b83c37bf8122be3b967e24dc8e0a0a2501cd492720fa1931378ce14b4",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 0.8228515526279807,
+        "after": 0.7002307218499482
+      }
+    },
+    "persian-dropcap": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 1.2244418049231172,
+            "pass_wall_s": [
+              1.2244418049231172
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.21797457896173,
+            "pass_wall_s": [
+              1.21797457896173
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.2263151574879885,
+            "pass_wall_s": [
+              1.2263151574879885
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.2400203198194504,
+            "pass_wall_s": [
+              1.2400203198194504
+            ],
+            "missfont_log": {}
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 1.2265635980293155,
+            "pass_wall_s": [
+              1.2265635980293155
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.2184596583247185,
+            "pass_wall_s": [
+              1.2184596583247185
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.2326082019135356,
+            "pass_wall_s": [
+              1.2326082019135356
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.2300355788320303,
+            "pass_wall_s": [
+              1.2300355788320303
+            ],
+            "missfont_log": {}
+          }
+        ]
+      },
+      "inputs_sha256": "9267a882ecc3bd1ba09192956a966826b461297682380b4403185d15d17b856c",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 1.2253784812055528,
+        "after": 1.2282995884306729
+      }
+    },
+    "ams-testmath": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 1.599607148207724,
+            "pass_wall_s": [
+              0.8013032153248787,
+              0.7983039328828454
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.6039081225171685,
+            "pass_wall_s": [
+              0.7968131117522717,
+              0.8070950107648969
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.6118466034531593,
+            "pass_wall_s": [
+              0.8070105724036694,
+              0.80483603104949
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.5964733762666583,
+            "pass_wall_s": [
+              0.7992479288950562,
+              0.7972254473716021
+            ],
+            "missfont_log": {}
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 1.5617371276021004,
+            "pass_wall_s": [
+              0.7750417273491621,
+              0.7866954002529383
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.551694587804377,
+            "pass_wall_s": [
+              0.775660197250545,
+              0.776034390553832
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.5475646769627929,
+            "pass_wall_s": [
+              0.7724518170580268,
+              0.7751128599047661
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 1.5502211237326264,
+            "pass_wall_s": [
+              0.7726871855556965,
+              0.77753393817693
+            ],
+            "missfont_log": {}
+          }
+        ]
+      },
+      "inputs_sha256": "386ff21d88071b4ca8033cdad270ebd1acf985f12f3df8a0590011421f98a610",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 1.6017576353624463,
+        "after": 1.5509578557685018
+      }
+    }
+  }
+}

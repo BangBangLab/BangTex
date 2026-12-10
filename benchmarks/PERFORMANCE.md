@@ -95,3 +95,24 @@ only if realistic documents have enough **independent** runs to overlap. Use
 the interleaved-font, output-feedback, token scope and stream-order fixtures
 as acceptance cases; repeat the suite at different worker counts and run a
 race detector once a threaded implementation exists.
+
+## Glyph-cache follow-up
+
+The [paired glyph experiment](profiling/patch-glyph.json) compared the
+TFM-only build with the build also caching raw FreeType advances. The TFM
+option was off for both. Each condition ran four times, alternating the
+order, on the same format and inputs. Median PDF workflow times:
+
+| Project | Before | After | Elapsed time reduction |
+| --- | ---: | ---: | ---: |
+| Font-metrics stress | 1.485 s | 1.190 s | 19.8% |
+| Paragraph breaks | 0.823 s | 0.700 s | 14.9% |
+| AMS math exemplars (two passes) | 1.602 s | 1.551 s | 3.2% |
+| Shaping isolation | 0.740 s | 0.739 s | No clear change |
+| Persian drop cap | 1.225 s | 1.228 s | No clear change |
+
+The cache is local to each face and holds up to 256 entries. Each entry
+matches the glyph ID and horizontal/vertical metric direction. The fixture
+also checks zero-width advances, collisions, and isolation across faces and
+point sizes. The entire 33-project corpus still matches the original oracle.
+This change introduces no worker threads.

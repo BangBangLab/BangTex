@@ -46,6 +46,7 @@ authorization from the copyright holders.
 #include "XeTeXLayoutInterface.h"
 #include "XeTeX_ext.h"
 
+#include <new>
 #include <string.h>
 #include FT_GLYPH_H
 #include FT_ADVANCES_H
@@ -99,26 +100,54 @@ _get_glyph(hb_font_t*, void *font_data, hb_codepoint_t ch, hb_codepoint_t vs, hb
     return *gid != 0;
 }
 
+// The face's client data owns this cache; zero direction marks an unused slot.
+struct GlyphAdvanceCache {
+    enum { slots = 256 };
+    struct Entry {
+        FT_Fixed advance;
+        FT_UInt glyph;
+        int direction;
+    } entries[slots];
+};
+
+static void
+_delete_advance_cache(void* object)
+{
+    FT_Face face = static_cast<FT_Face>(object);
+    delete static_cast<GlyphAdvanceCache*>(face->generic.data);
+}
+
 static FT_Fixed
 _get_glyph_advance(FT_Face face, FT_UInt gid, bool vertical)
 {
-    FT_Error error;
+    GlyphAdvanceCache* cache = face->generic.finalizer == _delete_advance_cache
+        ? static_cast<GlyphAdvanceCache*>(face->generic.data) : NULL;
+    const FT_UInt slot = gid % GlyphAdvanceCache::slots;
+    const int direction = vertical ? -1 : 1;
+    if (cache && cache->entries[slot].direction == direction && cache->entries[slot].glyph == gid)
+        return cache->entries[slot].advance;
+
     FT_Fixed advance;
-    int flags = FT_LOAD_NO_SCALE;
+    const int flags = FT_LOAD_NO_SCALE | (vertical ? FT_LOAD_VERTICAL_LAYOUT : 0);
+    if (FT_Get_Advance(face, gid, flags, &advance))
+        return 0;
 
-    if (vertical)
-        flags |= FT_LOAD_VERTICAL_LAYOUT;
-
-    error = FT_Get_Advance(face, gid, flags, &advance);
-    if (error)
-        advance = 0;
-    else
-        advance = advance;
-
-    /* FreeType's vertical metrics grows downward */
+    /* FreeType's vertical metrics grow downward. */
     if (vertical)
         advance = -advance;
 
+    if (!cache) {
+        if (face->generic.data || face->generic.finalizer)
+            return advance;
+        cache = new(std::nothrow) GlyphAdvanceCache();
+        if (!cache)
+            return advance;
+        face->generic.data = cache;
+        face->generic.finalizer = _delete_advance_cache;
+    }
+    cache->entries[slot].advance = advance;
+    cache->entries[slot].glyph = gid;
+    cache->entries[slot].direction = direction;
     return advance;
 }
 
