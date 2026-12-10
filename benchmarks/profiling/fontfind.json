@@ -1,0 +1,156 @@
+{
+  "engine_sha256": "9c7c069533ffc215f762fd30031f319f4136683644ba4526918f8281d0cd3b23",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "reference_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "XETEX_CACHE_FAILED_TFM": "1",
+  "cases": {
+    "startup-page": {
+      "samples": [
+        {
+          "wall_s": 0.6192055186256766,
+          "lookup": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          },
+          "fc_list": {
+            "calls": 1,
+            "elapsed_s": 0.009596
+          },
+          "patterns": 3680,
+          "ft_face_in_lookup": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          },
+          "create_font_in_lookup": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          },
+          "tfm_generation_path": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          }
+        }
+      ],
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_matched": true,
+      "missfont_log_lines": 0
+    },
+    "font-metrics": {
+      "samples": [
+        {
+          "wall_s": 1.189809124916792,
+          "lookup": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          },
+          "fc_list": {
+            "calls": 1,
+            "elapsed_s": 0.009491
+          },
+          "patterns": 3680,
+          "ft_face_in_lookup": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          },
+          "create_font_in_lookup": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          },
+          "tfm_generation_path": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          }
+        }
+      ],
+      "inputs_sha256": "4e901e71a3932823a03b9bad12df860f0b808c89cfdbbc19061656b67185b9e1",
+      "oracle_matched": true,
+      "missfont_log_lines": 0
+    },
+    "persian-dropcap": {
+      "samples": [
+        {
+          "wall_s": 1.2426991248503327,
+          "lookup": {
+            "calls": 16,
+            "elapsed_s": 0.037154
+          },
+          "fc_list": {
+            "calls": 1,
+            "elapsed_s": 0.009467
+          },
+          "patterns": 3680,
+          "ft_face_in_lookup": {
+            "calls": 176,
+            "elapsed_s": 0.020792
+          },
+          "create_font_in_lookup": {
+            "calls": 4,
+            "elapsed_s": 0.000738
+          },
+          "tfm_generation_path": {
+            "calls": 0,
+            "elapsed_s": 0.0
+          }
+        }
+      ],
+      "inputs_sha256": "9267a882ecc3bd1ba09192956a966826b461297682380b4403185d15d17b856c",
+      "oracle_matched": true,
+      "missfont_log_lines": 0
+    },
+    "homework-cn": {
+      "samples": [
+        {
+          "wall_s": 23.223760914057493,
+          "lookup": {
+            "calls": 12,
+            "elapsed_s": 0.594103
+          },
+          "fc_list": {
+            "calls": 1,
+            "elapsed_s": 0.009244
+          },
+          "patterns": 3680,
+          "ft_face_in_lookup": {
+            "calls": 6562,
+            "elapsed_s": 0.368237
+          },
+          "create_font_in_lookup": {
+            "calls": 2882,
+            "elapsed_s": 0.168479
+          },
+          "tfm_generation_path": {
+            "calls": 12,
+            "elapsed_s": 17.758928
+          }
+        },
+        {
+          "wall_s": 23.3274967642501,
+          "lookup": {
+            "calls": 12,
+            "elapsed_s": 0.593024
+          },
+          "fc_list": {
+            "calls": 1,
+            "elapsed_s": 0.00918
+          },
+          "patterns": 3680,
+          "ft_face_in_lookup": {
+            "calls": 6562,
+            "elapsed_s": 0.366827
+          },
+          "create_font_in_lookup": {
+            "calls": 2882,
+            "elapsed_s": 0.168619
+          },
+          "tfm_generation_path": {
+            "calls": 12,
+            "elapsed_s": 17.89494
+          }
+        }
+      ],
+      "inputs_sha256": "68ffc0bc429565f758bfd8ef88b13950d0158b817e0ff0abc0f2ffd7ea84f12b",
+      "oracle_matched": true,
+      "missfont_log_lines": 18
+    }
+  }
+}
