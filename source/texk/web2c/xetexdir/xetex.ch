@@ -41,8 +41,8 @@ authorization from the copyright holders.
 @d banner==TeX_banner
 @d banner_k==TeX_banner_k
 @y
-@d banner==XeTeX_banner
-@d banner_k==XeTeX_banner
+@d banner==conststringcast(bangtex_banner)
+@d banner_k==conststringcast(bangtex_banner)
 @z
 
 @x [2.20] l.579 - printable characters

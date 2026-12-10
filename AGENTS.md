@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-This repository is a XeTeX snapshot of the TeX Live source tree. The engine lives in `source/texk/web2c/xetexdir/`: `xetex.web` and its `.ch` change files define the TeX engine, while C and C++ files implement font handling, text layout, and image support. Edit the WEB or change files rather than the C code generated from them. Bundled dependencies are in `source/libs/`; the reference manual's TeX source and PDF are in `manual/`.
+BangTex is derived from XeTeX; see `NOTICE.md` for attribution. The engine lives in `source/texk/web2c/xetexdir/`: the upstream `xetex.web` and its `.ch` change files define the TeX engine, while C and C++ implement fonts, text layout, and image support. Keep the upstream WEB file intact; change its behavior through change files, not generated C. Bundled dependencies are in `source/libs/`; the upstream reference manual is in `manual/`.
 
 ## Build and Run
 
@@ -11,7 +11,7 @@ Run these commands from the repository root. A native build needs C and C++ comp
 - `./source/autogen.sh`: generate `source/configure` and build files for a fresh checkout. This step needs `pkg-config` and GNU Autotools.
 - `./build.sh --parallel`: configure and build the native engine in `build/`.
 - `./build.sh --make --parallel`: rebuild after source edits, reusing the existing configuration.
-- `./build/texk/web2c/xetex --version`: verify the newly built binary rather than the system installation.
+- `./build/bangtex --version`: verify the fork identity. Follow `INSTALL` to generate its private XeLaTeX format.
 
 ## Coding Style
 
@@ -19,7 +19,7 @@ Match indentation and naming in the file you edit. For example, `XeTeXFontInst.c
 
 ## Regression Tests
 
-Run `make -C build/texk/web2c check` after building. For an engine regression, follow `xetexdir/xetex-filedump.test`: add a minimal `.tex` input and expected `.log` under `xetexdir/tests/`, then register the `xetex-<case>.test` shell script and its fixtures in `xetexdir/am/xetex.am`. These paths are relative to `source/texk/web2c/`.
+Run `make -C build/bangtex-obj/texk/web2c check` after building. For an engine regression, follow `xetexdir/xetex-filedump.test`: add a minimal `.tex` input and expected `.log` under `xetexdir/tests/`, then register the `xetex-<case>.test` shell script and its fixtures in `xetexdir/am/xetex.am`. These paths are relative to `source/texk/web2c/`.
 
 ## Commits and Pull Requests
 

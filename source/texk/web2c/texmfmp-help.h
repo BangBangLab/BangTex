@@ -662,14 +662,15 @@ const_string UPTEXHELP[] = {
 
 #ifdef XeTeX
 const_string XETEXHELP[] = {
-    "Usage: xetex [OPTION]... [TEXNAME[.tex]] [COMMANDS]",
-    "   or: xetex [OPTION]... \\FIRST-LINE",
-    "   or: xetex [OPTION]... &FMT ARGS",
-    "  Run XeTeX on TEXNAME, usually creating TEXNAME.pdf.",
+    "Usage: bangtex [OPTION]... [TEXNAME[.tex]] [COMMANDS]",
+    "   or: bangtex [OPTION]... \\FIRST-LINE",
+    "   or: bangtex [OPTION]... &FMT ARGS",
+    "  BangTex is an independent engine based on XeTeX.",
+    "  Run BangTex on TEXNAME, usually creating TEXNAME.pdf.",
     "  Any remaining COMMANDS are processed as XeTeX input, after TEXNAME is read.",
     "  If the first line of TEXNAME is %&FMT, and FMT is an existing .fmt file,",
-    "  use it.  Else use `NAME.fmt', where NAME is the program invocation name,",
-    "  most commonly `xetex'.",
+    "  use it. Otherwise bangtex defaults to the xelatex format;",
+    "  use -fmt=FMTNAME to select a compatible format explicitly.",
     "",
     "  Alternatively, if the first non-option argument begins with a backslash,",
     "  interpret all non-option arguments as a line of XeTeX input.",

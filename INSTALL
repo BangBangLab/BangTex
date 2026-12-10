@@ -1,22 +1,41 @@
+Building BangTex alongside XeTeX
+================================
 
-INSTALL for XeTeX Snapshots
+BangTex uses the upstream Web2C XeTeX build rules internally. Its public
+command is bangtex, not xetex or xelatex. Do not replace your system engines.
 
-This distribution is essentially a stripped-down version of 
-the TeXlive distribution with some additional libraries.
+Native build (Linux)
+--------------------
+Install a C/C++ toolchain, GNU Make, pkg-config, Autoconf, Automake,
+Libtool, Flex, Bison, Texinfo and Fontconfig development headers. Use a
+TeX Live installation for macro packages, fonts, the xelatex.ini input
+and the xdvipdfmx driver. From the repository root, on modern GCC:
 
-All source code is in the directory source; the build.sh
-scripts will generate and populate a directory build.
- 
-The actual code of XeTeX is in source/texk/web2c/xetexdir
-and its subdirectories.
+  ac_cv_header_stdc=yes CFLAGS='-O2 -g -fcommon' \
+    CXXFLAGS='-O2 -g -std=gnu++11' ./build.sh --parallel --nostrip
+  ./build/bangtex --version
 
-* build.sh         builds a native xetex on your system
-* build.sh --ppc   crosscompiles for osx-ppx from osx-intel
-* build.sh --mingw crosscompiles xetex for mingw32 on i686-linux
+The script bootstraps missing configure scripts, builds in build/bangtex-obj
+and places the executable in build/bangtex. Use ./build.sh --make --parallel
+for incremental rebuilds. On native Unix builds the script links a driver
+found on PATH into build/ if no driver is already present there. PDF output
+requires xdvipdfmx alongside the binary; -no-pdf only writes XDV.
 
-XeTeX does not need a run-time pool file, and it locates
-texmf.cnf based on its relative position in the TeX tree.
+Generate a private XeLaTeX format
+----------------------------------
+Formats are engine-version dependent. Do not rely on the system xelatex.fmt
+or write into the system format tree. On Debian/Ubuntu with TeX Live:
 
-Post-compilation installation should be a simple matter 
-of copying the executable to a normal place for web2c 
-binaries and generating the desired formats.
+  engine="$PWD/build/bangtex"
+  export TEXMFCNF=/etc/texmf/web2c:/usr/share/texmf/web2c:/usr/share/texlive/texmf-dist/web2c
+  mkdir -p build/formats
+  (cd build/formats && "$engine" -ini -etex -progname=xelatex \
+    -jobname=xelatex -interaction=nonstopmode -halt-on-error xelatex.ini)
+  export TEXFORMATS="$PWD/build/formats:"
+  "$engine" paper.tex
+
+On other installations use kpsewhich -all texmf.cnf to locate the config
+directories. The trailing colon in TEXFORMATS retains other default search
+paths on Unix. To select a format explicitly, use -fmt=/absolute/path/to/name.fmt.
+Historical build and benchmark notes in benchmarks/ deliberately refer to
+the original XeTeX snapshots and are not BangTex installation instructions.

@@ -56,11 +56,13 @@ Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.  */
 #include <xetexdir/etex_version.h> /* for ETEX_VERSION */
 #include <xetexdir/xetex_version.h> /* for XETEX_VERSION */
 
-#define BANNER "This is XeTeX, Version 3.14159265-" ETEX_VERSION "-" XETEX_VERSION
+/* BangTex fork identity, 2026-12-11. XeTeX primitives keep XETEX_VERSION. */
+#define BANGTEX_RELEASE "BangTex 0.1.0 (based on XeTeX " XETEX_VERSION ")"
+#define BANNER "This is " BANGTEX_RELEASE
 #define COPYRIGHT_HOLDER "SIL International, Jonathan Kew and Khaled Hosny"
 #define AUTHOR "Jonathan Kew"
 #define PROGRAM_HELP XETEXHELP
-#define BUG_ADDRESS "xetex@tug.org"
+#define BUG_ADDRESS ""
 #define DUMP_VAR TEXformatdefault
 #define DUMP_LENGTH_VAR formatdefaultlength
 #define DUMP_OPTION "fmt"

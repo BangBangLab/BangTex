@@ -44,6 +44,7 @@
    the rest of this file can remain unchanged when adding a new engine.  */
 #ifdef TeX
 #if defined(XeTeX)
+#include <kpathsea/version.h>
 #define IS_eTeX 1
 #include <kpathsea/tex-make.h>
 #include <xetexdir/xetexextra.h>
@@ -762,6 +763,12 @@ maininit (int ac, string *av)
     kpse_reset_program_name (user_progname);
 #else
   kpse_set_program_name (argv[0], user_progname);
+#endif
+
+#if defined(XeTeX)
+  /* BangTex (2026-12-11): use the XeLaTeX namespace for the new executable. */
+  if (!user_progname && FILESTRCASEEQ (kpse_program_name, "bangtex"))
+    kpse_reset_program_name ("xelatex");
 #endif
 
 #if defined(MF)
@@ -1856,7 +1863,19 @@ parse_options (int argc, string *argv)
 #else
         versions = NULL;
 #endif
+#if defined(XeTeX)
+        printf ("%s%s\n", BANGTEX_RELEASE, versionstring);
+        puts (kpathsea_version_string);
+        puts ("An independent derivative; not an official XeTeX release.");
+        puts ("Original XeTeX primary author: " AUTHOR ".");
+        puts ("Upstream copyright holders include " COPYRIGHT_HOLDER ".");
+        puts ("There is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.");
+        if (versions)
+          fputs (versions, stdout);
+        uexit (0);
+#else
         printversionandexit (BANNER, COPYRIGHT_HOLDER, AUTHOR, versions);
+#endif
 
     } /* Else it was a flag; getopt has already done the assignment.  */
   }

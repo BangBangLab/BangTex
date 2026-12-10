@@ -24,6 +24,7 @@
 {@define @field rh;}
 
 @define const false;
+@define type gzFile;
 @define const FOPENRBINMODE;
 @define const FOPENRMODE;
 @define const input;

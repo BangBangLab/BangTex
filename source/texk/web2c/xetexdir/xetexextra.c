@@ -9,3 +9,5 @@
 
 /* Hand-coded routines for TeX or Metafont in C.  */
 #include <lib/texmfmp.c>
+
+const char *bangtexbanner = BANNER;

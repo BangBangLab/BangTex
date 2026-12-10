@@ -16,7 +16,7 @@
 # ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 # OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 #
-# new script to build xetex binaries
+# Build the BangTex fork using the upstream XeTeX build target.
 # ----------
 # Options:
 #      --make      : only make, no make distclean; configure
@@ -89,15 +89,17 @@ done
 #
 STRIP=strip
 XETEXEXE=xetex
+BANGTEXEXE=bangtex
 
 WARNINGFLAGS=--enable-compiler-warnings=$WARNINGS
 
-B=build
+OUT=build
 
 if [ "$MINGWCROSS" = "TRUE" ]
 then
-  B=build-windows
+  OUT=build-windows
   XETEXEXE=xetex.exe
+  BANGTEXEXE=bangtex.exe
   OLDPATH=$PATH
   PATH=/usr/mingw32/bin:$PATH
   CFLAGS="-mtune=nocona -g -O3 $CFLAGS"
@@ -116,7 +118,7 @@ then
     i386 | x86_64 | ppc | ppc64 ) ;;
     * ) echo "ERROR: architecture $ARCH is not supported"; exit 1;;
   esac
-  B=build-$ARCH
+  OUT=build-$ARCH
   CFLAGS="-arch $ARCH -g -O2 $CFLAGS"
   CXXFLAGS="-arch $ARCH -g -O2 $CXXFLAGS"
   OBJCXXFLAGS="-arch $ARCH -g -O2 $OBJCXXFLAGS"
@@ -125,6 +127,8 @@ then
 fi
 
 export CFLAGS
+B="$OUT/bangtex-obj"
+SOURCE_CONFIGURE="$PWD/source/configure"
 
 # xdvipdfmx has been merged into dvipdfmx and is now maintained
 # in the TeX Live sources
@@ -141,17 +145,17 @@ fi
 
 if [ ! -r ./source/configure ]
 then
-    ./source/autogen.sh
+    ./source/autogen.sh || exit 1
     ONLY_MAKE=FALSE
 fi
 
 if [ ! -r "$B" ]
 then
-  mkdir "$B"
+  mkdir -p "$B" || exit 1
 fi
 
 (
-    cd "$B"
+    cd "$B" || exit 1
 
     CONF_OPTIONS="\
         --disable-all-pkgs \
@@ -189,7 +193,7 @@ fi
 
     if [ "$ONLY_MAKE" = "FALSE" ]
     then
-        TL_MAKE=$MAKE ../source/configure $CONFHOST $CONFBUILD $WARNINGFLAGS $CONF_OPTIONS || exit 1
+        TL_MAKE=$MAKE "$SOURCE_CONFIGURE" '--program-transform-name=s/^xetex$/bangtex/' $CONFHOST $CONFBUILD $WARNINGFLAGS $CONF_OPTIONS || exit 1
     fi
 
     $MAKE || exit 1
@@ -198,9 +202,9 @@ fi
 
 if [ "$STRIP_XETEX" = "TRUE" ]
 then
-  $STRIP "$B"/texk/web2c/$XETEXEXE
+  $STRIP "$B"/texk/web2c/$XETEXEXE || exit 1
 else
-  echo "xetex binary not stripped"
+  echo "BangTex binary not stripped"
 fi
 
 if [ "$MINGWCROSS" = "TRUE" ]
@@ -208,5 +212,13 @@ then
   PATH=$OLDPATH
 fi
 
-# show the results
-ls -l "$B"/texk/web2c/$XETEXEXE
+# Web2C keeps its internal xetex target; expose only bangtex at the top level.
+cp "$B/texk/web2c/$XETEXEXE" "$OUT/$BANGTEXEXE" || exit 1
+if [ "$MINGWCROSS" = FALSE ] && [ "$MACCROSS" = FALSE ] &&
+   [ ! -e "$OUT/xdvipdfmx" ] && [ ! -L "$OUT/xdvipdfmx" ]; then
+  driver=$(type -P xdvipdfmx)
+  if [ -n "$driver" ]; then
+    ln -s "$driver" "$OUT/xdvipdfmx" || exit 1
+  fi
+fi
+ls -l "$OUT/$BANGTEXEXE"

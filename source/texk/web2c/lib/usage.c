@@ -30,6 +30,7 @@ usagehelp (const_string *message, const_string bug_email)
         printf("%s\n", *message);
         ++message;
     }
-    printf("\nEmail bug reports to %s.\n", bug_email);
+    if (*bug_email)
+        printf("\nEmail bug reports to %s.\n", bug_email);
     uexit(0);
 }
