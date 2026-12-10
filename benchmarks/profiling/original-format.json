@@ -1,0 +1,79 @@
+{
+  "case": "shipout-order",
+  "factor": "format-storage",
+  "inputs_sha256": "20f527d8fbd0cc6fcd398f5a1c3a4ed5a1f2bfd0d5b6b78ceeccf45726e7d277",
+  "baseline_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "baseline_median_s": 0.613013825379312,
+  "conditions": {
+    "default": [
+      {
+        "wall_s": 0.6168245989829302,
+        "pass_wall_s": [
+          0.6168245989829302
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 0.6128153409808874,
+        "pass_wall_s": [
+          0.6128153409808874
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 0.6150187980383635,
+        "pass_wall_s": [
+          0.6150187980383635
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 0.6052285060286522,
+        "pass_wall_s": [
+          0.6052285060286522
+        ],
+        "missfont_log": {}
+      }
+    ],
+    "uncompressed_fmt": [
+      {
+        "wall_s": 0.492010316811502,
+        "pass_wall_s": [
+          0.492010316811502
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 0.48751192446798086,
+        "pass_wall_s": [
+          0.48751192446798086
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 0.4795445390045643,
+        "pass_wall_s": [
+          0.4795445390045643
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 0.4772022357210517,
+        "pass_wall_s": [
+          0.4772022357210517
+        ],
+        "missfont_log": {}
+      }
+    ]
+  },
+  "oracle_matched": true,
+  "format_bytes": {
+    "gzip": 11187319,
+    "plain": 39764840
+  },
+  "plain_format_sha256": "64a656846139dfa46dd8ec7c1ef04edfada326599f154d6b9477e7d6b2b51dc4",
+  "medians_s": {
+    "default": 0.6139170695096254,
+    "uncompressed_fmt": 0.4835282317362726
+  }
+}

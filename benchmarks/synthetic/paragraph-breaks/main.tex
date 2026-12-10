@@ -1,0 +1,18 @@
+\documentclass{article}
+\newcount\sample
+\newcount\lines
+\def\prose{Consider a semi\-transparent material of variable thickness.
+  Measurements of refraction and dispersion disagree near the boundary;
+  recalibration brings these observations into agreement. }
+\begin{document}
+\noindent First line.\hfil\break Second line.\hfil\break Third line.\par
+\ifnum\prevgraf=3\else\errmessage{Unexpected forced paragraph length}\fi
+Forced lines: 3.\par
+\loop
+  \advance\sample by 1
+  \parshape 3 0pt 265pt 16pt 218pt 28pt 237pt
+  \noindent Series \number\sample. \prose\prose\prose\par
+  \advance\lines by \prevgraf
+\ifnum\sample<160 \repeat
+Total shaped lines: \number\lines.
+\end{document}

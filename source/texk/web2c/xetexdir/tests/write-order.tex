@@ -1,0 +1,10 @@
+\catcode123=1 \catcode125=2
+\immediate\openout0=write-order.events
+\def\state{before}
+\immediate\write0{immediate:\state}
+\setbox0=\hbox{\write0{shipout:\state}}
+\def\state{after}
+\shipout\box0
+\immediate\write0{done}
+\immediate\closeout0
+\end

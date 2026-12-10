@@ -1,0 +1,7 @@
+#! /bin/sh
+set -eu
+LC_ALL=C; export LC_ALL
+TEXMFCNF=$srcdir/../kpathsea; export TEXMFCNF
+TEXINPUTS=.:$srcdir/xetexdir/tests; export TEXINPUTS
+./xetex -ini -no-pdf -halt-on-error write-order.tex
+diff "$srcdir/xetexdir/tests/write-order.expected" write-order.events

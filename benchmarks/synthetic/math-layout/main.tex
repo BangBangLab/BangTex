@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
+\newcount\blocknum
+\begin{document}
+Unicode math specimens.\par
+\loop
+  \advance\blocknum by 1
+  \noindent Transform \number\blocknum:
+  \[
+    \left\|
+      \begin{pmatrix} \hat{x}_1 & \sqrt{1+x_2^2} \\
+               \int_0^\infty e^{-t^2}\,dt & \sum_{k=1}^{n} k^2
+      \end{pmatrix}
+    \right\|^2 =
+    \underbrace{\frac{\partial^{\,2} F}{\partial x_1 \partial x_2}}_{H_{12}}
+    +\left(\frac{\alpha+\beta}{\sqrt{1+\gamma^2}}\right)^{\!2}.
+  \]
+\ifnum\blocknum<100 \repeat
+Math blocks complete: 100.
+\end{document}

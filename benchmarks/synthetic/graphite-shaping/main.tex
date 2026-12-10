@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\burmese[Renderer=Graphite]{Padauk-Regular.ttf}
+\newcount\sample
+\begin{document}
+\tracinglostchars=3
+Graphite script specimens.\par
+\burmese
+\ifnum\XeTeXcountfeatures\font>0\else\errmessage{Missing Graphite features}\fi
+\loop
+  \advance\sample by 1
+  \noindent \number\sample:
+  မြန်မာစာ ရေးသားခြင်း၊ သင်္ချာ၊ ကျောင်း၊
+  မြို့တော်၊ ကမ္ဘာမြေ၊ လျှပ်စစ်။\par
+\ifnum\sample<320 \repeat
+\normalfont Graphite specimens complete: 320.
+\end{document}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "startup-page",
+    "description": "Minimal one-line article for measuring startup, format load and one PDF page together.",
+    "tags": ["control", "startup", "output"],
+    "main": "main.tex", "passes": 1, "expect_pages": 1,
+    "expect_text": ["Startup control."]
+  },
+  {
+    "id": "macro-expansion",
+    "description": "1.6 million grouped expansions and dynamic control sequences, checked by an integer checksum.",
+    "tags": ["macro", "expansion", "stress"],
+    "main": "main.tex", "passes": 1, "expect_pages": 1,
+    "expect_text": ["Expansion checksum: 1250025000. Batches: 32."]
+  },
+  {
+    "id": "paragraph-breaks",
+    "description": "One forced three-line paragraph and 160 hanging paragraphs with discretionary breaks; observes prevgraf.",
+    "tags": ["line-breaking", "hyphenation", "stress"],
+    "main": "main.tex", "passes": 1, "expect_pages": 39,
+    "expect_text": ["Forced lines: 3.", "Total shaped lines: 1760."]
+  },
+  {
+    "id": "mixed-bidi",
+    "description": "400 lines of mixed-direction native text, including Hebrew and Arabic marks, Latin letters and digits in a single word.",
+    "tags": ["bidi", "shaping", "opentype"],
+    "main": "main.tex", "passes": 1, "expect_pages": 18,
+    "expect_text": ["Mixed specimens complete: 400."]
+  },
+  {
+    "id": "cjk-paragraphs",
+    "description": "180 Chinese paragraphs with full-width punctuation, Latin script transitions and unspaced text.",
+    "tags": ["cjk", "line-breaking", "fonts"],
+    "main": "main.tex", "passes": 1, "expect_pages": 12,
+    "expect_text": ["CJK passages complete: 180.", "比较文字排列"]
+  },
+  {
+    "id": "graphite-shaping",
+    "description": "320 lines of Myanmar words in Padauk, explicitly selecting the Graphite renderer and checking available features.",
+    "tags": ["graphite", "shaping", "fonts"],
+    "main": "main.tex", "passes": 1, "expect_pages": 9,
+    "expect_text": ["Graphite specimens complete: 320."]
+  },
+  {
+    "id": "math-layout",
+    "description": "100 display blocks with Unicode math accents, scripts, radicals, extensible delimiters and aligned arrays.",
+    "tags": ["math", "opentype", "alignment"],
+    "main": "main.tex", "passes": 1, "expect_pages": 13,
+    "expect_text": ["Math blocks complete: 100."]
+  },
+  {
+    "id": "xdv-images",
+    "description": "216 image placements over 72 plates using PNG, JPEG and PDF with transforms and clipping.",
+    "tags": ["images", "xdv", "pdf"],
+    "main": "main.tex", "passes": 1, "expect_pages": 7,
+    "expect_text": ["Plate 72:", "Plates complete: 72."]
+  },
+  {
+    "id": "shipout-order",
+    "description": "Immediate writes and deferred boxed writes observe different values; verify event order across nine pages.",
+    "tags": ["shipout", "writes", "semantics"],
+    "main": "main.tex", "passes": 1, "expect_pages": 9,
+    "expect_text": ["Queued box.", "Scheduled page 8."],
+    "expect_files": {
+      "shipout.probe": ["immediate:before\nfirst:after,page:1\nstage:1,page:2\nstage:2,page:3\nstage:3,page:4\nstage:4,page:5\nstage:5,page:6\nstage:6,page:7\nstage:7,page:8\nstage:8,page:9\nfinished\n"]
+    }
+  },
+  {
+    "id": "cross-references",
+    "description": "Three-source document with forward/backward references, section links, a TOC and an equation label.",
+    "tags": ["references", "multipass", "hyperref"],
+    "main": "main.tex", "passes": 2, "expect_pages": 3,
+    "expect_text": ["Forward section: 2. Result on page 3.", "Backward section: 1."],
+    "expect_files": {"main.aux": ["\\newlabel{sec:survey}{{1}{2}", "\\newlabel{sec:appendix}{{2}{3}", "\\newlabel{eq:value}{{1}{3}"]}
+  },
+  {
+    "id": "font-metrics",
+    "description": "36,000 measured boxes compare kerned and unkerned OpenType instances of the same font.",
+    "tags": ["fonts", "metrics", "stress"],
+    "main": "main.tex", "passes": 1, "expect_pages": 1,
+    "expect_text": ["Kerning delta: 1.11pt.", "Metric checks complete: 18000."]
+  },
+  {
+    "id": "bibtex-citations",
+    "description": "Three source entries in a local database cited across two pages and sorted by first citation.",
+    "tags": ["bibtex", "citations", "multipass"],
+    "main": "main.tex", "passes": 3, "bibtex_after_pass": 1, "expect_pages": 3,
+    "expect_text": ["First source: [1]. Forward methodology: [2].", "Repeated source: [1]. New source: [3].", "Atlas of Optical Samples", "Calibration protocol", "Signal drift"],
+    "expect_files": {"main.bbl": ["\\bibitem{atlas}", "\\bibitem{protocol}", "\\bibitem{signal}"]}
+  },
+  {
+    "id": "column-floats",
+    "description": "40 figures and 40 numbered footnotes across two columns; exercise insertions and deferred float queues at shipout.",
+    "tags": ["floats", "footnotes", "page-building"],
+    "main": "main.tex", "passes": 1, "expect_pages": 11,
+    "expect_text": ["Observation 40.", "Figure 40: Profile 40.", "Stations complete: 40."]
+  },
+  {
+    "id": "output-feedback", "main": "main.tex", "passes": 1,
+    "description": "A custom output routine publishes marks to the next input, ships an insertion, and propagates marks across an unmarked page.",
+    "tags": ["output-routine", "marks", "insertions", "semantics"], "expect_pages": 3,
+    "expect_text": ["Inserted on first page.", "The next input saw beta.", "No new marks; inherited gamma."],
+    "expect_files": {"output.probe": ["1:[]/[alpha]/[beta]\n2:[beta]/[gamma]/[gamma]\n3:[gamma]/[gamma]/[gamma]\n"]}
+  },
+  {
+    "id": "token-scope", "main": "main.tex", "passes": 1,
+    "description": "Read an active character in a nested input, take a conditional branch, and verify global and aftergroup expansions across restored scopes.",
+    "tags": ["scanner", "scope", "conditionals", "input"], "expect_pages": 1,
+    "expect_text": ["Scope restored. Captured: inner/inner/9. Outer observation: outer/7."]
+  },
+  {
+    "id": "shaping-isolation", "main": "main.tex", "passes": 1,
+    "description": "Alternate ligature settings and opposite directions on the same font, checking immediate box metrics, a forced cluster boundary and combining mark advance.",
+    "tags": ["shaping", "opentype", "direction", "semantics"], "expect_pages": 1,
+    "expect_text": ["Isolated samples: 160."]
+  },
+  {
+    "id": "japanese-korean", "main": "main.tex", "passes": 1,
+    "description": "Check glyph availability and full-width advances for kana and Hangul, then render Japanese and Korean samples.",
+    "tags": ["fonts", "cjk", "metrics"], "expect_pages": 1,
+    "expect_text": ["仮名と漢字、カタカナ。", "한글 조판과 글꼴.", "Japanese and Korean probes passed."]
+  },
+  {
+    "id": "stream-order", "main": "main.tex", "passes": 1,
+    "description": "Reopen the stream written during shipout and consume the deferred expansion and EOF in the same run.",
+    "tags": ["streams", "shipout", "semantics"], "expect_pages": 2,
+    "expect_text": ["Read back first:old then next:new."],
+    "expect_files": {"roundtrip.probe": ["first:old\nnext:new\n"]}
+  }
+]

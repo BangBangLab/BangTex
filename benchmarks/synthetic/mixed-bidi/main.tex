@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\mixedfont[Renderer=OpenType]{DejaVuSans.ttf}
+\newcount\rownum
+\begin{document}
+\tracinglostchars=3
+Mixed direction specimens.\par
+\mixedfont
+\loop
+  \advance\rownum by 1
+  \noindent \number\rownum:
+  abcשָׁלוֹם42xyz Bسلام123Z
+  RTL(אבג)123 Rمَرْحَبًا-17Z
+  xyzשָׁלוֹם42abc Aسلام321B.\par
+\ifnum\rownum<400 \repeat
+\normalfont Mixed specimens complete: 400.
+\end{document}

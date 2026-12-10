@@ -1,0 +1,20 @@
+\documentclass{article}
+\newwrite\events
+\newcount\stage
+\begin{document}
+\immediate\openout\events=shipout.probe
+\def\value{before}
+\immediate\write\events{immediate:\value}
+\setbox0=\hbox{Queued box.\write\events{first:\value,page:\thepage}}
+\box0
+\def\value{after}
+\clearpage
+\loop
+  \advance\stage by 1
+  \noindent Scheduled page \number\stage.\par
+  \write\events{stage:\number\stage,page:\thepage}
+  \clearpage
+\ifnum\stage<8 \repeat
+\immediate\write\events{finished}
+\immediate\closeout\events
+\end{document}

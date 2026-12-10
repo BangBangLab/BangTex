@@ -1,0 +1,14 @@
+\documentclass{article}
+\usepackage{graphicx}
+\newcount\plate
+\begin{document}
+Raster and vector plates.\par
+\loop
+  \advance\plate by 1
+  \noindent Plate \number\plate:
+  \includegraphics[width=55pt]{example-image-a.png}\quad
+  \rotatebox{12}{\includegraphics[height=36pt]{example-image-b.jpg}}\quad
+  \reflectbox{\includegraphics[width=55pt,trim=2 2 2 2,clip]{example-image-a.pdf}}\par
+\ifnum\plate<72 \repeat
+Plates complete: 72.
+\end{document}

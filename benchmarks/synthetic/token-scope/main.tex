@@ -1,0 +1,30 @@
+\documentclass{article}
+\newcount\level
+\def\word{root}
+\def\same#1#2{\edef\actual{#1}\edef\expected{#2}%
+  \ifx\actual\expected\else\errmessage{Expected [\expected], saw [\actual]}\fi}
+\def\afterinner{\xdef\seen{\word/\the\level}}
+\begingroup
+  \catcode`\!=13
+  \gdef!{initial}
+  \gdef\replay{!}
+\endgroup
+\begin{document}
+\begingroup
+  \catcode`\!=13
+  \def!{outer}\def\word{outer}\level=7
+  \begingroup
+    \def!{inner}\def\word{inner}\level=9
+    \ifnum\level=9
+      \ifx\word\undefined \errmessage{Bad branch}\else
+        \input{nested}\fi
+    \else\errmessage{Bad outer branch}\fi
+    \aftergroup\afterinner
+  \endgroup
+  \same{\seen}{outer/7}\same{\replay}{outer}
+\endgroup
+\same{\word}{root}\same{\the\level}{0}
+\same{\replay}{initial}\same{\frozen}{inner/inner/9}
+\ifnum\catcode`\!=12\else\errmessage{Catcode leaked}\fi
+\noindent Scope restored. Captured: \frozen. Outer observation: \seen.
+\end{document}

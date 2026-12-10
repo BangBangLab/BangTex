@@ -1,0 +1,18 @@
+\documentclass[twocolumn]{article}
+\newcount\sample
+\def\body{The columns contain a sequence of readings with a note and
+  a deferred plate. The text continues after the insertion; independent
+  assembly of either column must not lose the note or move its marker. }
+\begin{document}
+\loop
+  \advance\sample by 1
+  \section{Station \number\sample}
+  \begin{figure}[t]
+    \centering\rule{.85\columnwidth}{10pt}
+    \caption{Profile \number\sample.}
+  \end{figure}
+  \noindent \body\footnote{Observation \number\sample.}\body\body\par
+\ifnum\sample<40 \repeat
+\clearpage
+Stations complete: 40.
+\end{document}

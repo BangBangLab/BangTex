@@ -200,10 +200,12 @@ EXTRA_DIST += \
 # XeTeX Tests
 #
 xetex_tests = \
+	xetexdir/xetex-write-order.test \
 	xetexdir/xetex-filedump.test \
 	xetexdir/xetex-bug73.test \
 	xetexdir/xetex.test
 xetexdir/xetex-filedump.log xetexdir/xetex-bug73.log xetexdir/xetex.log: xetex$(EXEEXT)
+xetexdir/xetex-write-order.log: xetex$(EXEEXT)
 
 EXTRA_DIST += $(xetex_tests)
 
@@ -218,3 +220,6 @@ DISTCLEANFILES += bug73.fmt bug73.log bug73.out bug73.tex
 ## xetex-filedump.test
 EXTRA_DIST += xetexdir/tests/filedump.log xetexdir/tests/filedump.tex
 DISTCLEANFILES += filedump.log filedump.out filedump.tex
+
+EXTRA_DIST += xetexdir/tests/write-order.expected xetexdir/tests/write-order.tex
+DISTCLEANFILES += write-order.events write-order.log write-order.xdv

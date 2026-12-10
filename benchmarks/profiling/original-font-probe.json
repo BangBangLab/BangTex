@@ -1,0 +1,70 @@
+{
+  "case": "homework-cn",
+  "factor": "missing-tfm",
+  "inputs_sha256": "68ffc0bc429565f758bfd8ef88b13950d0158b817e0ff0abc0f2ffd7ea84f12b",
+  "baseline_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "baseline_median_s": 58.52771170530468,
+  "conditions": {
+    "default": [
+      {
+        "wall_s": 58.24932901840657,
+        "pass_wall_s": [
+          29.11069953907281,
+          29.13862947933376
+        ],
+        "missfont_log": {
+          "mktextfm SourceHanSerifSC-Regular": 4,
+          "mktextfm SourceHanSansSC-Regular": 4,
+          "mktextfm SourceHanMonoSC-Regular": 4,
+          "mktextfm SourceHanSerifTC-Regular": 2,
+          "mktextfm SourceHanSansTC-Regular": 2,
+          "mktextfm SourceHanMonoTC-Regular": 2,
+          "mktextfm SourceHanSerif-Regular": 2,
+          "mktextfm SourceHanSans-Regular": 2,
+          "mktextfm SourceHanMono-Regular": 2
+        }
+      },
+      {
+        "wall_s": 58.577074081636965,
+        "pass_wall_s": [
+          29.15690470673144,
+          29.420169374905527
+        ],
+        "missfont_log": {
+          "mktextfm SourceHanSerifSC-Regular": 4,
+          "mktextfm SourceHanSansSC-Regular": 4,
+          "mktextfm SourceHanMonoSC-Regular": 4,
+          "mktextfm SourceHanSerifTC-Regular": 2,
+          "mktextfm SourceHanSansTC-Regular": 2,
+          "mktextfm SourceHanMonoTC-Regular": 2,
+          "mktextfm SourceHanSerif-Regular": 2,
+          "mktextfm SourceHanSans-Regular": 2,
+          "mktextfm SourceHanMono-Regular": 2
+        }
+      }
+    ],
+    "no_mktex_tfm": [
+      {
+        "wall_s": 10.913554466329515,
+        "pass_wall_s": [
+          5.435828904621303,
+          5.477725561708212
+        ],
+        "missfont_log": {}
+      },
+      {
+        "wall_s": 10.997207693755627,
+        "pass_wall_s": [
+          5.486832734197378,
+          5.5103749595582485
+        ],
+        "missfont_log": {}
+      }
+    ]
+  },
+  "oracle_matched": true,
+  "medians_s": {
+    "default": 58.41320155002177,
+    "no_mktex_tfm": 10.95538108004257
+  }
+}

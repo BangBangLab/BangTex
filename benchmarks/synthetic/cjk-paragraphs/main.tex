@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{xeCJK}
+\setCJKmainfont{FandolSong-Regular.otf}
+\newcount\passage
+\begin{document}
+\tracinglostchars=3
+CJK passages.\par
+\loop
+  \advance\passage by 1
+  \noindent 第\number\passage 组：在不同宽度的栏中比较文字排列。
+  中文段落没有显式的词间空格，标点符号也会影响换行位置。
+  对照实验使用 Latin text 与数字 12345，记录每行的起点和终点。
+  “测量结果”应当保持一致；括号（例如这样）不能随意拆开。\par
+\ifnum\passage<180 \repeat
+CJK passages complete: 180.
+\end{document}

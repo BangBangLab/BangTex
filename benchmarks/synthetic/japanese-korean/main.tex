@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\ja{HaranoAjiMincho-Regular.otf}
+\newfontfamily\ko{UnBatang.ttf}
+\def\glyph#1{\iffontchar\font`#1\relax\else\errmessage{Missing expected glyph}\fi}
+\begin{document}
+\tracinglostchars=3
+{\ja\glyph{あ}\glyph{カ}\glyph{漢}仮名と漢字、カタカナ。}\par
+{\ko\glyph{한}\glyph{글}한글 조판과 글꼴.}\par
+\setbox0=\hbox{\ja あ}\setbox2=\hbox{\ja ああ}
+\ifdim\wd2=\dimexpr2\wd0\relax\else\errmessage{Unexpected kana advances}\fi
+\setbox0=\hbox{\ko 한}\setbox2=\hbox{\ko 한한}
+\ifdim\wd2=\dimexpr2\wd0\relax\else\errmessage{Unexpected Hangul advances}\fi
+Japanese and Korean probes passed.
+\end{document}

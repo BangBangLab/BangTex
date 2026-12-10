@@ -1,0 +1,25 @@
+\documentclass{article}
+\newwrite\outputstream
+\newread\inputstream
+\def\same#1#2{\edef\actual{#1}\edef\expected{#2}%
+  \ifx\actual\expected\else\errmessage{Expected [\expected], saw [\actual]}\fi}
+\begin{document}
+\def\state{old}
+\immediate\openout\outputstream=roundtrip.probe
+\immediate\write\outputstream{first:\state}
+\noindent Page with pending write.\write\outputstream{next:\state}\par
+\def\state{new}
+\clearpage
+\immediate\closeout\outputstream
+\begingroup
+  \endlinechar=-1
+  \openin\inputstream=roundtrip.probe\relax
+  \ifeof\inputstream\errmessage{Missing stream}\fi
+  \read\inputstream to\lineone \same{\lineone}{first:old}
+  \read\inputstream to\linetwo \same{\linetwo}{next:new}
+  \read\inputstream to\lastline
+  \ifeof\inputstream\else\errmessage{Extra stream data}\fi
+  \closein\inputstream
+  \noindent Read back \lineone\space then \linetwo.
+\endgroup
+\end{document}

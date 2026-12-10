@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\withkern[Kerning=On]{lmroman10-regular.otf}
+\newfontfamily\withoutkern[Kerning=Off]{lmroman10-regular.otf}
+\newdimen\kerndelta
+\newcount\sample
+\begin{document}
+\setbox0=\hbox{\withkern AV}%
+\setbox2=\hbox{\withoutkern AV}%
+\kerndelta=\wd2 \advance\kerndelta by -\wd0
+\ifdim\kerndelta>0pt\else\errmessage{Kerning did not reduce AV width}\fi
+Kerning delta: \the\kerndelta.\par
+\loop
+  \advance\sample by 1
+  \setbox0=\hbox{\withkern AVATAR To WA \number\sample}%
+  \setbox2=\hbox{\withoutkern AVATAR To WA \number\sample}%
+  \ifdim\wd0<\wd2\else\errmessage{Feature-specific metrics lost}\fi
+\ifnum\sample<18000 \repeat
+Metric checks complete: 18000.
+\end{document}

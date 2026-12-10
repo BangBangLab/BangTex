@@ -9,3 +9,6 @@ available for all TeX users, as well as support for complex non-roman scripts.
 XeTeX also eliminates the complex task of managing a TeX font installation.
 XeTeX is now part of the standard TeX distribution TeXLive and works well with
 TeX macro packages like LaTeX and ConTeXt. 
+
+For the XeLaTeX performance and output-regression suite, see
+benchmarks/README.md.

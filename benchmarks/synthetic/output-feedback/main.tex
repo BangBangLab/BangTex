@@ -1,0 +1,33 @@
+\documentclass{article}
+\newcount\emitted
+\newmarks\chaptermarks
+\newinsert\notes
+\newwrite\events
+\newtoks\savedoutput
+\def\receipt{none}
+\def\same#1#2{\edef\actual{#1}\edef\expected{#2}%
+  \ifx\actual\expected\else\errmessage{Expected [\expected], saw [\actual]}\fi}
+\begin{document}
+\savedoutput=\expandafter{\the\output}
+\immediate\openout\events=output.probe
+\count\notes=1000 \dimen\notes=100pt \skip\notes=2pt
+\output={%
+  \global\advance\emitted by 1
+  \immediate\write\events{\the\emitted:[\topmarks\chaptermarks]/[\firstmarks\chaptermarks]/[\botmarks\chaptermarks]}%
+  \xdef\receipt{\botmarks\chaptermarks}%
+  \shipout\vbox{\unvbox255\ifvoid\notes\else\unvbox\notes\fi}}
+\noindent First body.\par
+\marks\chaptermarks{alpha}\marks\chaptermarks{beta}
+\insert\notes{\hbox{Inserted on first page.}}
+\penalty-10000
+\same{\receipt}{beta}
+\noindent The next input saw \receipt.\par
+\marks\chaptermarks{gamma}
+\penalty-10000
+\same{\receipt}{gamma}
+\noindent No new marks; inherited \receipt.\par
+\penalty-10000
+\same{\the\emitted}{3}
+\immediate\closeout\events
+\output=\expandafter{\the\savedoutput}
+\end{document}

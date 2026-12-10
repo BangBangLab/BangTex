@@ -1,0 +1,24 @@
+\documentclass{article}
+\newcount\stepnumber
+\newcount\checksum
+\newcount\batch
+\def\operation#1{\advance\checksum by #1\relax}
+\def\runbatch{%
+  \begingroup
+    \loop
+      \advance\stepnumber by 1
+      \begingroup
+        \edef\dispatch{\endgroup
+          \expandafter\noexpand\csname operation\endcsname{\number\stepnumber}}%
+      \dispatch
+    \ifnum\stepnumber<50000 \repeat
+    \ifnum\checksum=1250025000\else\errmessage{Expansion checksum changed}\fi
+    \xdef\lastsum{\number\checksum}%
+  \endgroup}
+\begin{document}
+\loop
+  \advance\batch by 1
+  \runbatch
+\ifnum\batch<32 \repeat
+Expansion checksum: \lastsum. Batches: \number\batch.
+\end{document}

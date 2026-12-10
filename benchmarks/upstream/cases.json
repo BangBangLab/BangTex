@@ -1,0 +1,169 @@
+[
+  {
+    "id": "ams-guide",
+    "description": "AMS user guide to typesetting mathematics",
+    "tags": ["math","manual","references"],
+    "main": "amsldoc.tex",
+    "passes": 3,
+    "source_dir": "latex/amsmath",
+    "files": {
+      "amsldoc.tex": "a08350cd58ee78b167b286562bb231234f589142d59a507ef6eb0e7689a23920"
+    }
+  },
+  {
+    "id": "ams-testmath",
+    "description": "Matrix, multiline equation and alignment exemplars from the AMS",
+    "tags": ["math","alignment"],
+    "main": "testmath.tex",
+    "passes": 2,
+    "source_dir": "latex/amsmath",
+    "files": {
+      "testmath.tex": "9b311f1835266833ad40130e7a7a6361a950c965d308c02d567361e72ce74aa5"
+    }
+  },
+  {
+    "id": "ieee-paper",
+    "description": "IEEE two-column conference manuscript starter",
+    "tags": ["proceedings","two-column"],
+    "main": "bare_conf.tex",
+    "passes": 2,
+    "source_dir": "latex/ieeetran",
+    "files": {
+      "bare_conf.tex": "cc4fa258aa90115ad6afbd8ca5555f448880b29a971398bf1a20ee5f240b45f7"
+    }
+  },
+  {
+    "id": "pagestyle",
+    "description": "Geometry pages with margin notes and footnotes",
+    "tags": ["prose","layout","footnotes"],
+    "main": "geometry-samples.tex",
+    "passes": 1,
+    "source_dir": "latex/geometry",
+    "files": {
+      "geometry-samples.tex": "8bc7937bec7f36a075abf0ee9471fa564c6467f09ebbfa6320fdeedd0c9f25e4"
+    }
+  },
+  {
+    "id": "log-plot",
+    "description": "PGFPlots log-log coordinate plot",
+    "tags": ["plot","tikz","vector"],
+    "main": "pgfplotsexample.tex",
+    "passes": 1,
+    "source_dir": "latex/pgfplots",
+    "files": {
+      "pgfplotsexample.tex": "ac87129384da28c4c23cb806f95bfbb07b3d0024c6f289c1a18fa9aa968cdf2e"
+    }
+  },
+  {
+    "id": "exam-table",
+    "description": "ExSheets question sheet and score tables",
+    "tags": ["education","table","aux"],
+    "main": "grading-table.tex",
+    "passes": 3,
+    "source_dir": "latex/exsheets",
+    "files": {
+      "grading-table.tex": "4da974ff30e0f2f3a6af6018a610358a1b199f196ab6e8f7a36792e98ade57b3"
+    }
+  },
+  {
+    "id": "legal-contract",
+    "description": "KOMA-Script contract with legal clauses",
+    "tags": ["legal","numbering","references"],
+    "main": "scrjura-example-en.tex",
+    "passes": 3,
+    "source_dir": "latex/koma-script/examples",
+    "files": {
+      "scrjura-example-en.tex": "311996a8f08d3e3708bbca6a6924c427c59fad59a0f03b86ec5c6dad624cb95e"
+    }
+  },
+  {
+    "id": "chess-lecture",
+    "description": "Animated chessboard with parsed moves",
+    "tags": ["chess","overlays","graphics"],
+    "main": "xskak_and_beamer.tex",
+    "passes": 2,
+    "source_dir": "latex/xskak",
+    "files": {
+      "xskak_and_beamer.tex": "d1c357fab8be09c23bd05e744d4b222aa269d1fc30a60662fcc75b4a8cfd11bb"
+    }
+  },
+  {
+    "id": "persian-dropcap",
+    "description": "Persian paragraph with a dropped initial",
+    "tags": ["rtl","persian","opentype"],
+    "main": "lettrine-demo-arabic.tex",
+    "passes": 1,
+    "source_dir": "latex/lettrine",
+    "files": {
+      "lettrine-demo-arabic.tex": "d2c64e228b40aecb57c84c8014bef0fb2e33204e685e0bf9ad6547b3ff79665f",
+      "lettrine-xetex-bidi.def": "bd2e8681bd4cbdbae5fe84ae43fc062e2b6c0fd411ca446480860d0d23453a45"
+    }
+  },
+  {
+    "id": "homework-cn",
+    "description": "Chinese exercise sheet with proofs and cross-references",
+    "tags": ["cjk","education","opentype"],
+    "main": "homework-demo-cn.tex",
+    "passes": 2,
+    "source_dir": "latex/homework",
+    "files": {
+      "homework-demo-cn.tex": "b96c6ed8a84810b287ba076ab95bee7a0e6dc5aef362ccaf0ee999281218fc6c"
+    }
+  },
+  {
+    "id": "europass",
+    "description": "Europass CV in the multilingual EU layout",
+    "tags": ["cv","tables","forms"],
+    "main": "europasscv_en.tex",
+    "passes": 2,
+    "source_dir": "latex/europasscv/example",
+    "files": {
+      "europasscv_en.tex": "a37b2b86a274e4dc9ab8990e2067eec0f58461574d089c5994b3dac768e00900"
+    }
+  },
+  {
+    "id": "calc-tables",
+    "description": "Calctab manual with worked invoices, subtotals and taxes",
+    "tags": ["table","arithmetic","manual"],
+    "main": "calctab_manual.tex",
+    "passes": 2,
+    "source_dir": "latex/calctab",
+    "files": {
+      "calctab_manual.tex": "354ed4d26fdf6b3c091c1d709221c06a60ff2d6611460f7b98693868cbd3d880"
+    }
+  },
+  {
+    "id": "line-numbering",
+    "description": "Numbered AMS displays and paragraphs",
+    "tags": ["math","numbering","output-routine"],
+    "main": "linenoamsmathdemo.tex",
+    "passes": 2,
+    "source_dir": "latex/lineno",
+    "files": {
+      "linenoamsmathdemo.tex": "39fbb92bf25d5b13634f4b6b372f5d0433296329babc19f2b39ad227b0cce54f"
+    }
+  },
+  {
+    "id": "class-design",
+    "description": "LaTeX class and package author guide",
+    "tags": ["manual","references","verbatim"],
+    "main": "clsguide.tex",
+    "passes": 3,
+    "source_dir": "latex/base",
+    "files": {
+      "clsguide.tex": "b0101f233320f6e06924744d6341c5d9ab7d87d04a008edcfee236a13301192f"
+    }
+  },
+  {
+    "id": "zb-review",
+    "description": "zbMATH Open reviewers' manual with screenshot",
+    "tags": ["scholarly","images","hyperref"],
+    "main": "zb-manual.tex",
+    "passes": 3,
+    "source_dir": "xelatex/zbmath-review-template",
+    "files": {
+      "zb-manual.tex": "01da13a53605f427b0d5305e95a1e9280ce1898429db418918ff109ca05f1132",
+      "figures/screenshot.png": "d9bb12edb025d6bb0d08255a919d5dde23b5740c7c2aca7c072d7e643b037a79"
+    }
+  }
+]

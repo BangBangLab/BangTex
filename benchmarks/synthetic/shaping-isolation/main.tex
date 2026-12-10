@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\joined[Renderer=OpenType,RawFeature=+liga]{DejaVuSans.ttf}
+\newfontfamily\separate[Renderer=OpenType,RawFeature=-liga]{DejaVuSans.ttf}
+\newbox\withlig \newbox\nolig \newbox\rtlref \newbox\mixedref \newbox\probe
+\newcount\rounds
+\def\rtlwords{شَمس42אבג}
+\def\mixedwords{abcשָׁלוֹם42xyz}
+\def\metrics#1#2{%
+  \setbox\probe=\hbox{#2}%
+  \ifdim\wd\probe=\wd#1\else\errmessage{Width changed}\fi
+  \ifdim\ht\probe=\ht#1\else\errmessage{Height changed}\fi
+  \ifdim\dp\probe=\dp#1\else\errmessage{Depth changed}\fi}
+\begin{document}
+\tracinglostchars=3 \TeXXeTstate=1
+\setbox\withlig=\hbox{\joined ffi}%
+\setbox\nolig=\hbox{\separate ffi}%
+\ifdim\wd\withlig=\wd\nolig\errmessage{Ligature modes indistinguishable}\fi
+\setbox\rtlref=\hbox{\beginR\joined\rtlwords\endR}%
+\setbox\mixedref=\hbox{\separate\mixedwords}%
+\loop
+  \metrics\withlig{\joined ffi}%
+  \metrics\mixedref{\separate\mixedwords}%
+  \metrics\nolig{\separate ffi}%
+  \metrics\rtlref{\beginR\joined\rtlwords\endR}%
+  \advance\rounds by 1
+\ifnum\rounds<160 \repeat
+\setbox\probe=\hbox{\joined f\kern0pt fi}%
+\ifdim\wd\probe=\wd\withlig\errmessage{Explicit node boundary was lost}\fi
+\setbox\probe=\hbox{\joined é}%
+\setbox0=\hbox{\joined é}%
+\ifdim\wd\probe=\wd0\else\errmessage{Combining mark changed advance}\fi
+\noindent Isolated samples: \the\rounds.\par
+\noindent\copy\withlig\quad\copy\nolig\quad\copy\rtlref\quad\copy\mixedref
+\end{document}
