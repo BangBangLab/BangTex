@@ -32,11 +32,14 @@ esac
 """, encoding="ascii")
         helper.chmod(0o755)
 
-    def trial(self, names, option="1", disabled=False):
+    def trial(self, names, option="1", disabled=False, probe_option=None):
         calls = self.work / "calls"
         calls.write_text("", encoding="ascii")
         lines = [r"\catcode123=1 \catcode125=2", r"\suppressfontnotfounderror=1"]
         for name in names:
+            if isinstance(name, tuple):
+                name, quiet = name
+                lines.append(r"\suppressfontnotfounderror=" + str(quiet))
             lines.append(r"\font\probe=" + name + r"\relax")
             lines.append(r"\immediate\write16{CHECK:" + name + r":\fontname\probe}")
         lines.append(r"\end")
@@ -47,6 +50,10 @@ esac
             env.pop("XETEX_CACHE_FAILED_TFM", None)
         else:
             env["XETEX_CACHE_FAILED_TFM"] = option
+        if probe_option is None:
+            env.pop("BANGTEX_PROBE_INSTALLED_TFM_ONLY", None)
+        else:
+            env["BANGTEX_PROBE_INSTALLED_TFM_ONLY"] = probe_option
         proc = subprocess.run([str(self.engine), "-ini", "-etex", "-no-pdf", "-no-shell-escape",
                                "-no-mktex=tfm" if disabled else "-mktex=tfm",
                                "-interaction=nonstopmode", "-halt-on-error", "probe.tex"],
@@ -77,6 +84,21 @@ esac
     def test_fifo_eviction(self):
         names = [f"absent-{n}" for n in range(129)]
         self.assertEqual(self.trial(names + [names[1], names[0]])[0], names + [names[0]])
+
+    def test_only_positive_suppression_skips_generation(self):
+        calls, log = self.trial([("absent", -1), ("publish", 1), ("seed", 1),
+                                 ("publish", 0), ("late", 1)], option=None, probe_option="1")
+        self.assertEqual(calls, ["absent", "publish"])
+        self.assertIn("CHECK:publish:nullfont", log)
+        self.assertIn("CHECK:seed:seed", log)
+        self.assertIn("CHECK:publish:publish", log)
+        self.assertIn("CHECK:late:late", log)
+
+    def test_probe_setting_is_explicit(self):
+        for value in (None, "0", "yes"):
+            with self.subTest(value=value):
+                calls, _ = self.trial([("absent", 1)], option=None, probe_option=value)
+                self.assertEqual(calls, ["absent"])
 
 
 if __name__ == "__main__":

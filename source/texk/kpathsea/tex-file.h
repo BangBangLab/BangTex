@@ -116,6 +116,10 @@ extern KPSEDLL const_string kpse_init_format (kpse_file_format_type);
 extern KPSEDLL string kpse_find_file (const_string name,
                             kpse_file_format_type format,  boolean must_exist);
 
+/* BangTex (2026-12-11): normal TFM lookup without invoking the generator. */
+#define KPSE_HAS_FIND_INSTALLED_TFM 1
+extern KPSEDLL string kpse_find_installed_tfm (const_string name);
+
 extern KPSEDLL string *kpse_find_file_generic
   (const_string name, kpse_file_format_type format,
       boolean must_exist, boolean all);

@@ -495,6 +495,12 @@ else print(" not loadable: Metric (TFM) file not found");
 else print(" not loadable: Metric (TFM) file or installed font not found");
 @z
 
+@x BangTex: distinguish suppressed font probes from normal font requests.
+if b_open_in(tfm_file) then begin
+@y
+if bangtex_open_metric(tfm_file,suppress_fontnotfound_error>0) then begin
+@z
+
 @x
 @ We need a few subroutines for |new_character|.
 

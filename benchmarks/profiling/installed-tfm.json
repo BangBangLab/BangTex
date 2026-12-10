@@ -1,0 +1,78 @@
+{
+  "patch": "installed-tfm",
+  "pairs": 2,
+  "baseline_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "engines": {
+    "before": "447ae8ecc8b50fc899fdedd60e3cf0b4ed42d5beeaae712917aa86f7b2bc7f97",
+    "after": "447ae8ecc8b50fc899fdedd60e3cf0b4ed42d5beeaae712917aa86f7b2bc7f97"
+  },
+  "cases": {
+    "homework-cn": {
+      "samples": {
+        "before": [
+          {
+            "wall_s": 46.96586391888559,
+            "pass_wall_s": [
+              23.31475376524031,
+              23.651110153645277
+            ],
+            "missfont_log": {
+              "mktextfm SourceHanSerifSC-Regular": 2,
+              "mktextfm SourceHanSansSC-Regular": 2,
+              "mktextfm SourceHanMonoSC-Regular": 2,
+              "mktextfm SourceHanSerifTC-Regular": 2,
+              "mktextfm SourceHanSansTC-Regular": 2,
+              "mktextfm SourceHanMonoTC-Regular": 2,
+              "mktextfm SourceHanSerif-Regular": 2,
+              "mktextfm SourceHanSans-Regular": 2,
+              "mktextfm SourceHanMono-Regular": 2
+            }
+          },
+          {
+            "wall_s": 47.06327788159251,
+            "pass_wall_s": [
+              23.517882264219224,
+              23.545395617373288
+            ],
+            "missfont_log": {
+              "mktextfm SourceHanSerifSC-Regular": 2,
+              "mktextfm SourceHanSansSC-Regular": 2,
+              "mktextfm SourceHanMonoSC-Regular": 2,
+              "mktextfm SourceHanSerifTC-Regular": 2,
+              "mktextfm SourceHanSansTC-Regular": 2,
+              "mktextfm SourceHanMonoTC-Regular": 2,
+              "mktextfm SourceHanSerif-Regular": 2,
+              "mktextfm SourceHanSans-Regular": 2,
+              "mktextfm SourceHanMono-Regular": 2
+            }
+          }
+        ],
+        "after": [
+          {
+            "wall_s": 11.177780480124056,
+            "pass_wall_s": [
+              5.5735075660049915,
+              5.604272914119065
+            ],
+            "missfont_log": {}
+          },
+          {
+            "wall_s": 11.033296508714557,
+            "pass_wall_s": [
+              5.521707626990974,
+              5.511588881723583
+            ],
+            "missfont_log": {}
+          }
+        ]
+      },
+      "inputs_sha256": "68ffc0bc429565f758bfd8ef88b13950d0158b817e0ff0abc0f2ffd7ea84f12b",
+      "oracle_matched": true,
+      "median_s": {
+        "before": 47.01457090023905,
+        "after": 11.105538494419307
+      }
+    }
+  }
+}

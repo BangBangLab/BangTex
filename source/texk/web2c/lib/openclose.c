@@ -146,8 +146,9 @@ recorder_record_output (const_string name)
    whether or not the open succeeded.  If it did, `nameoffile' is set to
    the full filename opened, and `namelength' to its length.  */
 
-boolean
-open_input (FILE **f_ptr, int filefmt, const_string fopen_mode)
+static boolean
+open_input_internal (FILE **f_ptr, int filefmt, const_string fopen_mode,
+                     boolean installed_tfm_only)
 {
     string fname = NULL;
 #ifdef FUNNY_CORE_DUMP
@@ -198,9 +199,14 @@ open_input (FILE **f_ptr, int filefmt, const_string fopen_mode)
                is overkill as well.  A more general solution would be nice. */
             boolean must_exist = (filefmt != kpse_tex_format || texinputtype)
                     && (filefmt != kpse_vf_format);
-            fname = kpse_find_file (nameoffile + 1,
-                                    (kpse_file_format_type)filefmt,
-                                    must_exist);
+#ifdef KPSE_HAS_FIND_INSTALLED_TFM
+            if (installed_tfm_only)
+                fname = kpse_find_installed_tfm (nameoffile + 1);
+            else
+#endif
+                fname = kpse_find_file (nameoffile + 1,
+                                        (kpse_file_format_type)filefmt,
+                                        must_exist);
             if (fname) {
                 fullnameoffile = xstrdup(fname);
                 /* If we found the file in the current directory, don't leave
@@ -258,6 +264,20 @@ open_input (FILE **f_ptr, int filefmt, const_string fopen_mode)
     }            
 
     return *f_ptr != NULL;
+}
+
+boolean
+open_input (FILE **f_ptr, int filefmt, const_string fopen_mode)
+{
+    return open_input_internal (f_ptr, filefmt, fopen_mode, false);
+}
+
+boolean
+bangtex_open_tfm (FILE **f_ptr, boolean probing)
+{
+    const char *opt = probing ? getenv ("BANGTEX_PROBE_INSTALLED_TFM_ONLY") : NULL;
+    return open_input_internal (f_ptr, kpse_tfm_format, FOPEN_RBIN_MODE,
+                                opt && STREQ (opt, "1"));
 }
 
 /* Open an output file F either in the current directory or in

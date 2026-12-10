@@ -11,7 +11,7 @@ from ablation import bench, trial
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("patch", choices=["tfm", "glyph", "bidi"])
+    parser.add_argument("patch", choices=["tfm", "glyph", "bidi", "ascii", "installed-tfm"])
     parser.add_argument("--before", required=True)
     parser.add_argument("--after", required=True)
     parser.add_argument("--format", required=True, type=Path)
@@ -29,9 +29,10 @@ def main():
     if (baseline["mode"] != "pdf" or baseline["errors"]
             or bench.digest(fmt) != baseline["environment"]["format_sha256"]):
         parser.error("expected a successful PDF-mode baseline and matching format")
-    defaults = {"tfm": ["homework-cn"],
+    defaults = {"tfm": ["homework-cn"], "installed-tfm": ["homework-cn"],
                 "glyph": ["font-metrics", "shaping-isolation", "persian-dropcap", "ams-testmath"],
-                "bidi": ["mixed-bidi", "persian-dropcap", "shaping-isolation", "paragraph-breaks"]
+                "bidi": ["mixed-bidi", "persian-dropcap", "shaping-isolation", "paragraph-breaks"],
+                "ascii": ["font-metrics", "paragraph-breaks", "ams-guide", "mixed-bidi"]
                 }[args.patch]
     cases = bench.select(bench.catalog(), args.case or defaults)
     report = {"patch": args.patch, "pairs": args.pairs, "baseline_sha256": bench.digest(args.baseline),
@@ -44,7 +45,10 @@ def main():
         samples = {k: [] for k in engines}
         for i in range(args.pairs):
             for label in (("before", "after") if i % 2 == 0 else ("after", "before")):
-                if args.patch == "tfm" and label == "after":
+                os.environ.pop("BANGTEX_PROBE_INSTALLED_TFM_ONLY", None)
+                if args.patch == "installed-tfm" and label == "after":
+                    os.environ["BANGTEX_PROBE_INSTALLED_TFM_ONLY"] = "1"
+                if args.patch == "installed-tfm" or (args.patch == "tfm" and label == "after"):
                     os.environ["XETEX_CACHE_FAILED_TFM"] = "1"
                 else:
                     os.environ.pop("XETEX_CACHE_FAILED_TFM", None)

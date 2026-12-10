@@ -33,6 +33,7 @@ authorization from the copyright holders.
 /* additional declarations we want to slip in for xetex */
 
 extern const char *bangtexbanner; /* shared with the Web2C command-line banner */
+#define bangtexopenmetric(f,probe) bangtex_open_tfm(&(f), (probe))
 
 #define native_node_size                        6
 #define native_node_text(p)                     ((unsigned short*)(&(mem[(p) + native_node_size])))

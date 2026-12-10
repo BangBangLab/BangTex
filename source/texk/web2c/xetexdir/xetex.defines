@@ -35,6 +35,7 @@ authorization from the copyright holders.
 { xetex.defines: additions for xetex }
 
 @define var bangtexbanner;
+@define function bangtexopenmetric();
 @define @field ptr;
 @define const nullptr;
 @define type voidpointer;

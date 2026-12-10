@@ -1007,10 +1007,10 @@ kpse_find_file (const_string name,  kpse_file_format_type format,
 /* As with `kpse_find_file', but also allow passing ALL for the search,
    hence we always return a NULL-terminated list.  */
 
-string *
-kpathsea_find_file_generic (kpathsea kpse, const_string const_name,
-                            kpse_file_format_type format,
-                            boolean must_exist, boolean all)
+static string *
+find_file_generic (kpathsea kpse, const_string const_name,
+                   kpse_file_format_type format, boolean must_exist,
+                   boolean all, boolean allow_generation)
 {
   string *target, name;
   const_string *ext;
@@ -1125,7 +1125,7 @@ kpathsea_find_file_generic (kpathsea kpse, const_string const_name,
 
   /* If nothing was found, call mktex* to create a missing file.  Since
      this returns a single string, morph it into a list.  */
-  if (! *ret && must_exist) {
+  if (! *ret && must_exist && allow_generation) {
     ret = XTALLOC (2, string);
     ret[0] = kpathsea_make_tex (kpse, format, name);
     if (ret[0]) {
@@ -1138,7 +1138,26 @@ kpathsea_find_file_generic (kpathsea kpse, const_string const_name,
   return ret;
 }
 
+string *
+kpathsea_find_file_generic (kpathsea kpse, const_string name,
+                            kpse_file_format_type format,
+                            boolean must_exist, boolean all)
+{
+  return find_file_generic (kpse, name, format, must_exist, all, true);
+}
+
 #if defined (KPSE_COMPAT_API)
+/* BangTex (2026-12-11): still search disk, but never create a font metric. */
+string
+kpse_find_installed_tfm (const_string name)
+{
+  string *list = find_file_generic (kpse_def, name, kpse_tfm_format,
+                                    true, false, false);
+  string ret = *list;
+  free (list);
+  return ret;
+}
+
 string *
 kpse_find_file_generic (const_string name,  kpse_file_format_type format,
                         boolean must_exist,  boolean all)

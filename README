@@ -39,3 +39,9 @@ With the bundled Kpathsea library, set XETEX_CACHE_FAILED_TFM=1 to skip
 repeat attempts to generate the same missing TFM within one XeTeX process.
 Normal file searches still run. Leave it unset if a font generator needs
 to retry after a transient failure. See benchmarks/PERFORMANCE.md.
+
+Optionally set BANGTEX_PROBE_INSTALLED_TFM_ONLY=1 to search only for an
+already-installed TFM while the document sets \suppressfontnotfounderror
+to a positive value. Normal font requests can still generate missing
+metrics. Leave this off when a quiet probe must discover fonts that only
+become available by running mktextfm. See benchmarks/profiling/installed-tfm.md.
