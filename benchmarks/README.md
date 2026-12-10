@@ -4,7 +4,8 @@ Measure the time to compile **one document**, serially, then check what it
 produced. This is not a test of build.sh parallelism or documents per hour.
 Use the [repository baseline](baselines/repo-bc89c789-linux.json) for engine
 changes. See [build instructions](BUILD-ORIGINAL.md) and the
-[performance analysis](PERFORMANCE.md). The older
+[original engine performance analysis](PERFORMANCE.md). For the fork, see
+[BangTex 0.1.0 results and reproduction commands](BANGTEX-RESULTS.md). The older
 [system report](baselines/system-tl2023-linux.json) is a separate reference for
 27 cases using XeTeX 0.999995, not the repository engine.
 

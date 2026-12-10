@@ -92,7 +92,9 @@ def environment(engine, fmt, cases):
             "cpu": cpu, "logical_cpus": os.cpu_count(), "platform": platform.platform(),
             "font_inventory_sha256": hashlib.sha256(
                 "\n".join(sorted(fonts.splitlines())).encode()).hexdigest(),
-            "fixed_env": FIXED_ENV}
+            "fixed_env": FIXED_ENV,
+            "font_probe_options": {k: os.environ.get(k) for k in
+                                   ("XETEX_CACHE_FAILED_TFM", "BANGTEX_PROBE_INSTALLED_TFM_ONLY")}}
 
 
 def timed(argv, cwd, timeout):

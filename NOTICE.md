@@ -14,8 +14,9 @@ was derived; they do not imply endorsement.
   `perf/xetex`. Changes since the upstream snapshot include an opt-in
   missing-TFM cache, a glyph advance cache, a shaper-name lifetime fix, and
   tools for regression testing, format preparation and profile-guided builds.
-- The [benchmark and performance report](benchmarks/PERFORMANCE.md) describes
-  the downstream work. Its results are not claims made by upstream.
+- The [original engine analysis](benchmarks/PERFORMANCE.md) and
+  [BangTex release report](benchmarks/BANGTEX-RESULTS.md) describe the
+  downstream work. Their results are not claims made by upstream.
 
 ## Copyright and redistribution
 

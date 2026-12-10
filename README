@@ -33,7 +33,8 @@ XeTeX is now part of the standard TeX distribution TeXLive and works well with
 TeX macro packages like LaTeX and ConTeXt. 
 
 For the XeLaTeX performance and output-regression suite, see
-benchmarks/README.md.
+benchmarks/README.md. For BangTex 0.1.0 results, the tested fast configuration
+and when to keep the default settings, see benchmarks/BANGTEX-RESULTS.md.
 
 With the bundled Kpathsea library, set XETEX_CACHE_FAILED_TFM=1 to skip
 repeat attempts to generate the same missing TFM within one XeTeX process.
