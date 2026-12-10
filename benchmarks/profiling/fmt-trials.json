@@ -1,0 +1,425 @@
+{
+  "engine_sha256": "144dfc78d6757c246610e3bd1a1b7dcf43ee8d073d18f8b9b2108de190c22fd6",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "baseline_sha256": "855830dbf354f09036a7806f4c0fb374de779e01e37dc21738a5a9a74367848a",
+  "pairs": 4,
+  "protocol": "mincore on private format copy before first pass only; later passes natural",
+  "cases": {
+    "startup-page": {
+      "warm": {
+        "samples": {
+          "gzip": [
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 0.616822112351656,
+              "pass_wall_s": [
+                0.616822112351656
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 0.596150410361588,
+              "pass_wall_s": [
+                0.596150410361588
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 0.6002515843138099,
+              "pass_wall_s": [
+                0.6002515843138099
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 0.6000401601195335,
+              "pass_wall_s": [
+                0.6000401601195335
+              ]
+            }
+          ],
+          "plain": [
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 0.4700202280655503,
+              "pass_wall_s": [
+                0.4700202280655503
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 0.4715816071256995,
+              "pass_wall_s": [
+                0.4715816071256995
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 0.46996951289474964,
+              "pass_wall_s": [
+                0.46996951289474964
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 0.47153362166136503,
+              "pass_wall_s": [
+                0.47153362166136503
+              ]
+            }
+          ]
+        },
+        "residency_verified": true,
+        "median_s": {
+          "gzip": 0.6001458722166717,
+          "plain": 0.4707769248634577
+        }
+      },
+      "cold": {
+        "samples": {
+          "gzip": [
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 0.6037157513201237,
+              "pass_wall_s": [
+                0.6037157513201237
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 0.6028175475075841,
+              "pass_wall_s": [
+                0.6028175475075841
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 0.6013542646542192,
+              "pass_wall_s": [
+                0.6013542646542192
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 0.6025552516803145,
+              "pass_wall_s": [
+                0.6025552516803145
+              ]
+            }
+          ],
+          "plain": [
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 0.4876315677538514,
+              "pass_wall_s": [
+                0.4876315677538514
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 0.48976064287126064,
+              "pass_wall_s": [
+                0.48976064287126064
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 0.4918758226558566,
+              "pass_wall_s": [
+                0.4918758226558566
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 0.4958591079339385,
+              "pass_wall_s": [
+                0.4958591079339385
+              ]
+            }
+          ]
+        },
+        "residency_verified": true,
+        "median_s": {
+          "gzip": 0.6026863995939493,
+          "plain": 0.4908182327635586
+        }
+      },
+      "oracle_matched": true
+    },
+    "ams-guide": {
+      "warm": {
+        "samples": {
+          "gzip": [
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 2.901227382943034,
+              "pass_wall_s": [
+                0.9523244928568602,
+                0.9714967329055071,
+                0.9774061571806669
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 2.9398716865107417,
+              "pass_wall_s": [
+                0.9628877863287926,
+                1.0079843159765005,
+                0.9689995842054486
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 2.9044382199645042,
+              "pass_wall_s": [
+                0.957550679333508,
+                0.9759863205254078,
+                0.9709012201055884
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 2732,
+                "pages": 2732
+              },
+              "wall_s": 2.9460014328360558,
+              "pass_wall_s": [
+                0.9720810251310468,
+                0.9882043106481433,
+                0.9857160970568657
+              ]
+            }
+          ],
+          "plain": [
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 2.5267201848328114,
+              "pass_wall_s": [
+                0.8216660637408495,
+                0.8568605864420533,
+                0.8481935346499085
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 2.5438564447686076,
+              "pass_wall_s": [
+                0.8416384756565094,
+                0.8561630640178919,
+                0.8460549050942063
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 2.529396226629615,
+              "pass_wall_s": [
+                0.8399165133014321,
+                0.8475566264241934,
+                0.8419230869039893
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 9709,
+                "pages": 9709
+              },
+              "wall_s": 2.560136512853205,
+              "pass_wall_s": [
+                0.8388633485883474,
+                0.8606166485697031,
+                0.8606565156951547
+              ]
+            }
+          ]
+        },
+        "residency_verified": true,
+        "median_s": {
+          "gzip": 2.922154953237623,
+          "plain": 2.5366263356991112
+        }
+      },
+      "cold": {
+        "samples": {
+          "gzip": [
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 2.916096892207861,
+              "pass_wall_s": [
+                0.9625618495047092,
+                0.9824534328654408,
+                0.9710816098377109
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 2.9118508491665125,
+              "pass_wall_s": [
+                0.9589253263548017,
+                0.9753954168409109,
+                0.9775301059707999
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 2.9234506180509925,
+              "pass_wall_s": [
+                0.9630465675145388,
+                0.9781076163053513,
+                0.9822964342311025
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 2732
+              },
+              "wall_s": 2.9288295041769743,
+              "pass_wall_s": [
+                0.9610890913754702,
+                0.9805638482794166,
+                0.9871765645220876
+              ]
+            }
+          ],
+          "plain": [
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 2.55919770244509,
+              "pass_wall_s": [
+                0.8615099964663386,
+                0.8468023957684636,
+                0.8508853102102876
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 2.549468094483018,
+              "pass_wall_s": [
+                0.845190747641027,
+                0.8568941140547395,
+                0.8473832327872515
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 2.5719317961484194,
+              "pass_wall_s": [
+                0.8516150070354342,
+                0.8639184711501002,
+                0.8563983179628849
+              ]
+            },
+            {
+              "pages_before": {
+                "resident": 0,
+                "pages": 9709
+              },
+              "wall_s": 2.5498776184394956,
+              "pass_wall_s": [
+                0.8523498568683863,
+                0.8496096739545465,
+                0.8479180876165628
+              ]
+            }
+          ]
+        },
+        "residency_verified": true,
+        "median_s": {
+          "gzip": 2.9197737551294267,
+          "plain": 2.5545376604422927
+        }
+      },
+      "oracle_matched": true
+    }
+  },
+  "prepare_s": 0.17254695761948824,
+  "validate_hit_s": 0.03721456881612539,
+  "bytes": {
+    "gzip": 11187319,
+    "plain": 39764840
+  }
+}
