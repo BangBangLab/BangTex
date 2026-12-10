@@ -1,0 +1,12 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\probe[Renderer=OpenType]{DejaVuSans.ttf}
+\newcount\iteration
+\begin{document}
+\loop
+  \setbox0=\hbox{\probe ffi AVATAR To Wa efficiency}%
+  \advance\iteration by 1
+\ifnum\iteration<\StressCount\repeat
+\noindent\box0\par
+Shaping probe complete.
+\end{document}

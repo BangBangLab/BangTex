@@ -1,0 +1,36 @@
+{
+  "source_sha256": "9aaf0d22d5214908553d6abc1c6ac2ad1e23daf1d61e2907f0f53c984e7318fe",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "engine_sha256": {
+    "before": "144dfc78d6757c246610e3bd1a1b7dcf43ee8d073d18f8b9b2108de190c22fd6",
+    "after": "f9d2b3c2255b00524e1989cbbd5b442ebc34b30cd07e0e5af1522bd6b1b4e637"
+  },
+  "count": 150000,
+  "peak_rss_kib": {
+    "before": [
+      242364,
+      242332
+    ],
+    "after": [
+      219748,
+      219632
+    ]
+  },
+  "median_rss_kib": {
+    "before": 242348.0,
+    "after": 219690.0
+  },
+  "oracle_sha256": "0dbfa7995539d07c7b54e97d89470b2de518172bf33ca4e1522922ecf19daf9a",
+  "lsan": {
+    "count": 256,
+    "library_sha256": "c6843344361dcb18699c3858392903e866b054bcd220d4e30aa292b4bf8c4e9a",
+    "before": {
+      "direct_bytes": 3852,
+      "direct_allocations": 1284
+    },
+    "after": {
+      "direct_bytes": 0,
+      "direct_allocations": 0
+    }
+  }
+}

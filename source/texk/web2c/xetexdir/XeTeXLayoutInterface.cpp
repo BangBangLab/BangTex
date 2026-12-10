@@ -733,25 +733,25 @@ layoutChars(XeTeXLayoutEngine engine, uint16_t chars[], int32_t offset, int32_t 
     shape_plan = hb_shape_plan_create_cached(hbFace, &segment_props, engine->features, engine->nFeatures, engine->ShaperList);
     res = hb_shape_plan_execute(shape_plan, hbFont, engine->hbBuffer, engine->features, engine->nFeatures);
 
-    if (res) {
-        engine->shaper = strdup(hb_shape_plan_get_shaper(shape_plan));
-        hb_buffer_set_content_type(engine->hbBuffer, HB_BUFFER_CONTENT_TYPE_GLYPHS);
-    } else {
+    if (!res) {
         // all selected shapers failed, retrying with default
         // we don't use _cached here as the cached plain will always fail.
         hb_shape_plan_destroy(shape_plan);
         shape_plan = hb_shape_plan_create(hbFace, &segment_props, engine->features, engine->nFeatures, NULL);
         res = hb_shape_plan_execute(shape_plan, hbFont, engine->hbBuffer, engine->features, engine->nFeatures);
 
-        if (res) {
-            engine->shaper = strdup(hb_shape_plan_get_shaper(shape_plan));
-            hb_buffer_set_content_type(engine->hbBuffer, HB_BUFFER_CONTENT_TYPE_GLYPHS);
-        } else {
+        if (!res) {
             fprintf(stderr, "\nERROR: all shapers failed\n");
             exit(3);
         }
     }
 
+    const char* shaper = hb_shape_plan_get_shaper(shape_plan);
+    if (!engine->shaper || strcmp(engine->shaper, shaper) != 0) {
+        free(engine->shaper);
+        engine->shaper = xstrdup(shaper);
+    }
+    hb_buffer_set_content_type(engine->hbBuffer, HB_BUFFER_CONTENT_TYPE_GLYPHS);
     hb_shape_plan_destroy(shape_plan);
 
     int glyphCount = hb_buffer_get_length(engine->hbBuffer);
