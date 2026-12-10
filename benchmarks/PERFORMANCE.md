@@ -116,3 +116,32 @@ matches the glyph ID and horizontal/vertical metric direction. The fixture
 also checks zero-width advances, collisions, and isolation across faces and
 point sizes. The entire 33-project corpus still matches the original oracle.
 This change introduces no worker threads.
+
+## Follow-up against fdb31782
+
+- [Shaper lifetime](profiling/shaper_memory.md): retaining the last successful
+  name instead of allocating one per run removed the confirmed direct leak.
+  At 150,000 iterations the two medians differed by 22.1 MiB of peak RSS.
+- [Optional format cache](profiling/fmt.md): preparing the uncompressed
+  format once per preview session saved 0.11-0.13 s on the single-page
+  control and 0.37-0.38 s on the three-pass manual. Only the format's
+  page cache was deliberately warmed/evicted, not the entire machine.
+- [Interpreter-only GCC PGO](profiling/pgo.md): four training projects,
+  three disjoint holdouts. Four paired measurements each showed 4.4% less
+  wall time for the chess lecture and 2.3% for the exam; no clear change
+  for one-page startup. It is an optional build, not a new compiler default.
+
+The combined build with the leak fix, PGO objects, plain format and opt-in
+TFM cache matched all 33 projects (329 pages) against the previous branch
+baseline. This final sweep was a correctness run, not a separate estimate of
+combined speedup. All 22 Python tests passed. The historical high-bit
+filedump failure is unchanged.
+
+On the measured machine, from the repository root, prepare the format once
+and reuse the printed path for subsequent jobs:
+
+```sh
+export TEXMFCNF=/etc/texmf/web2c:/usr/share/texmf/web2c:/usr/share/texlive/texmf-dist/web2c
+fmt=$(python3 benchmarks/profiling/fmt_cache.py build/original/fmt/xelatex.fmt --cache-dir build/round3/formats)
+build/round3/final/xetex -progname=xelatex -fmt="$fmt" paper.tex
+```

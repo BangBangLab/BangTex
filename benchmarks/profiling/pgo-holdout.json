@@ -1,0 +1,90 @@
+{
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "control_sha256": "144dfc78d6757c246610e3bd1a1b7dcf43ee8d073d18f8b9b2108de190c22fd6",
+  "candidate_sha256": "00b56b548d826dd25e453ef68a1e2a92574f037a1fa33958818bb50415af0251",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "training_inputs": {
+    "macro-expansion": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+    "ams-guide": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+    "mixed-bidi": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+    "column-floats": "387504bf261eab5eaf6d1397be9f3eadb0b6582f841342326d571e6c9839b229"
+  },
+  "profile_bytes": {
+    "xetex-xetex0.gcda": 100104,
+    "xetex-xetexini.gcda": 13000
+  },
+  "scope": [
+    "xetex0.c",
+    "xetexini.c"
+  ],
+  "pairs": 4,
+  "baseline_sha256": "a502f1f60a3ac8d94507238b063549017d367d4fe4669dac8d9f2f3542eb40d7",
+  "holdout": {
+    "chess-lecture": {
+      "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+      "oracle_matched": true,
+      "samples_s": {
+        "control": [
+          14.841853857971728,
+          14.851019360125065,
+          14.898887749761343,
+          14.902672913856804
+        ],
+        "pgo": [
+          14.243792147375643,
+          14.229569648392498,
+          14.198506081476808,
+          14.18602441623807
+        ]
+      },
+      "median_s": {
+        "control": 14.874953554943204,
+        "pgo": 14.214037864934653
+      }
+    },
+    "exam-table": {
+      "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+      "oracle_matched": true,
+      "samples_s": {
+        "control": [
+          4.424142957665026,
+          4.40919706877321,
+          4.628361170180142,
+          4.419309550896287
+        ],
+        "pgo": [
+          4.35493038315326,
+          4.252590654417872,
+          4.3224124405533075,
+          4.320045640692115
+        ]
+      },
+      "median_s": {
+        "control": 4.421726254280657,
+        "pgo": 4.321229040622711
+      }
+    },
+    "startup-page": {
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_matched": true,
+      "samples_s": {
+        "control": [
+          0.6144851772114635,
+          0.6046541472896934,
+          0.6003202069550753,
+          0.619775976985693
+        ],
+        "pgo": [
+          0.5972090316936374,
+          0.6123568266630173,
+          0.6067290585488081,
+          0.6161307133734226
+        ]
+      },
+      "median_s": {
+        "control": 0.6095696622505784,
+        "pgo": 0.6095429426059127
+      }
+    }
+  }
+}
