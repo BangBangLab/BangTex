@@ -30,20 +30,22 @@ def build(args, cases, refs):
     profiles = out / "profiles"
     profiles.mkdir()
     (out / "xdvipdfmx").symlink_to(bench.executable("xdvipdfmx"))
+    binary_name = "bangtex" if args.control.name == "bangtex" else "xetex"
+    opt = f"-O{args.opt_level} " if args.opt_level else ""
 
     def make(log, *targets):
         with (out / log).open("x") as handle:
             subprocess.run(["make", "-s", "-j2", "-o", "Makefile", "-f", "Makefile",
-                            "-f", str(MK), f"PGO_OUT={out}", *targets], cwd=args.web2c,
+                            "-f", str(MK), f"PGO_OUT={out}", f"PGO_BIN={binary_name}", *targets], cwd=args.web2c,
                            stdout=handle, stderr=subprocess.STDOUT, check=True)
 
     make("check-link.log", "pgo-check-link")
     control_hash = bench.digest(out / "control")
     if control_hash != bench.digest(args.control):
         raise ValueError("relinked control differs from the reference binary; refusing to mix builds")
-    make("instrument.log", f"PGO_CFLAGS=-fprofile-generate={profiles}",
+    make("instrument.log", f"PGO_CFLAGS={opt}-fprofile-generate={profiles}",
          "PGO_LFLAGS=-fprofile-generate", "pgo-link")
-    exe = out / "xetex"
+    exe = out / binary_name
     trained = {}
     for key in TRAIN:
         trial(cases[key], str(exe), args.fmt, refs[key], [], 240)
@@ -53,10 +55,11 @@ def build(args, cases, refs):
             not all(any(p.name.endswith(f"{tu}.gcda") and p.stat().st_size for p in data)
                     for tu in ("xetex-xetex0", "xetex-xetexini"))):
         raise ValueError(f"did not collect both interpreter profiles: {data}")
-    make("use.log", f"PGO_CFLAGS=-fprofile-use={profiles} -Werror=missing-profile -Werror=coverage-mismatch",
+    make("use.log", f"PGO_CFLAGS={opt}-fprofile-use={profiles} -Werror=missing-profile -Werror=coverage-mismatch",
          "pgo-link")
     write_json(out / "build.json", {
         "compiler": bench.command_text(["gcc", "--version"]).splitlines()[0],
+        "binary_name": binary_name, "opt_level": args.opt_level or "inherited",
         "control_sha256": control_hash, "candidate_sha256": bench.digest(exe),
         "format_sha256": bench.digest(args.fmt), "training_inputs": trained,
         "profile_bytes": {p.name.rsplit("#", 1)[-1]: p.stat().st_size for p in data},
@@ -65,7 +68,7 @@ def build(args, cases, refs):
 
 def compare(args, cases, refs):
     receipt = json.loads((args.work / "build.json").read_text())
-    exe = args.work / "xetex"
+    exe = args.work / receipt.get("binary_name", "xetex")
     if (receipt["control_sha256"] != bench.digest(args.control) or
             receipt["candidate_sha256"] != bench.digest(exe) or
             receipt["format_sha256"] != bench.digest(args.fmt)):
@@ -76,11 +79,21 @@ def compare(args, cases, refs):
         raise ValueError("holdout overlaps training")
     report = {**receipt, "scope": ["xetex0.c", "xetexini.c"], "pairs": args.pairs,
               "baseline_sha256": bench.digest(args.baseline), "holdout": {}}
+    engines = {"control": args.control, "pgo": exe}
+    if args.compare_pgo:
+        before = json.loads((args.compare_pgo / "build.json").read_text())
+        for key in ("control_sha256", "compiler", "format_sha256", "training_inputs"):
+            if before[key] != receipt[key]:
+                raise ValueError(f"PGO builds differ in {key}")
+        first = (args.compare_pgo / before["binary_name"]).resolve(strict=True)
+        if (before["opt_level"], receipt["opt_level"]) != ("2", "3") or bench.digest(first) != before["candidate_sha256"]:
+            raise ValueError("expected intact O2/PGO and O3/PGO candidates")
+        report["before_pgo"] = before
+        engines = {"O2_PGO": first, "O3_PGO": exe}
     for key in HOLDOUT:
-        engines = {"control": args.control, "pgo": exe}
         samples = {label: [] for label in engines}
         for i in range(args.pairs):
-            for label in (("control", "pgo") if i % 2 == 0 else ("pgo", "control")):
+            for label in (list(engines) if i % 2 == 0 else list(reversed(engines))):
                 result = trial(cases[key], str(engines[label]), args.fmt, refs[key], [], 240)
                 samples[label].append(result["wall_s"])
                 print(f"{key} {label}: {result['wall_s']:.3f}s", flush=True)
@@ -99,6 +112,8 @@ def main():
     p.add_argument("--work", type=Path, required=True, help="new directory for the build")
     p.add_argument("--baseline", type=Path, default=bench.ROOT / "baselines/repo-bc89c789-linux.json")
     p.add_argument("--pairs", type=int, default=4)
+    p.add_argument("--opt-level", choices=("2", "3"), help="build: optimization level of the two interpreter objects")
+    p.add_argument("--compare-pgo", type=Path, help="compare O2/PGO from this workdir with O3/PGO in --work")
     p.add_argument("--output", type=Path)
     args = p.parse_args()
     for name in ("web2c", "control", "fmt", "work"):

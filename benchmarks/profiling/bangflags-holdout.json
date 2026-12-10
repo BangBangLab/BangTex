@@ -1,0 +1,110 @@
+{
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "binary_name": "bangtex",
+  "opt_level": "3",
+  "control_sha256": "7a7a0365ae581285ee8369e4fede1c4ab8f00786f9dcbc749ee0de21a570e5b3",
+  "candidate_sha256": "1024ae02937cb7d0a8d7a2365a61ad7cfb51fa349634744e2f74d65332ff1f90",
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "training_inputs": {
+    "macro-expansion": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+    "ams-guide": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+    "mixed-bidi": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+    "column-floats": "387504bf261eab5eaf6d1397be9f3eadb0b6582f841342326d571e6c9839b229"
+  },
+  "profile_bytes": {
+    "xetex-xetex0.gcda": 105928,
+    "xetex-xetexini.gcda": 13000
+  },
+  "scope": [
+    "xetex0.c",
+    "xetexini.c"
+  ],
+  "pairs": 4,
+  "baseline_sha256": "f32bd13495c72f03c0af347550f03f740c61c4fff896351001c0906c88bcd956",
+  "holdout": {
+    "chess-lecture": {
+      "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+      "oracle_matched": true,
+      "samples_s": {
+        "O2_PGO": [
+          13.704602444544435,
+          14.114544848911464,
+          14.071118926629424,
+          14.208871584385633
+        ],
+        "O3_PGO": [
+          14.122386607341468,
+          14.098934227600694,
+          13.56002869643271,
+          14.049657518975437
+        ]
+      },
+      "median_s": {
+        "O2_PGO": 14.092831887770444,
+        "O3_PGO": 14.074295873288065
+      }
+    },
+    "exam-table": {
+      "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+      "oracle_matched": true,
+      "samples_s": {
+        "O2_PGO": [
+          4.3258179649710655,
+          4.302059011533856,
+          4.260921071283519,
+          4.377181297168136
+        ],
+        "O3_PGO": [
+          4.218063024803996,
+          4.289530133828521,
+          4.266232184134424,
+          4.275305646471679
+        ]
+      },
+      "median_s": {
+        "O2_PGO": 4.313938488252461,
+        "O3_PGO": 4.2707689153030515
+      }
+    },
+    "startup-page": {
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_matched": true,
+      "samples_s": {
+        "O2_PGO": [
+          0.6044005807489157,
+          0.6116190245375037,
+          0.6098169665783644,
+          0.6061325827613473
+        ],
+        "O3_PGO": [
+          0.5973656196147203,
+          0.6050537712872028,
+          0.601181086152792,
+          0.5992336589843035
+        ]
+      },
+      "median_s": {
+        "O2_PGO": 0.6079747746698558,
+        "O3_PGO": 0.6002073725685477
+      }
+    }
+  },
+  "before_pgo": {
+    "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "binary_name": "bangtex",
+    "opt_level": "2",
+    "control_sha256": "7a7a0365ae581285ee8369e4fede1c4ab8f00786f9dcbc749ee0de21a570e5b3",
+    "candidate_sha256": "14ce405f8a0414a1440337a91cf279ec0c0eb0fcc4913b4b21a86db582a3eb2c",
+    "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+    "training_inputs": {
+      "macro-expansion": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+      "ams-guide": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+      "mixed-bidi": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+      "column-floats": "387504bf261eab5eaf6d1397be9f3eadb0b6582f841342326d571e6c9839b229"
+    },
+    "profile_bytes": {
+      "xetex-xetex0.gcda": 100104,
+      "xetex-xetexini.gcda": 13000
+    }
+  }
+}
