@@ -97,8 +97,10 @@ XeTeXFontMgr_FC::readNames(FcPattern* pat)
         return names;
 
     const char* name = FT_Get_Postscript_Name(face);
-    if (name == NULL)
+    if (name == NULL) {
+        FT_Done_Face(face);
         return names;
+    }
     names->m_psName = name;
 
     // for sfnt containers, we'll read the name table ourselves, not rely on Fontconfig
