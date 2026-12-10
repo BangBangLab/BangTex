@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{fontspec}
+\providecommand\ProbeMode{0}
+\providecommand\BidiIterations{180000}
+\newfontfamily\samplefont[Renderer=OpenType,Script=Latin]{DejaVuSans.ttf}
+\newfontfamily\arabicfont[Renderer=OpenType,Script=Arabic]{DejaVuSans.ttf}
+\newcount\iteration
+\begin{document}
+\ifcase\ProbeMode
+  \samplefont\def\sample{\hbox{Office42!?}}%
+\or
+  \samplefont\def\sample{\hbox{abcאבג42}}%
+\or
+  \samplefont\def\sample{\hbox{abc\char"200E 42}}%
+\or
+  \arabicfont\def\sample{\hbox{7+42}}%
+\fi
+\setbox0=\sample
+\loop\ifnum\iteration<\BidiIterations
+  \setbox0=\sample\advance\iteration by 1
+\repeat
+\noindent\box0\par
+\normalfont Runs complete: \the\iteration.
+\end{document}

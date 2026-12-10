@@ -1,0 +1,65 @@
+{
+  "engines": {
+    "before": "f68a7e7e07e7e6269ac8792e21a3f5e10c6ba152a5a8b80702b4da03fb98fc6d",
+    "after": "4b83943282397c893d7f1f836ca72ba202b6c8a177bc2dd434bc9b33ab715365"
+  },
+  "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "fixture_sha256": "dff671567d92cf0d6ca15392af4484813358cd95900cee2528a828d506aade5a",
+  "timing": "fresh first -no-pdf pass, no driver",
+  "probes": {
+    "ascii": {
+      "iterations": 180000,
+      "extra_icu_calls_for_four_boxes": {
+        "before": 8,
+        "after": 0
+      },
+      "xdv_sha256": "3994f682ec92b4bd87545ab46c09f038979d6c6a7269873715d4a3451a21893b",
+      "oracle_matched": true,
+      "samples_s": {
+        "before": [
+          1.1588406432420015,
+          1.146757859736681,
+          1.1641667280346155,
+          1.169020482338965
+        ],
+        "after": [
+          1.1267611989751458,
+          1.1281186817213893,
+          1.1060197986662388,
+          1.1168026654049754
+        ]
+      },
+      "medians_s": {
+        "before": 1.1615036856383085,
+        "after": 1.1217819321900606
+      }
+    },
+    "mixed": {
+      "iterations": 4,
+      "extra_icu_calls_for_four_boxes": {
+        "before": 8,
+        "after": 8
+      },
+      "xdv_sha256": "f9f7971eea5c8c959f096bcc46163b375f5acb5298c18bbc91a1e4028a11c9eb",
+      "oracle_matched": true
+    },
+    "bidi-control": {
+      "iterations": 4,
+      "extra_icu_calls_for_four_boxes": {
+        "before": 8,
+        "after": 8
+      },
+      "xdv_sha256": "d52f60685278d264529a3c7fa7936ee666655dedb60b3ef3c66be694348b65a9",
+      "oracle_matched": true
+    },
+    "rtl-script": {
+      "iterations": 4,
+      "extra_icu_calls_for_four_boxes": {
+        "before": 8,
+        "after": 8
+      },
+      "xdv_sha256": "0571104f543b8cc2d3c15f0b0362532120c75b06e5d17724f9daa53fba4a640a",
+      "oracle_matched": true
+    }
+  }
+}

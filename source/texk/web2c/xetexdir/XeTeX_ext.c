@@ -2011,12 +2011,21 @@ measure_native_node(void* pNode, int use_glyph_metrics)
         UBiDiDirection dir;
         void* glyph_info = 0;
 
-        UBiDi* pBiDi = ubidi_open();
-
+        UBiDi* pBiDi = NULL;
+        UBiDiLevel baseLevel = getDefaultDirection(engine);
         UErrorCode errorCode = U_ZERO_ERROR;
-        ubidi_setPara(pBiDi, (const UChar*) txtPtr, txtLen, getDefaultDirection(engine), NULL, &errorCode);
-
-        dir = ubidi_getDirection(pBiDi);
+        int asciiLength = 0;
+        /* Printable ASCII has no strong RTL characters or bidi controls. */
+        if (baseLevel == UBIDI_DEFAULT_LTR)
+            while (asciiLength < txtLen && txtPtr[asciiLength] >= 0x20 && txtPtr[asciiLength] <= 0x7e)
+                ++asciiLength;
+        if (txtLen > 0 && asciiLength == txtLen) {
+            dir = UBIDI_LTR;
+        } else {
+            pBiDi = ubidi_open();
+            ubidi_setPara(pBiDi, (const UChar*) txtPtr, txtLen, baseLevel, NULL, &errorCode);
+            dir = ubidi_getDirection(pBiDi);
+        }
         if (dir == UBIDI_MIXED) {
             struct visual_run {
                 int count;
@@ -2118,7 +2127,8 @@ measure_native_node(void* pNode, int use_glyph_metrics)
             free(advances);
         }
 
-        ubidi_close(pBiDi);
+        if (pBiDi)
+            ubidi_close(pBiDi);
 
 
         if (fontletterspace[f] != 0) {
