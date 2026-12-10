@@ -1,0 +1,284 @@
+{
+  "revision": "167c6c5e",
+  "control_sha256": "f68a7e7e07e7e6269ac8792e21a3f5e10c6ba152a5a8b80702b4da03fb98fc6d",
+  "probe_sha256": "34b26b76adddc05378e8e3be7cbb43d349a8933a1845b686ca76e8957a05fe6c",
+  "fmt_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "cases": {
+    "mixed-bidi": {
+      "inputs_sha256": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+      "xdv_sha256": "e29a94612f38dbb1ebdbd94b509d206526bde16d417a473aa73dfad6178f022d",
+      "oracle_matched": true,
+      "samples": {
+        "control": [
+          {
+            "process_wall_ns": 576994129
+          },
+          {
+            "process_wall_ns": 568084562
+          },
+          {
+            "process_wall_ns": 572718444
+          },
+          {
+            "process_wall_ns": 574352329
+          }
+        ],
+        "probe": [
+          {
+            "process_wall_ns": 624293569,
+            "nodes": 9496,
+            "runs": 25316,
+            "multi_nodes": 6710,
+            "max_runs": 4,
+            "layout_wall_ns": 29138942,
+            "layout_cpu_ns": 51943294,
+            "saved_wall_ns": 15312210,
+            "saved_cpu_ns": 29437495
+          },
+          {
+            "process_wall_ns": 616080720,
+            "nodes": 9496,
+            "runs": 25316,
+            "multi_nodes": 6710,
+            "max_runs": 4,
+            "layout_wall_ns": 28515067,
+            "layout_cpu_ns": 51164131,
+            "saved_wall_ns": 14976640,
+            "saved_cpu_ns": 29049733
+          },
+          {
+            "process_wall_ns": 625313677,
+            "nodes": 9496,
+            "runs": 25316,
+            "multi_nodes": 6710,
+            "max_runs": 4,
+            "layout_wall_ns": 30067865,
+            "layout_cpu_ns": 52858575,
+            "saved_wall_ns": 15855176,
+            "saved_cpu_ns": 30014438
+          },
+          {
+            "process_wall_ns": 612843154,
+            "nodes": 9496,
+            "runs": 25316,
+            "multi_nodes": 6710,
+            "max_runs": 4,
+            "layout_wall_ns": 29049101,
+            "layout_cpu_ns": 51691352,
+            "saved_wall_ns": 15269069,
+            "saved_cpu_ns": 29344024
+          }
+        ]
+      },
+      "ideal_saved_wall_fraction": 0.02472119620570794,
+      "ideal_engine_speedup": 1.0253478247548606
+    },
+    "persian-dropcap": {
+      "inputs_sha256": "9267a882ecc3bd1ba09192956a966826b461297682380b4403185d15d17b856c",
+      "xdv_sha256": "69e21cfd58c78cee46a5679e3e44fbb9257f0592aeeb7ea9c68f2051b9061fc9",
+      "oracle_matched": true,
+      "samples": {
+        "control": [
+          {
+            "process_wall_ns": 1004963158
+          },
+          {
+            "process_wall_ns": 1012770293
+          },
+          {
+            "process_wall_ns": 1014625206
+          },
+          {
+            "process_wall_ns": 1008095607
+          }
+        ],
+        "probe": [
+          {
+            "process_wall_ns": 1002047174,
+            "nodes": 77,
+            "runs": 77,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 450922,
+            "layout_cpu_ns": 531938,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          },
+          {
+            "process_wall_ns": 1005502453,
+            "nodes": 77,
+            "runs": 77,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 452764,
+            "layout_cpu_ns": 537130,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          },
+          {
+            "process_wall_ns": 1037895692,
+            "nodes": 77,
+            "runs": 77,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 458702,
+            "layout_cpu_ns": 541576,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          },
+          {
+            "process_wall_ns": 1017762677,
+            "nodes": 77,
+            "runs": 77,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 458551,
+            "layout_cpu_ns": 541031,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          }
+        ]
+      },
+      "ideal_saved_wall_fraction": 0.0,
+      "ideal_engine_speedup": 1.0
+    },
+    "bidi_runs": {
+      "inputs_sha256": "e4b56e4ce326f6a0575f707eec56111cab21e26825610cd0c7f8eb5acf21a889",
+      "xdv_sha256": "f603bad776b5e9f8ca2602cbe668ee2b1bebf2ddd1a43cf3b179cbf4f2a34c36",
+      "oracle_matched": true,
+      "samples": {
+        "control": [
+          {
+            "process_wall_ns": 703708673
+          },
+          {
+            "process_wall_ns": 712070407
+          },
+          {
+            "process_wall_ns": 712358349
+          },
+          {
+            "process_wall_ns": 721837331
+          }
+        ],
+        "probe": [
+          {
+            "process_wall_ns": 932360752,
+            "nodes": 16011,
+            "runs": 112017,
+            "multi_nodes": 16001,
+            "max_runs": 7,
+            "layout_wall_ns": 142506989,
+            "layout_cpu_ns": 245014249,
+            "saved_wall_ns": 109505638,
+            "saved_cpu_ns": 196951249
+          },
+          {
+            "process_wall_ns": 912529798,
+            "nodes": 16011,
+            "runs": 112017,
+            "multi_nodes": 16001,
+            "max_runs": 7,
+            "layout_wall_ns": 140190444,
+            "layout_cpu_ns": 238607770,
+            "saved_wall_ns": 108268816,
+            "saved_cpu_ns": 192484735
+          },
+          {
+            "process_wall_ns": 926964810,
+            "nodes": 16011,
+            "runs": 112017,
+            "multi_nodes": 16001,
+            "max_runs": 7,
+            "layout_wall_ns": 143329564,
+            "layout_cpu_ns": 242522532,
+            "saved_wall_ns": 111205712,
+            "saved_cpu_ns": 196078820
+          },
+          {
+            "process_wall_ns": 924806503,
+            "nodes": 16011,
+            "runs": 112017,
+            "multi_nodes": 16001,
+            "max_runs": 7,
+            "layout_wall_ns": 140134408,
+            "layout_cpu_ns": 239757870,
+            "saved_wall_ns": 108433989,
+            "saved_cpu_ns": 193728333
+          }
+        ]
+      },
+      "ideal_saved_wall_fraction": 0.11804837044189678,
+      "ideal_engine_speedup": 1.133849030361273
+    },
+    "cjk-paragraphs": {
+      "inputs_sha256": "021a40f9c3e213bf993ef4cde5b90ac82d41767e4c3be1f568c5532a1dc51a90",
+      "xdv_sha256": "45b8639850d0d0ddcd53c5a6d04efde15a2c322f4bf853b0804c0c5504893e52",
+      "oracle_matched": true,
+      "samples": {
+        "control": [
+          {
+            "process_wall_ns": 763729313
+          },
+          {
+            "process_wall_ns": 765136628
+          },
+          {
+            "process_wall_ns": 761918202
+          },
+          {
+            "process_wall_ns": 766210047
+          }
+        ],
+        "probe": [
+          {
+            "process_wall_ns": 801734592,
+            "nodes": 17664,
+            "runs": 17664,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 10746299,
+            "layout_cpu_ns": 27461306,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          },
+          {
+            "process_wall_ns": 798959273,
+            "nodes": 17664,
+            "runs": 17664,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 10506941,
+            "layout_cpu_ns": 27269287,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          },
+          {
+            "process_wall_ns": 791261711,
+            "nodes": 17664,
+            "runs": 17664,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 10516084,
+            "layout_cpu_ns": 27265614,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          },
+          {
+            "process_wall_ns": 798308953,
+            "nodes": 17664,
+            "runs": 17664,
+            "multi_nodes": 0,
+            "max_runs": 1,
+            "layout_wall_ns": 11126035,
+            "layout_cpu_ns": 27933780,
+            "saved_wall_ns": 0,
+            "saved_cpu_ns": 0
+          }
+        ]
+      },
+      "ideal_saved_wall_fraction": 0.0,
+      "ideal_engine_speedup": 1.0
+    }
+  }
+}
