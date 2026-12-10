@@ -1,0 +1,42 @@
+{
+  "engine_sha256": {
+    "before": "7a7a0365ae581285ee8369e4fede1c4ab8f00786f9dcbc749ee0de21a570e5b3",
+    "after": "f68a7e7e07e7e6269ac8792e21a3f5e10c6ba152a5a8b80702b4da03fb98fc6d"
+  },
+  "fmt_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+  "iterations": 16000,
+  "fixture_sha256": "e4b56e4ce326f6a0575f707eec56111cab21e26825610cd0c7f8eb5acf21a889",
+  "timing": "single fresh -no-pdf pass; PDF conversion and oracle excluded",
+  "samples_s": {
+    "before": [
+      0.8379967408254743,
+      0.8279328672215343,
+      0.8313696682453156,
+      0.831102323718369
+    ],
+    "after": [
+      0.7139843441545963,
+      0.7096032537519932,
+      0.7165848966687918,
+      0.7047649631276727
+    ]
+  },
+  "calls": {
+    "before": {
+      "zero": 24,
+      "four": 80,
+      "delta": 56
+    },
+    "after": {
+      "zero": 17,
+      "four": 45,
+      "delta": 28
+    }
+  },
+  "xdv_sha256": "f603bad776b5e9f8ca2602cbe668ee2b1bebf2ddd1a43cf3b179cbf4f2a34c36",
+  "oracle_matched": true,
+  "medians_s": {
+    "before": 0.8312359959818423,
+    "after": 0.7117937989532948
+  }
+}

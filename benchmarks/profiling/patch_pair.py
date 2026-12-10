@@ -11,7 +11,7 @@ from ablation import bench, trial
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("patch", choices=["tfm", "glyph"])
+    parser.add_argument("patch", choices=["tfm", "glyph", "bidi"])
     parser.add_argument("--before", required=True)
     parser.add_argument("--after", required=True)
     parser.add_argument("--format", required=True, type=Path)
@@ -29,8 +29,10 @@ def main():
     if (baseline["mode"] != "pdf" or baseline["errors"]
             or bench.digest(fmt) != baseline["environment"]["format_sha256"]):
         parser.error("expected a successful PDF-mode baseline and matching format")
-    defaults = (["homework-cn"] if args.patch == "tfm" else
-                ["font-metrics", "shaping-isolation", "persian-dropcap", "ams-testmath"])
+    defaults = {"tfm": ["homework-cn"],
+                "glyph": ["font-metrics", "shaping-isolation", "persian-dropcap", "ams-testmath"],
+                "bidi": ["mixed-bidi", "persian-dropcap", "shaping-isolation", "paragraph-breaks"]
+                }[args.patch]
     cases = bench.select(bench.catalog(), args.case or defaults)
     report = {"patch": args.patch, "pairs": args.pairs, "baseline_sha256": bench.digest(args.baseline),
               "format_sha256": bench.digest(fmt), "engines": {k: bench.digest(Path(v))

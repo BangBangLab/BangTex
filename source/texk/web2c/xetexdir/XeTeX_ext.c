@@ -2010,9 +2010,6 @@ measure_native_node(void* pNode, int use_glyph_metrics)
 
         UBiDiDirection dir;
         void* glyph_info = 0;
-        static FloatPoint* positions = 0;
-        static float* advances = 0;
-        static uint32_t* glyphs = 0;
 
         UBiDi* pBiDi = ubidi_open();
 
@@ -2021,17 +2018,32 @@ measure_native_node(void* pNode, int use_glyph_metrics)
 
         dir = ubidi_getDirection(pBiDi);
         if (dir == UBIDI_MIXED) {
-            /* we actually do the layout twice here, once to count glyphs and then again to get them;
-               which is inefficient, but i figure that MIXED is a relatively rare occurrence, so i can't be
-               bothered to deal with the memory reallocation headache of doing it differently
-            */
+            struct visual_run {
+                int count;
+                uint32_t* glyphs;
+                FloatPoint* positions;
+                float* advances;
+            };
             int nRuns = ubidi_countRuns(pBiDi, &errorCode);
+            struct visual_run* runs = xcalloc(nRuns, sizeof(*runs));
             double width = 0;
             int i, runIndex;
             int32_t logicalStart, length;
+            /* The node packs all positions before all glyph IDs. Keep each
+               visual run until the total size of that layout is known. */
             for (runIndex = 0; runIndex < nRuns; ++runIndex) {
+                struct visual_run* run = &runs[runIndex];
                 dir = ubidi_getVisualRun(pBiDi, runIndex, &logicalStart, &length);
-                totalGlyphCount += layoutChars(engine, txtPtr, logicalStart, length, txtLen, (dir == UBIDI_RTL));
+                run->count = layoutChars(engine, txtPtr, logicalStart, length, txtLen, (dir == UBIDI_RTL));
+                if (run->count == 0)
+                    continue;
+                run->glyphs = xcalloc(run->count, sizeof(*run->glyphs));
+                run->positions = xcalloc(run->count + 1, sizeof(*run->positions));
+                run->advances = xcalloc(run->count, sizeof(*run->advances));
+                getGlyphs(engine, run->glyphs);
+                getGlyphPositions(engine, run->positions);
+                getGlyphAdvances(engine, run->advances);
+                totalGlyphCount += run->count;
             }
 
             if (totalGlyphCount > 0) {
@@ -2044,40 +2056,33 @@ measure_native_node(void* pNode, int use_glyph_metrics)
 
                 x = y = 0.0;
                 for (runIndex = 0; runIndex < nRuns; ++runIndex) {
-                    int nGlyphs;
-                    dir = ubidi_getVisualRun(pBiDi, runIndex, &logicalStart, &length);
-                    nGlyphs = layoutChars(engine, txtPtr, logicalStart, length, txtLen,
-                                            (dir == UBIDI_RTL));
-
-                    glyphs = (uint32_t*) xcalloc(nGlyphs, sizeof(uint32_t));
-                    positions = (FloatPoint*) xcalloc(nGlyphs + 1, sizeof(FloatPoint));
-                    advances = (float*) xcalloc(nGlyphs, sizeof(float));
-
-                    getGlyphs(engine, glyphs);
-                    getGlyphAdvances(engine, advances);
-                    getGlyphPositions(engine, positions);
-
-                    for (i = 0; i < nGlyphs; ++i) {
-                        glyphIDs[totalGlyphCount] = glyphs[i];
-                        locations[totalGlyphCount].x = D2Fix(positions[i].x + x);
-                        locations[totalGlyphCount].y = D2Fix(positions[i].y + y);
-                        glyphAdvances[totalGlyphCount] = D2Fix(advances[i]);
+                    struct visual_run* run = &runs[runIndex];
+                    if (run->count == 0)
+                        continue;
+                    for (i = 0; i < run->count; ++i) {
+                        glyphIDs[totalGlyphCount] = run->glyphs[i];
+                        locations[totalGlyphCount].x = D2Fix(run->positions[i].x + x);
+                        locations[totalGlyphCount].y = D2Fix(run->positions[i].y + y);
+                        glyphAdvances[totalGlyphCount] = D2Fix(run->advances[i]);
                         ++totalGlyphCount;
                     }
-                    x += positions[nGlyphs].x;
-                    y += positions[nGlyphs].y;
-
-                    free(glyphs);
-                    free(positions);
-                    free(advances);
+                    x += run->positions[run->count].x;
+                    y += run->positions[run->count].y;
+                    free(run->glyphs);
+                    free(run->positions);
+                    free(run->advances);
                 }
                 width = x;
             }
+            free(runs);
 
             node_width(node) = D2Fix(width);
             native_glyph_count(node) = totalGlyphCount;
             native_glyph_info_ptr(node) = glyph_info;
         } else {
+            FloatPoint* positions;
+            float* advances;
+            uint32_t* glyphs;
             double width = 0;
             totalGlyphCount = layoutChars(engine, txtPtr, 0, txtLen, txtLen, (dir == UBIDI_RTL));
 

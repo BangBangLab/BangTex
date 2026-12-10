@@ -1,0 +1,16 @@
+\documentclass{article}
+\usepackage{fontspec}
+\newfontfamily\mixedfont[Renderer=OpenType,LetterSpace=1]{DejaVuSans.ttf}
+\providecommand\BidiIterations{16000}
+\newcount\iteration
+\begin{document}
+\tracinglostchars=3 \XeTeXuseglyphmetrics=1
+\mixedfont
+\def\sample{\hbox{abcשָׁלוֹם42xyzBمَرْحَبًا123Z}}
+\setbox0=\sample
+\loop\ifnum\iteration<\BidiIterations
+  \setbox0=\sample\advance\iteration by 1
+\repeat
+\noindent\box0\par
+\normalfont Runs complete: \the\iteration.
+\end{document}
