@@ -39,3 +39,18 @@ directories. The trailing colon in TEXFORMATS retains other default search
 paths on Unix. To select a format explicitly, use -fmt=/absolute/path/to/name.fmt.
 Historical build and benchmark notes in benchmarks/ deliberately refer to
 the original XeTeX snapshots and are not BangTex installation instructions.
+
+Fixed-count multi-pass projects
+-------------------------------
+When a project does not need a PDF from its intermediate passes, run the
+optional helper from the repository root, e.g. for a three-pass BibTeX job:
+
+  tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+    --passes 3 --bibtex-after 1 /path/to/paper.tex
+
+The helper runs in the document directory, writes XDV on intermediate
+passes, and produces the PDF on the last pass. All TeX passes, auxiliary
+files, deferred writes and the requested BibTeX step are retained. It does
+not detect convergence, clean the directory or enable shell escape. Keep
+using normal PDF passes for workflows that inspect previous PDFs, rely on
+per-pass driver side effects, or that must support arbitrary build recipes.

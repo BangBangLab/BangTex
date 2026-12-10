@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Build a trusted document whose intermediate passes do not need to produce PDF."""
+
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("document", type=Path)
+    parser.add_argument("--passes", type=int, required=True, help="fixed number of TeX passes")
+    parser.add_argument("--bibtex-after", type=int, help="run BibTeX after this pass")
+    parser.add_argument("--engine", default="bangtex", help="path or executable on PATH")
+    parser.add_argument("--format", type=Path, help="matching private .fmt")
+    args = parser.parse_args()
+    if args.passes < 1 or (args.bibtex_after is not None and not 1 <= args.bibtex_after < args.passes):
+        parser.error("passes must be positive and a BibTeX step must precede the last pass")
+    doc = args.document.absolute()
+    if doc.suffix != ".tex" or not doc.is_file() or doc.name.startswith("-"):
+        parser.error("expected an existing .tex document whose name does not begin with '-'")
+    path = shutil.which(args.engine)
+    if not path:
+        parser.error(f"executable not found: {args.engine}")
+    argv = [str(Path(path).absolute()), "-progname=xelatex", "-interaction=nonstopmode",
+            "-file-line-error", "-halt-on-error", "-no-shell-escape"]
+    if args.format:
+        argv.append(f"-fmt={args.format.resolve(strict=True)}")
+    for number in range(1, args.passes + 1):
+        # Keep real shipout (including deferred writes and driver specials) on every pass.
+        subprocess.run([*argv, *(["-no-pdf"] if number < args.passes else []), doc.name],
+                       cwd=doc.parent, check=True)
+        if number == args.bibtex_after:
+            subprocess.run(["bibtex", doc.stem], cwd=doc.parent, check=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as exc:
+        sys.exit(exc.returncode if exc.returncode > 0 else 128 - exc.returncode)
+    except OSError as exc:
+        sys.exit(str(exc))
