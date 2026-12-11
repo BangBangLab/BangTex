@@ -248,6 +248,7 @@ typedef struct kpathsea_instance {
     boolean followup_search;
     FILE *log_file;
     boolean log_opened;                 /* Need to open the log file? */
+    int casefold_search;                /* 0=unset, 1=off, 2=on */
     /* from progname.c */
     string invocation_name;
     string invocation_short_name;

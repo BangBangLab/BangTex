@@ -19,6 +19,7 @@
 #include <kpathsea/config.h>
 #include <kpathsea/c-pathch.h>
 #include <kpathsea/c-fopen.h>
+#include <kpathsea/c-dir.h>
 #include <kpathsea/absolute.h>
 #include <kpathsea/expand.h>
 #include <kpathsea/db.h>
@@ -100,6 +101,169 @@ log_search (kpathsea kpse, str_list_type filenames)
   }
 }
 
+/* BangTex: Unix texmf_casefold_search support matching TeX Live Kpathsea.
+   Only folds the final filename component (never parent directories), and
+   only as a fallback when exact-case lookup fails on disk.  */
+
+#if !defined (WIN32) && !defined (MONOCASE_FILENAMES)
+static unsigned char
+ascii_tolower (unsigned char c)
+{
+  return (c >= 'A' && c <= 'Z') ? (unsigned char) (c + ('a' - 'A')) : c;
+}
+
+static boolean
+ascii_strcaseeq (const_string s1, const_string s2)
+{
+  while (*s1 && *s2) {
+    if (ascii_tolower ((unsigned char) *s1)
+        != ascii_tolower ((unsigned char) *s2))
+      return false;
+    s1++;
+    s2++;
+  }
+  return *s1 == *s2;
+}
+
+/* Return true when texmf_casefold_search is enabled in texmf.cnf or the
+   environment.  Do not cache until texmf.cnf has been loaded.  */
+static boolean
+casefold_search_p (kpathsea kpse)
+{
+  if (!kpse->followup_search || kpse->doing_cnf_init)
+    return false;
+
+  if (kpse->casefold_search == 0) {
+    string val = kpathsea_var_value (kpse, "texmf_casefold_search");
+    if (val && *val && *val != '0' && *val != 'f' && *val != 'F'
+        && *val != 'n' && *val != 'N')
+      kpse->casefold_search = 2;
+    else
+      kpse->casefold_search = 1;
+    if (val)
+      free (val);
+  }
+
+  return kpse->casefold_search == 2;
+}
+
+/* Scan the parent directory of NAME for a readable non-directory entry
+   matching NAME's basename ASCII case-insensitively.  Returns a newly
+   allocated path string on hit, or NULL.  When multiple case variants
+   exist, picks the lexicographically smallest readable entry so results
+   do not depend on filesystem readdir order.  */
+static string
+casefold_readable_file (kpathsea kpse, const_string name)
+{
+  const_string p;
+  const_string last_sep = NULL;
+  const_string base;
+  string dir_path;
+  size_t prefix_len;
+  DIR *dir;
+  struct dirent *de;
+  string best = NULL;
+  string best_base = NULL;
+
+  if (!name || !*name)
+    return NULL;
+
+  for (p = name; *p; p++) {
+    if (IS_DIR_SEP (*p))
+      last_sep = p;
+  }
+
+  if (last_sep) {
+    base = last_sep + 1;
+    if (!*base)
+      return NULL;
+    prefix_len = (size_t) (last_sep - name) + 1;
+    if (last_sep == name) {
+      dir_path = xstrdup (DIR_SEP_STRING);
+    } else {
+      size_t dir_len = (size_t) (last_sep - name);
+      dir_path = XTALLOC (dir_len + 1, char);
+      memcpy (dir_path, name, dir_len);
+      dir_path[dir_len] = '\0';
+    }
+  } else {
+    base = name;
+    prefix_len = 0;
+    dir_path = xstrdup (".");
+  }
+
+  if (STREQ (base, ".") || STREQ (base, "..")) {
+    free (dir_path);
+    return NULL;
+  }
+
+  dir = opendir (dir_path);
+  if (!dir) {
+    free (dir_path);
+    return NULL;
+  }
+
+  while ((de = readdir (dir)) != NULL) {
+    const_string entry = de->d_name;
+    size_t entry_len;
+    string candidate;
+
+    if (STREQ (entry, ".") || STREQ (entry, ".."))
+      continue;
+    if (!ascii_strcaseeq (entry, base))
+      continue;
+    if (best_base && strcmp (entry, best_base) >= 0)
+      continue;
+
+    entry_len = strlen (entry);
+    candidate = XTALLOC (prefix_len + entry_len + 1, char);
+    if (prefix_len > 0)
+      memcpy (candidate, name, prefix_len);
+    memcpy (candidate + prefix_len, entry, entry_len + 1);
+
+    if (kpathsea_readable_file (kpse, candidate)) {
+      if (best)
+        free (best);
+      if (best_base)
+        free (best_base);
+      best = candidate;
+      best_base = xstrdup (entry);
+    } else {
+      free (candidate);
+    }
+  }
+
+  closedir (dir);
+
+#ifdef KPSE_DEBUG
+  if (KPATHSEA_DEBUG_P (KPSE_DEBUG_SEARCH))
+    DEBUGF3 ("  casefold_readable_file(%s) in %s => %s\n",
+             base, dir_path, best ? best : "(nil)");
+#endif /* KPSE_DEBUG */
+
+  free (dir_path);
+  if (best_base)
+    free (best_base);
+
+  return best;
+}
+#else /* WIN32 || MONOCASE_FILENAMES */
+static boolean
+casefold_search_p (kpathsea kpse)
+{
+  (void) kpse;
+  return false;
+}
+
+static string
+casefold_readable_file (kpathsea kpse, const_string name)
+{
+  (void) kpse;
+  (void) name;
+  return NULL;
+}
+#endif /* WIN32 || MONOCASE_FILENAMES */
+
 /* Concatenate each element in DIRS with NAME (assume each ends with a
    /, to save time).  If SEARCH_ALL is false, return the first readable
    regular file.  Else continue to search for more.  In any case, if
@@ -113,8 +277,8 @@ log_search (kpathsea kpse, str_list_type filenames)
 #define INIT_ALLOC 75  /* Doesn't much matter what this number is.  */
 
 static str_list_type
-dir_list_search (kpathsea kpse, str_llist_type *dirs,  const_string name,
-                    boolean search_all)
+dir_list_search (kpathsea kpse, str_llist_type *dirs, const_string name,
+                 boolean search_all, boolean casefold)
 {
   str_llist_elt_type *elt;
   str_list_type ret;
@@ -128,6 +292,7 @@ dir_list_search (kpathsea kpse, str_llist_type *dirs,  const_string name,
     {
       const_string dir = STR_LLIST (*elt);
       unsigned dir_len = strlen (dir);
+      string found;
 
       while (dir_len + name_len + 1 > allocated)
         {
@@ -138,9 +303,12 @@ dir_list_search (kpathsea kpse, str_llist_type *dirs,  const_string name,
       strcpy (potential, dir);
       strcat (potential, name);
 
-      if (kpathsea_readable_file (kpse, potential))
+      found = casefold ? casefold_readable_file (kpse, potential)
+                       : kpathsea_readable_file (kpse, potential);
+
+      if (found)
         {
-          str_list_add (&ret, potential);
+          str_list_add (&ret, found);
 
           /* Move this element towards the top of the list.  */
           str_llist_float (dirs, elt);
@@ -148,12 +316,17 @@ dir_list_search (kpathsea kpse, str_llist_type *dirs,  const_string name,
           /* If caller only wanted one file returned, no need to
              terminate the list with NULL; the caller knows to only look
              at the first element.  */
-          if (!search_all)
+          if (!search_all) {
+            if (found != potential)
+              free (potential);
             return ret;
+          }
 
-          /* Start new filename.  */
-          allocated = INIT_ALLOC;
-          potential = (string)xmalloc (allocated);
+          /* Start new filename if potential was stored in ret.  */
+          if (found == potential) {
+            allocated = INIT_ALLOC;
+            potential = (string)xmalloc (allocated);
+          }
         }
     }
 
@@ -163,11 +336,11 @@ dir_list_search (kpathsea kpse, str_llist_type *dirs,  const_string name,
 
   return ret;
 }
-
+
 /* Note: NAMES[i] is not modified.  */
 static str_list_type
 dir_list_search_list (kpathsea kpse, str_llist_type *dirs, string* names,
-                      boolean search_all)
+                      boolean search_all, boolean casefold)
 {
   str_llist_elt_type *elt;
   str_list_type ret;
@@ -184,6 +357,7 @@ dir_list_search_list (kpathsea kpse, str_llist_type *dirs, string* names,
       for (i = 0; names[i]; i++) {
           const_string name = names[i];
           unsigned name_len;
+          string found;
 
           /* Don't bother with absolute & explicit relative. */
           if (kpathsea_absolute_p(kpse, name, true))
@@ -199,8 +373,11 @@ dir_list_search_list (kpathsea kpse, str_llist_type *dirs, string* names,
           strcpy (potential, dir);
           strcat (potential+dir_len, name);
 
-          if (kpathsea_readable_file (kpse, potential)) {
-              str_list_add (&ret, potential);
+          found = casefold ? casefold_readable_file (kpse, potential)
+                           : kpathsea_readable_file (kpse, potential);
+
+          if (found) {
+              str_list_add (&ret, found);
 
               /* Move this element towards the top of the list.  */
               str_llist_float (dirs, elt);
@@ -208,12 +385,17 @@ dir_list_search_list (kpathsea kpse, str_llist_type *dirs, string* names,
               /* If caller only wanted one file returned, no need to
                  terminate the list with NULL; the caller knows to only look
                  at the first element.  */
-              if (!search_all)
+              if (!search_all) {
+                  if (found != potential)
+                      free (potential);
                   return ret;
+              }
 
-              /* Start new filename. */
-              allocated = INIT_ALLOC;
-              potential = XTALLOC(allocated, char);
+              /* Start new filename if potential was stored in ret. */
+              if (found == potential) {
+                  allocated = INIT_ALLOC;
+                  potential = XTALLOC(allocated, char);
+              }
           }
       }
   }
@@ -224,7 +406,7 @@ dir_list_search_list (kpathsea kpse, str_llist_type *dirs, string* names,
 
   return ret;
 }
-
+
 /* This is called when NAME is absolute or explicitly relative; if it's
    readable, return (a list containing) it; otherwise, return NULL.  */
 
@@ -234,10 +416,14 @@ absolute_search (kpathsea kpse, string name)
   str_list_type ret_list;
   string found = kpathsea_readable_file (kpse, name);
 
+  if (!found && casefold_search_p (kpse))
+    found = casefold_readable_file (kpse, name);
+
   /* Some old compilers can't initialize structs.  */
   ret_list = str_list_init ();
 
-  /* If NAME wasn't found, free the expansion.  */
+  /* If NAME wasn't found (or a new casefolded copy was returned),
+     free the expansion.  */
   if (name != found)
     free (name);
 
@@ -247,7 +433,7 @@ absolute_search (kpathsea kpse, string name)
 
   return ret_list;
 }
-
+
 /* This is the hard case -- look for NAME in PATH.  If ALL is false,
    return the first file found.  Otherwise, search all elements of PATH.  */
 
@@ -258,6 +444,7 @@ path_search (kpathsea kpse, const_string path,  string name,
   string elt;
   str_list_type ret_list;
   boolean done = false;
+  boolean allow_casefold = casefold_search_p (kpse);
   ret_list = str_list_init (); /* some compilers lack struct initialization */
 
   for (elt = kpathsea_path_element (kpse, path); !done && elt;
@@ -292,7 +479,9 @@ path_search (kpathsea kpse, const_string path,  string name,
       if (dirs && *dirs) {
         if (!found)
           found = XTALLOC1 (str_list_type);
-        *found = dir_list_search (kpse, dirs, name, all);
+        *found = dir_list_search (kpse, dirs, name, all, false);
+        if (allow_casefold && !STR_LIST (*found))
+          *found = dir_list_search (kpse, dirs, name, all, true);
       }
     }
 
@@ -424,6 +613,8 @@ kpathsea_path_search_list_generic (kpathsea kpse,
   string elt;
   boolean done = false;
   boolean all_absolute = true;
+  boolean any_absolute = false;
+  boolean allow_casefold = casefold_search_p (kpse);
 
 #ifdef __DJGPP__
   /* We will use `stat' heavily, so let's request for
@@ -464,9 +655,10 @@ kpathsea_path_search_list_generic (kpathsea kpse,
 
   /* FIXME: is this really true?  No need to do any expansion on names.  */
 
-  /* First catch any absolute or explicit relative names. */
+  /* First catch any absolute or explicit relative names (exact match). */
   for (namep = names; *namep; namep++) {
     if (kpathsea_absolute_p (kpse, *namep, true)) {
+      any_absolute = true;
       if (kpathsea_readable_file (kpse, *namep)) {
         str_list_add (&ret_list, xstrdup(*namep));
         if (!all)
@@ -474,6 +666,20 @@ kpathsea_path_search_list_generic (kpathsea kpse,
       }
     } else {
       all_absolute = false;
+    }
+  }
+  /* Fall back to case-insensitive basename search for absolute or
+     explicitly relative names when no exact match was found. */
+  if (allow_casefold && any_absolute && STR_LIST_LENGTH (ret_list) == 0) {
+    for (namep = names; *namep; namep++) {
+      if (kpathsea_absolute_p (kpse, *namep, true)) {
+        string found = casefold_readable_file (kpse, *namep);
+        if (found) {
+          str_list_add (&ret_list, found);
+          if (!all)
+            goto out;
+        }
+      }
     }
   }
   /* Shortcut: if we were only given absolute/explicit relative names,
@@ -513,7 +719,9 @@ kpathsea_path_search_list_generic (kpathsea kpse,
       if (dirs && *dirs) {
         if (!found)
           found = XTALLOC1 (str_list_type);
-        *found = dir_list_search_list (kpse, dirs, names, all);
+        *found = dir_list_search_list (kpse, dirs, names, all, false);
+        if (allow_casefold && !STR_LIST (*found))
+          *found = dir_list_search_list (kpse, dirs, names, all, true);
       }
     }
 
