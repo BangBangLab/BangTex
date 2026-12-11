@@ -3191,21 +3191,46 @@ void getcreationdate(void)
     poolptr += len;
 }
 
+/* BangTex: check -output-directory before kpse_find_tex in file-inspection
+   primitives (\filesize, \filemoddate, \filedump, \mdfivesum file),
+   matching modern TeX Live Web2C and open_input_internal in openclose.c.  */
+static char *
+find_input_file (const_string orig_name)
+{
+    char *file_name;
+
+    if (output_directory && !kpse_absolute_p (orig_name, false)) {
+        if (!kpse_in_name_ok (orig_name))
+            return NULL;
+        file_name = concat3 (output_directory, DIR_SEP_STRING, orig_name);
+        if (kpse_readable_file (file_name))
+            return file_name;
+        xfree (file_name);
+    }
+
+    file_name = kpse_find_tex (orig_name);
+    if (file_name == NULL)
+        return NULL;
+    if (!kpse_in_name_ok (file_name)) {
+        xfree (file_name);
+        return NULL;
+    }
+    return file_name;
+}
+
 void getfilemoddate(integer s)
 {
     struct stat file_data;
 #if defined(XeTeX)
     int i;
-    const_string orig_name = gettexstring(s);
+    char *orig_name = gettexstring(s);
+    char *file_name = find_input_file(orig_name);
+    xfree(orig_name);
 #else
-    const_string orig_name = makecfilename(s);
+    char *file_name = find_input_file(makecfilename(s));
 #endif
-    char *file_name = kpse_find_tex(orig_name);
     if (file_name == NULL) {
-        return;                 /* empty string */
-    }
-    if (! kpse_in_name_ok(file_name)) {
-       return;                  /* no permission */
+        return;                 /* empty string or no permission */
     }
 
     recorder_record_input(file_name);
@@ -3241,17 +3266,15 @@ void getfilesize(integer s)
 {
     struct stat file_data;
     int i;
-
 #if defined(XeTeX)
-    char *file_name = kpse_find_tex(gettexstring(s));
+    char *orig_name = gettexstring(s);
+    char *file_name = find_input_file(orig_name);
+    xfree(orig_name);
 #else
-    char *file_name = kpse_find_tex(makecfilename(s));
+    char *file_name = find_input_file(makecfilename(s));
 #endif
     if (file_name == NULL) {
-        return;                 /* empty string */
-    }
-    if (! kpse_in_name_ok(file_name)) {
-       return;                  /* no permission */
+        return;                 /* empty string or no permission */
     }
 
     recorder_record_input(file_name);
@@ -3313,15 +3336,16 @@ void getfiledump(integer s, int offset, int length)
     }
 
 #if defined(XeTeX)
-    file_name = kpse_find_tex(gettexstring(s));
+    {
+        char *orig_name = gettexstring(s);
+        file_name = find_input_file(orig_name);
+        xfree(orig_name);
+    }
 #else
-    file_name = kpse_find_tex(makecfilename(s));
+    file_name = find_input_file(makecfilename(s));
 #endif
     if (file_name == NULL) {
-        return;                 /* empty string */
-    }
-    if (! kpse_in_name_ok(file_name)) {
-       return;                  /* no permission */
+        return;                 /* empty string or no permission */
     }
 
     /* read file data */
@@ -3408,16 +3432,13 @@ void getmd5sum(strnumber s, boolean file)
 
 #if defined(XeTeX)
         xname = gettexstring (s);
-        file_name = kpse_find_tex (xname);
+        file_name = find_input_file (xname);
         xfree (xname);
 #else
-        file_name = kpse_find_tex(makecfilename(s));
+        file_name = find_input_file(makecfilename(s));
 #endif
         if (file_name == NULL) {
-            return;             /* empty string */
-        }
-        if (! kpse_in_name_ok(file_name)) {
-           return;              /* no permission */
+            return;             /* empty string or no permission */
         }
 
         /* in case of error the empty string is returned,
