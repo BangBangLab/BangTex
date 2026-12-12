@@ -1315,6 +1315,75 @@ releasefontengine(void* engine, int type_flag)
     }
 }
 
+/* BangTex: extract the raw UTF-8 byte sequence saved by load_native_font
+   in str_pool so non-ASCII font paths/names are never double-encoded. */
+static unsigned char*
+bangtex_copy_font_name_bytes(strnumber s)
+{
+    poolpointer start, len, i;
+    unsigned char* buf;
+
+    if (s < 65536L)
+        return NULL;
+    start = strstart[s - 65536L];
+    len = strstart[s + 1 - 65536L] - start;
+    buf = (unsigned char*) xmalloc(len + 1);
+    for (i = 0; i < len; ++i)
+        buf[i] = (unsigned char) strpool[start + i];
+    buf[len] = '\0';
+    return buf;
+}
+
+/* BangTex: rebuild native OpenType/AAT layout engines and font mappings
+   from the canonical font_name/font_size descriptors saved in a .fmt file. */
+boolean
+bangtex_reload_native_fonts(void)
+{
+    integer k;
+    UTF8code* saved_nameoffile = nameoffile;
+    integer saved_namelength = namelength;
+    boolean ok = true;
+
+    for (k = 1; k <= fontptr; ++k) {
+        unsigned char* spec;
+        void* engine;
+
+        if (fontarea[k] != OTGR_FONT_FLAG && fontarea[k] != AAT_FONT_FLAG)
+            continue;
+
+        spec = bangtex_copy_font_name_bytes(fontname[k]);
+        if (spec == NULL) {
+            ok = false;
+            break;
+        }
+
+        nameoffile = NULL;
+        namelength = 0;
+        engine = findnativefont(spec, fontsize[k]);
+        free(spec);
+        if (nameoffile != NULL) {
+            free(nameoffile);
+            nameoffile = NULL;
+        }
+
+        if (engine == NULL || nativefonttypeflag != fontarea[k]) {
+            if (engine != NULL)
+                releasefontengine(engine, nativefonttypeflag);
+            ok = false;
+            break;
+        }
+
+        fontlayoutengine[k] = engine;
+        fontmapping[k] = loadedfontmapping;
+        fontflags[k] = loadedfontflags;
+        fontletterspace[k] = loadedfontletterspace;
+    }
+
+    nameoffile = saved_nameoffile;
+    namelength = saved_namelength;
+    return ok;
+}
+
 /* params are given as 'integer' in the header file, but are really TeX scaled integers */
 void
 otgetfontmetrics(void* pEngine, scaled* ascent, scaled* descent, scaled* xheight, scaled* capheight, scaled* slant)

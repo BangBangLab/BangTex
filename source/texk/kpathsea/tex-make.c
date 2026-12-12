@@ -25,6 +25,7 @@
 #include <kpathsea/db.h>
 #include <kpathsea/fn.h>
 #include <kpathsea/magstep.h>
+#include <kpathsea/pathsearch.h>
 #include <kpathsea/readable.h>
 #include <kpathsea/tex-make.h>
 #include <kpathsea/variable.h>
@@ -520,6 +521,7 @@ kpathsea_make_tex (kpathsea kpse, kpse_file_format_type format,
     args[argnum] = NULL;
 
     ret = maketex (kpse, format, args);
+    kpathsea_dir_cache_clear (kpse);
 #if defined (KPSE_COMPAT_API)
     if (remember && !ret) {
       free (failed_tfm[failed_tfm_next]);

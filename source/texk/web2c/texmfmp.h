@@ -257,13 +257,13 @@ extern void topenin (void);
 #define bopenout(f)	open_output (&(f), FOPEN_WBIN_MODE)
 #define bclose		aclose
 #ifdef XeTeX
-/* f is declared as gzFile, but we temporarily use it for a FILE *
-   so that we can use the standard open calls */
-#define wopenin(f)	(open_input ((FILE**)&(f), DUMP_FORMAT, FOPEN_RBIN_MODE) \
-						&& (f = gzdopen(fileno((FILE*)f), FOPEN_RBIN_MODE)))
-#define wopenout(f)	(open_output ((FILE**)&(f), FOPEN_WBIN_MODE) \
-						&& (f = gzdopen(fileno((FILE*)f), FOPEN_WBIN_MODE)) \
-						&& (gzsetparams(f, 1, Z_DEFAULT_STRATEGY) == Z_OK))
+/* f is declared as gzFile, but open_input/open_output supply a FILE *.
+   BangTex uses 1 MiB zlib buffers and supports BANGTEX_PLAIN_FMT=1 for
+   transparent uncompressed format dumping. */
+extern boolean bangtex_w_open_in (void *f);
+extern boolean bangtex_w_open_out (void *f);
+#define wopenin(f)	bangtex_w_open_in (&(f))
+#define wopenout(f)	bangtex_w_open_out (&(f))
 #define wclose(f)	gzclose(f)
 #else
 #define wopenin(f)	open_input (&(f), DUMP_FORMAT, FOPEN_RBIN_MODE)

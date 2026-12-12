@@ -93,6 +93,11 @@ extern KPSEDLL string kpathsea_path_search
 extern KPSEDLL string *kpathsea_all_path_search
   (kpathsea kpse, const_string path, const_string name);
 
+/* BangTex: in-process directory listing cache invalidation. */
+extern KPSEDLL void kpathsea_dir_cache_clear (kpathsea kpse);
+extern KPSEDLL void kpathsea_dir_cache_invalidate_file (kpathsea kpse,
+                                                        const_string filename);
+
 #ifdef MAKE_KPSE_DLL /* libkpathsea internal only */
 
 /* Search for any of the NAMES in PATH, and allow specifying both
@@ -108,6 +113,10 @@ extern KPSEDLL string kpse_path_search
   (const_string path, const_string name, boolean must_exist);
 extern KPSEDLL string *kpse_all_path_search
   (const_string path, const_string name);
+
+#define kpse_dir_cache_clear() kpathsea_dir_cache_clear (kpse_def)
+#define kpse_dir_cache_invalidate_file(f) \
+  kpathsea_dir_cache_invalidate_file (kpse_def, (f))
 
 #endif
 

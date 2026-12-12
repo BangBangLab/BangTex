@@ -249,6 +249,7 @@ typedef struct kpathsea_instance {
     FILE *log_file;
     boolean log_opened;                 /* Need to open the log file? */
     int casefold_search;                /* 0=unset, 1=off, 2=on */
+    void *dir_cache;                    /* BangTex: in-process directory entry cache */
     /* from progname.c */
     string invocation_name;
     string invocation_short_name;

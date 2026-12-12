@@ -243,6 +243,31 @@ class CasefoldSearchTest(unittest.TestCase):
         self.assertEqual(proc_def.returncode, 0, proc_def.stdout + proc_def.stderr)
         self.assertIn("D:MISS", proc_def.stdout)
 
+    def test_dir_cache_invalidates_after_openout_same_pass(self):
+        sub = self.work / "Gen"
+        sub.mkdir()
+        proc = self._run_ini(
+            "\\catcode123=1 \\catcode125=2\n"
+            # Prime directory cache for both '.' and 'Gen' with misses first.
+            "\\openin0=fresh.tex \\ifeof0 \\immediate\\write16{P0:MISS}\\fi \\closein0\n"
+            "\\openin1=Gen/subfile.tex \\ifeof1 \\immediate\\write16{P1:MISS}\\fi \\closein1\n"
+            # Write new files in the exact same pass (raw initex stream numbers).
+            "\\immediate\\openout0=Fresh.tex\n"
+            "\\immediate\\write0{ROOTOK}\\immediate\\closeout0\n"
+            "\\immediate\\openout1=Gen/SubFile.tex\n"
+            "\\immediate\\write1{SUBOK}\\immediate\\closeout1\n"
+            # Both exact-case and casefold lookups must immediately see the new files.
+            "\\openin0=Fresh.tex \\read0 to \\a \\closein0\n"
+            "\\openin1=fresh.tex \\read1 to \\b \\closein1\n"
+            "\\openin2=Gen/subfile.tex \\read2 to \\c \\closein2\n"
+            "\\immediate\\write16{READ:\\a|\\b|\\c}\n"
+            "\\end\n"
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("P0:MISS", proc.stdout)
+        self.assertIn("P1:MISS", proc.stdout)
+        self.assertIn("READ:ROOTOK |ROOTOK |SUBOK ", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

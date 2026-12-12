@@ -675,9 +675,11 @@ undump_checked_things(0, pool_ptr, str_start_macro(too_big_char), str_ptr+1-too_
 @x [50.1322] l.24000 - Make dumping/undumping more efficient - tfm
   print_file_name(font_name[k],font_area[k],"");
 @y
-  if is_native_font(k) or (font_mapping[k]<>0) then
-    begin print_file_name(font_name[k],"","");
-    print_err("Can't \dump a format with native fonts or font-mappings");
+  if is_native_font(k) then
+    print_file_name(font_name[k],"","")
+  else if font_mapping[k]<>0 then
+    begin print_file_name(font_name[k],font_area[k],"");
+    print_err("Can't \dump a format with TFM font-mappings");
     help3("You really, really don't want to do this.")
     ("It won't work, and only confuses me.")
     ("(Load them at runtime, not as part of the format file.)");
@@ -707,8 +709,22 @@ font_ec:=xmalloc_array(UTF16_code, font_max);
 @x [50.1322] l.24031 - Make dumping/undumping more efficient - tfm
 undump_things(font_check[null_font], font_ptr+1-null_font);
 @y
-for k:=null_font to font_ptr do font_mapping[k]:=0;
+for k:=null_font to font_ptr do begin
+  font_mapping[k]:=0;
+  font_layout_engine[k]:=0;
+  font_flags[k]:=0;
+  font_letter_space[k]:=0;
+end;
 undump_things(font_check[null_font], font_ptr+1-null_font);
+@z
+
+@x [50.1322] l.24031 - BangTex: reconstruct native font engines after undump.
+                     font_false_bchar[null_font], font_ptr+1-null_font);
+end
+@y
+                     font_false_bchar[null_font], font_ptr+1-null_font);
+if not bangtex_reload_native_fonts then goto bad_fmt;
+end
 @z
 
 @x [51.1332] l.24203 - make the main program a procedure, for eqtb hack.

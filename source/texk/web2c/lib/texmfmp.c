@@ -16,6 +16,7 @@
 #include <kpathsea/c-ctype.h>
 #include <kpathsea/line.h>
 #include <kpathsea/readable.h>
+#include <kpathsea/pathsearch.h>
 #include <kpathsea/variable.h>
 #include <kpathsea/absolute.h>
 #ifdef WIN32
@@ -569,6 +570,8 @@ runsystem (const char *cmd)
     status = system (cmd);
   else if (allow == 2)
     status =  system (safecmd);
+  if (allow == 1 || allow == 2)
+    kpse_dir_cache_clear ();
 
   /* Not really meaningful, but we have to manage the return value of system. */
   if (status != 0)
@@ -615,6 +618,8 @@ runpopen (char *cmd, const char *mode)
     f = popen (cmd, mode);
   else if (allow == 2)
     f = popen (safecmd, mode);
+  if (f != NULL)
+    kpse_dir_cache_clear ();
   else if (allow == -1)
     fprintf (stderr, "\nrunpopen quotation error in command line: %s\n",
              cmd);
@@ -2171,6 +2176,7 @@ close_file_or_pipe (FILE *f)
       if (pipes[i] == f) {
         if (f) {
           pclose (f);
+          kpse_dir_cache_clear ();
 #ifdef WIN32
           Poptr = NULL;
 #endif
@@ -2198,6 +2204,7 @@ u_close_file_or_pipe (unicodefile* f)
       if (pipes[i] == (*f)->f) {
         if ((*f)->f) {
           pclose ((*f)->f);
+          kpse_dir_cache_clear ();
           if (((*f)->encodingMode == ICUMAPPING) && ((*f)->conversionData != NULL))
               ucnv_close((*f)->conversionData);
           free(*f);
@@ -2675,28 +2682,49 @@ swap_items (char *p, int nitems, int size)
     case 8:
       while (nitems--)
         {
+#if defined(__GNUC__) || defined(__clang__)
+          unsigned long long v;
+          memcpy (&v, p, 8);
+          v = __builtin_bswap64 (v);
+          memcpy (p, &v, 8);
+#else
           SWAP (p[0], p[7]);
           SWAP (p[1], p[6]);
           SWAP (p[2], p[5]);
           SWAP (p[3], p[4]);
-          p += size;
+#endif
+          p += 8;
         }
       break;
 
     case 4:
       while (nitems--)
         {
+#if defined(__GNUC__) || defined(__clang__)
+          unsigned int v;
+          memcpy (&v, p, 4);
+          v = __builtin_bswap32 (v);
+          memcpy (p, &v, 4);
+#else
           SWAP (p[0], p[3]);
           SWAP (p[1], p[2]);
-          p += size;
+#endif
+          p += 4;
         }
       break;
 
     case 2:
       while (nitems--)
         {
+#if defined(__GNUC__) || defined(__clang__)
+          unsigned short v;
+          memcpy (&v, p, 2);
+          v = __builtin_bswap16 (v);
+          memcpy (p, &v, 2);
+#else
           SWAP (p[0], p[1]);
-          p += size;
+#endif
+          p += 2;
         }
       break;
 
@@ -2746,6 +2774,52 @@ do_dump (char *p, int item_size, int nitems,  FILE *out_file)
 
 
 /* Here is the dual of the writing routine.  */
+
+#ifdef XeTeX
+boolean
+bangtex_w_open_in (void *f)
+{
+  FILE *fp = NULL;
+  gzFile gz;
+
+  if (!open_input (&fp, DUMP_FORMAT, FOPEN_RBIN_MODE))
+    return false;
+  gz = gzdopen (fileno (fp), FOPEN_RBIN_MODE);
+  if (gz == NULL) {
+    fclose (fp);
+    return false;
+  }
+  gzbuffer (gz, 1 << 20);
+  *(gzFile *)f = gz;
+  return true;
+}
+
+boolean
+bangtex_w_open_out (void *f)
+{
+  FILE *fp = NULL;
+  gzFile gz;
+  const char *plain_opt;
+  int plain;
+
+  if (!open_output (&fp, FOPEN_WBIN_MODE))
+    return false;
+  plain_opt = getenv ("BANGTEX_PLAIN_FMT");
+  plain = (plain_opt != NULL && STREQ (plain_opt, "1"));
+  gz = gzdopen (fileno (fp), plain ? "wbT" : FOPEN_WBIN_MODE);
+  if (gz == NULL) {
+    fclose (fp);
+    return false;
+  }
+  gzbuffer (gz, 1 << 20);
+  if (!plain && gzsetparams (gz, 1, Z_DEFAULT_STRATEGY) != Z_OK) {
+    gzclose (gz);
+    return false;
+  }
+  *(gzFile *)f = gz;
+  return true;
+}
+#endif
 
 void
 #ifdef XeTeX

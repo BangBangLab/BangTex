@@ -20,6 +20,8 @@
 #include <kpathsea/c-pathch.h>
 #include <kpathsea/c-fopen.h>
 #include <kpathsea/c-dir.h>
+#include <kpathsea/c-errno.h>
+#include <kpathsea/c-stat.h>
 #include <kpathsea/absolute.h>
 #include <kpathsea/expand.h>
 #include <kpathsea/db.h>
@@ -147,23 +149,289 @@ casefold_search_p (kpathsea kpse)
   return kpse->casefold_search == 2;
 }
 
-/* Scan the parent directory of NAME for a readable non-directory entry
-   matching NAME's basename ASCII case-insensitively.  Returns a newly
-   allocated path string on hit, or NULL.  When multiple case variants
-   exist, picks the lexicographically smallest readable entry so results
-   do not depend on filesystem readdir order.  */
+/* BangTex: in-process per-directory listing cache for both exact-case and
+   case-insensitive Kpathsea disk searches.  Avoids thousands of redundant
+   opendir/getdents64/access calls on nonexistent probes (such as .fontspec),
+   while open_output / runsystem / maketex invalidate affected directories so
+   newly written files are always immediately visible.  */
+
+typedef struct kpse_dir_cache_entry {
+  string dir_path;
+  unsigned path_hash;
+  boolean has_stat;
+  dev_t dev;
+  ino_t ino;
+  int state; /* 0 = missing (ENOENT/ENOTDIR), 1 = loaded, 2 = unreadable */
+  unsigned count;
+  string *names;          /* sorted lexicographically by strcmp */
+  unsigned *lower_hashes; /* FNV-1a hash of ASCII-lowercased names[i] */
+  unsigned bucket_mask;
+  int *bucket_head;
+  int *bucket_next;
+  struct kpse_dir_cache_entry *next;
+} kpse_dir_cache_entry;
+
+#define KPSE_DIR_CACHE_BUCKETS 256
+
+typedef struct kpse_dir_cache {
+  kpse_dir_cache_entry *buckets[KPSE_DIR_CACHE_BUCKETS];
+} kpse_dir_cache;
+
+static unsigned
+fnv1a_exact (const_string s, size_t len)
+{
+  unsigned h = 2166136261u;
+  size_t i;
+  for (i = 0; i < len; i++) {
+    h ^= (unsigned char) s[i];
+    h *= 16777619u;
+  }
+  return h;
+}
+
+static unsigned
+fnv1a_lower (const_string s, size_t len)
+{
+  unsigned h = 2166136261u;
+  size_t i;
+  for (i = 0; i < len; i++) {
+    h ^= ascii_tolower ((unsigned char) s[i]);
+    h *= 16777619u;
+  }
+  return h;
+}
+
+static int
+cmp_dir_entry_name (const void *a, const void *b)
+{
+  const_string sa = *(const_string const *) a;
+  const_string sb = *(const_string const *) b;
+  return strcmp (sa, sb);
+}
+
+static void
+dir_cache_entry_free (kpse_dir_cache_entry *e)
+{
+  unsigned i;
+  if (!e)
+    return;
+  if (e->names) {
+    for (i = 0; i < e->count; i++)
+      free (e->names[i]);
+    free (e->names);
+  }
+  if (e->lower_hashes)
+    free (e->lower_hashes);
+  if (e->bucket_head)
+    free (e->bucket_head);
+  if (e->bucket_next)
+    free (e->bucket_next);
+  if (e->dir_path)
+    free (e->dir_path);
+  free (e);
+}
+
+void
+kpathsea_dir_cache_clear (kpathsea kpse)
+{
+  kpse_dir_cache *cache;
+  unsigned b;
+
+  if (!kpse || !kpse->dir_cache)
+    return;
+  cache = (kpse_dir_cache *) kpse->dir_cache;
+  for (b = 0; b < KPSE_DIR_CACHE_BUCKETS; b++) {
+    kpse_dir_cache_entry *e = cache->buckets[b];
+    while (e) {
+      kpse_dir_cache_entry *next = e->next;
+      dir_cache_entry_free (e);
+      e = next;
+    }
+    cache->buckets[b] = NULL;
+  }
+  free (cache);
+  kpse->dir_cache = NULL;
+}
+
+/* Return normalized directory length (stripping trailing slashes except "/"). */
+static size_t
+norm_dir_len (const_string s, size_t len)
+{
+  while (len > 1 && IS_DIR_SEP (s[len - 1]))
+    len--;
+  return len;
+}
+
+void
+kpathsea_dir_cache_invalidate_file (kpathsea kpse, const_string filename)
+{
+  kpse_dir_cache *cache;
+  const_string p;
+  const_string last_sep = NULL;
+  string parent = NULL;
+  size_t parent_len;
+  struct stat st;
+  boolean have_st = false;
+  unsigned b;
+
+  if (!kpse || !kpse->dir_cache || !filename || !*filename)
+    return;
+  cache = (kpse_dir_cache *) kpse->dir_cache;
+
+  for (p = filename; *p; p++) {
+    if (IS_DIR_SEP (*p))
+      last_sep = p;
+  }
+  if (!last_sep) {
+    parent = xstrdup (".");
+    parent_len = 1;
+  } else if (last_sep == filename) {
+    parent = xstrdup (DIR_SEP_STRING);
+    parent_len = 1;
+  } else {
+    parent_len = norm_dir_len (filename, (size_t) (last_sep - filename));
+    parent = XTALLOC (parent_len + 1, char);
+    memcpy (parent, filename, parent_len);
+    parent[parent_len] = '\0';
+  }
+
+  if (stat (parent, &st) == 0)
+    have_st = true;
+
+  for (b = 0; b < KPSE_DIR_CACHE_BUCKETS; b++) {
+    kpse_dir_cache_entry **pp = &cache->buckets[b];
+    while (*pp) {
+      kpse_dir_cache_entry *e = *pp;
+      boolean match = (STREQ (e->dir_path, parent))
+                      || (have_st && e->has_stat
+                          && e->dev == st.st_dev && e->ino == st.st_ino);
+      if (match) {
+        *pp = e->next;
+        dir_cache_entry_free (e);
+      } else {
+        pp = &e->next;
+      }
+    }
+  }
+  free (parent);
+}
+
+static kpse_dir_cache_entry *
+dir_cache_get (kpathsea kpse, const_string raw_dir, size_t raw_len)
+{
+  kpse_dir_cache *cache;
+  const_string dir_ptr;
+  size_t dir_len;
+  unsigned h;
+  unsigned bucket;
+  kpse_dir_cache_entry *e;
+  DIR *dir;
+  struct dirent *de;
+  unsigned cap = 0;
+  unsigned count = 0;
+  string *names = NULL;
+
+  if (raw_len == 0) {
+    dir_ptr = ".";
+    dir_len = 1;
+  } else {
+    dir_ptr = raw_dir;
+    dir_len = norm_dir_len (raw_dir, raw_len);
+  }
+
+  cache = (kpse_dir_cache *) kpse->dir_cache;
+  if (!cache) {
+    cache = (kpse_dir_cache *) xcalloc (1, sizeof (kpse_dir_cache));
+    kpse->dir_cache = cache;
+  }
+
+  h = fnv1a_exact (dir_ptr, dir_len);
+  bucket = h & (KPSE_DIR_CACHE_BUCKETS - 1);
+  for (e = cache->buckets[bucket]; e; e = e->next) {
+    if (e->path_hash == h && strlen (e->dir_path) == dir_len
+        && memcmp (e->dir_path, dir_ptr, dir_len) == 0)
+      return e;
+  }
+
+  e = (kpse_dir_cache_entry *) xcalloc (1, sizeof (kpse_dir_cache_entry));
+  e->dir_path = XTALLOC (dir_len + 1, char);
+  memcpy (e->dir_path, dir_ptr, dir_len);
+  e->dir_path[dir_len] = '\0';
+  e->path_hash = h;
+
+  dir = opendir (e->dir_path);
+  if (!dir) {
+    int err = errno;
+    e->state = (err == ENOENT || err == ENOTDIR) ? 0 : 2;
+  } else {
+    struct stat st;
+    if (fstat (dirfd (dir), &st) == 0) {
+      e->has_stat = true;
+      e->dev = st.st_dev;
+      e->ino = st.st_ino;
+    }
+    while ((de = readdir (dir)) != NULL) {
+      const_string entry = de->d_name;
+      if (entry[0] == '.'
+          && (entry[1] == '\0' || (entry[1] == '.' && entry[2] == '\0')))
+        continue;
+      if (count == cap) {
+        cap = cap ? (cap * 2) : 32;
+        XRETALLOC (names, cap, string);
+      }
+      names[count++] = xstrdup (entry);
+    }
+    closedir (dir);
+
+    e->state = 1;
+    e->count = count;
+    e->names = names;
+    if (count > 0) {
+      unsigned nb = 8;
+      unsigned i;
+      int idx;
+
+      qsort (names, count, sizeof (string), cmp_dir_entry_name);
+      while (nb < count * 2)
+        nb <<= 1;
+      e->bucket_mask = nb - 1;
+      e->lower_hashes = XTALLOC (count, unsigned);
+      e->bucket_head = XTALLOC (nb, int);
+      e->bucket_next = XTALLOC (count, int);
+      for (i = 0; i < nb; i++)
+        e->bucket_head[i] = -1;
+      for (i = 0; i < count; i++)
+        e->lower_hashes[i] = fnv1a_lower (names[i], strlen (names[i]));
+      /* Insert in reverse so every hash chain stays in ascending sorted order. */
+      for (idx = (int) count - 1; idx >= 0; idx--) {
+        unsigned slot = e->lower_hashes[idx] & e->bucket_mask;
+        e->bucket_next[idx] = e->bucket_head[slot];
+        e->bucket_head[slot] = idx;
+      }
+    }
+  }
+
+  e->next = cache->buckets[bucket];
+  cache->buckets[bucket] = e;
+  return e;
+}
+
+/* Look up NAME via the in-process directory cache.  When CASEFOLD is false,
+   behaves like kpathsea_readable_file (returns NAME on hit, NULL on miss).
+   When CASEFOLD is true, returns a newly allocated path for the
+   lexicographically smallest readable ASCII case-insensitive match, or NULL. */
 static string
-casefold_readable_file (kpathsea kpse, const_string name)
+cached_readable_file (kpathsea kpse, string name, boolean casefold)
 {
   const_string p;
   const_string last_sep = NULL;
   const_string base;
-  string dir_path;
+  const_string dir_ptr;
+  size_t dir_len;
   size_t prefix_len;
-  DIR *dir;
-  struct dirent *de;
-  string best = NULL;
-  string best_base = NULL;
+  kpse_dir_cache_entry *e;
+  unsigned lh;
+  int idx;
 
   if (!name || !*name)
     return NULL;
@@ -176,83 +444,97 @@ casefold_readable_file (kpathsea kpse, const_string name)
   if (last_sep) {
     base = last_sep + 1;
     if (!*base)
-      return NULL;
+      return casefold ? NULL : kpathsea_readable_file (kpse, name);
     prefix_len = (size_t) (last_sep - name) + 1;
     if (last_sep == name) {
-      dir_path = xstrdup (DIR_SEP_STRING);
+      dir_ptr = DIR_SEP_STRING;
+      dir_len = 1;
     } else {
-      size_t dir_len = (size_t) (last_sep - name);
-      dir_path = XTALLOC (dir_len + 1, char);
-      memcpy (dir_path, name, dir_len);
-      dir_path[dir_len] = '\0';
+      dir_ptr = name;
+      dir_len = (size_t) (last_sep - name);
     }
   } else {
     base = name;
     prefix_len = 0;
-    dir_path = xstrdup (".");
+    dir_ptr = ".";
+    dir_len = 1;
   }
 
-  if (STREQ (base, ".") || STREQ (base, "..")) {
-    free (dir_path);
+  if (STREQ (base, ".") || STREQ (base, ".."))
+    return casefold ? NULL : kpathsea_readable_file (kpse, name);
+
+  e = dir_cache_get (kpse, dir_ptr, dir_len);
+  if (e->state == 0)
     return NULL;
-  }
-
-  dir = opendir (dir_path);
-  if (!dir) {
-    free (dir_path);
+  if (e->state == 2)
+    return casefold ? NULL : kpathsea_readable_file (kpse, name);
+  if (e->count == 0)
     return NULL;
-  }
 
-  while ((de = readdir (dir)) != NULL) {
-    const_string entry = de->d_name;
-    size_t entry_len;
-    string candidate;
-
-    if (STREQ (entry, ".") || STREQ (entry, ".."))
+  lh = fnv1a_lower (base, strlen (base));
+  for (idx = e->bucket_head[lh & e->bucket_mask];
+       idx >= 0;
+       idx = e->bucket_next[idx]) {
+    if (e->lower_hashes[idx] != lh)
       continue;
-    if (!ascii_strcaseeq (entry, base))
-      continue;
-    if (best_base && strcmp (entry, best_base) >= 0)
-      continue;
-
-    entry_len = strlen (entry);
-    candidate = XTALLOC (prefix_len + entry_len + 1, char);
-    if (prefix_len > 0)
-      memcpy (candidate, name, prefix_len);
-    memcpy (candidate + prefix_len, entry, entry_len + 1);
-
-    if (kpathsea_readable_file (kpse, candidate)) {
-      if (best)
-        free (best);
-      if (best_base)
-        free (best_base);
-      best = candidate;
-      best_base = xstrdup (entry);
+    if (!casefold) {
+      if (STREQ (e->names[idx], base))
+        return kpathsea_readable_file (kpse, name);
     } else {
-      free (candidate);
+      if (ascii_strcaseeq (e->names[idx], base)) {
+        size_t entry_len = strlen (e->names[idx]);
+        string candidate = XTALLOC (prefix_len + entry_len + 1, char);
+        if (prefix_len > 0)
+          memcpy (candidate, name, prefix_len);
+        memcpy (candidate + prefix_len, e->names[idx], entry_len + 1);
+        if (kpathsea_readable_file (kpse, candidate)) {
+#ifdef KPSE_DEBUG
+          if (KPATHSEA_DEBUG_P (KPSE_DEBUG_SEARCH))
+            DEBUGF3 ("  casefold_readable_file(%s) in %s => %s\n",
+                     base, e->dir_path, candidate);
+#endif /* KPSE_DEBUG */
+          return candidate;
+        }
+        free (candidate);
+      }
     }
   }
 
-  closedir (dir);
+  return NULL;
+}
 
-#ifdef KPSE_DEBUG
-  if (KPATHSEA_DEBUG_P (KPSE_DEBUG_SEARCH))
-    DEBUGF3 ("  casefold_readable_file(%s) in %s => %s\n",
-             base, dir_path, best ? best : "(nil)");
-#endif /* KPSE_DEBUG */
-
-  free (dir_path);
-  if (best_base)
-    free (best_base);
-
-  return best;
+static string
+casefold_readable_file (kpathsea kpse, const_string name)
+{
+  return cached_readable_file (kpse, (string) name, true);
 }
 #else /* WIN32 || MONOCASE_FILENAMES */
+void
+kpathsea_dir_cache_clear (kpathsea kpse)
+{
+  (void) kpse;
+}
+
+void
+kpathsea_dir_cache_invalidate_file (kpathsea kpse, const_string filename)
+{
+  (void) kpse;
+  (void) filename;
+}
+
 static boolean
 casefold_search_p (kpathsea kpse)
 {
   (void) kpse;
   return false;
+}
+
+static string
+cached_readable_file (kpathsea kpse, string name, boolean casefold)
+{
+  if (casefold)
+    return NULL;
+  return kpathsea_readable_file (kpse, name);
 }
 
 static string
@@ -303,8 +585,7 @@ dir_list_search (kpathsea kpse, str_llist_type *dirs, const_string name,
       strcpy (potential, dir);
       strcat (potential, name);
 
-      found = casefold ? casefold_readable_file (kpse, potential)
-                       : kpathsea_readable_file (kpse, potential);
+      found = cached_readable_file (kpse, potential, casefold);
 
       if (found)
         {
@@ -373,8 +654,7 @@ dir_list_search_list (kpathsea kpse, str_llist_type *dirs, string* names,
           strcpy (potential, dir);
           strcat (potential+dir_len, name);
 
-          found = casefold ? casefold_readable_file (kpse, potential)
-                           : kpathsea_readable_file (kpse, potential);
+          found = cached_readable_file (kpse, potential, casefold);
 
           if (found) {
               str_list_add (&ret, found);

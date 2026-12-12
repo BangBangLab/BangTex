@@ -23,6 +23,7 @@
  */
 
 #include <kpathsea/config.h>
+#include <kpathsea/pathsearch.h>
 
 kpathsea
 kpathsea_new (void)
@@ -79,6 +80,7 @@ kpathsea_finish (kpathsea kpse)
     str_list_free (&kpse->db_dir_list);
     hash_free (kpse->link_table);
     cache_free (kpse->the_cache, kpse->cache_length);
+    kpathsea_dir_cache_clear (kpse);
     hash_free (kpse->map);
     string_free (kpse->map_path);
     string_free (kpse->elt);

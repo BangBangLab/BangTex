@@ -36,6 +36,7 @@ authorization from the copyright holders.
 
 @define var bangtexbanner;
 @define function bangtexopenmetric();
+@define function bangtexreloadnativefonts;
 @define @field ptr;
 @define const nullptr;
 @define type voidpointer;

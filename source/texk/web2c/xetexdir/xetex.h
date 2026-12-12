@@ -34,6 +34,8 @@ authorization from the copyright holders.
 
 extern const char *bangtexbanner; /* shared with the Web2C command-line banner */
 #define bangtexopenmetric(f,probe) bangtex_open_tfm(&(f), (probe))
+extern boolean bangtex_reload_native_fonts(void);
+#define bangtexreloadnativefonts() bangtex_reload_native_fonts()
 
 #define native_node_size                        6
 #define native_node_text(p)                     ((unsigned short*)(&(mem[(p) + native_node_size])))

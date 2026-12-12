@@ -8,6 +8,7 @@
 #include <kpathsea/tex-file.h>
 #include <kpathsea/variable.h>
 #include <kpathsea/absolute.h>
+#include <kpathsea/pathsearch.h>
 #ifdef PTEX
 #include <ptexenc/ptexenc.h>
 #endif
@@ -324,6 +325,7 @@ open_output (FILE **f_ptr, const_string fopen_mode)
             strcpy (nameoffile + 1, fname);
         }
         recorder_record_output (fname);
+        kpse_dir_cache_invalidate_file (fname);
     }
     if (fname != nameoffile +1)
         free(fname);
