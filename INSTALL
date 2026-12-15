@@ -53,9 +53,10 @@ filename index or change to missing-font generation.
 
 Optional gzip prefetch on Linux
 --------------------------------
-On Linux with the bundled zlib and a successful pthread and pread link
-check, one worker can decompress a regular gzip format while the main
-thread restores TeX tables. Enable it for an individual invocation.
+On Linux with the bundled zlib-ng (in zlib-compat mode under source/libs/zlib)
+and a successful pthread and pread link check, one worker can decompress a
+regular gzip format while the main thread restores TeX tables. Enable it for an
+individual invocation.
 
   BANGTEX_FMT_PREFETCH=1 ./build/bangtex -fmt="$PWD/build/formats/xelatex.fmt" paper.tex
 
@@ -82,7 +83,11 @@ The helper runs in the document directory. By default it writes XDV on
 intermediate passes and produces the PDF on the last pass. Add
 --pdf-every-pass if the job reads earlier PDFs or needs the driver's side
 effects on every pass. Both policies keep all TeX passes, auxiliary files
-and deferred writes.
+and deferred writes. For faster local previews (especially image-heavy
+documents), add --pdf-compression 1 (fast Flate, modest PDF size) or
+--pdf-compression 0 (uncompressed streams; fastest driver and Poppler
+rendering, much larger PDFs). Omitting --pdf-compression leaves
+xdvipdfmx at its default level 9.
 
 Repeat --bibtex-after N[:STEM] to schedule more jobs. N must be at least
 one and less than --passes. STEM is a local job name without a directory
@@ -225,3 +230,21 @@ TEXMFCNF. The daily tree's generic check can also build extra programs
 on demand. Use check-bangtex for the small daily test set.
 
 See source/WEB2C-SOURCES.md for source revisions and license notices.
+
+Optimized LLVM ThinLTO + PGO + BOLT build (Linux x86-64)
+---------------------------------------------------------
+To build the optimized release binary using Clang 18, LLD 18, full-engine IR
+PGO, LLVM BOLT (--instrument, works without kernel perf LBR privileges), and
+the bundled zlib-ng 2.3.3:
+
+  # Install clang-18 lld-18 llvm-18 bolt-18 libclang-rt-18-dev libbolt-18-dev
+  python3 -B benchmarks/profiling/llvm_pgo_bolt.py build \
+    --work "$PWD/build/phase9-release-llvm" \
+    --fmt "$PWD/build/formats/xelatex.fmt" \
+    --baseline "$PWD/build/phase9-work/local-baseline-full.json" \
+    --jobs 16
+
+Add --arch-flags="-march=x86-64-v3" for an AVX2/BMI2 server-only build. The
+default portable x86-64 build retains runtime SIMD dispatch inside zlib-ng and
+includes BANGTEX_FMT_PREFETCH support. See benchmarks/profiling/phase9.md for
+measurements and validation details.

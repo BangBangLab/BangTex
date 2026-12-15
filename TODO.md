@@ -2,7 +2,7 @@
 
 目标是缩短单篇 LaTeX 文档从源码到可用 PDF 的时间，同时保持 XeLaTeX 的排版结果、执行顺序和错误行为。分别衡量首次完整编译、原样重编译和局部修改后的重编译。
 
-**当前进度**。已完成[第 8 阶段缓存校验优化和正文复用复评](benchmarks/profiling/phase8.md)。本机双核条件下，静态导言区缓存命中的准备时间下降约 43% 至 47%。正文快照未达到原型门槛，正式引擎继续逐轮完整处理正文。跨机器验收暂缓。快速 ls-R 和同步加载格式的默认设置不变，gzip 预读、plain 缓存和[静态导言区缓存](benchmarks/profiling/phase7-examples)按需启用。
+**当前进度**。已完成[第 9 阶段预览压缩、`zlib-ng` 入树与 Clang/ThinLTO/全引擎 PGO/BOLT 发布切换](benchmarks/profiling/phase9.md)。`source/libs/zlib` 已正式替换为 `zlib-ng 2.3.3`（`--zlib-compat --static`，默认 `./build.sh`、完整 `--full` 及 `BANGTEX_FMT_PREFETCH=1` 开箱生效）；[多轮工具](tools/bangtex-multipass)新增可选 `--pdf-compression 0-9`；`build/bangtex-pgo/bangtex` 已升级为基于入树 `zlib-ng` 构建的通用 `x86-64` `Clang 18 + ThinLTO + 全引擎 IR PGO + LLVM BOLT` 二进制（保留 `BANGTEX_FMT_PREFETCH`），通过 `full 77`、25 轮 XDV 逐字节一致、23 项格式边界差分、预读 0/1 各 145 项 Python 测试及完整 Web2C 114 项检查。已完成[第 8 阶段缓存校验优化和正文复用复评](benchmarks/profiling/phase8.md)。本机双核条件下，静态导言区缓存命中的准备时间下降约 43% 至 47%。正文快照未达到原型门槛，正式引擎继续逐轮完整处理正文。跨机器验收暂缓。快速 ls-R 和同步加载格式的默认设置不变，gzip 预读、plain 缓存和[静态导言区缓存](benchmarks/profiling/phase7-examples)按需启用。
 
 ## 第 0 阶段 · 扩充 Benchmark，优先发现引擎回归
 
@@ -185,3 +185,10 @@
 - [x] [配对测量](benchmarks/profiling/phase8-report.json)覆盖四个项目。相对第 7 阶段的缓存命中，双核原样重编译耗时下降 0.46% 至 7.30%，清华论文换核复测下降 1.60%。单核对照未超过双重退化线。
 - [x] [正文实验](benchmarks/profiling/phase8_body.py)核对五个项目的末章编辑。12 轮验证写时复制和文件前缀恢复，4 轮因辅助文件变动完整执行。清华论文和索引手册估算净省 4.75% 和 3.52%。保留隔离验证工具，未启用正文复用。
 - [x] [回归记录](benchmarks/profiling/phase8-checks.json)覆盖第 0 阶段、34 个导言区编辑状态、预读开关、Web2C 和 ASan、UBSan。重新考虑正文复用的条件见[第 8 阶段报告](benchmarks/profiling/phase8.md)。
+
+## 第 9 阶段 · 预览压缩、`zlib-ng` 与 Clang/ThinLTO/全引擎 PGO/BOLT
+
+- [x] **预览模式 PDF 压缩级别**。[多轮工具](tools/bangtex-multipass)新增可选 `--pdf-compression 0-9`（复用标准 `-output-driver`，默认保持 `xdvipdfmx` 的 `-z 9`）。[配对评测](benchmarks/profiling/phase9-pdf-zip.json)显示在 `image-atlas` 上 `-z 1` / `-z 0` 使完整管道提速 8.93% / 18.32%（驱动单测 +17.42% / +35.85%，`-z 0` 使 Poppler 渲染再快 54.4% 但体积膨胀 279×）；纯文字项目端到端收益小于 0.7%。
+- [x] **`zlib-ng 2.3.3` 隔离验证**。[隔离驱动](benchmarks/profiling/phase9_zlib_ng.py)通过 ASan/UBSan/LSan、TSan、23 项格式边界差分、双向 `.fmt` 互操作及 `full 77` 回归。[配对测量](benchmarks/profiling/phase9-zlib-ng.json)中默认 gzip 全部 8 项以 6/6 胜出（+2.60% 至 +9.52%），预读模式再提速 +1.54% 至 +6.01%，plain 模式无退化，`-ini` 提速 3.96%。
+- [x] **`Clang 18 + ThinLTO + 全引擎 IR PGO + LLVM BOLT`**。[构建与对照脚本](benchmarks/profiling/llvm_pgo_bolt.py)验证 `--use-gnu-stack` + `llvm-strip-18` 安全裁剪，在[分层消融](benchmarks/profiling/phase9-ablation-llvm.json)与[9 项组合评测](benchmarks/profiling/phase9-combined.json)中，组合产物相对旧 GCC PGO 9 项均 6/6 胜出（+5.56% 至 +14.09%），在[西交 49 页论文基准](benchmarks/profiling/phase9-xjtu.json)中五项指标全面提速 8.09% 至 11.51%（84 份 PDF 与 SyncTeX 通过）。通用 `x86-64` 与 `-march=x86-64-v3` 均通过 `full 77`、`stress 4×2`、25 轮 XDV 逐字节一致及 145 项 Python 测试。详见[第 9 阶段报告](benchmarks/profiling/phase9.md)。
+- [x] 将 `zlib-ng 2.3.3` 正式合入 `source/libs/zlib`（更新 [NOTICE.md](NOTICE.md) 与 [WEB2C-SOURCES.md](source/WEB2C-SOURCES.md)），重建默认 `./build.sh` 与完整 `--full`（通过 `zlib.test`、日常 Web2C 111 项、完整 Web2C 114 项、Kpathsea 6 项、23 项边界差分与预读 0/1 各 145 项 Python 测试）；基于新源码树重建通用 `x86-64` 版 `Clang 18 + ThinLTO + 全引擎 IR PGO + LLVM BOLT`（含内置 `zlib-ng` 与 `BANGTEX_FMT_PREFETCH`），全门禁通过后正式切换为 `build/bangtex-pgo/bangtex`。

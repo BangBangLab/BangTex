@@ -19,6 +19,15 @@ def bibtex_step(value):
     return int(number), stem or None
 
 
+def pdf_compression_level(value):
+    if not value.isdecimal():
+        raise argparse.ArgumentTypeError("expected an integer compression level from 0 to 9")
+    level = int(value)
+    if not 0 <= level <= 9:
+        raise argparse.ArgumentTypeError("expected an integer compression level from 0 to 9")
+    return level
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", type=Path)
@@ -28,6 +37,9 @@ def main():
                         "STEM defaults to the document job name")
     parser.add_argument("--pdf-every-pass", action="store_true",
                         help="generate PDF on every pass instead of only on the last pass")
+    parser.add_argument("--pdf-compression", type=pdf_compression_level, metavar="0-9",
+                        help="set xdvipdfmx zlib compression level (0=none, 1=fast preview, "
+                             "default omits -z to keep xdvipdfmx's default 9)")
     parser.add_argument("--engine", default="bangtex", help="path or executable on PATH")
     parser.add_argument("--format", type=Path, help="matching private .fmt")
     parser.add_argument("--format-cache", type=Path, metavar="DIR",
@@ -62,6 +74,8 @@ def main():
         parser.error(f"executable not found: {args.engine}")
     argv = [str(Path(path).absolute()), "-progname=xelatex", "-interaction=nonstopmode",
             "-file-line-error", "-halt-on-error", "-no-shell-escape"]
+    if args.pdf_compression is not None:
+        argv.append(f"-output-driver=xdvipdfmx -q -E -z {args.pdf_compression}")
     if args.format:
         fmt = args.format.resolve(strict=True)
         if args.format_cache or args.preamble_cache:

@@ -207,3 +207,35 @@ class Multipass(unittest.TestCase):
                                   "--format-cache", tmp, "--bibtex-after", "1"], fail)
             self.assertEqual(cm.exception.code, 9)
             self.assertEqual(len(calls), 1)
+
+    def test_pdf_compression_option_passes_output_driver(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "preview.tex"
+            doc.touch()
+            for level in (None, "0", "1", "9"):
+                calls = []
+
+                def record(argv, cwd, check):
+                    calls.append(argv)
+
+                extra = [] if level is None else ["--pdf-compression", level]
+                with self.subTest(level=level):
+                    self.invoke(doc, ["--passes", "2", *extra], record)
+                    self.assertEqual(len(calls), 2)
+                    if level is None:
+                        self.assertFalse(any(a.startswith("-output-driver=") for a in calls[-1]))
+                    else:
+                        flag = f"-output-driver=xdvipdfmx -q -E -z {level}"
+                        self.assertIn(flag, calls[0])
+                        self.assertIn(flag, calls[1])
+
+    def test_invalid_pdf_compression_is_rejected_before_running(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "preview.tex"
+            doc.touch()
+            for bad in ("-1", "10", "33", "fast", "1.5", ""):
+                with self.subTest(bad=bad), redirect_stderr(io.StringIO()), \
+                        self.assertRaises(SystemExit) as error:
+                    self.invoke(doc, ["--passes", "1", "--pdf-compression", bad],
+                                lambda *a, **kw: self.fail("unexpected engine invocation"))
+                self.assertEqual(error.exception.code, 2)

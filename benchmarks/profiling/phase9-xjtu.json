@@ -1,0 +1,404 @@
+{
+  "environment": {
+    "texbang": "567cecba9af75affd6134d95c38d936d986edc3e",
+    "thesis": {
+      "revision": "765ee0c7750766ea2886f329f3ef5b546eb27731",
+      "files": 54,
+      "sha256": "768695e9cf83dfdf5b9b2c39c24dacd5c5eed0990f7cbe1f81bf022df8bb81f2"
+    },
+    "engines": {
+      "plain": {
+        "engine_sha256": "d429d707d051c6f24abf4818a6609191e7225c28d5c75e0cec8acc96f23d862a",
+        "plain_format_sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f"
+      },
+      "previous": {
+        "engine_sha256": "5dc451c75cf98e464d475ad22e727428f68381b69effedef38dc9f413ac78629",
+        "plain_format_sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f"
+      },
+      "candidate": {
+        "engine_sha256": "f0e4c07ffc12c4ca7b97858c28ce47cf11cd444e9bfac8808ec18bb432675a97",
+        "plain_format_sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f"
+      }
+    },
+    "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "sandbox": "bubblewrap 0.9.0",
+    "cpus": [
+      6,
+      7
+    ],
+    "warmup_round": 0,
+    "orders": [
+      [
+        "plain",
+        "previous",
+        "candidate"
+      ],
+      [
+        "plain",
+        "previous",
+        "candidate"
+      ],
+      [
+        "plain",
+        "candidate",
+        "previous"
+      ],
+      [
+        "previous",
+        "plain",
+        "candidate"
+      ],
+      [
+        "previous",
+        "candidate",
+        "plain"
+      ],
+      [
+        "candidate",
+        "plain",
+        "previous"
+      ],
+      [
+        "candidate",
+        "previous",
+        "plain"
+      ]
+    ]
+  },
+  "checks": {
+    "cold": {
+      "pages": 49,
+      "link_fragments": 164,
+      "rerun": false,
+      "bibliography_stale": false,
+      "oracle_sha256": "e6c1e7a3178fe423946b55080c758d4d3be1a2fb2656da9f36cd9a12f1c379fe",
+      "checked": 21
+    },
+    "chapter": {
+      "pages": 2,
+      "link_fragments": 0,
+      "rerun": true,
+      "bibliography_stale": true,
+      "oracle_sha256": "9ba594323cf534ea87a02cc555770f25bd956fdfbdb019abb7ae1218f66ba520",
+      "checked": 21
+    },
+    "settle": {
+      "pages": 49,
+      "link_fragments": 164,
+      "rerun": false,
+      "bibliography_stale": false,
+      "oracle_sha256": "592467be9980207ff484e2e43692b98a2a387cf3dc7bc6230bde7ace74631155",
+      "checked": 21
+    },
+    "preview": {
+      "pages": 49,
+      "link_fragments": 164,
+      "rerun": false,
+      "bibliography_stale": false,
+      "oracle_sha256": "c80db04c0c3089b8af24b01e450b93fa20e4d983ae8cb6f5df1acb541891849e",
+      "checked": 21,
+      "omitted_oddpage_declaration": true
+    }
+  },
+  "samples_s": {
+    "cold": [
+      {
+        "plain": 11.89076532702893,
+        "previous": 12.132761876098812,
+        "candidate": 11.21876659244299
+      },
+      {
+        "plain": 11.862411953508854,
+        "previous": 11.523164043202996,
+        "candidate": 10.672148685902357
+      },
+      {
+        "plain": 11.829311449080706,
+        "candidate": 10.74560005031526,
+        "previous": 12.097687255591154
+      },
+      {
+        "previous": 12.015475980006158,
+        "plain": 12.532386302947998,
+        "candidate": 11.232363075949252
+      },
+      {
+        "previous": 11.74832350295037,
+        "candidate": 10.730652716010809,
+        "plain": 11.888558432459831
+      },
+      {
+        "candidate": 10.689376575872302,
+        "plain": 11.85197881795466,
+        "previous": 12.386003785766661
+      },
+      {
+        "candidate": 11.615062742494047,
+        "previous": 11.89315982721746,
+        "plain": 12.507953605614603
+      }
+    ],
+    "chapter": [
+      {
+        "plain": 0.7636698512360454,
+        "previous": 0.7956111216917634,
+        "candidate": 0.7687258366495371
+      },
+      {
+        "plain": 0.806958707049489,
+        "previous": 0.7519172830507159,
+        "candidate": 0.7181584760546684
+      },
+      {
+        "plain": 0.7607345189899206,
+        "candidate": 0.7865860564634204,
+        "previous": 0.809963159263134
+      },
+      {
+        "previous": 0.8032306311652064,
+        "plain": 0.8276272965595126,
+        "candidate": 0.7402793942019343
+      },
+      {
+        "previous": 0.7891610637307167,
+        "candidate": 0.7224979465827346,
+        "plain": 0.7631443897262216
+      },
+      {
+        "candidate": 0.7233395809307694,
+        "plain": 0.7688763570040464,
+        "previous": 0.8641238426789641
+      },
+      {
+        "candidate": 0.8172760279849172,
+        "previous": 0.7624459424987435,
+        "plain": 0.8343659471720457
+      }
+    ],
+    "settle": [
+      {
+        "plain": 12.884567036293447,
+        "previous": 12.95570099633187,
+        "candidate": 11.789824278093874
+      },
+      {
+        "plain": 13.15767573658377,
+        "previous": 12.505625859834254,
+        "candidate": 11.69889323040843
+      },
+      {
+        "plain": 12.80750382784754,
+        "candidate": 11.968780025839806,
+        "previous": 13.204480219632387
+      },
+      {
+        "previous": 13.251139766536653,
+        "plain": 13.40447601955384,
+        "candidate": 12.002702479250729
+      },
+      {
+        "previous": 12.684106771834195,
+        "candidate": 11.713341147638857,
+        "plain": 12.869179209694266
+      },
+      {
+        "candidate": 11.650760651566088,
+        "plain": 13.00682779122144,
+        "previous": 13.504396668635309
+      },
+      {
+        "candidate": 12.607707927934825,
+        "previous": 13.067733521573246,
+        "plain": 13.68429094273597
+      }
+    ],
+    "preview": [
+      {
+        "plain": 1.9634720077738166,
+        "previous": 2.0456069028005004,
+        "candidate": 1.7948088347911835
+      },
+      {
+        "plain": 1.9567016959190369,
+        "previous": 1.9168559983372688,
+        "candidate": 1.8106210445985198
+      },
+      {
+        "plain": 1.9773065773770213,
+        "candidate": 1.8958539878949523,
+        "previous": 2.113082118332386
+      },
+      {
+        "previous": 2.175952167250216,
+        "plain": 2.046870897524059,
+        "candidate": 1.8717834763228893
+      },
+      {
+        "previous": 1.9164862856268883,
+        "candidate": 1.8078477447852492,
+        "plain": 1.9647499294951558
+      },
+      {
+        "candidate": 1.7986286766827106,
+        "plain": 2.0640356689691544,
+        "previous": 2.0952449031174183
+      },
+      {
+        "candidate": 1.973040302284062,
+        "previous": 2.06613243650645,
+        "plain": 2.0951308822259307
+      }
+    ]
+  },
+  "preamble_wait": {
+    "samples_s": [
+      {
+        "plain": 2.0642457120120525,
+        "previous": 2.07137942686677,
+        "candidate": 1.9188901968300343
+      },
+      {
+        "plain": 2.0676290802657604,
+        "previous": 2.018134125508368,
+        "candidate": 1.8673787442967296
+      },
+      {
+        "plain": 2.0583260152488947,
+        "candidate": 1.857792872004211,
+        "previous": 2.0764002008363605
+      },
+      {
+        "previous": 2.0975951980799437,
+        "plain": 2.1531862700358033,
+        "candidate": 1.9262007651850581
+      },
+      {
+        "previous": 2.0496649919077754,
+        "candidate": 1.8728230437263846,
+        "plain": 2.067791162058711
+      },
+      {
+        "candidate": 1.8680267771705985,
+        "plain": 2.068441695533693,
+        "previous": 2.1486325906589627
+      },
+      {
+        "candidate": 1.9670515898615122,
+        "previous": 2.046339842490852,
+        "plain": 2.1445642728358507
+      }
+    ],
+    "summary": {
+      "plain": {
+        "median_s": 2.068116428796202,
+        "stdev_s": 0.04327863134333285
+      },
+      "previous": {
+        "median_s": 2.063032596372068,
+        "stdev_s": 0.04604795606028684
+      },
+      "candidate": {
+        "median_s": 1.8704249104484916,
+        "stdev_s": 0.043617474420059046
+      },
+      "vs_plain": {
+        "saved_pct": 9.559013003091977,
+        "wins": 6
+      },
+      "vs_previous": {
+        "saved_pct": 9.336143610250527,
+        "wins": 6
+      }
+    }
+  },
+  "summary": {
+    "cold": {
+      "plain": {
+        "median_s": 11.875485192984343,
+        "stdev_s": 0.342526311734855
+      },
+      "previous": {
+        "median_s": 11.954317903611809,
+        "stdev_s": 0.29734587481211555
+      },
+      "candidate": {
+        "median_s": 10.738126383163035,
+        "stdev_s": 0.3891065054184441
+      },
+      "vs_plain": {
+        "saved_pct": 9.577367083015883,
+        "wins": 6
+      },
+      "vs_previous": {
+        "saved_pct": 10.173658842394689,
+        "wins": 6
+      }
+    },
+    "chapter": {
+      "plain": {
+        "median_s": 0.7879175320267677,
+        "stdev_s": 0.03351750307014018
+      },
+      "previous": {
+        "median_s": 0.7961958474479616,
+        "stdev_s": 0.04000033543357455
+      },
+      "candidate": {
+        "median_s": 0.7318094875663519,
+        "stdev_s": 0.041058691513941314
+      },
+      "vs_plain": {
+        "saved_pct": 7.12105546326512,
+        "wins": 5
+      },
+      "vs_previous": {
+        "saved_pct": 8.086749018848392,
+        "wins": 5
+      }
+    },
+    "settle": {
+      "plain": {
+        "median_s": 13.082251763902605,
+        "stdev_s": 0.33668871762712876
+      },
+      "previous": {
+        "median_s": 13.136106870602816,
+        "stdev_s": 0.37421875026918155
+      },
+      "candidate": {
+        "median_s": 11.841060586739331,
+        "stdev_s": 0.3588200334865418
+      },
+      "vs_plain": {
+        "saved_pct": 9.487595863183493,
+        "wins": 6
+      },
+      "vs_previous": {
+        "saved_pct": 9.858676521288496,
+        "wins": 6
+      }
+    },
+    "preview": {
+      "plain": {
+        "median_s": 2.01208873745054,
+        "stdev_s": 0.058564972402914924
+      },
+      "previous": {
+        "median_s": 2.0806886698119342,
+        "stdev_s": 0.10738706320036655
+      },
+      "candidate": {
+        "median_s": 1.8412022604607046,
+        "stdev_s": 0.06800914946865494
+      },
+      "vs_plain": {
+        "saved_pct": 8.492989091840991,
+        "wins": 6
+      },
+      "vs_previous": {
+        "saved_pct": 11.509958833623868,
+        "wins": 6
+      }
+    }
+  }
+}
