@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Manage persistent BangTex fork() CoW Zygote daemons with Linux inotify invalidation."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bangtex_zygote as bz
+
+
+def default_state_dir():
+    base = os.environ.get("XDG_RUNTIME_DIR") or f"/tmp/bangtex-zygote-{os.getuid()}"
+    return Path(base) / "bangtex-zygote"
+
+
+def cmd_ensure(args):
+    engine = shutil.which(args.engine)
+    if not engine:
+        sys.exit(f"executable not found: {args.engine}")
+    info = bz.ensure_zygote(
+        args.state_dir,
+        engine=engine,
+        fmt=args.format,
+        progname=args.progname,
+        format_cache=args.format_cache,
+        idle_timeout=args.idle_timeout,
+        max_workers=args.max_workers,
+        max_jobs=args.max_jobs,
+    )
+    if args.json:
+        print(json.dumps(info))
+    else:
+        print(info["socket"])
+
+
+def cmd_status(args):
+    try:
+        info = bz.supervisor_status(args.state_dir)
+    except OSError:
+        info = {"ok": False, "running": False, "state_dir": str(args.state_dir)}
+    print(json.dumps(info, indent=2))
+
+
+def cmd_stop(args):
+    info = bz.stop_supervisor(args.state_dir)
+    if args.json:
+        print(json.dumps(info))
+
+
+def cmd_run(args):
+    engine = shutil.which(args.engine)
+    if not engine:
+        sys.exit(f"executable not found: {args.engine}")
+    tex_args = list(args.tex_args)
+    if tex_args and tex_args[0] == "--":
+        tex_args = tex_args[1:]
+    info = bz.ensure_zygote(
+        args.state_dir,
+        engine=engine,
+        fmt=args.format,
+        progname=args.progname,
+        format_cache=args.format_cache,
+        idle_timeout=args.idle_timeout,
+        max_workers=args.max_workers,
+        max_jobs=args.max_jobs,
+    )
+    argv = [str(Path(engine).absolute()), f"-progname={args.progname}", f"-fmt={info['fmt']}", *tex_args]
+    kind, code = bz.run_over_socket(info["socket"], argv, cwd=os.getcwd(), env=os.environ)
+    if kind == bz.RESP_EXITED:
+        sys.exit(code)
+    if kind == bz.RESP_SIGNALED:
+        sys.exit(128 + code)
+    if args.require:
+        reason = bz.REJECT_REASONS.get(code, str(code))
+        sys.exit(f"bangtex-zygote: rejected ({reason})")
+    proc = subprocess.run(argv)
+    sys.exit(proc.returncode if proc.returncode >= 0 else 128 - proc.returncode)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--state-dir", type=Path, default=default_state_dir(),
+                        help="private 0700 directory for supervisor and worker sockets")
+
+    worker_opts = argparse.ArgumentParser(add_help=False)
+    worker_opts.add_argument("--engine", default="bangtex", help="BangTex binary path or name")
+    worker_opts.add_argument("--format", type=Path, required=True, help="private .fmt file")
+    worker_opts.add_argument("--progname", default="xelatex", help="Kpathsea progname (default: xelatex)")
+    worker_opts.add_argument("--format-cache", type=Path, help="optional plain format cache dir")
+    worker_opts.add_argument("--idle-timeout", type=int, default=600, help="idle TTL in seconds (default: 600)")
+    worker_opts.add_argument("--max-workers", type=int, default=8, help="max warm Zygote instances")
+    worker_opts.add_argument("--max-jobs", type=int, default=16, help="max concurrent jobs per Zygote")
+
+    p_ens = sub.add_parser("ensure", parents=[common, worker_opts],
+                           help="ensure a warm Zygote is running and print its socket path")
+    p_ens.add_argument("--json", action="store_true", help="print full JSON metadata")
+    p_ens.set_defaults(func=cmd_ensure)
+
+    p_st = sub.add_parser("status", parents=[common], help="show supervisor and warm workers")
+    p_st.set_defaults(func=cmd_status)
+
+    p_stop = sub.add_parser("stop", parents=[common], help="stop supervisor and all warm workers")
+    p_stop.add_argument("--json", action="store_true")
+    p_stop.set_defaults(func=cmd_stop)
+
+    p_run = sub.add_parser("run", parents=[common, worker_opts],
+                           help="compile using the warm Zygote (falls back to cold on reject)")
+    p_run.add_argument("--require", action="store_true", help="fail instead of cold fallback on reject")
+    p_run.add_argument("tex_args", nargs=argparse.REMAINDER, help="arguments passed to bangtex")
+    p_run.set_defaults(func=cmd_run)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

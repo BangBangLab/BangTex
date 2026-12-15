@@ -33,6 +33,7 @@ authorization from the copyright holders.
 #include <w2c/config.h>
 
 #include "XeTeXFontMgr_FC.h"
+#include "bangtex-zygote.h"
 
 /* allow compilation with old Fontconfig header */
 #ifndef FC_FULLNAME
@@ -338,8 +339,11 @@ XeTeXFontMgr_FC::initialize()
 
     // XDV finalization can still refer to patterns after terminate().
     // Release the process-wide list only once the engine has finished.
+    // Forked Zygote children skip teardown of CoW-shared Fontconfig state.
     static FcFontSet* patterns = allFonts;
     atexit([]() {
+        if (bangtex_zygote_child_p())
+            return;
         FcFontSetDestroy(patterns);
         FcFini();
     });

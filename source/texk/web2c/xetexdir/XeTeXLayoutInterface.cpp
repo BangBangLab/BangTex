@@ -107,6 +107,12 @@ terminatefontmanager()
     XeTeXFontMgr::Terminate();
 }
 
+void
+bangtex_prewarm_font_manager()
+{
+    (void)XeTeXFontMgr::GetFontManager();
+}
+
 XeTeXFont
 createFont(PlatformFontRef fontRef, Fixed pointSize)
 {

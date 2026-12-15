@@ -638,6 +638,11 @@ runpopen (char *cmd, const char *mode)
 
 #ifdef XeTeX
 #include "xetexdir/XeTeX_ext.h"
+#include "xetexdir/bangtex-zygote.h"
+#ifdef BANGTEX_HAVE_ZYGOTE
+static boolean zygote_probing = false;
+static boolean zygote_saw_reject_opt = false;
+#endif
 #endif
 
 /* What we were invoked as and with.  */
@@ -752,6 +757,17 @@ maininit (int ac, string *av)
   parse_options (argc, argv);
 #else
   parse_options (ac, av);
+#endif
+
+#if defined(XeTeX) && defined(BANGTEX_HAVE_ZYGOTE)
+  if (bangtex_zygote_warmup_p ()) {
+    if (iniversion) {
+      fprintf (stderr, "bangtex: -zygote-serve cannot be combined with -ini\n");
+      uexit (1);
+    }
+    bangtex_zygote_snapshot_startup_env ();
+    recorder_set_prefork_capture (true);
+  }
 #endif
 
 #if IS_pTeX
@@ -1014,6 +1030,10 @@ main (int ac, string *av)
   av[0] = kpse_program_basename (av[0]);
   _setmaxstdio(2048);
   setmode(fileno(stdin), _O_BINARY);
+#endif
+
+#if defined(XeTeX) && defined(BANGTEX_HAVE_ZYGOTE)
+  bangtex_zygote_maybe_client (&ac, &av);
 #endif
 
   maininit (ac, av);
@@ -1694,6 +1714,15 @@ static struct option long_options[]
       { "no-pdf",                    0, &nopdfoutput, 1 },
       { "output-driver",             1, 0, 0 },
       { "papersize",                 1, 0, 0 },
+#ifdef BANGTEX_HAVE_ZYGOTE
+      { "zygote-serve",              1, 0, 0 },
+      { "zygote-ready-fd",           1, 0, 0 },
+      { "zygote-idle-timeout",       1, 0, 0 },
+      { "zygote-max-jobs",           1, 0, 0 },
+      { "zygote-no-font-prewarm",    0, 0, 0 },
+      { "zygote-socket",             1, 0, 0 },
+      { "zygote-require",            0, 0, 0 },
+#endif
 #endif /* XeTeX */
       { "mktex",                     1, 0, 0 },
       { "no-mktex",                  1, 0, 0 },
@@ -1735,6 +1764,28 @@ parse_options (int argc, string *argv)
       papersize = optarg;
     } else if (ARGUMENT_IS ("output-driver")) {
       outputdriver = optarg;
+#ifdef BANGTEX_HAVE_ZYGOTE
+    } else if (ARGUMENT_IS ("zygote-serve")) {
+      if (zygote_probing) {
+        zygote_saw_reject_opt = true;
+      } else {
+        bangtex_zygote_set_serve_socket (optarg);
+      }
+    } else if (ARGUMENT_IS ("zygote-ready-fd")) {
+      if (!zygote_probing)
+        bangtex_zygote_set_ready_fd (atoi (optarg));
+    } else if (ARGUMENT_IS ("zygote-idle-timeout")) {
+      if (!zygote_probing)
+        bangtex_zygote_set_idle_timeout (atoi (optarg));
+    } else if (ARGUMENT_IS ("zygote-max-jobs")) {
+      if (!zygote_probing)
+        bangtex_zygote_set_max_jobs (atoi (optarg));
+    } else if (ARGUMENT_IS ("zygote-no-font-prewarm")) {
+      if (!zygote_probing)
+        bangtex_zygote_set_no_font_prewarm (1);
+    } else if (ARGUMENT_IS ("zygote-socket") || ARGUMENT_IS ("zygote-require")) {
+      /* Consumed by bangtex_zygote_maybe_client() before maininit(). */
+#endif
 #endif
 
     } else if (ARGUMENT_IS ("progname")) {
@@ -1865,6 +1916,12 @@ parse_options (int argc, string *argv)
 #endif
 
     } else if (ARGUMENT_IS ("help")) {
+#if defined(XeTeX) && defined(BANGTEX_HAVE_ZYGOTE)
+        if (zygote_probing) {
+          zygote_saw_reject_opt = true;
+          continue;
+        }
+#endif
         usagehelp (PROGRAM_HELP, BUG_ADDRESS);
 
 #if defined(__SyncTeX__)
@@ -1875,6 +1932,12 @@ parse_options (int argc, string *argv)
 
     } else if (ARGUMENT_IS ("version")) {
         char *versions;
+#if defined(XeTeX) && defined(BANGTEX_HAVE_ZYGOTE)
+        if (zygote_probing) {
+          zygote_saw_reject_opt = true;
+          continue;
+        }
+#endif
 #if defined (pdfTeX) || defined(XeTeX)
         initversionstring(&versions); 
 #else
@@ -3530,6 +3593,298 @@ void getmd5sum(strnumber s, boolean file)
 }
 
 #endif /* pdfTeX or e-pTeX or e-upTeX or XeTeX */
+
+#if defined(XeTeX) && defined(BANGTEX_HAVE_ZYGOTE)
+
+static void
+bangtex_zygote_reset_child_state (int req_argc, char **req_argv, int enable_opterr)
+{
+  int i;
+  const char *tfm_opt;
+
+  argc = req_argc;
+  argv = req_argv;
+  optind = 0; /* GNU getopt full reset */
+  opterr = enable_opterr;
+
+  interactionoption = 4;
+  iniversion = false;
+  haltonerrorp = 0;
+  kpathsea_debug = 0;
+  user_progname = NULL;
+  recorder_reset_for_child ();
+  mltexp = false;
+  etexp = false;
+  outputcomment = NULL;
+  shellenabledp = 0;
+  restrictedshell = 0;
+  if (cmdlist) {
+    char **p;
+    for (p = cmdlist; *p; p++)
+      free (*p);
+    free (cmdlist);
+    cmdlist = NULL;
+  }
+  debugformatfile = false;
+  srcspecialsp = false;
+  srcspecialsoption = false;
+  insertsrcspecialauto = false;
+  insertsrcspecialeverypar = false;
+  insertsrcspecialeveryparend = false;
+  insertsrcspecialeverycr = false;
+  insertsrcspecialeverymath = false;
+  insertsrcspecialeveryhbox = false;
+  insertsrcspecialeveryvbox = false;
+  insertsrcspecialeverydisplay = false;
+  if (last_source_name) {
+    free (last_source_name);
+    last_source_name = NULL;
+  }
+  last_lineno = 0;
+#if defined(__SyncTeX__)
+  synctexoption = SYNCTEX_NO_OPTION;
+#endif
+#ifdef IPC
+  ipcon = 0;
+#endif
+  filelineerrorstylep = 0;
+  c_job_name = NULL;
+  parsefirstlinep = 0;
+  translate_filename = NULL;
+  default_translate_filename = NULL;
+  eightbitp = false;
+  nopdfoutput = 0;
+  outputdriver = "xdvipdfmx -q -E";
+  papersize = NULL;
+  dump_name = NULL;
+  dumpoption = false;
+  dumpline = false;
+
+  /* Reset Kpathsea per-request directory cache and format search paths
+     while preserving loaded texmf.cnf and ls-R databases. */
+  kpse_dir_cache_clear ();
+  for (i = 0; i != (int) kpse_last_format; ++i) {
+    if (i == (int) kpse_cnf_format || i == (int) kpse_db_format)
+      continue;
+    if (kpse_def->format_info[i].path != NULL) {
+      free (kpse_def->format_info[i].path);
+      kpse_def->format_info[i].path = NULL;
+    }
+    kpse_def->format_info[i].cnf_path = NULL;
+    kpse_def->format_info[i].program_enabled_p = false;
+    kpse_def->format_info[i].program_enable_level = kpse_src_implicit;
+  }
+  kpse_set_program_enabled (kpse_tfm_format, MAKE_TEX_TFM_BY_DEFAULT,
+                            kpse_src_compile);
+  kpse_set_program_enabled (kpse_tex_format, MAKE_TEX_TEX_BY_DEFAULT,
+                            kpse_src_compile);
+  kpse_set_program_enabled (kpse_fmt_format, MAKE_TEX_FMT_BY_DEFAULT,
+                            kpse_src_compile);
+#ifdef KPSE_HAS_FAILED_TFM_CACHE
+  tfm_opt = getenv ("XETEX_CACHE_FAILED_TFM");
+  kpse_set_failed_tfm_cache (tfm_opt && STREQ (tfm_opt, "1"));
+#endif
+
+  /* Reset timers and date caches for the new request. */
+  start_time_set = false;
+  start_time = 0;
+  SOURCE_DATE_EPOCH_set = false;
+  FORCE_SOURCE_DATE_set = false;
+  start_time_str[0] = '\0';
+  time_str[0] = '\0';
+}
+
+static char *
+bangtex_zygote_resolve_fmt_path (const_string req_dump_name)
+{
+  const_string with_ext;
+  unsigned name_len = strlen (req_dump_name);
+  unsigned ext_len = strlen (DUMP_EXT);
+  string candidate;
+  string found;
+
+  if (name_len > ext_len
+      && FILESTRCASEEQ (req_dump_name + name_len - ext_len, DUMP_EXT)) {
+    with_ext = req_dump_name;
+  } else {
+    with_ext = concat (req_dump_name, DUMP_EXT);
+  }
+
+  /* Match open_input_internal(): check -output-directory first. */
+  candidate = openclose_output_dir_path (with_ext);
+  if (candidate) {
+    if (kpse_readable_file (candidate)) {
+      if (with_ext != req_dump_name)
+        free ((void *) with_ext);
+      return candidate;
+    }
+    free (candidate);
+  }
+
+  found = kpse_find_file (with_ext, DUMP_FORMAT, false);
+  if (with_ext != req_dump_name)
+    free ((void *) with_ext);
+  return found;
+}
+
+int
+bangtex_zygote_child_validate (int req_argc, char **req_argv,
+                               unsigned int *reject_reason)
+{
+  char **probe_argv;
+  string main_input_file = NULL;
+  string saved_progname;
+  const_string eff_prog;
+  const_string eff_dump;
+  string resolved_fmt;
+  int ok = 1;
+
+  *reject_reason = 0;
+  probe_argv = (char **) xmalloc (((size_t) req_argc + 1) * sizeof (char *));
+  memcpy (probe_argv, req_argv, ((size_t) req_argc + 1) * sizeof (char *));
+
+  saved_progname = xstrdup (kpse_program_name);
+
+  zygote_probing = true;
+  zygote_saw_reject_opt = false;
+  bangtex_zygote_reset_child_state (req_argc, probe_argv, 0);
+  parse_options (req_argc, probe_argv);
+  zygote_probing = false;
+
+  if (zygote_saw_reject_opt || iniversion || mltexp || etexp || debugformatfile
+#ifdef IPC
+      || ipcon
+#endif
+     ) {
+    *reject_reason = BANGTEX_ZYGOTE_REJECT_OPTION;
+    ok = 0;
+    goto done;
+  }
+
+  /* Compute effective progname identically to maininit(). */
+  eff_prog = user_progname ? user_progname : dump_name;
+  if (!eff_prog) {
+    const_string base = xbasename (req_argv[0]);
+    eff_prog = FILESTRCASEEQ (base, "bangtex") ? "xelatex" : base;
+  }
+  if (!STREQ (eff_prog, saved_progname)) {
+    *reject_reason = BANGTEX_ZYGOTE_REJECT_PROGNAME;
+    ok = 0;
+    goto done;
+  }
+
+  /* Reject explicit &format command-line arguments so cold start handles them. */
+  if (probe_argv[optind] && probe_argv[optind][0] == '&') {
+    *reject_reason = BANGTEX_ZYGOTE_REJECT_FMT;
+    ok = 0;
+    goto done;
+  }
+
+  main_input_file = get_input_file_name ();
+
+  if (parsefirstlinep < 0) {
+    parsefirstlinep = 0;
+  } else if (!parsefirstlinep) {
+    parsefirstlinep = texmf_yesno ("parse_first_line");
+  }
+  if (parsefirstlinep && (!dump_name || !translate_filename)) {
+    parse_first_line (main_input_file);
+  }
+  if (!STREQ (kpse_program_name, saved_progname)) {
+    *reject_reason = BANGTEX_ZYGOTE_REJECT_FMT;
+    ok = 0;
+    goto done;
+  }
+
+  eff_dump = dump_name ? dump_name : saved_progname;
+  resolved_fmt = bangtex_zygote_resolve_fmt_path (eff_dump);
+  if (!resolved_fmt || !bangtex_zygote_verify_loaded_fmt (resolved_fmt)) {
+    free (resolved_fmt);
+    *reject_reason = BANGTEX_ZYGOTE_REJECT_FMT;
+    ok = 0;
+    goto done;
+  }
+  free (resolved_fmt);
+
+done:
+  free (main_input_file);
+  free (saved_progname);
+  free (probe_argv);
+  return ok;
+}
+
+void
+bangtex_zygote_child_commit (int req_argc, char **req_argv,
+                             int dumped_interaction)
+{
+  string main_input_file;
+  const_string with_ext;
+  unsigned name_len;
+  unsigned ext_len;
+
+  zygote_probing = false;
+  zygote_saw_reject_opt = false;
+  bangtex_zygote_reset_child_state (req_argc, req_argv, 1);
+  parse_options (req_argc, req_argv);
+
+  main_input_file = get_input_file_name ();
+
+  if (filelineerrorstylep < 0) {
+    filelineerrorstylep = 0;
+  } else if (!filelineerrorstylep) {
+    filelineerrorstylep = texmf_yesno ("file_line_error_style");
+  }
+
+  if (parsefirstlinep < 0) {
+    parsefirstlinep = 0;
+  } else if (!parsefirstlinep) {
+    parsefirstlinep = texmf_yesno ("parse_first_line");
+  }
+  if (parsefirstlinep && (!dump_name || !translate_filename)) {
+    parse_first_line (main_input_file);
+  }
+  if (!translate_filename) {
+    translate_filename = default_translate_filename;
+  }
+  if (!dump_name) {
+    dump_name = kpse_program_name;
+  }
+  free (main_input_file);
+
+  name_len = strlen (dump_name);
+  ext_len = strlen (DUMP_EXT);
+  if (name_len > ext_len
+      && FILESTRCASEEQ (dump_name + name_len - ext_len, DUMP_EXT)) {
+    with_ext = dump_name;
+  } else {
+    with_ext = concat (dump_name, DUMP_EXT);
+  }
+  DUMP_VAR = concat (" ", with_ext);
+  if (with_ext != dump_name)
+    free ((void *) with_ext);
+  DUMP_LENGTH_VAR = strlen (DUMP_VAR + 1);
+
+  init_shell_escape ();
+  if (!outputcomment) {
+    outputcomment = kpse_var_value ("output_comment");
+  }
+
+  /* Restore dumped format interaction unless overridden on command line. */
+  interaction = (interactionoption == 4 ? dumped_interaction : interactionoption);
+
+  /* Refresh per-request elapsed-time / random-seed clock origin. */
+  get_seconds_and_micros (&epochseconds, &microseconds);
+
+  /* Rebind terminal input stream to child's new stdin in topenin(). */
+  termin = 0;
+
+  /* Replay pre-fork recorded inputs (texmf.cnf, .fmt, preload files) into
+     the child's .fls file if -recorder was requested. */
+  recorder_replay_prefork ();
+}
+
+#endif /* XeTeX && BANGTEX_HAVE_ZYGOTE */
+
 #endif /* TeX */
 
 /* Metafont/MetaPost fraction routines. Replaced either by assembler or C.

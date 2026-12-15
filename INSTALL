@@ -209,6 +209,41 @@ See benchmarks/profiling/phase4.md and benchmarks/profiling/phase7.md for
 the project examples. benchmarks/profiling/phase8.md covers validation
 costs and the isolated body checkpoint experiment.
 
+Persistent fork() CoW Zygote daemon (Linux)
+-------------------------------------------
+On Linux, BangTex can keep a single-threaded pre-warmed engine parked right
+after format loading and Fontconfig initialization, then fork() Copy-on-Write
+workers over a private 0600 Unix domain socket (AF_UNIX + SCM_RIGHTS). Default
+invocations are unaffected unless you opt in.
+
+Start a standalone Zygote server directly and dispatch via the built-in client:
+
+  ./build/bangtex -progname=xelatex -fmt="$PWD/build/formats/xelatex.fmt" \
+    -zygote-serve=/tmp/bangtex.sock -zygote-idle-timeout=600 &
+  ./build/bangtex -zygote-socket=/tmp/bangtex.sock -progname=xelatex \
+    -fmt="$PWD/build/formats/xelatex.fmt" -interaction=nonstopmode paper.tex
+
+Or export BANGTEX_ZYGOTE_SOCKET=/tmp/bangtex.sock for drop-in use with latexmk
+or Makefiles. Requests with incompatible -fmt, -progname, -ini, %&format lines,
+or Kpathsea/Fontconfig/buffer-size environment overrides are rejected before
+writing to stdout and transparently fall back to cold execution (pass
+-zygote-require or BANGTEX_ZYGOTE_REQUIRE=1 to fail instead of falling back).
+
+For automatic lifecycle management and Linux inotify invalidation (watching
+.fmt, texmf.cnf, ls-R, Fontconfig directories, and static preamble inputs with
+no per-request fc-list polling), use tools/bangtex-zygote or pass --zygote DIR
+to tools/bangtex-multipass:
+
+  tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+    --passes 3 --bibtex-after 1 --zygote /tmp/bt-zygote /path/to/paper.tex
+
+Combine --zygote DIR with --preamble-cache and --preamble-config to keep a
+precompiled preamble snapshot warm across passes and repeated builds. Inspect
+or stop the background supervisor with:
+
+  tools/bangtex-zygote status --state-dir /tmp/bt-zygote
+  tools/bangtex-zygote stop --state-dir /tmp/bt-zygote
+
 Check this checkout
 -------------------
   make -C build/bangtex-obj/texk/web2c check-bangtex

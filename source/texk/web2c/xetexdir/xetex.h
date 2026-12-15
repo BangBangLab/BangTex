@@ -43,6 +43,10 @@ extern const char *bangtexbanner; /* shared with the Web2C command-line banner *
 #define bangtexopenmetric(f,probe) bangtex_open_tfm(&(f), (probe))
 extern boolean bangtex_reload_native_fonts(void);
 #define bangtexreloadnativefonts() bangtex_reload_native_fonts()
+#include "bangtex-zygote.h"
+#define bangtexzygotewarmup() (bangtex_zygote_warmup_p() != 0)
+#define bangtexzygotechild() (bangtex_zygote_child_p() != 0)
+#define bangtexzygotepark(x) (bangtex_zygote_park((int)(x)) != 0)
 
 #define native_node_size                        6
 #define native_node_text(p)                     ((unsigned short*)(&(mem[(p) + native_node_size])))

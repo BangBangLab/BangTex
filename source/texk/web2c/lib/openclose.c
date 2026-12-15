@@ -29,6 +29,11 @@ extern unsigned namelength;
 string fullnameoffile;       /* Defaults to NULL.  */
 static string recorder_name; /* Defaults to NULL.  */
 static FILE *recorder_file;  /* Defaults to NULL.  */
+/* Pre-fork input capture for BangTex Zygote warmup. */
+static boolean recorder_prefork_capture;
+static string *recorder_prefork_inputs;
+static size_t recorder_prefork_count;
+static size_t recorder_prefork_cap;
 /* For the filename recorder. */
 boolean recorder_enabled;    /* Defaults to false. */
 /* For the output-dir option. */
@@ -132,7 +137,47 @@ recorder_record_name (const_string prefix, const_string name)
 void
 recorder_record_input (const_string name)
 {
+    if (recorder_prefork_capture) {
+        if (recorder_prefork_count == recorder_prefork_cap) {
+            size_t next_cap = recorder_prefork_cap ? recorder_prefork_cap * 2 : 16;
+            recorder_prefork_inputs = (string *) xrealloc (
+                recorder_prefork_inputs, next_cap * sizeof (string));
+            recorder_prefork_cap = next_cap;
+        }
+        recorder_prefork_inputs[recorder_prefork_count++] = xstrdup (name);
+        return;
+    }
     recorder_record_name ("INPUT", name);
+}
+
+void
+recorder_set_prefork_capture (boolean enable)
+{
+    recorder_prefork_capture = enable;
+}
+
+void
+recorder_reset_for_child (void)
+{
+    recorder_prefork_capture = false;
+    recorder_file = NULL;
+    recorder_name = NULL;
+    recorder_enabled = false;
+    output_directory = NULL;
+    if (fullnameoffile) {
+        free (fullnameoffile);
+        fullnameoffile = NULL;
+    }
+}
+
+void
+recorder_replay_prefork (void)
+{
+    size_t i;
+    if (!recorder_enabled)
+        return;
+    for (i = 0; i < recorder_prefork_count; i++)
+        recorder_record_name ("INPUT", recorder_prefork_inputs[i]);
 }
 
 /* record an output file name */

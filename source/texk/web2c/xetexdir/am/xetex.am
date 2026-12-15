@@ -146,6 +146,8 @@ libxetex_a_SOURCES = \
 	xetexdir/bangtex-format.c \
 	xetexdir/bangtex-format-web.c \
 	xetexdir/bangtex-format.h \
+	xetexdir/bangtex-zygote.c \
+	xetexdir/bangtex-zygote.h \
 	xetexdir/XeTeXFontInst.cpp \
 	xetexdir/XeTeXFontInst.h \
 	xetexdir/XeTeXFontMgr.cpp \

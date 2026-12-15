@@ -260,6 +260,7 @@ extern "C" {
     void checkfortfmfontmapping(void);
     void* loadtfmfontmapping(void);
     int applytfmfontmapping(void* mapping, int c);
+    void bangtex_prewarm_font_manager(void);
 
 #ifndef XETEX_MAC
 typedef void* CFDictionaryRef; /* dummy declaration just so the stubs can compile */

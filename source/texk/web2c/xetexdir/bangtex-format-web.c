@@ -2,6 +2,7 @@
    search path, recorder, error policy and the single live format handle. */
 #define EXTERN extern
 #include "xetexd.h"
+#include "bangtex-zygote.h"
 
 /* A range check or a fatal read error can exit before WEB reaches w_close.
    Only one format file (fmtfile) can be live, including during -ini. */
@@ -34,6 +35,7 @@ bangtex_w_open_in (bangtexformat *f)
   FILE *fp = NULL;
   if (!open_input (&fp, DUMP_FORMAT, FOPEN_RBIN_MODE))
     return false;
+  bangtex_zygote_record_loaded_fmt (fullnameoffile, fileno (fp));
   return bangtex_w_adopt (f, fp, BANGTEX_FMT_READ);
 }
 

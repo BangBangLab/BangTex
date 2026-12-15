@@ -43,6 +43,9 @@ extern void close_file (FILE *);
 extern void recorder_change_filename (string);
 extern void recorder_record_input (const_string);
 extern void recorder_record_output (const_string);
+extern void recorder_set_prefork_capture (boolean);
+extern void recorder_reset_for_child (void);
+extern void recorder_replay_prefork (void);
 
 extern string fullnameoffile;
 extern boolean recorder_enabled;

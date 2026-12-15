@@ -110,16 +110,71 @@ if translate_filename then read_tcx_file;
 @!bound_default:integer; {temporary for setup}
 @z
 
-@x [5.61] l.1556 - Print rest of banner, eliminate misleading `(no format preloaded)'.
+@x [3.37] l.1055 - BangTex Zygote: skip terminal prompt during warmup.
+@p function init_terminal:boolean; {gets the terminal input started}
+label exit;
+begin t_open_in;
+@y
+@p function init_terminal:boolean; {gets the terminal input started}
+label exit;
+begin if bangtex_zygote_warmup then
+  begin last:=first; loc:=first; buffer[first]:=0;
+  init_terminal:=true; goto exit;
+  end;
+t_open_in;
+@z
+
+@x [5.61] l.1536 - BangTex Zygote: skip banner during warmup, match cold banner in child.
+if src_specials_p or file_line_error_style_p or parse_first_line_p then
+  wterm(banner_k)
+else
+  wterm(banner);
+wterm(version_string);
+if format_ident=0 then wterm_ln(' (preloaded format=',dump_name,')')
+else  begin slow_print(format_ident); print_ln;
+  end;
+if shellenabledp then begin
+  wterm(' ');
+  if restrictedshell then begin
+    wterm('restricted ');
+  end;
+  wterm_ln('\write18 enabled.');
+end;
+if src_specials_p then begin
+  wterm_ln(' Source specials enabled.')
+end;
 if translate_filename then begin
   wterm(' (');
   fputs(translate_filename, stdout);
   wterm_ln(')');
+end;
 @y
+if not bangtex_zygote_warmup then begin
+if src_specials_p or file_line_error_style_p or parse_first_line_p then
+  wterm(banner_k)
+else
+  wterm(banner);
+wterm(version_string);
+if (format_ident=0) or bangtex_zygote_child then
+  wterm_ln(' (preloaded format=',dump_name,')')
+else  begin slow_print(format_ident); print_ln;
+  end;
+if shellenabledp then begin
+  wterm(' ');
+  if restrictedshell then begin
+    wterm('restricted ');
+  end;
+  wterm_ln('\write18 enabled.');
+end;
+if src_specials_p then begin
+  wterm_ln(' Source specials enabled.')
+end;
 if translate_filename then begin
   wterm(' (WARNING: translate-file "');
   fputs(translate_filename, stdout);
   wterm_ln('" ignored)');
+end;
+end;
 @z
 
 @x We add a new |history| value for failure of the output driver
@@ -792,10 +847,36 @@ end
     print(log_name); print_char(".");
 @z
 
-@x [51.1337] Keep the primary format diagnostic if cleanup also fails.
+@x [51.1337] BangTex: keep primary format diagnostic and support Zygote parking.
+if (format_ident=0)or(buffer[loc]="&")or dump_line then
+  begin if format_ident<>0 then initialize; {erase preloaded format}
+  if not open_fmt_file then goto final_end;
+  if not load_fmt_file then
     begin w_close(fmt_file); goto final_end;
+    end;
+  w_close(fmt_file);
+  eqtb:=zeqtb;
+  while (loc<limit)and(buffer[loc]=" ") do incr(loc);
+  end;
 @y
+begin
+if (not bangtex_zygote_child) and ((format_ident=0)or(buffer[loc]="&")or dump_line) then
+  begin if format_ident<>0 then initialize; {erase preloaded format}
+  if not open_fmt_file then goto final_end;
+  if not load_fmt_file then
     begin w_discard(fmt_file); goto final_end;
+    end;
+  w_close(fmt_file);
+  eqtb:=zeqtb;
+  if bangtex_zygote_warmup then
+    begin if not bangtex_zygote_park(interaction) then goto final_end;
+    goto start_of_TEX;
+    end;
+  while (loc<limit)and(buffer[loc]=" ") do incr(loc);
+  end
+else if bangtex_zygote_child then
+  while (loc<limit)and(buffer[loc]=" ") do incr(loc);
+end;
 @z
 
 @x [51.1337] l.24371 (ca.) texarray

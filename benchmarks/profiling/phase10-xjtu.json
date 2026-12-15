@@ -1,0 +1,13 @@
+{
+  "cold_z9_s": 3.2282,
+  "zygote_z9_s": 2.9561,
+  "speedup_z9": 1.092,
+  "delta_z9_ms": -272.0,
+  "cold_z1_s": 3.2195,
+  "zygote_z1_s": 2.9914,
+  "speedup_z1": 1.076,
+  "delta_z1_ms": -228.1,
+  "zygote_z1_vs_cold_z9": 1.079,
+  "pdf_bytes_z9": 624715,
+  "pdf_identical_z9": true
+}

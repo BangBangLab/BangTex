@@ -2,7 +2,7 @@
 
 目标是缩短单篇 LaTeX 文档从源码到可用 PDF 的时间，同时保持 XeLaTeX 的排版结果、执行顺序和错误行为。分别衡量首次完整编译、原样重编译和局部修改后的重编译。
 
-**当前进度**。已完成[第 9 阶段预览压缩、`zlib-ng` 入树与 Clang/ThinLTO/全引擎 PGO/BOLT 发布切换](benchmarks/profiling/phase9.md)。`source/libs/zlib` 已正式替换为 `zlib-ng 2.3.3`（`--zlib-compat --static`，默认 `./build.sh`、完整 `--full` 及 `BANGTEX_FMT_PREFETCH=1` 开箱生效）；[多轮工具](tools/bangtex-multipass)新增可选 `--pdf-compression 0-9`；`build/bangtex-pgo/bangtex` 已升级为基于入树 `zlib-ng` 构建的通用 `x86-64` `Clang 18 + ThinLTO + 全引擎 IR PGO + LLVM BOLT` 二进制（保留 `BANGTEX_FMT_PREFETCH`），通过 `full 77`、25 轮 XDV 逐字节一致、23 项格式边界差分、预读 0/1 各 145 项 Python 测试及完整 Web2C 114 项检查。已完成[第 8 阶段缓存校验优化和正文复用复评](benchmarks/profiling/phase8.md)。本机双核条件下，静态导言区缓存命中的准备时间下降约 43% 至 47%。正文快照未达到原型门槛，正式引擎继续逐轮完整处理正文。跨机器验收暂缓。快速 ls-R 和同步加载格式的默认设置不变，gzip 预读、plain 缓存和[静态导言区缓存](benchmarks/profiling/phase7-examples)按需启用。
+**当前进度**。已完成[第 10 阶段格式/导言区边界常驻 Zygote（`fork()` CoW）守护进程](benchmarks/profiling/phase10.md)与[第 9 阶段预览压缩、`zlib-ng` 入树与 Clang/ThinLTO/全引擎 PGO/BOLT 发布切换](benchmarks/profiling/phase9.md)。Linux 上新增按需启用的单线程常驻 Zygote（`-zygote-serve` / `-zygote-socket` / `BANGTEX_ZYGOTE_SOCKET`）、纯标准库 `inotify` 守护进程工具 [bangtex-zygote](tools/bangtex-zygote) 以及 [多轮工具](tools/bangtex-multipass) 的 `--zygote DIR` / `--zygote-socket PATH` 集成，并基于最新源码树重建切换通用 `x86-64` 发布版 `build/bangtex-pgo/bangtex`（Clang 18 + ThinLTO + IR PGO + LLVM BOLT + 入树 `zlib-ng 2.3.3`）。在 `taskset -c 6,7` 配对实测中，基础 `xelatex.fmt` Zygote 相对冷启动再提速 **1.19× 至 2.79×**（每轮省约 280–325 ms，子进程 `Private_Dirty` 仅 3.9 MiB、98.1% CoW 共享），静态导言区联合 `inotify` Zygote 相对完整冷启动提速 **2.15× 至 4.22×**（相对冷导言区缓存再快 **1.42× 至 2.37×**），4 路并发提速 **10.39×**；已通过 ASan/UBSan、156 项 Python 测试、`full 77`（482 页含收敛）、`stress 4×2`、33 项 53 轮 XDV 逐字节一致及完整 Web2C/Kpathsea 检查。默认冷调用路径保持不变。
 
 ## 第 0 阶段 · 扩充 Benchmark，优先发现引擎回归
 
@@ -92,7 +92,7 @@
 
 - [x] 正式引擎与缓存格式各通过 quick 14、full 77 和固定种子 stress 4 项两遍。宏候选另跑同样的输出比较。10 项共 25 轮核对 XDV，另验原生测试、Python 测试、ASan、UBSan 和泄漏。详见[数据与复跑步骤](benchmarks/profiling/phase2.md)。保留第 0 阶段基线和原有默认 33 项。
 
-## 第 3 阶段 · 修复同步路径并验证 gzip 预读
+commiy## 第 3 阶段 · 修复同步路径并验证 gzip 预读
 
 已完成。见[第三阶段报告和复跑命令](benchmarks/profiling/phase3.md)。按顺序冻结对照，先修复再验收。任何输出或诊断差异都要先定位，禁止用提速抵消。
 
@@ -192,3 +192,9 @@
 - [x] **`zlib-ng 2.3.3` 隔离验证**。[隔离驱动](benchmarks/profiling/phase9_zlib_ng.py)通过 ASan/UBSan/LSan、TSan、23 项格式边界差分、双向 `.fmt` 互操作及 `full 77` 回归。[配对测量](benchmarks/profiling/phase9-zlib-ng.json)中默认 gzip 全部 8 项以 6/6 胜出（+2.60% 至 +9.52%），预读模式再提速 +1.54% 至 +6.01%，plain 模式无退化，`-ini` 提速 3.96%。
 - [x] **`Clang 18 + ThinLTO + 全引擎 IR PGO + LLVM BOLT`**。[构建与对照脚本](benchmarks/profiling/llvm_pgo_bolt.py)验证 `--use-gnu-stack` + `llvm-strip-18` 安全裁剪，在[分层消融](benchmarks/profiling/phase9-ablation-llvm.json)与[9 项组合评测](benchmarks/profiling/phase9-combined.json)中，组合产物相对旧 GCC PGO 9 项均 6/6 胜出（+5.56% 至 +14.09%），在[西交 49 页论文基准](benchmarks/profiling/phase9-xjtu.json)中五项指标全面提速 8.09% 至 11.51%（84 份 PDF 与 SyncTeX 通过）。通用 `x86-64` 与 `-march=x86-64-v3` 均通过 `full 77`、`stress 4×2`、25 轮 XDV 逐字节一致及 145 项 Python 测试。详见[第 9 阶段报告](benchmarks/profiling/phase9.md)。
 - [x] 将 `zlib-ng 2.3.3` 正式合入 `source/libs/zlib`（更新 [NOTICE.md](NOTICE.md) 与 [WEB2C-SOURCES.md](source/WEB2C-SOURCES.md)），重建默认 `./build.sh` 与完整 `--full`（通过 `zlib.test`、日常 Web2C 111 项、完整 Web2C 114 项、Kpathsea 6 项、23 项边界差分与预读 0/1 各 145 项 Python 测试）；基于新源码树重建通用 `x86-64` 版 `Clang 18 + ThinLTO + 全引擎 IR PGO + LLVM BOLT`（含内置 `zlib-ng` 与 `BANGTEX_FMT_PREFETCH`），全门禁通过后正式切换为 `build/bangtex-pgo/bangtex`。
+
+## 第 10 阶段 · 格式/导言区边界常驻 Zygote（`fork()` CoW）守护进程
+
+- [x] **引擎内单线程停驻与原生客户端**。保持上游 `xetex.web` 原文，通过 [xetex.ch](source/texk/web2c/xetexdir/xetex.ch)、[bangtex-zygote.c](source/texk/web2c/xetexdir/bangtex-zygote.c)/[.h](source/texk/web2c/xetexdir/bangtex-zygote.h)、[texmfmp.c](source/texk/web2c/lib/texmfmp.c)、[openclose.c](source/texk/web2c/lib/openclose.c)、[XeTeXLayoutInterface.cpp](source/texk/web2c/xetexdir/XeTeXLayoutInterface.cpp) 与 [XeTeXFontMgr_FC.cpp](source/texk/web2c/xetexdir/XeTeXFontMgr_FC.cpp) 在 `w_close(fmt_file); eqtb := zeqtb;` 边界停驻并预热 `XeTeXFontMgr`；经私有 `0600` `AF_UNIX` + `SCM_RIGHTS` 协议并发 `fork()` 作业，支持整组断连取消、两阶段校验拒收与透明冷回退、完整每请求状态重置（Kpathsea/日期/时区/计时器/随机种子/CLI/`-recorder` 预读回放）及子进程跳过 CoW 共享 Fontconfig 析构。默认冷启动路径零改动。
+- [x] **`inotify` 守护进程与多轮工具集成**。新增纯标准库 Linux `inotify` 守护进程与直连客户端 [bangtex_zygote.py](tools/bangtex_zygote.py) / [bangtex-zygote](tools/bangtex-zygote)，监控 `.fmt`、`texmf.cnf`、`ls-R`、Fontconfig 目录及静态导言区依赖；[多轮工具](tools/bangtex-multipass)支持 `--zygote DIR` 与 `--zygote-socket PATH`，联合 `--preamble-cache` 时彻底消除每轮 `fc-list` 轮询。
+- [x] **全门禁验证与 `Clang+ThinLTO+PGO+BOLT` 同步升级**。通过 Clang ASan+UBSan 探针、新增 [test_zygote.py](benchmarks/test_zygote.py)（11/11）、156 项全量 Python 测试、Kpathsea (6/6) / `check-bangtex` (7/7) / 完整 Web2C `check`、单个常驻 Zygote（`BANGTEX_ZYGOTE_REQUIRE=1`）下的 `full 77`（482 页，77/77 MATCH）、`stress 4×2` 及 33 项 53 轮 XDV SHA-256 逐字节一致。同步重建并切换 `build/bangtex-pgo/bangtex`（SHA-256 `8aacbb5e...`），`taskset -c 6,7` 配对实测基础 `xelatex.fmt` 提速 **1.19× 至 2.79×**、静态导言区提速 **2.15× 至 4.22×**、空作业 **20.43×**、4 路并发 **10.39×**、49 页西交硕士论文单轮再省 **272 ms**（1.092×）。详见[第 10 阶段报告](benchmarks/profiling/phase10.md)。

@@ -2,6 +2,7 @@
 """Build a trusted document with fixed TeX passes and ordered BibTeX steps."""
 
 import argparse
+import os
 from pathlib import Path
 import re
 import shutil
@@ -49,7 +50,18 @@ def main():
                         help="private cache for a trusted static preamble (experimental)")
     parser.add_argument("--preamble-config", type=Path, metavar="FILE",
                         help="reviewed JSON preamble declaration and dependencies")
+    parser.add_argument("--zygote", type=Path, metavar="DIR",
+                        help="reuse a persistent fork() CoW Zygote managed in private DIR "
+                             "with Linux inotify invalidation (requires --format)")
+    parser.add_argument("--zygote-socket", type=Path, metavar="PATH",
+                        help="send TeX passes directly to an existing bangtex -zygote-serve socket")
+    parser.add_argument("--zygote-idle-timeout", type=int, default=600, metavar="SEC",
+                        help="idle TTL in seconds for --zygote supervisor (default: 600)")
     args = parser.parse_args()
+    if args.zygote and args.zygote_socket:
+        parser.error("--zygote and --zygote-socket are mutually exclusive")
+    if args.zygote and not args.format:
+        parser.error("--zygote requires an explicit trusted --format")
     if args.format_cache and not args.format:
         parser.error("--format-cache requires an explicit trusted --format")
     if args.preamble_cache or args.preamble_config:
@@ -76,34 +88,92 @@ def main():
             "-file-line-error", "-halt-on-error", "-no-shell-escape"]
     if args.pdf_compression is not None:
         argv.append(f"-output-driver=xdvipdfmx -q -E -z {args.pdf_compression}")
+    zygote_sock = str(args.zygote_socket) if args.zygote_socket else None
+    bz = None
+    if args.zygote or args.zygote_socket or args.format_cache or args.preamble_cache:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if args.zygote or args.zygote_socket:
+        import bangtex_zygote as bz
     if args.format:
         fmt = args.format.resolve(strict=True)
-        if args.format_cache or args.preamble_cache:
-            sys.path.insert(0, str(Path(__file__).resolve().parent))
         precompiled = False
-        if args.preamble_cache:
-            from bangtex_preamble import materialize as precompile
-            try:
-                fmt, hit = precompile(argv[0], fmt, doc, args.preamble_config, args.preamble_cache)
-                precompiled = True
-                print(f"{parser.prog}: preamble cache {'hit' if hit else 'built'}", file=sys.stderr)
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                print(f"{parser.prog}: warning: preamble cache unavailable ({exc}), "
-                      "running the complete document", file=sys.stderr)
-        if args.format_cache and not precompiled:
-            # Prepare once before starting TeX. Never retry a failed pass.
-            from bangtex_format_cache import materialize
-            try:
-                fmt = materialize(fmt, args.format_cache)
-            except (OSError, EOFError, ValueError, zlib.error) as exc:
-                print(f"{parser.prog}: warning: format cache unavailable ({exc}), "
-                      f"using {fmt}", file=sys.stderr)
+        if args.zygote:
+            if args.preamble_cache:
+                try:
+                    info = bz.ensure_zygote(
+                        args.zygote,
+                        engine=argv[0],
+                        fmt=fmt,
+                        progname="xelatex",
+                        preamble_cache=args.preamble_cache,
+                        preamble_config=args.preamble_config,
+                        doc=doc,
+                        idle_timeout=args.zygote_idle_timeout,
+                    )
+                    fmt = Path(info["fmt"])
+                    zygote_sock = info["socket"]
+                    precompiled = True
+                    p_hit = info.get("preamble_hit")
+                    print(f"{parser.prog}: preamble cache {'hit' if p_hit else 'built'}",
+                          file=sys.stderr)
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                    print(f"{parser.prog}: warning: preamble zygote unavailable ({exc}), "
+                          "falling back to base format", file=sys.stderr)
+            if not zygote_sock:
+                try:
+                    info = bz.ensure_zygote(
+                        args.zygote,
+                        engine=argv[0],
+                        fmt=fmt,
+                        progname="xelatex",
+                        format_cache=args.format_cache,
+                        idle_timeout=args.zygote_idle_timeout,
+                    )
+                    fmt = Path(info["fmt"])
+                    zygote_sock = info["socket"]
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                    print(f"{parser.prog}: warning: zygote unavailable ({exc}), "
+                          "running cold passes", file=sys.stderr)
+        if not args.zygote or (not precompiled and not zygote_sock):
+            if args.preamble_cache and not precompiled:
+                from bangtex_preamble import materialize as precompile
+                try:
+                    fmt, hit = precompile(argv[0], fmt, doc, args.preamble_config, args.preamble_cache)
+                    precompiled = True
+                    print(f"{parser.prog}: preamble cache {'hit' if hit else 'built'}", file=sys.stderr)
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print(f"{parser.prog}: warning: preamble cache unavailable ({exc}), "
+                          "running the complete document", file=sys.stderr)
+            if args.format_cache and not precompiled:
+                # Prepare once before starting TeX. Never retry a failed pass.
+                from bangtex_format_cache import materialize
+                try:
+                    fmt = materialize(fmt, args.format_cache)
+                except (OSError, EOFError, ValueError, zlib.error) as exc:
+                    print(f"{parser.prog}: warning: format cache unavailable ({exc}), "
+                          f"using {fmt}", file=sys.stderr)
         argv.append(f"-fmt={fmt}")
     for number in range(1, args.passes + 1):
         # Keep real shipout (including deferred writes and driver specials) on every pass.
         xdv = number < args.passes and not args.pdf_every_pass
-        subprocess.run([*argv, *(["-no-pdf"] if xdv else []), doc.name],
-                       cwd=doc.parent, check=True)
+        pass_argv = [*argv, *(["-no-pdf"] if xdv else []), doc.name]
+        ran = False
+        if zygote_sock and bz is not None:
+            try:
+                kind, code = bz.run_over_socket(
+                    zygote_sock, pass_argv, cwd=doc.parent, env=os.environ
+                )
+                if kind == bz.RESP_EXITED:
+                    ran = True
+                    if code != 0:
+                        raise subprocess.CalledProcessError(code, pass_argv)
+                elif kind == bz.RESP_SIGNALED:
+                    ran = True
+                    raise subprocess.CalledProcessError(-code, pass_argv)
+            except OSError:
+                pass
+        if not ran:
+            subprocess.run(pass_argv, cwd=doc.parent, check=True)
         for stem in tasks.get(number, []):
             subprocess.run(["bibtex", stem], cwd=doc.parent, check=True)
 
