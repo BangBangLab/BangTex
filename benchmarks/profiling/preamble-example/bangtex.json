@@ -1,0 +1,5 @@
+{
+  "static": true,
+  "preamble": "preamble.tex",
+  "dependencies": []
+}

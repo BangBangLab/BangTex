@@ -1,0 +1,8 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\setbox0=\hbox{\primary xx}\setbox2=\hbox{\primary x\char"200B x}
+\ifdim\wd0=\wd2\else\errmessage{Zero width space moved glyphs}\fi
+\copy0\quad\copy2
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage[paperwidth=32cm,paperheight=38cm,margin=2cm]{geometry}
+\usepackage{xcolor,graphicx}
+\newcount\plate
+\begin{document}
+\loop
+\advance\plate by 1
+\noindent Plate \number\plate.\par
+\colorbox{cyan!35}{\includegraphics[width=23cm]{alpha.png}}\par
+\includegraphics[page=\the\plate,width=7cm]{example-image-a4-numbered.pdf}
+\includegraphics[page=2,width=6cm,angle=90,trim=10 20 30 40,clip]{example-image-a4-numbered.pdf}
+\includegraphics[width=6cm,angle=180,trim=100 100 200 100,clip]{alpha.png}
+\clearpage
+\ifnum\plate<6\repeat
+\end{document}

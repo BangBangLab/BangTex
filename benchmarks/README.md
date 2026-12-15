@@ -9,7 +9,63 @@ changes. See [build instructions](BUILD-ORIGINAL.md) and the
 [system report](baselines/system-tl2023-linux.json) is a separate reference for
 27 cases using XeTeX 0.999995, not the repository engine.
 
-## Workloads
+## Phase 0 regression profiles
+
+The default is still the original 33 projects. Use `--profile full` for
+77 projects, `--profile quick` for 14 smoke tests and `--profile stress` for
+four generated workloads. See the [runbook](PHASE0.md) for the new checks,
+dependencies, failure artifacts and [measured results](PHASE0-RESULTS.md).
+
+## Phase 1 profiling
+
+The [Phase 1 report and reproduction commands](profiling/phase1.md) cover
+CPU attribution, per-pass process timing, traced dependencies, worker-count
+estimates and paired measurements of format reuse. The diagnostic build
+lives outside the release engine.
+
+## Phase 2 format I/O and token experiments
+
+The [Phase 2 results](profiling/phase2.md) include stream fault tests, cache
+construction and hit costs, and the isolated token experiment. See the
+[ownership notes](profiling/phase2-ownership.md) and [INSTALL](../INSTALL)
+for the optional multipass format cache and the focused Web2C check.
+
+## Startup and repeated compilation
+
+The [Phase 3 report](profiling/phase3.md) covers optional gzip prefetch.
+The [Phase 4 report](profiling/phase4.md) compares filename database startup,
+PDF driver policies, verified format reuse and experimental precompiled
+preambles. It includes initial costs, edit histories and reproduction steps.
+See [INSTALL](../INSTALL) for the [two-pass example](profiling/preamble-example).
+
+## Configuration tests and edit histories
+
+[Phase 5](profiling/phase5.md) describes paired trials, the regression matrix
+and how to repeat them on another host. [Phase 6](profiling/phase6.md)
+contains full edit histories, the isolated interpreter probe and an offline
+replay of candidate chapter boundaries. No document prefix is skipped.
+
+## Reviewed class initialization
+
+[Phase 7](profiling/phase7.md) covers per-pass PDF generation, ordered
+BibTeX jobs, and two opt-in class profiles. See the [working examples](profiling/phase7-examples)
+and [INSTALL](../INSTALL) for the exact declarations and fallback behavior.
+The [measurements](profiling/phase7-report.json) compare identical pass
+counts and PDF policies, including validation and rebuild costs.
+
+[Phase 8](profiling/phase8.md) measures the cost of preamble checks under
+single- and dual-CPU affinity. It also exercises process snapshots and
+file replay for five fixed edit histories in an isolated Linux build.
+The released engine continues to process the full document body.
+
+## TexBang thesis benchmark
+
+The [XJTU graduate thesis benchmark](profiling/texbang-xjtu.md) compares the
+ordinary build, the previous PGO executable and a fresh PGO build using
+TexBang's sandbox and compile scheduler. It checks the first build, chapter
+edit, bibliography convergence and cached preview against the same project.
+
+## Legacy workloads
 
 | Corpus | Projects | What they exercise |
 | --- | ---: | --- |
@@ -105,7 +161,7 @@ Different source/recipe hashes or missing cases invalidate a full comparison.
 The separate `test_engine` checks also dump and reload a minimal format,
 verify missing-input and undefined-command diagnostics and use pdftohtml to
 resolve actual forward/backward PDF link destinations in a dedicated fixture.
-The general oracle ignores PDF metadata. Matching it does not prove hyperlink targets,
+The legacy oracle ignores PDF metadata. Matching it does not prove hyperlink targets,
 accessibility structure, warnings, or subpixel vector geometry are identical.
 An unchanged upstream reference is an observed output, not proof it is correct.
 Keep Poppler, runtime packages and fonts fixed: the report records tool versions,

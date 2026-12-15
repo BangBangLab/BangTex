@@ -1,27 +1,26 @@
 """Behavioral checks outside timed runs; select a binary/format with XETEX_TEST_*."""
 
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
-from xml.etree import ElementTree as ET
+
+try:
+    from . import oracle, test_support
+except ImportError:
+    import oracle
+    import test_support
 
 
 class EngineChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        engine = os.environ.get("XETEX_TEST_ENGINE", "xetex")
-        path = shutil.which(engine)
-        if not path:
-            if "XETEX_TEST_ENGINE" in os.environ:
-                raise FileNotFoundError(engine)
+        engine = test_support.resolve_engine("XETEX_TEST_ENGINE", "xetex")
+        if engine is None:
             raise unittest.SkipTest("xetex is required")
-        cls.engine = os.path.abspath(path)
-        fmt = os.environ.get("XETEX_TEST_FORMAT") or subprocess.check_output(
-            ["kpsewhich", "-engine=xetex", "-progname=xelatex", "xelatex.fmt"], text=True).strip()
-        cls.fmt = Path(fmt).resolve(strict=True)
+        cls.engine = str(engine)
+        cls.fmt = test_support.resolve_format(fallback_kpsewhich=True)
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -85,12 +84,9 @@ class EngineChecks(unittest.TestCase):
 """
         for _ in range(2):
             self.tex("links.tex", source, "-progname=xelatex", f"-fmt={self.fmt}")
-        xml = subprocess.check_output(["pdftohtml", "-q", "-i", "-xml", "-stdout", "links.pdf"],
-                                      cwd=self.work, timeout=30)
-        links = {(p.get("number"), "".join(a.itertext()).strip(), a.get("href").split("#")[-1])
-                 for p in ET.fromstring(xml).findall("page") for a in p.iter("a")}
-        self.assertIn(("1", "ForwardLink", "3"), links)
-        self.assertIn(("3", "BackLink", "1"), links)
+        links = oracle.links(self.work / "links.pdf")
+        self.assertIn([1, "ForwardLink", 3], links)
+        self.assertIn([3, "BackLink", 1], links)
 
 
 if __name__ == "__main__":

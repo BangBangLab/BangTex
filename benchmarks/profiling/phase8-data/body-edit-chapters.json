@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "command": "phase8-body",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    20,
+    21
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "edit-chapters": {
+      "inputs_sha256": "2606e753ea55bbb8d6bc080a3da746221f5cd3e1e4e8b8be48515095aabea68e",
+      "target": "last.tex",
+      "line": 1,
+      "upstream": false,
+      "history_sha256": "6a7dfe36ca833b658a45e9ae94e0290581af56d72b924d37219419356ac9e537",
+      "xdv": [
+        "40045237a68da92fe98f2ff4cf90b1ef3233db90f1816e517f5d40b13b2af2b3",
+        "40045237a68da92fe98f2ff4cf90b1ef3233db90f1816e517f5d40b13b2af2b3"
+      ],
+      "passes": [
+        {
+          "action": "full",
+          "reasons": [
+            "aux-changed"
+          ]
+        },
+        {
+          "action": "full",
+          "reasons": [
+            "aux-changed"
+          ]
+        }
+      ],
+      "estimate": {
+        "credited_s": 0.0,
+        "overhead_s": 0.0,
+        "estimated_s": 0.0,
+        "estimated_pct": 0.0,
+        "reference_s": 1.2069903500378132,
+        "stdev_s": 0.010379139041193364,
+        "clears_cost_gate": false
+      }
+    }
+  },
+  "probe_sha256": "cee52b6f2cfb01358cf7653890f69d58b38158ee00135dc5be31a5e85e69de2f",
+  "histories": {
+    "edit-chapters": "1608c4b527b373e636c283b46c34dd6ccd35d0d8f885ad7c0a6f34bb1ccdc1f6"
+  }
+}

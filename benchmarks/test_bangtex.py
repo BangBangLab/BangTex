@@ -6,11 +6,16 @@ import subprocess
 import tempfile
 import unittest
 
+try:
+    from . import test_support
+except ImportError:
+    import test_support
+
 
 @unittest.skipUnless(os.environ.get("BANGTEX_TEST_ENGINE"), "set BANGTEX_TEST_ENGINE")
 class BangTexIdentity(unittest.TestCase):
     def setUp(self):
-        self.engine = Path(os.environ["BANGTEX_TEST_ENGINE"]).resolve(strict=True)
+        self.engine = test_support.resolve_engine(required=True)
 
     def test_version_and_help(self):
         version = subprocess.check_output([self.engine, "--version"], text=True)
@@ -22,9 +27,9 @@ class BangTexIdentity(unittest.TestCase):
 
     def test_default_format_banner_and_primitives(self):
         env = os.environ.copy()
-        local_fmt = self.engine.parent / "formats" / "xelatex.fmt"
-        if local_fmt.is_file():
-            env["TEXFORMATS"] = str(local_fmt.parent) + os.pathsep
+        texformats = test_support.local_texformats(self.engine, env)
+        if texformats:
+            env["TEXFORMATS"] = texformats
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             (work / "main.tex").write_text(r"""\documentclass{article}
@@ -49,11 +54,8 @@ BangTex test.
             env = {**os.environ, "TEXFORMATS": str(work)}
             flags = [self.engine, "-no-shell-escape", "-no-pdf", "-halt-on-error",
                      "-interaction=nonstopmode"]
-            (work / "seed.tex").write_text(
-                "\\catcode123=1 \\catcode125=2\n\\def\\identity{custom-format}\\dump\n",
-                encoding="ascii")
-            subprocess.run([*flags, "-ini", "-jobname=custom", "seed.tex"], cwd=work,
-                           env=env, stdout=subprocess.PIPE, timeout=60, check=True)
+            test_support.seed_minimal_format(self.engine, work, env, "custom",
+                                             "\\def\\identity{custom-format}")
             (work / "read.tex").write_text(
                 "\\immediate\\write16{BANGTEX-CHECK:\\identity}\\end\n", encoding="ascii")
             for option in ("-fmt=custom", "-progname=custom"):

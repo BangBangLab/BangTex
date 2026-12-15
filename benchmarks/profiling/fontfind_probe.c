@@ -1,10 +1,8 @@
 /* Linux diagnostic build only: time existing calls without changing their results. */
-#include <stdint.h>
-#include <stdio.h>
-#include <time.h>
-#include <fontconfig/fontconfig.h>
-#include <ft2build.h>
-#include FT_FREETYPE_H
+#define EXTERN extern
+#include "xetexd.h"
+#include "XeTeXLayoutInterface.h"
+#include "probe-common.h"
 #include <kpathsea/tex-make.h>
 
 static unsigned in_lookup;
@@ -13,16 +11,14 @@ static int patterns;
 
 static double now(void)
 {
-    struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return t.tv_sec + 1e-9 * t.tv_nsec;
+    return 1e-9 * (double)bt_now_ns(CLOCK_MONOTONIC);
 }
 
-extern FcPattern *__real_findFontByName(const char *, char *, double);
-FcPattern *__wrap_findFontByName(const char *s, char *v, double z)
+BT_WRAP_DECL(findFontByName);
+PlatformFontRef __wrap_findFontByName(const char *s, char *v, double z)
 {
     double t = now();
-    FcPattern *r;
+    PlatformFontRef r;
     ++in_lookup;
     r = __real_findFontByName(s, v, z);
     --in_lookup;
@@ -31,7 +27,7 @@ FcPattern *__wrap_findFontByName(const char *s, char *v, double z)
     return r;
 }
 
-extern FcFontSet *__real_FcFontList(FcConfig *, FcPattern *, FcObjectSet *);
+BT_WRAP_DECL(FcFontList);
 FcFontSet *__wrap_FcFontList(FcConfig *c, FcPattern *p, FcObjectSet *o)
 {
     double t = now();
@@ -42,7 +38,7 @@ FcFontSet *__wrap_FcFontList(FcConfig *c, FcPattern *p, FcObjectSet *o)
     return r;
 }
 
-extern FT_Error __real_FT_New_Face(FT_Library, const char *, FT_Long, FT_Face *);
+BT_WRAP_DECL(FT_New_Face);
 FT_Error __wrap_FT_New_Face(FT_Library l, const char *p, FT_Long i, FT_Face *f)
 {
     double t;
@@ -55,11 +51,11 @@ FT_Error __wrap_FT_New_Face(FT_Library l, const char *p, FT_Long i, FT_Face *f)
     return r;
 }
 
-extern void *__real_createFont(FcPattern *, int32_t);
-void *__wrap_createFont(FcPattern *p, int32_t s)
+BT_WRAP_DECL(createFont);
+XeTeXFont __wrap_createFont(PlatformFontRef p, Fixed s)
 {
     double t;
-    void *r;
+    XeTeXFont r;
     if (!in_lookup) return __real_createFont(p, s);
     t = now();
     r = __real_createFont(p, s);
@@ -68,7 +64,7 @@ void *__wrap_createFont(FcPattern *p, int32_t s)
     return r;
 }
 
-extern string __real_kpathsea_make_tex(kpathsea, kpse_file_format_type, const_string);
+BT_WRAP_DECL(kpathsea_make_tex);
 string __wrap_kpathsea_make_tex(kpathsea k, kpse_file_format_type f, const_string n)
 {
     double t;

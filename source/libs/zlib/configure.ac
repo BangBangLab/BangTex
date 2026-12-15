@@ -29,10 +29,8 @@ if test "x$GCC" = xyes; then
   CFLAGS=${CFLAGS-"-O3"}
 fi
 
-AC_HEADER_STDC
-if test "x$ac_cv_header_stdc" != xyes; then
-  AC_MSG_ERROR([Sorry, can't do anything for you])
-fi
+AC_CHECK_HEADERS([stddef.h stdlib.h string.h stdarg.h], [],
+                 [AC_MSG_ERROR([zlib requires the standard C headers])])
 
 AC_CHECK_HEADER([errno.h],
                 [ZLIB_DEFINES=],

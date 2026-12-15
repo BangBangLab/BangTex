@@ -30,10 +30,6 @@
 #include <kpathsea/tex-file.h>
 #include <kpathsea/variable.h>
 
-#ifndef DB_HASH_SIZE
-/* Based on the size of 2014 texmf-dist/ls-R, about 130,000 entries.  */
-#define DB_HASH_SIZE 64007
-#endif
 #ifndef DB_NAME
 #define DB_NAME "ls-R"
 #endif
@@ -85,12 +81,14 @@ ignore_dir_p (const_string dirname)
    Otherwise, add entries from DB_FILENAME to TABLE, and return true.  */
 
 static boolean
-db_build (kpathsea kpse, hash_table_type *table,  const_string db_filename)
+db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
+          hash_element_type **tails)
 {
   string line;
   unsigned dir_count = 0, file_count = 0, ignore_dir_count = 0;
-  unsigned len = strlen (db_filename) - sizeof (DB_NAME) + 1; /* Keep the /. */
+  size_t len = strlen (db_filename) - sizeof (DB_NAME) + 1; /* Keep the /. */
   string top_dir = (string)xmalloc (len + 1);
+  boolean dir_used = false;
   string cur_dir = NULL; /* First thing in ls-R might be a filename.  */
   FILE *db_file = fopen (db_filename, FOPEN_R_MODE);
 #if defined(WIN32)
@@ -101,6 +99,8 @@ db_build (kpathsea kpse, hash_table_type *table,  const_string db_filename)
   top_dir[len] = 0;
 
   if (db_file) {
+    if (kpse->record_preload_input)
+      kpse->record_preload_input (db_filename);
     while ((line = read_line (db_file)) != NULL) {
       len = strlen (line);
 
@@ -119,7 +119,10 @@ db_build (kpathsea kpse, hash_table_type *table,  const_string db_filename)
          but it doesn't actually hurt.  */
       if (len > 0 && line[len - 1] == ':'
           && kpathsea_absolute_p (kpse, line, true)) {
-        /* New directory line.  */
+        /* Only directories referenced by hash entries outlive this loop. */
+        if (!dir_used)
+          free (cur_dir);
+        dir_used = false;
         if (!ignore_dir_p (line)) {
           /* If they gave a relative name, prepend full directory name now.  */
           line[len - 1] = DIR_SEP;
@@ -146,7 +149,11 @@ db_build (kpathsea kpse, hash_table_type *table,  const_string db_filename)
            Note that we assume that all names in the ls-R file have already
            been case-smashed to lowercase where appropriate.
         */
-        hash_insert_normalized (table, xstrdup (line), cur_dir);
+        if (tails && len <= (size_t) -1 - sizeof (hash_element_type) - 1)
+          hash_insert_db (table, tails, line, len, cur_dir);
+        else
+          hash_insert_normalized (table, xstrdup (line), cur_dir);
+        dir_used = true;
         file_count++;
 
       } /* else ignore blank lines or top-level files
@@ -155,6 +162,8 @@ db_build (kpathsea kpse, hash_table_type *table,  const_string db_filename)
       free (line);
     }
 
+    if (!dir_used)
+      free (cur_dir);
     xfclose (db_file, db_filename);
 
     if (file_count == 0) {
@@ -329,6 +338,8 @@ alias_build (kpathsea kpse, hash_table_type *table,
   FILE *alias_file = fopen (alias_filename, FOPEN_R_MODE);
 
   if (alias_file) {
+    if (kpse->record_preload_input)
+      kpse->record_preload_input (alias_filename);
     while ((line = read_line (alias_file)) != NULL) {
       /* comments or empty */
       if (*line == 0 || *line == '%' || *line == '#') {
@@ -379,6 +390,7 @@ void
 kpathsea_init_db (kpathsea kpse)
 {
   const_string db_path;
+  hash_element_type **tails = NULL;
   string *db_files;
   string *orig_db_files;
   str_list_type unique_list;
@@ -444,13 +456,19 @@ kpathsea_init_db (kpathsea kpse)
   /* Must do this after the path searching (which ends up calling
      kpse_db_search recursively), so kpse->db.buckets stays NULL.  */
   kpse->db = hash_create (DB_HASH_SIZE);
+  /* The optional scratch table spans all ls-R files. Failure to allocate
+     it is harmless. Dynamically generated files still use hash_insert. */
+  if (kpse->fast_lsr && *db_files)
+    tails = calloc (kpse->db.size, sizeof (*tails));
 
   while (db_files && *db_files) {
-    if (db_build (kpse, &(kpse->db), *db_files))
+    if (db_build (kpse, &(kpse->db), *db_files, tails))
       ok = true;
     free (*db_files);
     db_files++;
   }
+
+  free (tails);
 
   if (!ok) {
     /* If db can't be built, leave `size' nonzero (so we don't
@@ -530,8 +548,10 @@ kpathsea_db_search (kpathsea kpse, const_string name,
   for (e = 0; !relevant && e < STR_LIST_LENGTH (kpse->db_dir_list); e++) {
     relevant = elt_in_db (STR_LIST_ELT (kpse->db_dir_list, e), path_elt);
   }
-  if (!relevant)
+  if (!relevant) {
+    free (temp_str);
     return NULL;
+  }
 
   /* If we have aliases for this name, use them.  */
   if (kpse->alias_db.buckets)
@@ -786,8 +806,8 @@ kpathsea_db_search_list (kpathsea kpse, string* names,
       }
 
       free ((void *) aliases);
-      if (temp_str)
-          free (temp_str);
+      free (temp_str);
+      temp_str = NULL;
   }
 
   return ret;

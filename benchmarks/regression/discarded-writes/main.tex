@@ -1,0 +1,5 @@
+\documentclass{article}
+\begin{document}
+\newwrite\events\setbox0=\hbox{\openout\events=lost.probe\write\events{lost}}
+\setbox0=\hbox{Kept}\box0
+\end{document}

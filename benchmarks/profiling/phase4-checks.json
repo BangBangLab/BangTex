@@ -1,0 +1,657 @@
+{
+  "baseline_phase0_sha256": "186ae3c0e102dd6c9d590ad9fee1e4d2ad651219e4ed02118a1e4f8160c631bc",
+  "phase0_to_frozen_full_matches": 77,
+  "frozen_engine_sha256": "a2852b76bbbc95bead72f5bb9c02735f495403ba7eb64be3ee7dcd4021aeb34e",
+  "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+  "engine_version": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)",
+  "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "multipass_sha256": "0fa157aa974b2acdbd576dce10b4f681ea03c8b66880463f6879c4e792953ed2",
+  "preamble_module_sha256": "effa9302a4ad57a3e66e6aece2e9dd577f4631da518fac6b37ab244a0f08a97e",
+  "reference": {
+    "quick": "2cc9e4fefd34e0e4dbe4b957b1f02117a26ac8dd6aea9dac1fbd7a75d8bf877f",
+    "full": "1612973204e02807778b7aacaa751d93dd90e46f41353a40842c2df73c70a0de",
+    "stress": "56edadbbe493d300e3086e8861e32d4efc76fdec34a847aa0629224a925d42ec"
+  },
+  "regressions": {
+    "gzip": {
+      "fast_lsr": true,
+      "prefetch": false,
+      "profiles": {
+        "quick": {
+          "report_sha256": "afe8449496d6bb79a2f9fee1557919064e0a2d9162a4e0fe6934a26ba0844b05",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 14
+          },
+          "pages": 19,
+          "matched": 14
+        },
+        "full": {
+          "report_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 77
+          },
+          "pages": 482,
+          "matched": 77
+        },
+        "stress": {
+          "report_sha256": "f17649244c14da228073e124cc50d12e5262c23d6ec05f3d0f0da54658d1be23",
+          "seed": 20261213,
+          "repeats": 2,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 4
+          },
+          "pages": 262,
+          "matched": 4
+        }
+      },
+      "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4"
+    },
+    "plain": {
+      "fast_lsr": true,
+      "prefetch": false,
+      "profiles": {
+        "quick": {
+          "report_sha256": "93e5821a95362af8ccb28675f9d1c291da727bf99cf3a50a49544bca956ac524",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 14
+          },
+          "pages": 19,
+          "matched": 14
+        },
+        "full": {
+          "report_sha256": "6dc50c65d734d292ea5bbef8458d6036325e1b57600faa5ac23a29c51aa045eb",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 77
+          },
+          "pages": 482,
+          "matched": 77
+        },
+        "stress": {
+          "report_sha256": "6f1c8ec8853d6fd6cfdb9fbe47eaae0f42ba1f30b5f89a22807eb05b48f3060e",
+          "seed": 20261213,
+          "repeats": 2,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 4
+          },
+          "pages": 262,
+          "matched": 4
+        }
+      },
+      "format_sha256": "35d7e5245bd309fd3401647c72c28039de3d01f46cecb7bdce2954cf2567b905",
+      "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4"
+    },
+    "original_builder_gzip": {
+      "fast_lsr": false,
+      "prefetch": false,
+      "profiles": {
+        "quick": {
+          "report_sha256": "400b4e2555ed8fe0b1e67cfead8c40548f8154bc84a821120adbbcf007f1af4d",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 14
+          },
+          "pages": 19,
+          "matched": 14
+        },
+        "full": {
+          "report_sha256": "cf28b6a03f3a9ad9349482260bd0374cc162a3b758591559b74040432151c095",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 77
+          },
+          "pages": 482,
+          "matched": 77
+        },
+        "stress": {
+          "report_sha256": "ec519bd9144ca1a1e3f1572982e88f1987d70d183a4134583628fa33d9647e29",
+          "seed": 20261213,
+          "repeats": 2,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 4
+          },
+          "pages": 262,
+          "matched": 4
+        }
+      },
+      "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4"
+    },
+    "asan_ubsan": {
+      "fast_lsr": true,
+      "prefetch": false,
+      "profiles": {
+        "quick": {
+          "report_sha256": "addd38e1aa7b6cf1375fb5411468b4cd1c24b0487e568f438353f6f3d27f8862",
+          "seed": 20261213,
+          "repeats": 1,
+          "check_convergence": true,
+          "statuses": {
+            "pass": 14
+          },
+          "pages": 19,
+          "matched": 14
+        }
+      },
+      "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "engine_sha256": "bb0a14f8c21bcf7646c680f158dadada013e8b795cd1673d5d784238cef5dc2f"
+    }
+  },
+  "web2c": {
+    "check-bangtex": {
+      "passed": 7,
+      "skipped": 0,
+      "tests": [
+        "xetexdir/xetex-xdv-font.test",
+        "xetexdir/xetex-native-dump.test",
+        "xetexdir/xetex-format-tokens.test",
+        "xetexdir/xetex-write-order.test",
+        "xetexdir/xetex-filedump.test",
+        "xetexdir/xetex-bug73.test",
+        "xetexdir/xetex.test"
+      ]
+    },
+    "daily": {
+      "passed": 111,
+      "skipped": 0,
+      "tests": [
+        "tangle.test",
+        "bibtex.test",
+        "gftodvi.test",
+        "gftopk.test",
+        "mft.test",
+        "gftype.test",
+        "patgen.test",
+        "pktogf.test",
+        "pktype.test",
+        "pltotf.test",
+        "tftopl.test",
+        "weave.test",
+        "vftovp.test",
+        "vptovf.test",
+        "tests/bibtex-openout-test.pl",
+        "tests/bibtex-longline-test.pl",
+        "pdftexdir/ttf2afm.test",
+        "pdftexdir/pdftosrc.test",
+        "dvitype.test",
+        "dvicopy.test",
+        "omegaware/odvitype.test",
+        "omegaware/otangle.test",
+        "synctexdir/synctex.test",
+        "pooltype.test",
+        "libmd5/md5.test",
+        "ctiedir/ctie.test",
+        "omegaware/odvicopy.test",
+        "tiedir/tie.test",
+        "cwebdir/cweave.test",
+        "tests/write18-quote-test.pl",
+        "mfluadir/mfluatraptest.test",
+        "mftraptest.test",
+        "mfluajitdir/mfluajittraptest.test",
+        "pmpostdir/pmpost.test",
+        "triptest.test",
+        "mplibdir/mptraptest.test",
+        "pmpostdir/upmpost.test",
+        "ptexdir/pbibtex.test",
+        "mplibdir/dvitomp.test",
+        "ptexdir/ppltotf.test",
+        "ptexdir/ptftopl.test",
+        "ptexdir/pbibtex-openout-test.pl",
+        "ptexdir/pbibtex-longline-test.pl",
+        "ptexdir/pdvitype.test",
+        "ptexdir/nissya.test",
+        "ptexdir/sample.test",
+        "ptexdir/yokotate.test",
+        "eptexdir/eptriptest.test",
+        "eptexdir/pdfprimitive.test",
+        "omegaware/ofonts.test",
+        "uptexdir/uptriptest.test",
+        "uptexdir/upbibtex.test",
+        "uptexdir/uppltotf.test",
+        "uptexdir/uptftopl.test",
+        "uptexdir/yokotate.test",
+        "uptexdir/updvitype.test",
+        "euptexdir/pdfprimitive.test",
+        "pdftexdir/wprob.test",
+        "pdftexdir/pdftex.test",
+        "euptexdir/euptriptest.test",
+        "pdftexdir/pdfimage.test",
+        "luatexdir/luatex.test",
+        "luatexdir/luajittex.test",
+        "luatexdir/luaimage.test",
+        "pmpostdir/pmpsamp.test",
+        "pmpostdir/upmpsamp.test",
+        "luatexdir/luajitimage.test",
+        "xetexdir/xetex-write-order.test",
+        "xetexdir/xetex-xdv-font.test",
+        "xetexdir/xetex-filedump.test",
+        "xetexdir/xetex.test",
+        "omegaware/bad.test",
+        "xetexdir/xetex-bug73.test",
+        "omegaware/charwd.test",
+        "omegaware/help.test",
+        "omegaware/check.test",
+        "omegaware/level1.test",
+        "omegaware/omfonts.test",
+        "xetexdir/xetex-format-tokens.test",
+        "omegaware/realnum.test",
+        "omegaware/repeat.test",
+        "xetexdir/xetex-native-dump.test",
+        "omegaware/shorten.test",
+        "tests/bibtex-mem.test",
+        "omegaware/version.test",
+        "omegaware/overbmp.test",
+        "omegaware/ligkern.test",
+        "alephdir/aleph.test",
+        "omegaware/specialhex.test",
+        "omegaware/selectfont.test",
+        "omegaware/vrepeat.test",
+        "ptexdir/pbibtex-mem.test",
+        "omegaware/yannis.test",
+        "help.test",
+        "bad.test",
+        "check.test",
+        "level1.test",
+        "charwd.test",
+        "realnum.test",
+        "repeat.test",
+        "ligkern.test",
+        "omfonts.test",
+        "shorten.test",
+        "selectfont.test",
+        "version.test",
+        "specialhex.test",
+        "ofonts.test",
+        "overbmp.test",
+        "yannis.test",
+        "outocp.test",
+        "otp2ocp.test"
+      ]
+    },
+    "full": {
+      "passed": 114,
+      "skipped": 0,
+      "tests": [
+        "tangle.test",
+        "gftodvi.test",
+        "bibtex.test",
+        "gftopk.test",
+        "patgen.test",
+        "gftype.test",
+        "mft.test",
+        "pktogf.test",
+        "pktype.test",
+        "pltotf.test",
+        "weave.test",
+        "tftopl.test",
+        "vftovp.test",
+        "vptovf.test",
+        "tests/bibtex-openout-test.pl",
+        "tests/bibtex-longline-test.pl",
+        "pdftexdir/ttf2afm.test",
+        "pdftexdir/pdftosrc.test",
+        "dvitype.test",
+        "dvicopy.test",
+        "omegaware/odvitype.test",
+        "synctexdir/synctex.test",
+        "omegaware/otangle.test",
+        "libmd5/md5.test",
+        "pooltype.test",
+        "ctiedir/ctie.test",
+        "omegaware/odvicopy.test",
+        "cwebdir/cweave.test",
+        "tiedir/tie.test",
+        "tests/write18-quote-test.pl",
+        "mfluadir/mfluatraptest.test",
+        "mfluajitdir/mfluajittraptest.test",
+        "mftraptest.test",
+        "pmpostdir/pmpost.test",
+        "triptest.test",
+        "mplibdir/mptraptest.test",
+        "pmpostdir/upmpost.test",
+        "etexdir/wprob.test",
+        "mplibdir/dvitomp.test",
+        "ptexdir/ptriptest.test",
+        "ptexdir/pbibtex.test",
+        "etexdir/etriptest.test",
+        "ptexdir/ppltotf.test",
+        "ptexdir/ptftopl.test",
+        "ptexdir/pbibtex-openout-test.pl",
+        "ptexdir/pbibtex-longline-test.pl",
+        "ptexdir/pdvitype.test",
+        "ptexdir/nissya.test",
+        "ptexdir/sample.test",
+        "ptexdir/yokotate.test",
+        "omegaware/ofonts.test",
+        "eptexdir/pdfprimitive.test",
+        "eptexdir/eptriptest.test",
+        "uptexdir/upbibtex.test",
+        "uptexdir/uptriptest.test",
+        "uptexdir/uppltotf.test",
+        "uptexdir/uptftopl.test",
+        "uptexdir/updvitype.test",
+        "uptexdir/yokotate.test",
+        "euptexdir/pdfprimitive.test",
+        "pdftexdir/wprob.test",
+        "pdftexdir/pdftex.test",
+        "pdftexdir/pdfimage.test",
+        "luatexdir/luatex.test",
+        "pmpostdir/upmpsamp.test",
+        "euptexdir/euptriptest.test",
+        "luatexdir/luajittex.test",
+        "pmpostdir/pmpsamp.test",
+        "luatexdir/luaimage.test",
+        "luatexdir/luajitimage.test",
+        "xetexdir/xetex-write-order.test",
+        "xetexdir/xetex-xdv-font.test",
+        "xetexdir/xetex-filedump.test",
+        "xetexdir/xetex.test",
+        "omegaware/bad.test",
+        "xetexdir/xetex-bug73.test",
+        "omegaware/charwd.test",
+        "omegaware/help.test",
+        "omegaware/check.test",
+        "omegaware/level1.test",
+        "xetexdir/xetex-format-tokens.test",
+        "omegaware/omfonts.test",
+        "omegaware/realnum.test",
+        "omegaware/repeat.test",
+        "xetexdir/xetex-native-dump.test",
+        "omegaware/overbmp.test",
+        "omegaware/ligkern.test",
+        "omegaware/version.test",
+        "omegaware/shorten.test",
+        "tests/bibtex-mem.test",
+        "alephdir/aleph.test",
+        "omegaware/selectfont.test",
+        "omegaware/specialhex.test",
+        "omegaware/vrepeat.test",
+        "ptexdir/pbibtex-mem.test",
+        "omegaware/yannis.test",
+        "help.test",
+        "bad.test",
+        "check.test",
+        "level1.test",
+        "charwd.test",
+        "realnum.test",
+        "repeat.test",
+        "omfonts.test",
+        "ligkern.test",
+        "shorten.test",
+        "selectfont.test",
+        "version.test",
+        "specialhex.test",
+        "ofonts.test",
+        "overbmp.test",
+        "yannis.test",
+        "otp2ocp.test",
+        "outocp.test"
+      ]
+    },
+    "daily-kpathsea": {
+      "passed": 6,
+      "skipped": 0,
+      "tests": [
+        "tests/cnfnewline.test",
+        "tests/kpsereadlink.test",
+        "tests/kpseaccess.test",
+        "tests/cnfpaths.test",
+        "tests/kpsewhich.test",
+        "tests/kpsestat.test"
+      ]
+    },
+    "full-kpathsea": {
+      "passed": 6,
+      "skipped": 0,
+      "tests": [
+        "tests/cnfnewline.test",
+        "tests/kpsereadlink.test",
+        "tests/kpseaccess.test",
+        "tests/cnfpaths.test",
+        "tests/kpsewhich.test",
+        "tests/kpsestat.test"
+      ]
+    }
+  },
+  "unittest": {
+    "python-off": {
+      "passed": 91,
+      "skipped": 0,
+      "groups": [
+        91
+      ]
+    },
+    "python-on": {
+      "passed": 91,
+      "skipped": 0,
+      "groups": [
+        91
+      ]
+    },
+    "san-native": {
+      "passed": 15,
+      "skipped": 0,
+      "groups": [
+        6,
+        9
+      ]
+    },
+    "lsan-final": {
+      "passed": 2,
+      "skipped": 0,
+      "groups": [
+        2
+      ]
+    }
+  },
+  "example": {
+    "passes": 2,
+    "raster_dpi": 96,
+    "reference_ppm_sha256": "1f9b261cb4fa6402905a387d4609245309826b062fa543790d7467a0de7dc5ca",
+    "matched": [
+      "built",
+      "hit"
+    ]
+  },
+  "first_ubsan_report": {
+    "source": "XeTeX_ext.c",
+    "diagnostic": "store to misaligned address for type uint32_t",
+    "regression": "xetexdir/xetex-xdv-font.test"
+  },
+  "xdv": {
+    "projects": 10,
+    "passes": 25,
+    "report": "phase4-xdv.json"
+  },
+  "format_faults": {
+    "plain": {
+      "status": 0,
+      "sha256": "35d7e5245bd309fd3401647c72c28039de3d01f46cecb7bdce2954cf2567b905",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    },
+    "bad-header": {
+      "status": 1,
+      "sha256": "1411d54ef495653b824fd238e45e1a75beb64b511b1194433a9169a399283a0d",
+      "diagnostic": "(Fatal format file error; I'm stymied)",
+      "files": {}
+    },
+    "bad-header-and-crc": {
+      "status": 1,
+      "sha256": "ece936f441b48fa51b25df209f6d947eaf8417b8e7cb730c9ff0c553c59a71a9",
+      "diagnostic": "(Fatal format file error; I'm stymied)",
+      "files": {}
+    },
+    "bad-version": {
+      "status": 1,
+      "sha256": "6a10f1dceaaaf2e08cfe9d9516d3277b1dc6d259f7956ffeace0562022eb13dc",
+      "diagnostic": "(Fatal format file error; I'm stymied)",
+      "files": {}
+    },
+    "deflate-header": {
+      "status": 1,
+      "sha256": "7d0ac8ef1dad3e7174c9e021ae1973218255be20cb94d09cf6de4f4cb66c025f",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc": {
+      "status": 1,
+      "sha256": "167aa03681e9377a1b7e27b71c4215a68c8f0f492607b7bd9be950326204beb6",
+      "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "trailer": {
+      "status": 1,
+      "sha256": "54b61a9400dc39308ffabb8f02797646095805242b37408440a82c4dc76e9649",
+      "diagnostic": "bangtex: fatal: Could not close format file current.fmt.",
+      "files": {}
+    },
+    "empty": {
+      "status": 1,
+      "sha256": "458c5a203299dd326aa747fee1bbc7709bfbd560507d1603459d9f7d9eb6be76",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "members": {
+      "status": 0,
+      "sha256": "2243ad72f475941de3e9d56bba0c0874c5b5a492968b777cfcd045ccfececfe9",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    },
+    "unused-bad-member": {
+      "status": 0,
+      "sha256": "e35d333446e44ee5ef2f28adbed0e9c15b05e45b983b3688fe2aee03607e74f6",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    },
+    "short-8": {
+      "status": 1,
+      "sha256": "87bcdd44f7d4d2605074cefe3f0a5e41dfdab2700c027148a4e8273fb1d4284a",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-1048576": {
+      "status": 1,
+      "sha256": "66d881667f05ef421d5c3319e63fe49ffe62e6b9a3ee63a791e74cb1537e1e5d",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-2097152": {
+      "status": 1,
+      "sha256": "3e9ca5105d5a49e9a8882db7b4b1bfa23da5356839027d59673ba6761ee93350",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-3145728": {
+      "status": 1,
+      "sha256": "2472d1a34728726021d840a827605b4b4f18d4a14840a7e452c49a2890ae784b",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-5593707": {
+      "status": 1,
+      "sha256": "d7acfb6196b9b1b83f7390c59962abb2a4521eaa8772383ef1b2a4c4c1d5609d",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-11186903": {
+      "status": 1,
+      "sha256": "948cbce692ec109c9242dde00167b1421861e74a7734f07c2343df59a3486bad",
+      "diagnostic": "bangtex: fatal: Could not undump 9543 2-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-2097151": {
+      "status": 1,
+      "sha256": "657389b6440cd76f9e99aa63e85ed2d7c9a705856196525af849185eaedd2405",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-2097152": {
+      "status": 1,
+      "sha256": "ed5fe1a1a90926b9b3f1d87daa864bdda64d1dbfd1e153260ea163a51439a041",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-2097153": {
+      "status": 1,
+      "sha256": "662b610c20fe110986bc545cecb3e76bdfd25d40e199699daa58eda2dca95ac0",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-17760968": {
+      "status": 1,
+      "sha256": "6b812380c4f87f0a6bb60c2ed7645f469129e2a9fa1b585eac6fc6b066a28749",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-29433464": {
+      "status": 1,
+      "sha256": "90b5e480ac370868420bfccc77a2a5b9c99abfa310ffda821ac2e43c77f09aa2",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-39764852": {
+      "status": 1,
+      "sha256": "9b7f4cd15a76a9279f59d0bc1bf8989e19f10909fd89d710e43c892b78dbf88b",
+      "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "recovery": {
+      "status": 0,
+      "sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    }
+  },
+  "edits": {
+    "projects": 5,
+    "states": 22,
+    "hits": 15,
+    "passes": 38,
+    "report": "phase4-edits.json"
+  },
+  "reports_sha256": {
+    "phase4-cpu.json": "d774113f5559ed1259de98ec3d495ec3202489ddb534ba758241ad63ad634768",
+    "phase4-edits.json": "c2d3007471bebc58945be9e1499047a556dadad944cb1e1d7a4fa81afd417743",
+    "phase4-index.json": "dff8fa32bfd7cc30283cd22bd1351225fdcce25aad4a9f1ddb6d10b18654e007",
+    "phase4-survey.json": "8c6e71646ce3d9475b857ff97216ee50feaeeedc2dd104f76fe7b8eb688b63db",
+    "phase4-workflow.json": "b68e2d2959e59c5e9168850dbe73715211ef26750d017c0a4aa0eefa9898b430",
+    "phase4-xdv.json": "951a254abab8ec39ddcab8e3aaea03c546d69a0bf9bce2f640186c4f6ae6eee8"
+  }
+}

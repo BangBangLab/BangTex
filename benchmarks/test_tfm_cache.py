@@ -7,6 +7,11 @@ import subprocess
 import tempfile
 import unittest
 
+try:
+    from . import test_support
+except ImportError:
+    import test_support
+
 
 @unittest.skipUnless(os.environ.get("XETEX_TFM_TEST_ENGINE"),
                      "set XETEX_TFM_TEST_ENGINE to the candidate XeTeX binary")
@@ -15,7 +20,7 @@ class FailedTFMCache(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
-        self.engine = Path(os.environ["XETEX_TFM_TEST_ENGINE"]).resolve(strict=True)
+        self.engine = test_support.resolve_engine("XETEX_TFM_TEST_ENGINE", required=True)
         tfm = subprocess.check_output(["kpsewhich", "cmr10.tfm"], text=True).strip()
         shutil.copyfile(tfm, self.work / "seed.tfm")
         helper = self.work / "mktextfm"
@@ -43,21 +48,21 @@ esac
             lines.append(r"\font\probe=" + name + r"\relax")
             lines.append(r"\immediate\write16{CHECK:" + name + r":\fontname\probe}")
         lines.append(r"\end")
-        (self.work / "probe.tex").write_text("\n".join(lines), encoding="ascii")
-        env = {**os.environ, "PATH": f"{self.work}:{os.environ['PATH']}",
-               "TFMFONTS": ".", "LC_ALL": "C"}
+        overrides = {"PATH": f"{self.work}:{os.environ['PATH']}", "TFMFONTS": "."}
+        clear = []
         if option is None:
-            env.pop("XETEX_CACHE_FAILED_TFM", None)
+            clear.append("XETEX_CACHE_FAILED_TFM")
         else:
-            env["XETEX_CACHE_FAILED_TFM"] = option
+            overrides["XETEX_CACHE_FAILED_TFM"] = option
         if probe_option is None:
-            env.pop("BANGTEX_PROBE_INSTALLED_TFM_ONLY", None)
+            clear.append("BANGTEX_PROBE_INSTALLED_TFM_ONLY")
         else:
-            env["BANGTEX_PROBE_INSTALLED_TFM_ONLY"] = probe_option
-        proc = subprocess.run([str(self.engine), "-ini", "-etex", "-no-pdf", "-no-shell-escape",
-                               "-no-mktex=tfm" if disabled else "-mktex=tfm",
-                               "-interaction=nonstopmode", "-halt-on-error", "probe.tex"],
-                              cwd=self.work, env=env, capture_output=True, text=True, timeout=30)
+            overrides["BANGTEX_PROBE_INSTALLED_TFM_ONLY"] = probe_option
+        proc = test_support.run_ini_probe(
+            self.engine, self.work, "\n".join(lines),
+            extra_flags=("-no-mktex=tfm" if disabled else "-mktex=tfm",),
+            env_overrides=overrides, clear_env=clear,
+        )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         return calls.read_text().splitlines(), proc.stdout
 

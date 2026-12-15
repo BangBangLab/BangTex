@@ -1,17 +1,13 @@
 """Measure font-name discovery and failed TFM search separately on Linux."""
 
 import argparse
-import json
-import os
 from pathlib import Path
 import re
 import subprocess
-import sys
 import tempfile
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import bench
+from common import bench, execution, load_json, require_new_output, write_json_atomic
 
 
 def run(case, exe, fmt, reference):
@@ -21,12 +17,12 @@ def run(case, exe, fmt, reference):
         inputs = bench.prepare(case, job)
         if inputs != reference["inputs_sha256"]:
             raise ValueError(f"{case['id']}: recipe changed")
-        env = {**os.environ, **bench.FIXED_ENV, "XETEX_CACHE_FAILED_TFM": "1"}
+        env = execution.clean_env({"XETEX_CACHE_FAILED_TFM": "1"}, fixed=True)
         for _ in range(case["passes"]):
             start = time.monotonic()
-            p = subprocess.run([exe, "-progname=xelatex", f"-fmt={fmt}", "-no-shell-escape",
-                                "-halt-on-error", "-interaction=nonstopmode", case["main"]],
-                               cwd=job, env=env, capture_output=True, timeout=240, check=True)
+            p = subprocess.run(execution.xelatex_cmd(exe, case["main"], fmt),
+                               cwd=job, env=env, stdin=subprocess.DEVNULL,
+                               capture_output=True, timeout=240, check=True)
             elapsed = time.monotonic() - start
             data = re.findall(rb"^FONTFIND ([\d. ]+)$", p.stderr, re.M)
             if len(data) != 1:
@@ -55,12 +51,11 @@ def main():
     parser.add_argument("--reference", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    if args.output.exists():
-        parser.error("choose a new output path")
-    baseline = json.loads(args.reference.read_text())
+    require_new_output(args.output, parser, "choose a new output path")
+    baseline = load_json(args.reference)
     if baseline["mode"] != "pdf" or baseline["errors"]:
         parser.error("a successful PDF baseline is required")
-    exe, fmt = args.engine.resolve(), args.format.resolve()
+    exe, fmt = Path(bench.executable(args.engine)), args.format.resolve(strict=True)
     report = {"engine_sha256": bench.digest(exe), "format_sha256": bench.digest(fmt),
               "reference_sha256": bench.digest(args.reference),
               "XETEX_CACHE_FAILED_TFM": "1", "cases": {}}
@@ -68,9 +63,7 @@ def main():
         result = run(bench.catalog()[key], exe, fmt, baseline["cases"][key])
         print(key, result["samples"], flush=True)
         report["cases"][key] = result
-    with args.output.open("x") as out:
-        json.dump(report, out, indent=2)
-        out.write("\n")
+    write_json_atomic(args.output, report)
 
 
 if __name__ == "__main__":

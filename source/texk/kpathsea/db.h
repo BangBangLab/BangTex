@@ -25,6 +25,11 @@
 #include <kpathsea/types.h>
 #include <kpathsea/str-list.h>
 
+#ifndef DB_HASH_SIZE
+/* Based on the size of 2014 texmf-dist/ls-R, about 130,000 entries.  */
+#define DB_HASH_SIZE 64007
+#endif
+
 /* Initialize the database.  Until this is called, no ls-R matches will
    be found.  */
 extern void kpathsea_init_db (kpathsea kpse);

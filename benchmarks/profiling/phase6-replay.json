@@ -1,0 +1,347 @@
+{
+  "histories": {
+    "bilingual-thesis.json": "d6778461e06927ff0c600f798394f6bd793cbfddf28534e698d906677e22a10d",
+    "edit-chapters.json": "1608c4b527b373e636c283b46c34dd6ccd35d0d8f885ad7c0a6f34bb1ccdc1f6",
+    "indexed-handbook.json": "4cdb4b67d7971deaf356c80d808ad6b95ef23d8dfb4dad38de9fcda56a1d6f92",
+    "section-bibliographies.json": "fc3d974ea9d756be7c5da3c3f9d914635180af47f2a845c09c8752bd94da22b0",
+    "thu-dissertation.json": "08efd2f75c27ca2c3187e627d51986c5960b84a0011fd2d7a087fa00cec73112"
+  },
+  "checks": {
+    "bilingual-thesis": {
+      "initial": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "unchanged": {
+        "landmarks": 69,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 69,
+          "dynamic-input": 69,
+          "input-stack": 51,
+          "scope": 39,
+          "open-page": 57
+        }
+      },
+      "first": {
+        "landmarks": 54,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 54,
+          "dynamic-input": 54,
+          "input-stack": 39,
+          "scope": 36,
+          "open-page": 42
+        }
+      },
+      "last": {
+        "landmarks": 60,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 60,
+          "dynamic-input": 60,
+          "input-stack": 45,
+          "scope": 36,
+          "open-page": 48
+        }
+      },
+      "page": {
+        "landmarks": 54,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 54,
+          "dynamic-input": 54,
+          "input-stack": 39,
+          "scope": 36,
+          "open-page": 42
+        }
+      },
+      "xref": {
+        "landmarks": 54,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 54,
+          "dynamic-input": 54,
+          "input-stack": 39,
+          "scope": 36,
+          "open-page": 42
+        }
+      },
+      "undo": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      }
+    },
+    "edit-chapters": {
+      "initial": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "unchanged": {
+        "landmarks": 16,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 14,
+          "unreplayed-io": 16,
+          "open-page": 8,
+          "scope": 2
+        }
+      },
+      "first": {
+        "landmarks": 6,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 6,
+          "unreplayed-io": 6
+        }
+      },
+      "last": {
+        "landmarks": 12,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 12,
+          "unreplayed-io": 12,
+          "open-page": 4,
+          "scope": 2
+        }
+      },
+      "page": {
+        "landmarks": 6,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 6,
+          "unreplayed-io": 6
+        }
+      },
+      "xref": {
+        "landmarks": 6,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 6,
+          "unreplayed-io": 6
+        }
+      },
+      "dependency": {
+        "landmarks": 2,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 2,
+          "unreplayed-io": 2
+        }
+      },
+      "undo": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      }
+    },
+    "indexed-handbook": {
+      "initial": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "unchanged": {
+        "landmarks": 184,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 104,
+          "scope": 120,
+          "open-page": 176,
+          "unreplayed-io": 184,
+          "dynamic-input": 184
+        }
+      },
+      "first": {
+        "landmarks": 24,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 16,
+          "scope": 16,
+          "open-page": 24,
+          "unreplayed-io": 24,
+          "dynamic-input": 24
+        }
+      },
+      "last": {
+        "landmarks": 152,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 80,
+          "scope": 104,
+          "open-page": 152,
+          "unreplayed-io": 152,
+          "dynamic-input": 152
+        }
+      },
+      "page": {
+        "landmarks": 84,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 44,
+          "scope": 68,
+          "open-page": 84,
+          "unreplayed-io": 84,
+          "dynamic-input": 84
+        }
+      },
+      "dependency": {
+        "landmarks": 52,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "input-stack": 20,
+          "scope": 40,
+          "open-page": 52,
+          "unreplayed-io": 52,
+          "dynamic-input": 52
+        }
+      },
+      "undo": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      }
+    },
+    "section-bibliographies": {
+      "initial": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "unchanged": {
+        "landmarks": 90,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 90,
+          "dynamic-input": 90,
+          "open-page": 87,
+          "scope": 60,
+          "input-stack": 6
+        }
+      },
+      "first": {
+        "landmarks": 3,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 3,
+          "dynamic-input": 3
+        }
+      },
+      "last": {
+        "landmarks": 60,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 60,
+          "dynamic-input": 60,
+          "open-page": 57,
+          "scope": 39,
+          "input-stack": 3
+        }
+      },
+      "page": {
+        "landmarks": 30,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 30,
+          "dynamic-input": 30,
+          "open-page": 27,
+          "scope": 18
+        }
+      },
+      "dependency": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "undo": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      }
+    },
+    "thu-dissertation": {
+      "initial": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "unchanged": {
+        "landmarks": 644,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 644,
+          "dynamic-input": 644,
+          "diagnostics": 644,
+          "input-stack": 328,
+          "scope": 200,
+          "open-page": 500
+        }
+      },
+      "first": {
+        "landmarks": 240,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 240,
+          "dynamic-input": 240,
+          "diagnostics": 240,
+          "input-stack": 116,
+          "scope": 88,
+          "open-page": 168
+        }
+      },
+      "last": {
+        "landmarks": 304,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 304,
+          "dynamic-input": 304,
+          "diagnostics": 304,
+          "input-stack": 168,
+          "scope": 116,
+          "open-page": 232
+        }
+      },
+      "page": {
+        "landmarks": 240,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 240,
+          "dynamic-input": 240,
+          "diagnostics": 240,
+          "input-stack": 116,
+          "scope": 88,
+          "open-page": 168
+        }
+      },
+      "xref": {
+        "landmarks": 240,
+        "locally_quiet": 0,
+        "rejected_by": {
+          "unreplayed-io": 240,
+          "dynamic-input": 240,
+          "diagnostics": 240,
+          "input-stack": 116,
+          "scope": 88,
+          "open-page": 168
+        }
+      },
+      "dependency": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      },
+      "undo": {
+        "landmarks": 0,
+        "locally_quiet": 0,
+        "rejected_by": {}
+      }
+    }
+  },
+  "decision": {
+    "qualified": [],
+    "prototype": false
+  }
+}

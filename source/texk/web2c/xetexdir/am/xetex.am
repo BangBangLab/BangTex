@@ -41,7 +41,7 @@ xetex_ldadd += $(POPPLER_LIBS)
 xetex_ldadd += $(LIBPNG_LIBS)
 xetex_ldadd += $(FREETYPE2_LIBS)
 xetex_ldadd += $(ZLIB_LIBS)
-xetex_ldadd += libmd5.a
+xetex_ldadd += libmd5.a $(BANGTEX_THREAD_FLAGS)
 xetex_dependencies = $(proglib)
 xetex_dependencies += $(KPATHSEA_DEPEND)
 xetex_dependencies += $(ICU_DEPEND)
@@ -80,10 +80,15 @@ xetex_prereq = $(libxetex) xetexdir/etex_version.h xetexdir/xetex_version.h
 $(xetex_OBJECTS): $(xetex_prereq)
 
 ## XeTeX C sources
-xetex_c_h = xetexini.c xetex0.c xetexcoerce.h xetexd.h
-nodist_xetex_SOURCES = $(xetex_c_h) xetex-pool.c
-dist_xetex_SOURCES = xetexdir/xetexextra.c xetexdir/xetexextra.h \
+# Keep the interpreter first in the link. Changes to the size of the
+# startup/format adapter should not move hot scanner and expansion loops.
+xetex_c_h = xetex0.c xetexini.c xetexcoerce.h xetexd.h
+xetex_generated = $(xetex_c_h) xetex-pool.c
+xetex_dist = xetexdir/xetexextra.c xetexdir/xetexextra.h \
 	xetexdir/etex_version.h xetexdir/xetex_version.h
+
+nodist_xetex_SOURCES = $(xetex_generated) $(xetex_dist)
+EXTRA_DIST += $(xetex_dist)
 
 $(xetex_c_h): xetex-web2c
 	@$(web2c) xetex
@@ -124,7 +129,7 @@ xetex_ch_srcs = \
 ##
 EXTRA_DIST += $(xetex_web_srcs) $(xetex_ch_srcs) xetexdir/xetex.defines
 
-DISTCLEANFILES += $(nodist_xetex_SOURCES) xetex.web xetex.ch xetex-web2c \
+DISTCLEANFILES += $(xetex_generated) xetex.web xetex.ch xetex-web2c \
 	xetex.p xetex.pool xetex-tangle
 
 
@@ -133,11 +138,14 @@ DISTCLEANFILES += $(nodist_xetex_SOURCES) xetex.web xetex.ch xetex-web2c \
 EXTRA_LIBRARIES += libxetex.a
 
 libxetex_a_CPPFLAGS = $(xetex_cppflags)
-libxetex_a_CFLAGS = $(WARNING_CFLAGS)
+libxetex_a_CFLAGS = $(WARNING_CFLAGS) $(BANGTEX_THREAD_FLAGS)
 libxetex_a_CXXFLAGS = # $(WARNING_CXXFLAGS)
 libxetex_a_OBJCXXFLAGS = # $(WARNING_OBJCXXFLAGS)
 
 libxetex_a_SOURCES = \
+	xetexdir/bangtex-format.c \
+	xetexdir/bangtex-format-web.c \
+	xetexdir/bangtex-format.h \
 	xetexdir/XeTeXFontInst.cpp \
 	xetexdir/XeTeXFontInst.h \
 	xetexdir/XeTeXFontMgr.cpp \
@@ -167,6 +175,11 @@ libxetex_a_SOURCES = \
 	xetexdir/image/numbers.h \
 	xetexdir/image/pngimage.c \
 	xetexdir/image/pngimage.h
+
+if BANGTEX_PREFETCH
+xetex_cppflags += -DBANGTEX_HAVE_PREFETCH=1
+libxetex_a_SOURCES += xetexdir/format-prefetch.c xetexdir/format-prefetch.h
+endif BANGTEX_PREFETCH
 
 if XETEX_MACOSX
 
@@ -200,22 +213,37 @@ EXTRA_DIST += \
 # XeTeX Tests
 #
 xetex_tests = \
+	xetexdir/xetex-xdv-font.test \
+	xetexdir/xetex-native-dump.test \
+	xetexdir/xetex-format-tokens.test \
 	xetexdir/xetex-write-order.test \
 	xetexdir/xetex-filedump.test \
 	xetexdir/xetex-bug73.test \
 	xetexdir/xetex.test
+xetexdir/xetex-native-dump.log: xetex$(EXEEXT)
+xetexdir/xetex-xdv-font.log: xetex$(EXEEXT)
 xetexdir/xetex-filedump.log xetexdir/xetex-bug73.log xetexdir/xetex.log: xetex$(EXEEXT)
-xetexdir/xetex-write-order.log: xetex$(EXEEXT)
+xetexdir/xetex-write-order.log xetexdir/xetex-format-tokens.log: xetex$(EXEEXT)
 
 EXTRA_DIST += $(xetex_tests)
 
+.PHONY: check-bangtex
 if XETEX
 TESTS += $(xetex_tests)
+
+# The daily build only needs the XeTeX engine and the manual.
+check-bangtex: xetex$(EXEEXT)
+	$(MAKEINFO) --no-split -I $(srcdir)/doc -o doc/bangtex-web2c.info $(srcdir)/doc/web2c.texi
+	$(MAKE) $(AM_MAKEFLAGS) check-TESTS TESTS='$(xetex_tests)'
+CLEANFILES += doc/bangtex-web2c.info
 endif XETEX
 
 ## xetex-bug73.test
-EXTRA_DIST += xetexdir/tests/bug73.log xetexdir/tests/bug73.tex
+EXTRA_DIST += tests/basic.tex xetexdir/tests/bug73.log xetexdir/tests/bug73.tex
 DISTCLEANFILES += bug73.fmt bug73.log bug73.out bug73.tex
+
+EXTRA_DIST += xetexdir/tests/native-dump.log xetexdir/tests/native-dump.tex
+EXTRA_DIST += xetexdir/tests/xdv-font.log xetexdir/tests/xdv-font.tex
 
 ## xetex-filedump.test
 EXTRA_DIST += xetexdir/tests/filedump.log xetexdir/tests/filedump.tex
@@ -223,3 +251,7 @@ DISTCLEANFILES += filedump.log filedump.out filedump.tex
 
 EXTRA_DIST += xetexdir/tests/write-order.expected xetexdir/tests/write-order.tex
 DISTCLEANFILES += write-order.events write-order.log write-order.xdv
+
+
+EXTRA_DIST += xetexdir/tests/format-tokens.log xetexdir/tests/format-tokens.tex
+DISTCLEANFILES += format-tokens.fmt format-tokens.log format-tokens.out format-tokens.tex

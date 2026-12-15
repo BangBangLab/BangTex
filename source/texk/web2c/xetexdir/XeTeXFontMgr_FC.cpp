@@ -336,6 +336,13 @@ XeTeXFontMgr_FC::initialize()
     FcObjectSetDestroy(os);
     FcPatternDestroy(pat);
 
+    // XDV finalization can still refer to patterns after terminate().
+    // Release the process-wide list only once the engine has finished.
+    static FcFontSet* patterns = allFonts;
+    atexit([]() {
+        FcFontSetDestroy(patterns);
+        FcFini();
+    });
     cachedAll = false;
 }
 

@@ -1,0 +1,3578 @@
+{
+  "schema": 1,
+  "command": "edits",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/phase5/ref/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/phase5/ref/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    4,
+    5
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "thu-dissertation": {
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "calibration": {
+        "table_bytes": 194552836,
+        "xdv_bytes": 412686,
+        "samples": [
+          {
+            "copy_s": 0.019299856387078762,
+            "save_s": 0.11318558547645807,
+            "load_s": 0.07402122020721436,
+            "xdv_s": 0.000296078622341156
+          },
+          {
+            "copy_s": 0.011009624227881432,
+            "save_s": 0.10985802300274372,
+            "load_s": 0.07471775449812412,
+            "xdv_s": 0.00025091879069805145
+          },
+          {
+            "copy_s": 0.011812988668680191,
+            "save_s": 0.10824169404804707,
+            "load_s": 0.07365868147462606,
+            "xdv_s": 0.00023789796978235245
+          }
+        ],
+        "median": {
+          "copy_s": 0.011812988668680191,
+          "save_s": 0.10985802300274372,
+          "load_s": 0.07402122020721436,
+          "xdv_s": 0.00025091879069805145
+        }
+      },
+      "edits": {
+        "initial": {
+          "target": null,
+          "body_line": 23,
+          "changed_files": {},
+          "pages": 34,
+          "converged_at": 4,
+          "history_sha256": "d791544bdad079d97eaecf6af85260f26ea3bbb822156f445a9ca867840b0573",
+          "final_sha256": "cd51ea08f44b12c8ef3b66b8bc5c9a03b770d0d539b5346fa16232fed9295753",
+          "xdv": [
+            "20626a4247dd7b2d683a63ae56e354bf1080760f608208a2d01bfbf5e6e1858b",
+            "a0e3d0adb60671b145db5639b885c4e2414f80ebec2ff0d6ab7006353d20b9ea",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+          ],
+          "split": {
+            "tex_s": [
+              1.8704778393730521,
+              1.9254505895078182,
+              1.9112558849155903,
+              1.926265561953187
+            ],
+            "driver_s": [
+              0.2909489590674639,
+              0.3262248504906893,
+              0.30385976657271385,
+              0.3230390679091215
+            ],
+            "bibtex_s": [
+              0.10293997544795275,
+              0.11238971445709467
+            ],
+            "peak_kib": 291944,
+            "total_s": 9.092852209694684,
+            "converged_at": 4,
+            "cpu_s": 9.060637
+          },
+          "instrumented": {
+            "tex_s": [
+              1.8787397732958198,
+              1.915825362317264,
+              1.9036566354334354,
+              1.9016447961330414
+            ],
+            "driver_s": [
+              0.29594410210847855,
+              0.3368558185175061,
+              0.30009263195097446,
+              0.3071096930652857
+            ],
+            "bibtex_s": [
+              0.10382632911205292,
+              0.09604149870574474
+            ],
+            "peak_kib": 291964,
+            "total_s": 9.039736640639603,
+            "converged_at": 4,
+            "cpu_s": 9.023881000000001
+          },
+          "passes": [
+            {
+              "trace": "initial-1.jsonl.gz",
+              "trace_sha256": "7e6a78bb6b3c5c4b0536c91bed79c75ff7a854cbac36485846b919fb4dd22c96",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.043223547749221325
+              },
+              "end_ns": 1851659148,
+              "format_ns": 248836160,
+              "events": {
+                "input": 135,
+                "line": 102,
+                "write": 1082,
+                "leave": 135,
+                "page_break": 96,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 438,
+                "ship_start": 32,
+                "ship_out": 32,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1165796656,
+              "body_ns": 384430534,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 153,
+              "aux_before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "barriers": [
+                "no-prior"
+              ]
+            },
+            {
+              "trace": "initial-2.jsonl.gz",
+              "trace_sha256": "2fd252d7437d25acacf9008bb033ea3620e57d2b9e0aebf8130024c27fbedb36",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04073474835604429
+              },
+              "end_ns": 1890442778,
+              "format_ns": 245140242,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1108,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 530,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1170616106,
+              "body_ns": 422590620,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "7a0b99c69d741483c3d3236cb949bbf8c3ebb0c836e089a2859ebef9d5e2f224",
+              "barriers": [
+                "no-prior"
+              ]
+            },
+            {
+              "trace": "initial-3.jsonl.gz",
+              "trace_sha256": "2c2bdd1f8f80ad2402c87c16d08fb9d4ce47a17d0af7dc7fbf0381264ac2af2b",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04035861138254404
+              },
+              "end_ns": 1876337901,
+              "format_ns": 252395274,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1153146936,
+              "body_ns": 415935740,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "barriers": [
+                "no-prior"
+              ]
+            },
+            {
+              "trace": "initial-4.jsonl.gz",
+              "trace_sha256": "a6cf7a19a6e9e10e4603ad3b8140e9e0548e37924fd569f569be3080033c7b84",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.041723474860191345
+              },
+              "end_ns": 1874081843,
+              "format_ns": 248286435,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1157078624,
+              "body_ns": 418111457,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "barriers": [
+                "no-prior"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                1.9904245296493173,
+                2.0819100560620427,
+                2.1249633533880115,
+                2.1555968010798097
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10894846264272928,
+                0.0996645400300622
+              ],
+              "peak_kib": 292420,
+              "total_s": 8.561507742851973,
+              "cpu_s": 9.090001
+            },
+            {
+              "tex_s": [
+                1.9712667502462864,
+                2.0940288873389363,
+                2.1187248257920146,
+                2.11984692979604
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11073769070208073,
+                0.1199116837233305
+              ],
+              "peak_kib": 292616,
+              "total_s": 8.534516767598689,
+              "cpu_s": 9.106841999999999
+            },
+            {
+              "tex_s": [
+                1.9839797047898173,
+                2.158777548931539,
+                2.127966976724565,
+                2.143671636469662
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11583175882697105,
+                0.10321987140923738
+              ],
+              "peak_kib": 292440,
+              "total_s": 8.633447497151792,
+              "cpu_s": 9.194232
+            },
+            {
+              "tex_s": [
+                2.0485012428835034,
+                2.1270651314407587,
+                2.1204055212438107,
+                2.1114004217088223
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.1305141057819128,
+                0.11543124821037054
+              ],
+              "peak_kib": 292288,
+              "total_s": 8.653317671269178,
+              "cpu_s": 9.221945999999999
+            },
+            {
+              "tex_s": [
+                1.9800356673076749,
+                2.1753701297566295,
+                2.191109403036535,
+                2.1633585086092353
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10861721448600292,
+                0.10488055367022753
+              ],
+              "peak_kib": 291720,
+              "total_s": 8.723371476866305,
+              "cpu_s": 9.202587
+            },
+            {
+              "tex_s": [
+                1.9860035302117467,
+                2.2061969870701432,
+                2.1655576433986425,
+                2.1492127729579806
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11707315035164356,
+                0.1057338509708643
+              ],
+              "peak_kib": 292500,
+              "total_s": 8.729777934961021,
+              "cpu_s": 9.254709
+            }
+          ],
+          "summary": {
+            "median_s": 8.643382584210485,
+            "stdev_s": 0.08064263720262754,
+            "median_cpu_s": 9.1984095,
+            "max_peak_kib": 292616
+          },
+          "estimate": {
+            "upper_s": 0.0,
+            "upper_pct": 0.0,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0,
+            "model_xdv_s": 0,
+            "model_dependency_s": 0,
+            "hypothetical_net_s": 0.0,
+            "hypothetical_net_pct": 0.0,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "unchanged": {
+          "target": [
+            "line",
+            102
+          ],
+          "body_line": 23,
+          "changed_files": {},
+          "pages": 34,
+          "converged_at": 4,
+          "history_sha256": "502364beb66f3e8042e80a35f7d9144b7d27f2bd518b3586585274236da3a1e0",
+          "final_sha256": "cd51ea08f44b12c8ef3b66b8bc5c9a03b770d0d539b5346fa16232fed9295753",
+          "xdv": [
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+          ],
+          "split": {
+            "tex_s": [
+              1.8902782956138253,
+              1.895411817356944,
+              1.8881464153528214,
+              1.9051630618050694
+            ],
+            "driver_s": [
+              0.2972274050116539,
+              0.3058731984347105,
+              0.3057220336049795,
+              0.32197930477559566
+            ],
+            "bibtex_s": [
+              0.10108355432748795,
+              0.10497993789613247
+            ],
+            "peak_kib": 292420,
+            "total_s": 9.01586502417922,
+            "converged_at": 4,
+            "cpu_s": 9.000858000000001
+          },
+          "instrumented": {
+            "tex_s": [
+              1.962493629194796,
+              1.9430614057928324,
+              1.9288983577862382,
+              1.9225526917725801
+            ],
+            "driver_s": [
+              0.34850314259529114,
+              0.32343811076134443,
+              0.32157184183597565,
+              0.31296382285654545
+            ],
+            "bibtex_s": [
+              0.11202050093561411,
+              0.1094698328524828
+            ],
+            "peak_kib": 291984,
+            "total_s": 9.2849733363837,
+            "converged_at": 4,
+            "cpu_s": 9.252784000000002
+          },
+          "passes": [
+            {
+              "trace": "unchanged-1.jsonl.gz",
+              "trace_sha256": "1068a3d3172e5d124177c2efd6a0053d84aabac2d330428bb662e723879e6d7a",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04301476012915373
+              },
+              "end_ns": 1936048732,
+              "format_ns": 248389279,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1174257141,
+              "body_ns": 456603833,
+              "upper_ns": 449226418,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "boundary": {
+                "ns": 1928671317,
+                "event": "line",
+                "arg": 0,
+                "depth": 1,
+                "line": 102,
+                "pages": 34,
+                "xdv_bytes": 412686,
+                "last_bop": 409685,
+                "input_depth": 1,
+                "parameters": 0,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 213,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194552836,
+                "path": ""
+              },
+              "prefix_events": {
+                "input": 142,
+                "line": 101,
+                "write": 990,
+                "leave": 141,
+                "page_break": 98,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 6
+              },
+              "prefix_sha256": "ec8b6ef6161a07b80281015963781552ba748cffcb365b29506eecd9357bc127",
+              "barriers": [
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "unchanged-2.jsonl.gz",
+              "trace_sha256": "1c57363f3326a2822e38ecd2bbb73a7553040d1294c3efc7342866c969775155",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.041731408797204494
+              },
+              "end_ns": 1916296450,
+              "format_ns": 247351609,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1178789012,
+              "body_ns": 433060658,
+              "upper_ns": 425911128,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "boundary": {
+                "ns": 1909146920,
+                "event": "line",
+                "arg": 0,
+                "depth": 1,
+                "line": 102,
+                "pages": 34,
+                "xdv_bytes": 412686,
+                "last_bop": 409685,
+                "input_depth": 1,
+                "parameters": 0,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 213,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194552836,
+                "path": ""
+              },
+              "prefix_events": {
+                "input": 142,
+                "line": 101,
+                "write": 990,
+                "leave": 141,
+                "page_break": 98,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 6
+              },
+              "prefix_sha256": "ec8b6ef6161a07b80281015963781552ba748cffcb365b29506eecd9357bc127",
+              "barriers": [
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "unchanged-3.jsonl.gz",
+              "trace_sha256": "4b63e50cc9993cc663134389da20f5426698c701a59623949f79b81e1a948605",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04190546087920666
+              },
+              "end_ns": 1901652422,
+              "format_ns": 245397684,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1168957191,
+              "body_ns": 435167991,
+              "upper_ns": 428160396,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "boundary": {
+                "ns": 1894644827,
+                "event": "line",
+                "arg": 0,
+                "depth": 1,
+                "line": 102,
+                "pages": 34,
+                "xdv_bytes": 412686,
+                "last_bop": 409685,
+                "input_depth": 1,
+                "parameters": 0,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 213,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194552836,
+                "path": ""
+              },
+              "prefix_events": {
+                "input": 142,
+                "line": 101,
+                "write": 990,
+                "leave": 141,
+                "page_break": 98,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 6
+              },
+              "prefix_sha256": "ec8b6ef6161a07b80281015963781552ba748cffcb365b29506eecd9357bc127",
+              "barriers": [
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "unchanged-4.jsonl.gz",
+              "trace_sha256": "1a264cea58f39ccd1cc12edc351c14e08042908509a9ba6baf0b7ea75cdc6d3e",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04203295614570379
+              },
+              "end_ns": 1887181322,
+              "format_ns": 244854157,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1165024571,
+              "body_ns": 425266136,
+              "upper_ns": 417740403,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "boundary": {
+                "ns": 1879655589,
+                "event": "line",
+                "arg": 0,
+                "depth": 1,
+                "line": 102,
+                "pages": 34,
+                "xdv_bytes": 412686,
+                "last_bop": 409685,
+                "input_depth": 1,
+                "parameters": 0,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 213,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194552836,
+                "path": ""
+              },
+              "prefix_events": {
+                "input": 142,
+                "line": 101,
+                "write": 990,
+                "leave": 141,
+                "page_break": 98,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 6
+              },
+              "prefix_sha256": "ec8b6ef6161a07b80281015963781552ba748cffcb365b29506eecd9357bc127",
+              "barriers": [
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.2681228313595057,
+                2.1886072140187025,
+                2.325144319795072,
+                2.4361371900886297
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.13459086790680885,
+                0.13055795431137085
+              ],
+              "peak_kib": 292404,
+              "total_s": 9.48316037748009,
+              "cpu_s": 9.979251
+            },
+            {
+              "tex_s": [
+                2.1725805085152388,
+                2.119768868200481,
+                2.124661431647837,
+                2.1514176158234477
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.13401041273027658,
+                0.1318841427564621
+              ],
+              "peak_kib": 292548,
+              "total_s": 8.834322979673743,
+              "cpu_s": 9.290653
+            },
+            {
+              "tex_s": [
+                2.174270930700004,
+                2.1531653264537454,
+                2.151212622411549,
+                2.168840871192515
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10719942208379507,
+                0.09327992983162403
+              ],
+              "peak_kib": 292396,
+              "total_s": 8.847969102673233,
+              "cpu_s": 9.344347999999998
+            },
+            {
+              "tex_s": [
+                2.1691987551748753,
+                2.242738427594304,
+                2.304188492707908,
+                2.1832575611770153
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10348373930901289,
+                0.12951492052525282
+              ],
+              "peak_kib": 292584,
+              "total_s": 9.132381896488369,
+              "cpu_s": 9.582495999999999
+            },
+            {
+              "tex_s": [
+                2.180164907127619,
+                2.228339063934982,
+                2.2263768380507827,
+                2.1621319595724344
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.14259664341807365,
+                0.12213504500687122
+              ],
+              "peak_kib": 292784,
+              "total_s": 9.061744457110763,
+              "cpu_s": 9.551834
+            },
+            {
+              "tex_s": [
+                2.1628214083611965,
+                2.188497637398541,
+                2.1552039673551917,
+                2.1424991441890597
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11600764561444521,
+                0.10138180945068598
+              ],
+              "peak_kib": 292220,
+              "total_s": 8.86641161236912,
+              "cpu_s": 9.393184000000002
+            }
+          ],
+          "summary": {
+            "median_s": 8.964078034739941,
+            "stdev_s": 0.25086947823888756,
+            "median_cpu_s": 9.472509,
+            "max_peak_kib": 292784
+          },
+          "estimate": {
+            "upper_s": 1.721038345,
+            "upper_pct": 19.19927892562048,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0.8300208821892738,
+            "model_xdv_s": 0.0010036751627922058,
+            "model_dependency_s": 0.16868458595126867,
+            "hypothetical_net_s": 0.7213292016966653,
+            "hypothetical_net_pct": 8.046886683730122,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "first": {
+          "target": [
+            "input",
+            "data/chap01.tex"
+          ],
+          "body_line": 23,
+          "changed_files": {
+            "data/chap01.tex": "8953d8271de8f1e39f135b6f2d03d0a22d0e7b048cf123166e4342c171ea9b5f"
+          },
+          "pages": 34,
+          "converged_at": 4,
+          "history_sha256": "d2aeeddf89bf15372b5e33ee356e4372c632c15a27a773ca5d35e5892cef20a3",
+          "final_sha256": "68a7490502cdaa1067304652d3e8196255fea3e09c49648afe9bfe6d6fa44f32",
+          "xdv": [
+            "ac21d5feaad8f091b637565423121ad6c0f2cbaf60c3a2280d26b0eef3bc8718",
+            "5cb470288c3c02cf93df091d251270b00162aca30edb39b19e2eb221b7502f6e",
+            "5cb470288c3c02cf93df091d251270b00162aca30edb39b19e2eb221b7502f6e",
+            "5cb470288c3c02cf93df091d251270b00162aca30edb39b19e2eb221b7502f6e"
+          ],
+          "split": {
+            "tex_s": [
+              1.8943872191011906,
+              1.8933409079909325,
+              1.8792292075231671,
+              1.8846934270113707
+            ],
+            "driver_s": [
+              0.3216407299041748,
+              0.3015674985945225,
+              0.3157437201589346,
+              0.2992080179974437
+            ],
+            "bibtex_s": [
+              0.10741354338824749,
+              0.10460370127111673
+            ],
+            "peak_kib": 292468,
+            "total_s": 9.0018279729411,
+            "converged_at": 4,
+            "cpu_s": 8.994628
+          },
+          "instrumented": {
+            "tex_s": [
+              1.9864182146266103,
+              1.953165428712964,
+              1.9359768237918615,
+              1.9199915761128068
+            ],
+            "driver_s": [
+              0.31002549454569817,
+              0.3246016511693597,
+              0.3096857722848654,
+              0.30739327520132065
+            ],
+            "bibtex_s": [
+              0.10469716228544712,
+              0.0962807098403573
+            ],
+            "peak_kib": 291888,
+            "total_s": 9.248236108571291,
+            "converged_at": 4,
+            "cpu_s": 9.232002999999999
+          },
+          "passes": [
+            {
+              "trace": "first-1.jsonl.gz",
+              "trace_sha256": "a11c260f572937990c0da4e3c0fa66f00e23c832a4cd94d637cfd18fb4053f62",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.040988676249980927
+              },
+              "end_ns": 1959331416,
+              "format_ns": 245193069,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1050,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1215871857,
+              "body_ns": 444709976,
+              "upper_ns": 180529193,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "boundary": {
+                "ns": 1695150633,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235530,
+                "last_bop": 230927,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194421818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "8bffdc8b998f4719668735549438c3d2969011663bedf761c527d03a2a352ff6",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "first-2.jsonl.gz",
+              "trace_sha256": "6cce7a0bd2441a48feff21b5657cca37621072fc5afaf768f5f30fe33ae74ff6",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.040554859675467014
+              },
+              "end_ns": 1926622032,
+              "format_ns": 245582590,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1188627445,
+              "body_ns": 439952980,
+              "upper_ns": 176193145,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1662862197,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235664,
+                "last_bop": 231061,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194421818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "b7a53f4b0163ca95b4e34398006cd2cbb929407451687bb5feab9fe5f25c0568",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "first-3.jsonl.gz",
+              "trace_sha256": "c4d4da646fca8eedb2acd47bd70cbda31156004b73e2adccbed36276a4109430",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04028149973601103
+              },
+              "end_ns": 1909322883,
+              "format_ns": 247895072,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1186644352,
+              "body_ns": 420282032,
+              "upper_ns": 168663429,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1657704280,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235664,
+                "last_bop": 231061,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194421818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "b7a53f4b0163ca95b4e34398006cd2cbb929407451687bb5feab9fe5f25c0568",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "first-4.jsonl.gz",
+              "trace_sha256": "53b2de5f83e6df39aa5c2c40babbed70c419061d33e5cc2b8f56a5383087011f",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04086059518158436
+              },
+              "end_ns": 1891925899,
+              "format_ns": 245026964,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1168902843,
+              "body_ns": 427702450,
+              "upper_ns": 165181129,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1629404578,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235664,
+                "last_bop": 231061,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194421818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "b7a53f4b0163ca95b4e34398006cd2cbb929407451687bb5feab9fe5f25c0568",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.1257262751460075,
+                2.360894219018519,
+                2.204056384973228,
+                2.1424795305356383
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11753547005355358,
+                0.1053879028186202
+              ],
+              "peak_kib": 292768,
+              "total_s": 9.056079782545567,
+              "cpu_s": 9.409512000000001
+            },
+            {
+              "tex_s": [
+                2.10166297852993,
+                2.155418955720961,
+                2.120830644853413,
+                2.177073518745601
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10178766399621964,
+                0.09858810715377331
+              ],
+              "peak_kib": 292244,
+              "total_s": 8.755361868999898,
+              "cpu_s": 9.260599
+            },
+            {
+              "tex_s": [
+                2.2187751112505794,
+                2.0716829989105463,
+                2.1589918239042163,
+                2.101245737634599
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10118522588163614,
+                0.09607973508536816
+              ],
+              "peak_kib": 292264,
+              "total_s": 8.747960632666945,
+              "cpu_s": 9.152796999999998
+            },
+            {
+              "tex_s": [
+                2.1450491352006793,
+                2.243158893659711,
+                2.1386648090556264,
+                2.09467813372612
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10921662766486406,
+                0.09094499796628952
+              ],
+              "peak_kib": 292088,
+              "total_s": 8.82171259727329,
+              "cpu_s": 9.273967
+            },
+            {
+              "tex_s": [
+                2.202624073252082,
+                2.104297325015068,
+                2.10445396322757,
+                2.1960699427872896
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10116844717413187,
+                0.09575510863214731
+              ],
+              "peak_kib": 291892,
+              "total_s": 8.804368860088289,
+              "cpu_s": 9.170916
+            },
+            {
+              "tex_s": [
+                2.186465705744922,
+                2.1502967663109303,
+                2.183734994381666,
+                2.176228228956461
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.12317950651049614,
+                0.11802773829549551
+              ],
+              "peak_kib": 292452,
+              "total_s": 8.937932940199971,
+              "cpu_s": 9.468255999999998
+            }
+          ],
+          "summary": {
+            "median_s": 8.81304072868079,
+            "stdev_s": 0.12030002077274153,
+            "median_cpu_s": 9.267282999999999,
+            "max_peak_kib": 292768
+          },
+          "estimate": {
+            "upper_s": 0.690566896,
+            "upper_pct": 7.835739301109186,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0.8294619200164342,
+            "model_xdv_s": 0.0005730664002324015,
+            "model_dependency_s": 0.16268563084304333,
+            "hypothetical_net_s": -0.3021537212597099,
+            "hypothetical_net_pct": -3.428484339989415,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "last": {
+          "target": [
+            "input",
+            "data/chap04.tex"
+          ],
+          "body_line": 23,
+          "changed_files": {
+            "data/chap01.tex": "8953d8271de8f1e39f135b6f2d03d0a22d0e7b048cf123166e4342c171ea9b5f",
+            "data/chap04.tex": "592017781ad28efeb86d1c66b5d2fc03cbe2a1d51da99029667a239d47b3cbca"
+          },
+          "pages": 34,
+          "converged_at": 4,
+          "history_sha256": "dfb9ff12270584738c38318396c4a859f82ffc7d6ac2ee12f1177e022e62d502",
+          "final_sha256": "d1d6b466716209374266f9cf8ff0c95ce6842e100898aafd1320343a096f3c8c",
+          "xdv": [
+            "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2",
+            "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2",
+            "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2",
+            "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2"
+          ],
+          "split": {
+            "tex_s": [
+              1.921085113659501,
+              1.9370835712179542,
+              1.928925613872707,
+              1.9185695024207234
+            ],
+            "driver_s": [
+              0.3170452555641532,
+              0.3241482740268111,
+              0.3195184515789151,
+              0.2996166842058301
+            ],
+            "bibtex_s": [
+              0.11318635381758213,
+              0.10019779577851295
+            ],
+            "peak_kib": 292388,
+            "total_s": 9.17937661614269,
+            "converged_at": 4,
+            "cpu_s": 9.162865
+          },
+          "instrumented": {
+            "tex_s": [
+              1.9679103838279843,
+              1.9412406412884593,
+              1.9328824067488313,
+              1.9228591322898865
+            ],
+            "driver_s": [
+              0.30695377942174673,
+              0.31440641079097986,
+              0.31941507011651993,
+              0.30657796934247017
+            ],
+            "bibtex_s": [
+              0.12070567160844803,
+              0.1003929041326046
+            ],
+            "peak_kib": 292000,
+            "total_s": 9.23334436956793,
+            "converged_at": 4,
+            "cpu_s": 9.189579
+          },
+          "passes": [
+            {
+              "trace": "last-1.jsonl.gz",
+              "trace_sha256": "03a877a630fd6db727f7dd7f5ec6735c17799946e33567ad126b50076a536309",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.040524017065763474
+              },
+              "end_ns": 1940692756,
+              "format_ns": 247064303,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1208772708,
+              "body_ns": 434399824,
+              "upper_ns": 310940266,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1817233198,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 23,
+                "xdv_bytes": 305242,
+                "last_bop": 291237,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 1,
+                "mode": 104,
+                "page_contents": 2,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 211,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194522714,
+                "path": "./data/chap04.tex"
+              },
+              "prefix_events": {
+                "input": 127,
+                "line": 57,
+                "write": 865,
+                "leave": 126,
+                "page_break": 68,
+                "pseudo": 40,
+                "open": 5,
+                "paragraph": 367,
+                "ship_start": 23,
+                "ship_out": 23
+              },
+              "prefix_sha256": "e9087537a5247e6109f335f9580eb2984ffb090b49730ed0db5ef7140fccf056",
+              "barriers": [
+                "input-stack",
+                "open-page",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "last-2.jsonl.gz",
+              "trace_sha256": "b9ef8f1d01d06499b227db204924ea9de3573457da1246ef18b4f33cfbdab7a6",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04031428508460522
+              },
+              "end_ns": 1911932743,
+              "format_ns": 247488852,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1158599090,
+              "body_ns": 440897869,
+              "upper_ns": 314713551,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1785748425,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 23,
+                "xdv_bytes": 305242,
+                "last_bop": 291237,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 1,
+                "mode": 104,
+                "page_contents": 2,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 211,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194522714,
+                "path": "./data/chap04.tex"
+              },
+              "prefix_events": {
+                "input": 127,
+                "line": 57,
+                "write": 865,
+                "leave": 126,
+                "page_break": 68,
+                "pseudo": 40,
+                "open": 5,
+                "paragraph": 367,
+                "ship_start": 23,
+                "ship_out": 23
+              },
+              "prefix_sha256": "e9087537a5247e6109f335f9580eb2984ffb090b49730ed0db5ef7140fccf056",
+              "barriers": [
+                "input-stack",
+                "open-page",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "last-3.jsonl.gz",
+              "trace_sha256": "35fb14eaee229fafd1b7e53239abd1b2f4b9dd7ef33df13cf580052bec820822",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04028207901865244
+              },
+              "end_ns": 1904992258,
+              "format_ns": 248847987,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1173545019,
+              "body_ns": 431264820,
+              "upper_ns": 311018822,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1784746260,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 23,
+                "xdv_bytes": 305242,
+                "last_bop": 291237,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 1,
+                "mode": 104,
+                "page_contents": 2,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 211,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194522714,
+                "path": "./data/chap04.tex"
+              },
+              "prefix_events": {
+                "input": 127,
+                "line": 57,
+                "write": 865,
+                "leave": 126,
+                "page_break": 68,
+                "pseudo": 40,
+                "open": 5,
+                "paragraph": 367,
+                "ship_start": 23,
+                "ship_out": 23
+              },
+              "prefix_sha256": "e9087537a5247e6109f335f9580eb2984ffb090b49730ed0db5ef7140fccf056",
+              "barriers": [
+                "input-stack",
+                "open-page",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "last-4.jsonl.gz",
+              "trace_sha256": "1a5acbf3639c1fde08d55639cc25f36b6bad4f443da6b2984b8aece32399a58f",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.0415868079289794
+              },
+              "end_ns": 1895695482,
+              "format_ns": 249217473,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1160819171,
+              "body_ns": 434146403,
+              "upper_ns": 310140419,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1771689498,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 23,
+                "xdv_bytes": 305242,
+                "last_bop": 291237,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 1,
+                "mode": 104,
+                "page_contents": 2,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 211,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194522714,
+                "path": "./data/chap04.tex"
+              },
+              "prefix_events": {
+                "input": 127,
+                "line": 57,
+                "write": 865,
+                "leave": 126,
+                "page_break": 68,
+                "pseudo": 40,
+                "open": 5,
+                "paragraph": 367,
+                "ship_start": 23,
+                "ship_out": 23
+              },
+              "prefix_sha256": "e9087537a5247e6109f335f9580eb2984ffb090b49730ed0db5ef7140fccf056",
+              "barriers": [
+                "input-stack",
+                "open-page",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.1431430764496326,
+                2.1466032983735204,
+                2.1521113188937306,
+                2.1121850116178393
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.12409895099699497,
+                0.09547915030270815
+              ],
+              "peak_kib": 292216,
+              "total_s": 8.773620806634426,
+              "cpu_s": 9.221498
+            },
+            {
+              "tex_s": [
+                2.1637596106156707,
+                2.19323518127203,
+                2.1995497941970825,
+                2.0881750946864486
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11600043438374996,
+                0.12203359510749578
+              ],
+              "peak_kib": 292736,
+              "total_s": 8.882753710262477,
+              "cpu_s": 9.317328999999999
+            },
+            {
+              "tex_s": [
+                2.2275825664401054,
+                2.19634282682091,
+                2.148947784677148,
+                2.1637591598555446
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11193214915692806,
+                0.10873568058013916
+              ],
+              "peak_kib": 292044,
+              "total_s": 8.957300167530775,
+              "cpu_s": 9.464262
+            },
+            {
+              "tex_s": [
+                2.124712356366217,
+                2.264164605177939,
+                2.1883822148665786,
+                2.17089157178998
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.12566939275711775,
+                0.10289886593818665
+              ],
+              "peak_kib": 292872,
+              "total_s": 8.976719006896019,
+              "cpu_s": 9.354182999999999
+            },
+            {
+              "tex_s": [
+                2.1396268643438816,
+                2.223592622205615,
+                2.157230816781521,
+                2.161228060722351
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.1298092482611537,
+                0.12410026043653488
+              ],
+              "peak_kib": 292520,
+              "total_s": 8.935587872751057,
+              "cpu_s": 9.437287999999999
+            },
+            {
+              "tex_s": [
+                2.210097521543503,
+                2.196296425536275,
+                2.153672964312136,
+                2.1358563397079706
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11275861691683531,
+                0.12310996185988188
+              ],
+              "peak_kib": 292540,
+              "total_s": 8.931791829876602,
+              "cpu_s": 9.417445
+            }
+          ],
+          "summary": {
+            "median_s": 8.93368985131383,
+            "stdev_s": 0.0737009812725472,
+            "median_cpu_s": 9.385814,
+            "max_peak_kib": 292872
+          },
+          "estimate": {
+            "upper_s": 1.246813058,
+            "upper_pct": 13.95630561113153,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0.82989237268241,
+            "model_xdv_s": 0.0007423654159361318,
+            "model_dependency_s": 0.16270718909800053,
+            "hypothetical_net_s": 0.2534711308036534,
+            "hypothetical_net_pct": 2.837250173469776,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "page": {
+          "target": [
+            "input",
+            "data/chap01.tex"
+          ],
+          "body_line": 23,
+          "changed_files": {
+            "data/chap01.tex": "99a74e54f264c46ec1fccd7f98cc0da1e8dc6cc2d67d03b681226ca08fe0a758",
+            "data/chap04.tex": "592017781ad28efeb86d1c66b5d2fc03cbe2a1d51da99029667a239d47b3cbca"
+          },
+          "pages": 35,
+          "converged_at": 4,
+          "history_sha256": "881c354f309ba2e1e68e2efc59aae0091ba14602abd01812482513d17b7bcb26",
+          "final_sha256": "6953aec54baf4f0026f1a405076c630bdb4e6312fcd29a2344a22bbec4a9eead",
+          "xdv": [
+            "d8de678262f5b73a9c76253d2fc5347c7980864709cd16eff0563b1108a9db72",
+            "931f87b90c8351e48b82fde2659795b7ae964e88093121c76e0ca2581f57f72c",
+            "931f87b90c8351e48b82fde2659795b7ae964e88093121c76e0ca2581f57f72c",
+            "931f87b90c8351e48b82fde2659795b7ae964e88093121c76e0ca2581f57f72c"
+          ],
+          "split": {
+            "tex_s": [
+              1.9760595550760627,
+              2.081687598489225,
+              1.9250983987003565,
+              1.8935873424634337
+            ],
+            "driver_s": [
+              0.32500822003930807,
+              0.39545585215091705,
+              0.32724289037287235,
+              0.3197178402915597
+            ],
+            "bibtex_s": [
+              0.10258390009403229,
+              0.130357320420444
+            ],
+            "peak_kib": 292672,
+            "total_s": 9.476798918098211,
+            "converged_at": 4,
+            "cpu_s": 9.468641000000002
+          },
+          "instrumented": {
+            "tex_s": [
+              1.9784782780334353,
+              1.9343819227069616,
+              2.097032052464783,
+              1.946082110516727
+            ],
+            "driver_s": [
+              0.32656610012054443,
+              0.41878465097397566,
+              0.4405513070523739,
+              0.3144942158833146
+            ],
+            "bibtex_s": [
+              0.10029477160423994,
+              0.09310064185410738
+            ],
+            "peak_kib": 291976,
+            "total_s": 9.649766051210463,
+            "converged_at": 4,
+            "cpu_s": 9.617111
+          },
+          "passes": [
+            {
+              "trace": "page-1.jsonl.gz",
+              "trace_sha256": "280806267b0736db27df0d887cc60000d92c5b69ddaea888b9f28e064c8b632d",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04149678535759449
+              },
+              "end_ns": 1951340960,
+              "format_ns": 251445456,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1052,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1187374719,
+              "body_ns": 451333523,
+              "upper_ns": 175683227,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "9f565dc7a742c98e31120aaae331cc4544d2494b8f803d58571e350ef11df91f",
+              "boundary": {
+                "ns": 1675690664,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235664,
+                "last_bop": 231061,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194421818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "b7a53f4b0163ca95b4e34398006cd2cbb929407451687bb5feab9fe5f25c0568",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "page-2.jsonl.gz",
+              "trace_sha256": "0ccca01f059ace1ea07a38e809473df4e9dbc676794460fbc1832f0e0d23691d",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.041187592782080173
+              },
+              "end_ns": 1906609124,
+              "format_ns": 246317256,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1182679037,
+              "body_ns": 418723114,
+              "upper_ns": 163578353,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1651464363,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "page-3.jsonl.gz",
+              "trace_sha256": "eac4f1d9b413b46499da24a6f2d6d7e31ccfd040e11c0d32593fe4fc074f9e13",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.042316618375480175
+              },
+              "end_ns": 2064651697,
+              "format_ns": 262292234,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1238110198,
+              "body_ns": 504817835,
+              "upper_ns": 203346463,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1763180325,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "page-4.jsonl.gz",
+              "trace_sha256": "b1ad4864fc035e558366ee1e41503c53abf8b0e8eccb02d54ddd92759dbcd1eb",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04170986916869879
+              },
+              "end_ns": 1918735305,
+              "format_ns": 260303029,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1169342505,
+              "body_ns": 430912899,
+              "upper_ns": 166230777,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1654053183,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.2495606066659093,
+                2.0673263631761074,
+                2.096260459162295,
+                2.073873217217624
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.1062072953209281,
+                0.0911825755611062
+              ],
+              "peak_kib": 292072,
+              "total_s": 8.68441051710397,
+              "cpu_s": 9.160402000000001
+            },
+            {
+              "tex_s": [
+                2.172724859789014,
+                2.1828221455216408,
+                3.109591535292566,
+                2.2093606535345316
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.12391930352896452,
+                0.11218299623578787
+              ],
+              "peak_kib": 292976,
+              "total_s": 9.910601493902504,
+              "cpu_s": 10.385015999999998
+            },
+            {
+              "tex_s": [
+                2.173369038850069,
+                2.2672935919836164,
+                2.172190632671118,
+                2.0878153201192617
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.13253966346383095,
+                0.12862944789230824
+              ],
+              "peak_kib": 292460,
+              "total_s": 8.961837694980204,
+              "cpu_s": 9.410764
+            },
+            {
+              "tex_s": [
+                2.1017212057486176,
+                2.1397556671872735,
+                2.252309129573405,
+                2.0732802264392376
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10020884964615107,
+                0.09323207475244999
+              ],
+              "peak_kib": 292584,
+              "total_s": 8.760507153347135,
+              "cpu_s": 9.229121000000001
+            },
+            {
+              "tex_s": [
+                2.1459478195756674,
+                2.092317344620824,
+                2.1298538502305746,
+                2.133091769181192
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.1116992412135005,
+                0.10162670072168112
+              ],
+              "peak_kib": 292620,
+              "total_s": 8.71453672554344,
+              "cpu_s": 9.192485999999999
+            },
+            {
+              "tex_s": [
+                2.078866023570299,
+                2.0973271457478404,
+                2.1128642605617642,
+                2.111499740742147
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10905248206108809,
+                0.11331986542791128
+              ],
+              "peak_kib": 292472,
+              "total_s": 8.62292951811105,
+              "cpu_s": 9.118618000000001
+            }
+          ],
+          "summary": {
+            "median_s": 8.737521939445287,
+            "stdev_s": 0.48814312830112216,
+            "median_cpu_s": 9.2108035,
+            "max_peak_kib": 292976
+          },
+          "estimate": {
+            "upper_s": 0.70883882,
+            "upper_pct": 8.112584150432491,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0.8294363222127962,
+            "model_xdv_s": 0.0005729016284875903,
+            "model_dependency_s": 0.16671086568385363,
+            "hypothetical_net_s": -0.28788126952513743,
+            "hypothetical_net_pct": -3.2947702051025,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "xref": {
+          "target": [
+            "input",
+            "data/chap01.tex"
+          ],
+          "body_line": 23,
+          "changed_files": {
+            "data/chap01.tex": "02257c1f5d6a611e74b575fed16302747102f287bd224136268fd3098d029a8d",
+            "data/chap04.tex": "592017781ad28efeb86d1c66b5d2fc03cbe2a1d51da99029667a239d47b3cbca"
+          },
+          "pages": 35,
+          "converged_at": 4,
+          "history_sha256": "505f1787ee7f4208dfdd44a712a0e7e49fcaf6ec6e545eed2d42f587b48444fa",
+          "final_sha256": "9948bc08ad047bc5014f9ec8841755bbedb52d46af94ccf863af5fe759c9f33b",
+          "xdv": [
+            "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1",
+            "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1",
+            "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1",
+            "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1"
+          ],
+          "split": {
+            "tex_s": [
+              1.8938517654314637,
+              1.9214443303644657,
+              1.881170422770083,
+              1.9013259736821055
+            ],
+            "driver_s": [
+              0.312937474809587,
+              0.3060799092054367,
+              0.3091096943244338,
+              0.3071729950606823
+            ],
+            "bibtex_s": [
+              0.10231302306056023,
+              0.09519644267857075
+            ],
+            "peak_kib": 292400,
+            "total_s": 9.030602031387389,
+            "converged_at": 4,
+            "cpu_s": 8.988513
+          },
+          "instrumented": {
+            "tex_s": [
+              1.9016766687855124,
+              1.9259820161387324,
+              1.903151735663414,
+              1.906024363823235
+            ],
+            "driver_s": [
+              0.31020787451416254,
+              0.30106789059937,
+              0.299321549013257,
+              0.30127741768956184
+            ],
+            "bibtex_s": [
+              0.11476959753781557,
+              0.10342024639248848
+            ],
+            "peak_kib": 291856,
+            "total_s": 9.06689936015755,
+            "converged_at": 4,
+            "cpu_s": 9.055606999999998
+          },
+          "passes": [
+            {
+              "trace": "xref-1.jsonl.gz",
+              "trace_sha256": "0c481dbb2e75f92f2dc7933c2c5fa44d4f210345c90fcf7c504f1dfbb649495e",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04044974967837334
+              },
+              "end_ns": 1875033326,
+              "format_ns": 243137831,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1156520174,
+              "body_ns": 420481426,
+              "upper_ns": 165035541,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1619587441,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics",
+                "aux-changed",
+                "xdv-prefix-changed"
+              ]
+            },
+            {
+              "trace": "xref-2.jsonl.gz",
+              "trace_sha256": "0457363aba0a06cbabfebc0eddfca70304e09753b66092d5decfcc808e260b8a",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.040196169167757034
+              },
+              "end_ns": 1898112282,
+              "format_ns": 243958154,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1157437947,
+              "body_ns": 443002823,
+              "upper_ns": 177518447,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1632627906,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "xref-3.jsonl.gz",
+              "trace_sha256": "d6c91c6a89b8804bf4033a7372923608693b96f5b55b025c3a1c5363c083723c",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04011586029082537
+              },
+              "end_ns": 1877310357,
+              "format_ns": 243683836,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1159337225,
+              "body_ns": 421825780,
+              "upper_ns": 166442883,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1621927460,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            },
+            {
+              "trace": "xref-4.jsonl.gz",
+              "trace_sha256": "600cdd3cd9c4d3e8d53638b289bce7d348f6b012e521607ce2d36207f7634106",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.03975764289498329
+              },
+              "end_ns": 1879612346,
+              "format_ns": 243793722,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1163310554,
+              "body_ns": 422166625,
+              "upper_ns": 165467086,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "boundary": {
+                "ns": 1622912807,
+                "event": "input",
+                "arg": 0,
+                "depth": 2,
+                "line": 1,
+                "pages": 16,
+                "xdv_bytes": 235529,
+                "last_bop": 230926,
+                "input_depth": 6,
+                "parameters": 3,
+                "level": 1,
+                "group": 0,
+                "save_depth": 0,
+                "condition": 0,
+                "nest": 0,
+                "mode": 1,
+                "page_contents": 0,
+                "output_active": 0,
+                "insertions": 0,
+                "fonts": 175,
+                "streams": 242,
+                "shipping": 0,
+                "history": 1,
+                "table_bytes": 194413818,
+                "path": "./data/chap01.tex"
+              },
+              "prefix_events": {
+                "input": 124,
+                "line": 54,
+                "write": 785,
+                "leave": 123,
+                "page_break": 47,
+                "pseudo": 37,
+                "open": 5,
+                "paragraph": 219,
+                "ship_start": 16,
+                "ship_out": 16
+              },
+              "prefix_sha256": "1da70ed04448d22b84562370d4b87c07019fa6d180af7271911496e3ba2aaa6f",
+              "barriers": [
+                "input-stack",
+                "unreplayed-io",
+                "dynamic-input",
+                "diagnostics"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.088737852871418,
+                2.120494520291686,
+                2.1454231776297092,
+                2.1046906048431993
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.0988474553450942,
+                0.10369328502565622
+              ],
+              "peak_kib": 292544,
+              "total_s": 8.661886896006763,
+              "cpu_s": 9.149967
+            },
+            {
+              "tex_s": [
+                2.0797833474352956,
+                2.0996922673657537,
+                2.104553757235408,
+                2.082513477653265
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.09813241008669138,
+                0.09324444830417633
+              ],
+              "peak_kib": 292556,
+              "total_s": 8.55791970808059,
+              "cpu_s": 9.056385
+            },
+            {
+              "tex_s": [
+                2.1095853094011545,
+                2.0639756973832846,
+                2.1139980014413595,
+                2.2959604328498244
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10056980047374964,
+                0.09122568741440773
+              ],
+              "peak_kib": 292504,
+              "total_s": 8.77531492896378,
+              "cpu_s": 9.241706
+            },
+            {
+              "tex_s": [
+                2.4334358600899577,
+                2.1562110483646393,
+                2.1058032820001245,
+                2.1451378939673305
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.14524574857205153,
+                0.1407542610540986
+              ],
+              "peak_kib": 292500,
+              "total_s": 9.126588094048202,
+              "cpu_s": 9.453064999999999
+            },
+            {
+              "tex_s": [
+                2.2454634895548224,
+                2.1628114776685834,
+                2.1234899181872606,
+                2.1516441386193037
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.1232804087921977,
+                0.1204695962369442
+              ],
+              "peak_kib": 292196,
+              "total_s": 8.927159029059112,
+              "cpu_s": 9.400671000000003
+            },
+            {
+              "tex_s": [
+                2.104237257502973,
+                2.103953568264842,
+                2.1792830722406507,
+                2.1087499000132084
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10171870980411768,
+                0.0962679935619235
+              ],
+              "peak_kib": 292484,
+              "total_s": 8.694210501387715,
+              "cpu_s": 9.158946
+            }
+          ],
+          "summary": {
+            "median_s": 8.734762715175748,
+            "stdev_s": 0.2057999381795273,
+            "median_cpu_s": 9.200326,
+            "max_peak_kib": 292556
+          },
+          "estimate": {
+            "upper_s": 0.674463957,
+            "upper_pct": 7.721605943893456,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0.8294277896115835,
+            "model_xdv_s": 0.0005728195466220939,
+            "model_dependency_s": 0.16051942203193903,
+            "hypothetical_net_s": -0.31605607419014464,
+            "hypothetical_net_pct": -3.6183704640428282,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "dependency": {
+          "target": [
+            "input",
+            "thusetup.tex"
+          ],
+          "body_line": 23,
+          "changed_files": {
+            "data/chap01.tex": "02257c1f5d6a611e74b575fed16302747102f287bd224136268fd3098d029a8d",
+            "data/chap04.tex": "592017781ad28efeb86d1c66b5d2fc03cbe2a1d51da99029667a239d47b3cbca",
+            "thusetup.tex": "5e4ec39e8b233f198331063ce58077def9d9061ca1a098f6c750580eb35dbf83"
+          },
+          "pages": 35,
+          "converged_at": 4,
+          "history_sha256": "6f4693867d3061b7f2fc3a5924efefcebfac82d3e966d5629afcccf06993eb3c",
+          "final_sha256": "17ae98f6256192938d36c414936e435d5e3c75215e7e6faffff54856e0bcc9c0",
+          "xdv": [
+            "c4d2828c12775b7b8aa5e36ce1748a836850f36d3cc01ece1f1d90bf85052d35",
+            "ef21ec3ebb72ee531c456727d27237e7b03b922a53221cc572c859a2be9bf49b",
+            "ef21ec3ebb72ee531c456727d27237e7b03b922a53221cc572c859a2be9bf49b",
+            "ef21ec3ebb72ee531c456727d27237e7b03b922a53221cc572c859a2be9bf49b"
+          ],
+          "split": {
+            "tex_s": [
+              1.8932293793186545,
+              1.9209273690357804,
+              2.0358170084655285,
+              1.9157596668228507
+            ],
+            "driver_s": [
+              0.3086704108864069,
+              0.30525004398077726,
+              0.33913843613117933,
+              0.3353935042396188
+            ],
+            "bibtex_s": [
+              0.10856029856950045,
+              0.09383647795766592
+            ],
+            "peak_kib": 292080,
+            "total_s": 9.256582595407963,
+            "converged_at": 4,
+            "cpu_s": 9.248766
+          },
+          "instrumented": {
+            "tex_s": [
+              1.979395859874785,
+              1.9158701486885548,
+              1.924820083193481,
+              2.029610746540129
+            ],
+            "driver_s": [
+              0.3152716252952814,
+              0.3122553192079067,
+              0.3496437566354871,
+              0.345951234921813
+            ],
+            "bibtex_s": [
+              0.1057653110474348,
+              0.10068865399807692
+            ],
+            "peak_kib": 291808,
+            "total_s": 9.37927273940295,
+            "converged_at": 4,
+            "cpu_s": 9.354997
+          },
+          "passes": [
+            {
+              "trace": "dependency-1.jsonl.gz",
+              "trace_sha256": "453d8e138159f146f8617748386d5366844367a4a978818d6ed721927950241b",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.041051571257412434
+              },
+              "end_ns": 1952696705,
+              "format_ns": 253564349,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1052,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1191456927,
+              "body_ns": 447902345,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "fbfac04b592ea235a461bfcbeaa606f3a940f23146b1272d13ef9b2733fb8126",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            },
+            {
+              "trace": "dependency-2.jsonl.gz",
+              "trace_sha256": "947d5d73dfd5f295941a8365974c2c61baef4c534f86d6ffc189372bd4eeb66f",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04054416250437498
+              },
+              "end_ns": 1887654411,
+              "format_ns": 248489891,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1154388946,
+              "body_ns": 430272464,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "006f18c7d183263ba6abc4e150884acd49882b5d61931dca03aa03d0247a5dd9",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            },
+            {
+              "trace": "dependency-3.jsonl.gz",
+              "trace_sha256": "b234eb9f38959a487778f03e36f592fd575cfd77e21645ce7dcfcd233bbe5055",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04091363213956356
+              },
+              "end_ns": 1895488402,
+              "format_ns": 253298932,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1161186368,
+              "body_ns": 428183977,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "006f18c7d183263ba6abc4e150884acd49882b5d61931dca03aa03d0247a5dd9",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            },
+            {
+              "trace": "dependency-4.jsonl.gz",
+              "trace_sha256": "04e3fbd0a90e784601e4b28d77b8f94306f22824ecb436f4dc49da06f0ae113b",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.040844849310815334
+              },
+              "end_ns": 1997341742,
+              "format_ns": 253074812,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 103,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 538,
+                "ship_start": 35,
+                "ship_out": 35,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1205860312,
+              "body_ns": 466797324,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 161,
+              "aux_before_sha256": "006f18c7d183263ba6abc4e150884acd49882b5d61931dca03aa03d0247a5dd9",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.0954670580103993,
+                2.139271095395088,
+                2.1007308019325137,
+                2.1122063733637333
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10361758433282375,
+                0.09525304194539785
+              ],
+              "peak_kib": 292508,
+              "total_s": 8.646545954979956,
+              "cpu_s": 9.111491000000001
+            },
+            {
+              "tex_s": [
+                2.1040750546380877,
+                2.0878265872597694,
+                2.1287282425910234,
+                2.0941058760508895
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10597597621381283,
+                0.09870427753776312
+              ],
+              "peak_kib": 292524,
+              "total_s": 8.619416014291346,
+              "cpu_s": 9.073743
+            },
+            {
+              "tex_s": [
+                2.1127269929274917,
+                2.0935054905712605,
+                2.097464630380273,
+                2.1258681137114763
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10247994121164083,
+                0.09687352739274502
+              ],
+              "peak_kib": 292644,
+              "total_s": 8.628918696194887,
+              "cpu_s": 9.103251
+            },
+            {
+              "tex_s": [
+                2.085383415222168,
+                2.0874679423868656,
+                2.102675315923989,
+                2.0899493601173162
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10641877725720406,
+                0.09571303520351648
+              ],
+              "peak_kib": 292464,
+              "total_s": 8.56760784611106,
+              "cpu_s": 9.040400999999997
+            },
+            {
+              "tex_s": [
+                2.092956111766398,
+                2.1158968368545175,
+                2.0701223919168115,
+                2.1246655266731977
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10323772951960564,
+                0.0978816244751215
+              ],
+              "peak_kib": 292364,
+              "total_s": 8.604760221205652,
+              "cpu_s": 9.072711
+            },
+            {
+              "tex_s": [
+                2.0866929162293673,
+                2.1085908887907863,
+                2.0732967043295503,
+                2.119314154610038
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10911523830145597,
+                0.09527355059981346
+              ],
+              "peak_kib": 292712,
+              "total_s": 8.592283452861011,
+              "cpu_s": 9.059775
+            }
+          ],
+          "summary": {
+            "median_s": 8.612088117748499,
+            "stdev_s": 0.02800205269935159,
+            "median_cpu_s": 9.073227,
+            "max_peak_kib": 292712
+          },
+          "estimate": {
+            "upper_s": 0.0,
+            "upper_pct": 0.0,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0,
+            "model_xdv_s": 0,
+            "model_dependency_s": 0,
+            "hypothetical_net_s": 0.0,
+            "hypothetical_net_pct": 0.0,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        },
+        "undo": {
+          "target": null,
+          "body_line": 23,
+          "changed_files": {
+            "data/chap01.tex": "db69219441e6d4b6feb8d377a6faa123cd143a885a2c95b111481b245f8163b0",
+            "data/chap04.tex": "716043a018b4525c14dd18db5ccd160fe9b34581cbe77434c62b290eb5a3c46b",
+            "thusetup.tex": "8f8a265a058624a19b88a11ce7884ad69c44f438331570d2e7dc9b1ad2245fc2",
+            "thuthesis-example.tex": "1e5367f823625e0578043895ccfd0dd488cd3b186f9ad41bbe3c9b5172ade235"
+          },
+          "pages": 34,
+          "converged_at": 4,
+          "history_sha256": "32b99d707dcf352ccbe01d1b8bdd9b06daf4b45c0d73b513f00b4310a22098db",
+          "final_sha256": "cd51ea08f44b12c8ef3b66b8bc5c9a03b770d0d539b5346fa16232fed9295753",
+          "xdv": [
+            "aa95630c43d7dafcc5779f0a29896489b05383589e9fb33315e3c1490a613300",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+            "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+          ],
+          "split": {
+            "tex_s": [
+              1.8918854128569365,
+              1.888055399991572,
+              1.8795064631849527,
+              1.895249119028449
+            ],
+            "driver_s": [
+              0.29720107186585665,
+              0.3001893125474453,
+              0.32360929995775223,
+              0.2995194075629115
+            ],
+            "bibtex_s": [
+              0.09763073083013296,
+              0.09349735453724861
+            ],
+            "peak_kib": 292524,
+            "total_s": 8.966343572363257,
+            "converged_at": 4,
+            "cpu_s": 8.938823999999999
+          },
+          "instrumented": {
+            "tex_s": [
+              1.904365905560553,
+              1.9105448750779033,
+              1.9333602851256728,
+              1.9625546745955944
+            ],
+            "driver_s": [
+              0.3101144330576062,
+              0.3036920754238963,
+              0.3092095432803035,
+              0.3152465960010886
+            ],
+            "bibtex_s": [
+              0.0986871225759387,
+              0.09145801421254873
+            ],
+            "peak_kib": 292148,
+            "total_s": 9.139233524911106,
+            "converged_at": 4,
+            "cpu_s": 9.118286
+          },
+          "passes": [
+            {
+              "trace": "undo-1.jsonl.gz",
+              "trace_sha256": "80a9c321c3ef27ec9c9c2f89fc49dc03a0822f665c47800aa9c4ab65e5ce822b",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.03984410408884287
+              },
+              "end_ns": 1878445037,
+              "format_ns": 244270277,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1051,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1163390385,
+              "body_ns": 417772722,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "006f18c7d183263ba6abc4e150884acd49882b5d61931dca03aa03d0247a5dd9",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            },
+            {
+              "trace": "undo-2.jsonl.gz",
+              "trace_sha256": "ae95ea9c365a20b691ececa0a0920d5870fd415a5a48193522806ed7a94f3b74",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04554811120033264
+              },
+              "end_ns": 1883494949,
+              "format_ns": 246024775,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1162283285,
+              "body_ns": 423687248,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            },
+            {
+              "trace": "undo-3.jsonl.gz",
+              "trace_sha256": "20b6420463df3b3af6964ff4d409ceeff1585595c8d5b8d05650dee2246eb1f5",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.052683732472360134
+              },
+              "end_ns": 1906801706,
+              "format_ns": 247385161,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1168258920,
+              "body_ns": 437847828,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            },
+            {
+              "trace": "undo-4.jsonl.gz",
+              "trace_sha256": "b324962d87a0b499361a04f93393ff8485364bb9cfa30857291a14a4d711a601",
+              "deps": {
+                "sha256": "dd029b9d14f7434fef8143a0d07a9db37bdace7ee2b84cc1aea553e0b3acf3a6",
+                "count": 154,
+                "bytes": 46302891,
+                "hash_s": 0.04017084836959839
+              },
+              "end_ns": 1935034515,
+              "format_ns": 267833507,
+              "events": {
+                "input": 145,
+                "line": 102,
+                "write": 1049,
+                "leave": 145,
+                "page_break": 100,
+                "pseudo": 40,
+                "open": 7,
+                "paragraph": 531,
+                "ship_start": 34,
+                "ship_out": 34,
+                "close": 9,
+                "finish": 1
+              },
+              "preamble_ns": 1163632156,
+              "body_ns": 436955968,
+              "upper_ns": 0,
+              "retained_ns": 0,
+              "deferred_writes": 159,
+              "aux_before_sha256": "6f50100e360a94c8b27a178bccc651b9b8f42f50a07a8a85dae4f87420e5426a",
+              "barriers": [
+                "no-body-prefix"
+              ]
+            }
+          ],
+          "samples": [
+            {
+              "tex_s": [
+                2.1319680511951447,
+                2.0847949841991067,
+                2.099001757800579,
+                2.0721668023616076
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11515180580317974,
+                0.09532440360635519
+              ],
+              "peak_kib": 292444,
+              "total_s": 8.598407804965973,
+              "cpu_s": 9.031192
+            },
+            {
+              "tex_s": [
+                2.094249897636473,
+                2.0837110225111246,
+                2.094853493385017,
+                2.098430241458118
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.09917402733117342,
+                0.10031593404710293
+              ],
+              "peak_kib": 292500,
+              "total_s": 8.570734616369009,
+              "cpu_s": 8.997715
+            },
+            {
+              "tex_s": [
+                2.0984462900087237,
+                2.1035468950867653,
+                2.0715582091361284,
+                2.0981144504621625
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.0987936807796359,
+                0.09566500317305326
+              ],
+              "peak_kib": 292532,
+              "total_s": 8.56612452864647,
+              "cpu_s": 9.024371999999998
+            },
+            {
+              "tex_s": [
+                2.0770423766225576,
+                2.0651390878483653,
+                2.077440264634788,
+                2.0670540491119027
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10105454362928867,
+                0.09637834038585424
+              ],
+              "peak_kib": 292608,
+              "total_s": 8.484108662232757,
+              "cpu_s": 8.956306
+            },
+            {
+              "tex_s": [
+                2.0769263012334704,
+                2.0909200934693217,
+                2.0755307907238603,
+                2.0991504695266485
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.10060696490108967,
+                0.11402826383709908
+              ],
+              "peak_kib": 292740,
+              "total_s": 8.55716288369149,
+              "cpu_s": 9.008149
+            },
+            {
+              "tex_s": [
+                2.100952023640275,
+                2.0657081082463264,
+                2.062567957676947,
+                2.0781338419765234
+              ],
+              "driver_s": [],
+              "bibtex_s": [
+                0.11495145037770271,
+                0.09799878485500813
+              ],
+              "peak_kib": 292636,
+              "total_s": 8.520312166772783,
+              "cpu_s": 8.985791
+            }
+          ],
+          "summary": {
+            "median_s": 8.56164370616898,
+            "stdev_s": 0.04075764960020509,
+            "median_cpu_s": 9.002932,
+            "max_peak_kib": 292740
+          },
+          "estimate": {
+            "upper_s": 0.0,
+            "upper_pct": 0.0,
+            "transferable_s": 0.0,
+            "model_transfer_s": 0,
+            "model_xdv_s": 0,
+            "model_dependency_s": 0,
+            "hypothetical_net_s": 0.0,
+            "hypothetical_net_pct": 0.0,
+            "safe_net_s": 0,
+            "action": "full"
+          }
+        }
+      },
+      "upstream": true
+    }
+  },
+  "probe_sha256": "d6f0c6ca2bb173a333cc6b60b32566c5dad8b05589a9030098ee96acdf074cb8",
+  "warmups": 1,
+  "repeats": 6,
+  "trace_fields": [
+    "ns",
+    "event",
+    "arg",
+    "depth",
+    "line",
+    "pages",
+    "xdv_bytes",
+    "last_bop",
+    "input_depth",
+    "parameters",
+    "level",
+    "group",
+    "save_depth",
+    "condition",
+    "nest",
+    "mode",
+    "page_contents",
+    "output_active",
+    "insertions",
+    "fonts",
+    "streams",
+    "shipping",
+    "history",
+    "table_bytes",
+    "path"
+  ]
+}

@@ -159,6 +159,12 @@ has been detected. It has five possible values: |spotless|, |warning_issued|,
 @d max_halfword==@"3FFFFFFF {largest allowable value in a |halfword|}
 @z
 
+@x [12] Keep the format handle private to the byte stream implementation.
+@!word_file = gzFile;
+@y
+@!word_file = bangtexformat;
+@z
+
 @x [15.209] l.4165
 @d shorthand_def=95 {code definition ( \.{\\chardef}, \.{\\countdef}, etc.~)}
 @y
@@ -456,6 +462,24 @@ begin scan_file_name; {set |cur_name| to desired file name}
     end;
 @z
 
+@x BangTex: keep native font runtime array allocation and clearing in one place.
+@d is_new_mathfont(#)==((font_area[#]=otgr_font_flag) and (isOpenTypeMathFont(font_layout_engine[#])))
+@y
+@d is_new_mathfont(#)==((font_area[#]=otgr_font_flag) and (isOpenTypeMathFont(font_layout_engine[#])))
+@d alloc_native_font_arrays==
+  begin font_mapping:=xmalloc_array(void_pointer, font_max);
+  font_layout_engine:=xmalloc_array(void_pointer, font_max);
+  font_flags:=xmalloc_array(char, font_max);
+  font_letter_space:=xmalloc_array(scaled, font_max);
+  end
+@d clear_native_font(#)==
+  begin font_mapping[#]:=0;
+  font_layout_engine[#]:=0;
+  font_flags[#]:=0;
+  font_letter_space[#]:=0;
+  end
+@z
+
 @x [30.549] l.10682 - texarray
 @!font_bc: ^eight_bits;
   {beginning (smallest) character code}
@@ -566,6 +590,21 @@ if list_ptr(p)=null then begin
     print_nl("file "); print(output_file_name); print(" may not be valid.");
     history:=output_failure;
     end;
+@z
+
+@x BangTex: native fonts have no TFM boundary or character tables.
+  font_bc[font_ptr]:=0;
+  font_ec[font_ptr]:=65535;
+@y
+  font_bc[font_ptr]:=0;
+  font_ec[font_ptr]:=65535;
+  {These arrays are also dumped for native fonts and checked on reload.}
+  bchar_label[font_ptr]:=non_address;
+  font_bchar[font_ptr]:=non_char;
+  font_false_bchar[font_ptr]:=non_char;
+  char_base[font_ptr]:=0; width_base[font_ptr]:=0;
+  italic_base[font_ptr]:=0; lig_kern_base[font_ptr]:=0;
+  kern_base[font_ptr]:=0; exten_base[font_ptr]:=0;
 @z
 
 @x [43.943] l.18348 - bigtrie: Larger hyphenation tries.
@@ -692,10 +731,7 @@ undump_checked_things(0, pool_ptr, str_start_macro(too_big_char), str_ptr+1-too_
 begin {Allocate the font arrays}
 @y
 begin {Allocate the font arrays}
-font_mapping:=xmalloc_array(void_pointer, font_max);
-font_layout_engine:=xmalloc_array(void_pointer, font_max);
-font_flags:=xmalloc_array(char, font_max);
-font_letter_space:=xmalloc_array(scaled, font_max);
+alloc_native_font_arrays;
 @z
 
 @x [50.1322] l.24031 - Make dumping/undumping more efficient - tfm
@@ -709,12 +745,7 @@ font_ec:=xmalloc_array(UTF16_code, font_max);
 @x [50.1322] l.24031 - Make dumping/undumping more efficient - tfm
 undump_things(font_check[null_font], font_ptr+1-null_font);
 @y
-for k:=null_font to font_ptr do begin
-  font_mapping[k]:=0;
-  font_layout_engine[k]:=0;
-  font_flags[k]:=0;
-  font_letter_space[k]:=0;
-end;
+for k:=null_font to font_ptr do clear_native_font(k);
 undump_things(font_check[null_font], font_ptr+1-null_font);
 @z
 
@@ -761,6 +792,12 @@ end
     print(log_name); print_char(".");
 @z
 
+@x [51.1337] Keep the primary format diagnostic if cleanup also fails.
+    begin w_close(fmt_file); goto final_end;
+@y
+    begin w_discard(fmt_file); goto final_end;
+@z
+
 @x [51.1337] l.24371 (ca.) texarray
   trie_root:=0; trie_c[0]:=si(0); trie_ptr:=0;
 @y
@@ -772,10 +809,7 @@ end
   {Allocate and initialize font arrays}
 @y
   {Allocate and initialize font arrays}
-  font_mapping:=xmalloc_array(void_pointer, font_max);
-  font_layout_engine:=xmalloc_array(void_pointer, font_max);
-  font_flags:=xmalloc_array(char, font_max);
-  font_letter_space:=xmalloc_array(scaled, font_max);
+  alloc_native_font_arrays;
 @z
 
 @x [51.1337] l.24371 - Allocate hyphenation tries, do char translation, MLTeX
@@ -789,7 +823,7 @@ end
 @x [51.1337] l.24371 - Allocate hyphenation tries, do char translation, MLTeX
   param_base[null_font]:=-1;
 @y
-  font_mapping[null_font]:=0;
+  clear_native_font(null_font);
   param_base[null_font]:=-1;
 @z
 

@@ -1,0 +1,1915 @@
+{
+  "schema": 1,
+  "command": "edits",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    4,
+    5
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "thu-dissertation": {
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "states": {
+        "initial": {
+          "prepare": {
+            "hit": false,
+            "elapsed_ns": 1615355574,
+            "breakdown_ns": {
+              "other_inputs": 51668906,
+              "engine_and_base": 44418728,
+              "font_state": 111250533,
+              "snapshot": 37892498,
+              "directory_state": 25324211,
+              "verify_load": 248595367,
+              "publish": 15591996,
+              "remaining": 1080613335
+            },
+            "hash_bytes": {
+              "other_inputs": 53397126,
+              "engine_and_base": 34953031,
+              "snapshot": 51962357
+            },
+            "format_bytes": 40774942,
+            "audit": {
+              "inputs": "1e1751ad84fcceeb19bba223a807da1b498aa6a3f3841d4c80fd16c3baad65fa",
+              "misses": [
+                "/System/Library/Fonts/Menlo.ttc",
+                "/System/Library/Fonts/Menlo.ttc.tex /System/Library/Fonts/Menlo.ttc",
+                "/dev/null.tex",
+                "FandolKai-Regular.fontspec",
+                "FandolKai-Regular.fontspec.tex FandolKai-Regular.fontspec",
+                "FandolSong-Bold.fontspec",
+                "FandolSong-Bold.fontspec.tex FandolSong-Bold.fontspec",
+                "FandolSong-Regular.fontspec",
+                "FandolSong-Regular.fontspec.tex FandolSong-Regular.fontspec",
+                "FandolSong.fontspec",
+                "FandolSong.fontspec.tex FandolSong.fontspec",
+                "geometry.cfg",
+                "geometry.cfg.tex geometry.cfg",
+                "null:",
+                "null:.tex null:",
+                "pdfpages.cfg",
+                "pdfpages.cfg.tex pdfpages.cfg",
+                "pdfpages.fix",
+                "pdfpages.fix.tex pdfpages.fix",
+                "thuthesis-log-test-config.tex",
+                "thuthesis-pdf-test-config.tex"
+              ],
+              "files": 93
+            },
+            "restored": [
+              {
+                "preamble_ns": 643592134,
+                "exclusive_ns": {
+                  "thuthesis-example.tex": 59188505,
+                  "lookup": 4148169,
+                  "pre.tex": 6800,
+                  "thusetup.tex": 368873797,
+                  "amsthm.sty": 607918,
+                  "font": 3902167,
+                  "unicode-math.sty": 2627587,
+                  "unicode-math-xetex.sty": 25969139,
+                  "l3keys2e.sty": 448693,
+                  "unicode-math-table.tex": 4781300,
+                  "threeparttable.sty": 365590,
+                  "multirow.sty": 263948,
+                  "longtable.sty": 461824,
+                  "algorithm.sty": 2471303,
+                  "float.sty": 424622,
+                  "algorithmic.sty": 1184464,
+                  "siunitx.sty": 55725627,
+                  "translations.sty": 14445783,
+                  "pdftexcmds.sty": 2671687,
+                  "infwarerr.sty": 117603,
+                  "natbib.sty": 5325596,
+                  "bibunits.sty": 6677475,
+                  "hyperref.sty": 30843603,
+                  "pdfescape.sty": 852415,
+                  "hycolor.sty": 2713830,
+                  "auxhook.sty": 184795,
+                  "nameref.sty": 9390577,
+                  "refcount.sty": 742121,
+                  "gettitlestring.sty": 825864,
+                  "pd1enc.def": 1320548,
+                  "intcalc.sty": 186715,
+                  "puenc.def": 9572040,
+                  "psdextra.def": 1078781,
+                  "bitset.sty": 2925196,
+                  "bigintcalc.sty": 803874,
+                  "atbegshi-ltx.sty": 105154,
+                  "hxetex.def": 4886453,
+                  "stringenc.sty": 1163664,
+                  "rerunfilecheck.sty": 6252013,
+                  "atveryend-ltx.sty": 133124,
+                  "uniquecounter.sty": 710290,
+                  "ltcaption.sty": 392461,
+                  "pdflscape.sty": 1913766,
+                  "pdflscape-nometadata.sty": 2044460,
+                  "lscape.sty": 323740,
+                  "translations-basic-dictionary-english.trsl": 3537053
+                },
+                "inclusive_ns": {
+                  "lookup": 64402853,
+                  "reload": 38566807,
+                  "format": 165997180,
+                  "pre.tex": 6800,
+                  "amsthm.sty": 607918,
+                  "font": 4252084,
+                  "l3keys2e.sty": 448693,
+                  "unicode-math-table.tex": 4781300,
+                  "unicode-math-xetex.sty": 31249693,
+                  "unicode-math.sty": 33902000,
+                  "threeparttable.sty": 365590,
+                  "multirow.sty": 263948,
+                  "longtable.sty": 461824,
+                  "float.sty": 424622,
+                  "algorithm.sty": 2921255,
+                  "algorithmic.sty": 1184464,
+                  "infwarerr.sty": 117603,
+                  "pdftexcmds.sty": 2823152,
+                  "translations.sty": 17317186,
+                  "siunitx.sty": 73075495,
+                  "natbib.sty": 5382317,
+                  "bibunits.sty": 6677475,
+                  "thusetup.tex": 499907756,
+                  "pdfescape.sty": 852415,
+                  "hycolor.sty": 2713830,
+                  "auxhook.sty": 184795,
+                  "refcount.sty": 742121,
+                  "gettitlestring.sty": 878805,
+                  "nameref.sty": 11067243,
+                  "pd1enc.def": 1320548,
+                  "intcalc.sty": 186715,
+                  "puenc.def": 9572040,
+                  "psdextra.def": 1078781,
+                  "bigintcalc.sty": 803874,
+                  "bitset.sty": 3760870,
+                  "atbegshi-ltx.sty": 105154,
+                  "hyperref.sty": 62438054,
+                  "stringenc.sty": 1163664,
+                  "atveryend-ltx.sty": 133124,
+                  "uniquecounter.sty": 710290,
+                  "rerunfilecheck.sty": 7217971,
+                  "hxetex.def": 13327949,
+                  "ltcaption.sty": 392461,
+                  "lscape.sty": 323740,
+                  "pdflscape-nometadata.sty": 2393030,
+                  "pdflscape.sty": 4330436,
+                  "translations-basic-dictionary-english.trsl": 3537053
+                },
+                "events": {
+                  "input": 44,
+                  "line": 22,
+                  "write_16": 2,
+                  "special": 6,
+                  "lookup": 186,
+                  "leave": 43,
+                  "write_17": 311,
+                  "lookup_failed": 66,
+                  "font": 25,
+                  "pseudo": 7,
+                  "write_0": 4,
+                  "open": 2,
+                  "write_1": 5
+                },
+                "sites": {
+                  "thuthesis-example.tex:1 special 0": 1,
+                  "hxetex.def:79 special 0": 1,
+                  "hxetex.def:80 special 0": 1,
+                  "hxetex.def:226 special 0": 1,
+                  "thuthesis-example.tex:22 open 1": 1,
+                  "thuthesis-example.tex:22 open 4": 1,
+                  "thuthesis-example.tex:22 special 0": 2
+                },
+                "body_line": 23,
+                "trace": "thu-dissertation-restored-1.json.gz",
+                "sha256": "a3595a888396af1933f376d52f30bf4995ed24f2e711b481aa004d662cc4a488"
+              },
+              {
+                "preamble_ns": 645308504,
+                "exclusive_ns": {
+                  "thuthesis-example.tex": 60789336,
+                  "lookup": 3976636,
+                  "pre.tex": 6031,
+                  "thusetup.tex": 368426311,
+                  "amsthm.sty": 512986,
+                  "font": 3780357,
+                  "unicode-math.sty": 2543035,
+                  "unicode-math-xetex.sty": 25715060,
+                  "l3keys2e.sty": 441213,
+                  "unicode-math-table.tex": 4728919,
+                  "threeparttable.sty": 349061,
+                  "multirow.sty": 254397,
+                  "longtable.sty": 464153,
+                  "algorithm.sty": 2408140,
+                  "float.sty": 418912,
+                  "algorithmic.sty": 1138393,
+                  "siunitx.sty": 55370677,
+                  "translations.sty": 14217266,
+                  "pdftexcmds.sty": 2589507,
+                  "infwarerr.sty": 114113,
+                  "natbib.sty": 5342804,
+                  "bibunits.sty": 6740157,
+                  "hyperref.sty": 31085000,
+                  "pdfescape.sty": 861565,
+                  "hycolor.sty": 2741901,
+                  "auxhook.sty": 192215,
+                  "nameref.sty": 9640603,
+                  "refcount.sty": 765532,
+                  "gettitlestring.sty": 844564,
+                  "pd1enc.def": 1341419,
+                  "intcalc.sty": 191755,
+                  "puenc.def": 9732034,
+                  "psdextra.def": 1053711,
+                  "bitset.sty": 2909054,
+                  "bigintcalc.sty": 820774,
+                  "atbegshi-ltx.sty": 106263,
+                  "hxetex.def": 4863200,
+                  "stringenc.sty": 1141974,
+                  "rerunfilecheck.sty": 6245100,
+                  "atveryend-ltx.sty": 134164,
+                  "uniquecounter.sty": 707241,
+                  "thuthesis-example.aux": 652138,
+                  "bu.aux": 5981,
+                  "ltcaption.sty": 390981,
+                  "pdflscape.sty": 1915666,
+                  "pdflscape-nometadata.sty": 2094983,
+                  "lscape.sty": 327769,
+                  "translations-basic-dictionary-english.trsl": 3594885,
+                  "thuthesis-example.out": 620568
+                },
+                "inclusive_ns": {
+                  "lookup": 52261497,
+                  "reload": 36357672,
+                  "format": 157128421,
+                  "pre.tex": 6031,
+                  "amsthm.sty": 512986,
+                  "font": 4104127,
+                  "l3keys2e.sty": 441213,
+                  "unicode-math-table.tex": 4728919,
+                  "unicode-math-xetex.sty": 30936744,
+                  "unicode-math.sty": 33504509,
+                  "threeparttable.sty": 349061,
+                  "multirow.sty": 254397,
+                  "longtable.sty": 464153,
+                  "float.sty": 418912,
+                  "algorithm.sty": 2850393,
+                  "algorithmic.sty": 1138393,
+                  "infwarerr.sty": 114113,
+                  "pdftexcmds.sty": 2734430,
+                  "translations.sty": 16986437,
+                  "siunitx.sty": 72384945,
+                  "natbib.sty": 5398457,
+                  "bibunits.sty": 6740157,
+                  "thusetup.tex": 498013460,
+                  "pdfescape.sty": 861565,
+                  "hycolor.sty": 2741901,
+                  "auxhook.sty": 192215,
+                  "refcount.sty": 765532,
+                  "gettitlestring.sty": 898456,
+                  "nameref.sty": 11366502,
+                  "pd1enc.def": 1341419,
+                  "intcalc.sty": 191755,
+                  "puenc.def": 9732034,
+                  "psdextra.def": 1053711,
+                  "bigintcalc.sty": 820774,
+                  "bitset.sty": 3762730,
+                  "atbegshi-ltx.sty": 106263,
+                  "hyperref.sty": 63175996,
+                  "stringenc.sty": 1141974,
+                  "atveryend-ltx.sty": 134164,
+                  "uniquecounter.sty": 707241,
+                  "rerunfilecheck.sty": 7209851,
+                  "hxetex.def": 13273957,
+                  "bu.aux": 5981,
+                  "thuthesis-example.aux": 681150,
+                  "ltcaption.sty": 390981,
+                  "lscape.sty": 327769,
+                  "pdflscape-nometadata.sty": 2446932,
+                  "pdflscape.sty": 4385828,
+                  "translations-basic-dictionary-english.trsl": 3594885,
+                  "thuthesis-example.out": 620568
+                },
+                "events": {
+                  "input": 48,
+                  "line": 22,
+                  "write_16": 2,
+                  "special": 44,
+                  "lookup": 190,
+                  "leave": 47,
+                  "write_17": 311,
+                  "lookup_failed": 58,
+                  "font": 25,
+                  "pseudo": 7,
+                  "open": 2,
+                  "write_1": 5,
+                  "write_0": 2
+                },
+                "sites": {
+                  "thuthesis-example.tex:1 special 0": 1,
+                  "hxetex.def:79 special 0": 1,
+                  "hxetex.def:80 special 0": 1,
+                  "hxetex.def:226 special 0": 1,
+                  "thuthesis-example.tex:22 open 1": 1,
+                  "thuthesis-example.out:1 special 0": 1,
+                  "thuthesis-example.out:2 special 0": 1,
+                  "thuthesis-example.out:3 special 0": 1,
+                  "thuthesis-example.out:4 special 0": 1,
+                  "thuthesis-example.out:5 special 0": 1,
+                  "thuthesis-example.out:6 special 0": 1,
+                  "thuthesis-example.out:7 special 0": 1,
+                  "thuthesis-example.out:8 special 0": 1,
+                  "thuthesis-example.out:9 special 0": 1,
+                  "thuthesis-example.out:10 special 0": 1,
+                  "thuthesis-example.out:11 special 0": 1,
+                  "thuthesis-example.out:12 special 0": 1,
+                  "thuthesis-example.out:13 special 0": 1,
+                  "thuthesis-example.out:14 special 0": 1,
+                  "thuthesis-example.out:15 special 0": 1,
+                  "thuthesis-example.out:16 special 0": 1,
+                  "thuthesis-example.out:17 special 0": 1,
+                  "thuthesis-example.out:18 special 0": 1,
+                  "thuthesis-example.out:19 special 0": 1,
+                  "thuthesis-example.out:20 special 0": 1,
+                  "thuthesis-example.out:21 special 0": 1,
+                  "thuthesis-example.out:22 special 0": 1,
+                  "thuthesis-example.out:23 special 0": 1,
+                  "thuthesis-example.out:24 special 0": 1,
+                  "thuthesis-example.out:25 special 0": 1,
+                  "thuthesis-example.out:26 special 0": 1,
+                  "thuthesis-example.out:27 special 0": 1,
+                  "thuthesis-example.out:28 special 0": 1,
+                  "thuthesis-example.out:29 special 0": 1,
+                  "thuthesis-example.out:30 special 0": 1,
+                  "thuthesis-example.out:31 special 0": 1,
+                  "thuthesis-example.out:32 special 0": 1,
+                  "thuthesis-example.out:33 special 0": 1,
+                  "thuthesis-example.out:34 special 0": 1,
+                  "thuthesis-example.out:35 special 0": 1,
+                  "thuthesis-example.out:36 special 0": 1,
+                  "thuthesis-example.out:37 special 0": 1,
+                  "thuthesis-example.tex:22 open 4": 1,
+                  "thuthesis-example.tex:22 special 0": 3
+                },
+                "body_line": 23,
+                "trace": "thu-dissertation-restored-2.json.gz",
+                "sha256": "23e1608077ea4b51ec6eb3e1ac856d839f4c1b5f43dea0deebfc261cbdd078a6"
+              },
+              {
+                "preamble_ns": 661555858,
+                "exclusive_ns": {
+                  "thuthesis-example.tex": 59867989,
+                  "lookup": 3966408,
+                  "pre.tex": 6000,
+                  "thusetup.tex": 387796741,
+                  "amsthm.sty": 513295,
+                  "font": 3734841,
+                  "unicode-math.sty": 2594144,
+                  "unicode-math-xetex.sty": 25747203,
+                  "l3keys2e.sty": 436343,
+                  "unicode-math-table.tex": 4709418,
+                  "threeparttable.sty": 384901,
+                  "multirow.sty": 254628,
+                  "longtable.sty": 456933,
+                  "algorithm.sty": 2410529,
+                  "float.sty": 407642,
+                  "algorithmic.sty": 1147394,
+                  "siunitx.sty": 55004657,
+                  "translations.sty": 14290298,
+                  "pdftexcmds.sty": 2606876,
+                  "infwarerr.sty": 115504,
+                  "natbib.sty": 5199412,
+                  "bibunits.sty": 6677025,
+                  "hyperref.sty": 30358563,
+                  "pdfescape.sty": 824744,
+                  "hycolor.sty": 2689949,
+                  "auxhook.sty": 185276,
+                  "nameref.sty": 9298511,
+                  "refcount.sty": 726611,
+                  "gettitlestring.sty": 796465,
+                  "pd1enc.def": 1280007,
+                  "intcalc.sty": 180115,
+                  "puenc.def": 9454186,
+                  "psdextra.def": 1038150,
+                  "bitset.sty": 2878914,
+                  "bigintcalc.sty": 802914,
+                  "atbegshi-ltx.sty": 101463,
+                  "hxetex.def": 4817210,
+                  "stringenc.sty": 1135543,
+                  "rerunfilecheck.sty": 6176930,
+                  "atveryend-ltx.sty": 137394,
+                  "uniquecounter.sty": 692861,
+                  "thuthesis-example.aux": 631719,
+                  "bu.aux": 165314,
+                  "ltcaption.sty": 374371,
+                  "pdflscape.sty": 1893095,
+                  "pdflscape-nometadata.sty": 2036679,
+                  "lscape.sty": 321329,
+                  "translations-basic-dictionary-english.trsl": 3601965,
+                  "thuthesis-example.out": 627399
+                },
+                "inclusive_ns": {
+                  "lookup": 56412890,
+                  "reload": 43758468,
+                  "format": 173166809,
+                  "pre.tex": 6000,
+                  "amsthm.sty": 513295,
+                  "font": 4068150,
+                  "l3keys2e.sty": 436343,
+                  "unicode-math-table.tex": 4709418,
+                  "unicode-math-xetex.sty": 30944035,
+                  "unicode-math.sty": 33563130,
+                  "threeparttable.sty": 384901,
+                  "multirow.sty": 254628,
+                  "longtable.sty": 456933,
+                  "float.sty": 407642,
+                  "algorithm.sty": 2842243,
+                  "algorithmic.sty": 1147394,
+                  "infwarerr.sty": 115504,
+                  "pdftexcmds.sty": 2754050,
+                  "translations.sty": 17081849,
+                  "siunitx.sty": 72115137,
+                  "natbib.sty": 5254974,
+                  "bibunits.sty": 6677025,
+                  "thusetup.tex": 516985235,
+                  "pdfescape.sty": 824744,
+                  "hycolor.sty": 2689949,
+                  "auxhook.sty": 185276,
+                  "refcount.sty": 726611,
+                  "gettitlestring.sty": 846815,
+                  "nameref.sty": 10927169,
+                  "pd1enc.def": 1280007,
+                  "intcalc.sty": 180115,
+                  "puenc.def": 9454186,
+                  "psdextra.def": 1038150,
+                  "bigintcalc.sty": 802914,
+                  "bitset.sty": 3714269,
+                  "atbegshi-ltx.sty": 101463,
+                  "hyperref.sty": 61478916,
+                  "stringenc.sty": 1135543,
+                  "atveryend-ltx.sty": 137394,
+                  "uniquecounter.sty": 692861,
+                  "rerunfilecheck.sty": 7126499,
+                  "hxetex.def": 13138044,
+                  "bu.aux": 165314,
+                  "thuthesis-example.aux": 815973,
+                  "ltcaption.sty": 374371,
+                  "lscape.sty": 321329,
+                  "pdflscape-nometadata.sty": 2382439,
+                  "pdflscape.sty": 4300696,
+                  "translations-basic-dictionary-english.trsl": 3601965,
+                  "thuthesis-example.out": 627399
+                },
+                "events": {
+                  "input": 48,
+                  "line": 22,
+                  "write_16": 2,
+                  "special": 46,
+                  "lookup": 190,
+                  "leave": 47,
+                  "write_17": 311,
+                  "lookup_failed": 58,
+                  "font": 25,
+                  "pseudo": 7,
+                  "open": 2,
+                  "write_1": 5,
+                  "write_0": 2
+                },
+                "sites": {
+                  "thuthesis-example.tex:1 special 0": 1,
+                  "hxetex.def:79 special 0": 1,
+                  "hxetex.def:80 special 0": 1,
+                  "hxetex.def:226 special 0": 1,
+                  "thuthesis-example.tex:22 open 1": 1,
+                  "thuthesis-example.out:1 special 0": 1,
+                  "thuthesis-example.out:2 special 0": 1,
+                  "thuthesis-example.out:3 special 0": 1,
+                  "thuthesis-example.out:4 special 0": 1,
+                  "thuthesis-example.out:5 special 0": 1,
+                  "thuthesis-example.out:6 special 0": 1,
+                  "thuthesis-example.out:7 special 0": 1,
+                  "thuthesis-example.out:8 special 0": 1,
+                  "thuthesis-example.out:9 special 0": 1,
+                  "thuthesis-example.out:10 special 0": 1,
+                  "thuthesis-example.out:11 special 0": 1,
+                  "thuthesis-example.out:12 special 0": 1,
+                  "thuthesis-example.out:13 special 0": 1,
+                  "thuthesis-example.out:14 special 0": 1,
+                  "thuthesis-example.out:15 special 0": 1,
+                  "thuthesis-example.out:16 special 0": 1,
+                  "thuthesis-example.out:17 special 0": 1,
+                  "thuthesis-example.out:18 special 0": 1,
+                  "thuthesis-example.out:19 special 0": 1,
+                  "thuthesis-example.out:20 special 0": 1,
+                  "thuthesis-example.out:21 special 0": 1,
+                  "thuthesis-example.out:22 special 0": 1,
+                  "thuthesis-example.out:23 special 0": 1,
+                  "thuthesis-example.out:24 special 0": 1,
+                  "thuthesis-example.out:25 special 0": 1,
+                  "thuthesis-example.out:26 special 0": 1,
+                  "thuthesis-example.out:27 special 0": 1,
+                  "thuthesis-example.out:28 special 0": 1,
+                  "thuthesis-example.out:29 special 0": 1,
+                  "thuthesis-example.out:30 special 0": 1,
+                  "thuthesis-example.out:31 special 0": 1,
+                  "thuthesis-example.out:32 special 0": 1,
+                  "thuthesis-example.out:33 special 0": 1,
+                  "thuthesis-example.out:34 special 0": 1,
+                  "thuthesis-example.out:35 special 0": 1,
+                  "thuthesis-example.out:36 special 0": 1,
+                  "thuthesis-example.out:37 special 0": 1,
+                  "thuthesis-example.out:38 special 0": 1,
+                  "thuthesis-example.out:39 special 0": 1,
+                  "thuthesis-example.tex:22 open 4": 1,
+                  "thuthesis-example.tex:22 special 0": 3
+                },
+                "body_line": 23,
+                "trace": "thu-dissertation-restored-3.json.gz",
+                "sha256": "5db45108be427051160ffb1d9b46ce0d37f64187a561b92be27e75ca107b3280"
+              },
+              {
+                "preamble_ns": 651263106,
+                "exclusive_ns": {
+                  "thuthesis-example.tex": 60888929,
+                  "lookup": 4168688,
+                  "pre.tex": 6020,
+                  "thusetup.tex": 369876204,
+                  "amsthm.sty": 520285,
+                  "font": 3834048,
+                  "unicode-math.sty": 2604256,
+                  "unicode-math-xetex.sty": 25841795,
+                  "l3keys2e.sty": 446553,
+                  "unicode-math-table.tex": 4767449,
+                  "threeparttable.sty": 385251,
+                  "multirow.sty": 263687,
+                  "longtable.sty": 504075,
+                  "algorithm.sty": 2445462,
+                  "float.sty": 433012,
+                  "algorithmic.sty": 1220736,
+                  "siunitx.sty": 55547624,
+                  "translations.sty": 14315089,
+                  "pdftexcmds.sty": 2658227,
+                  "infwarerr.sty": 129084,
+                  "natbib.sty": 7540710,
+                  "bibunits.sty": 6669885,
+                  "hyperref.sty": 31646265,
+                  "pdfescape.sty": 832374,
+                  "hycolor.sty": 2725389,
+                  "auxhook.sty": 211356,
+                  "nameref.sty": 9606153,
+                  "refcount.sty": 753642,
+                  "gettitlestring.sty": 832023,
+                  "pd1enc.def": 1344059,
+                  "intcalc.sty": 203476,
+                  "puenc.def": 9752785,
+                  "psdextra.def": 1086992,
+                  "bitset.sty": 2889254,
+                  "bigintcalc.sty": 811074,
+                  "atbegshi-ltx.sty": 108584,
+                  "hxetex.def": 5043187,
+                  "stringenc.sty": 1188954,
+                  "rerunfilecheck.sty": 6272233,
+                  "atveryend-ltx.sty": 138174,
+                  "uniquecounter.sty": 706100,
+                  "thuthesis-example.aux": 664700,
+                  "bu.aux": 162395,
+                  "ltcaption.sty": 471384,
+                  "pdflscape.sty": 2105452,
+                  "pdflscape-nometadata.sty": 2085289,
+                  "lscape.sty": 324810,
+                  "translations-basic-dictionary-english.trsl": 3599745,
+                  "thuthesis-example.out": 630188
+                },
+                "inclusive_ns": {
+                  "lookup": 57102291,
+                  "reload": 37502206,
+                  "format": 160041586,
+                  "pre.tex": 6020,
+                  "amsthm.sty": 520285,
+                  "font": 4190483,
+                  "l3keys2e.sty": 446553,
+                  "unicode-math-table.tex": 4767449,
+                  "unicode-math-xetex.sty": 31108629,
+                  "unicode-math.sty": 33739846,
+                  "threeparttable.sty": 385251,
+                  "multirow.sty": 263687,
+                  "longtable.sty": 504075,
+                  "float.sty": 433012,
+                  "algorithm.sty": 2902555,
+                  "algorithmic.sty": 1220736,
+                  "infwarerr.sty": 129084,
+                  "pdftexcmds.sty": 2819032,
+                  "translations.sty": 17171082,
+                  "siunitx.sty": 72745756,
+                  "natbib.sty": 7598672,
+                  "bibunits.sty": 6669885,
+                  "thusetup.tex": 502574453,
+                  "pdfescape.sty": 832374,
+                  "hycolor.sty": 2725389,
+                  "auxhook.sty": 211356,
+                  "refcount.sty": 753642,
+                  "gettitlestring.sty": 884305,
+                  "nameref.sty": 11313931,
+                  "pd1enc.def": 1344059,
+                  "intcalc.sty": 203476,
+                  "puenc.def": 9752785,
+                  "psdextra.def": 1086992,
+                  "bigintcalc.sty": 811074,
+                  "bitset.sty": 3733289,
+                  "atbegshi-ltx.sty": 108584,
+                  "hyperref.sty": 63736542,
+                  "stringenc.sty": 1188954,
+                  "atveryend-ltx.sty": 138174,
+                  "uniquecounter.sty": 706100,
+                  "rerunfilecheck.sty": 7243791,
+                  "hxetex.def": 13542485,
+                  "bu.aux": 162395,
+                  "thuthesis-example.aux": 846205,
+                  "ltcaption.sty": 471384,
+                  "lscape.sty": 324810,
+                  "pdflscape-nometadata.sty": 2436161,
+                  "pdflscape.sty": 4570114,
+                  "translations-basic-dictionary-english.trsl": 3599745,
+                  "thuthesis-example.out": 630188
+                },
+                "events": {
+                  "input": 48,
+                  "line": 22,
+                  "write_16": 2,
+                  "special": 46,
+                  "lookup": 190,
+                  "leave": 47,
+                  "write_17": 311,
+                  "lookup_failed": 58,
+                  "font": 25,
+                  "pseudo": 7,
+                  "open": 2,
+                  "write_1": 5,
+                  "write_0": 2
+                },
+                "sites": {
+                  "thuthesis-example.tex:1 special 0": 1,
+                  "hxetex.def:79 special 0": 1,
+                  "hxetex.def:80 special 0": 1,
+                  "hxetex.def:226 special 0": 1,
+                  "thuthesis-example.tex:22 open 1": 1,
+                  "thuthesis-example.out:1 special 0": 1,
+                  "thuthesis-example.out:2 special 0": 1,
+                  "thuthesis-example.out:3 special 0": 1,
+                  "thuthesis-example.out:4 special 0": 1,
+                  "thuthesis-example.out:5 special 0": 1,
+                  "thuthesis-example.out:6 special 0": 1,
+                  "thuthesis-example.out:7 special 0": 1,
+                  "thuthesis-example.out:8 special 0": 1,
+                  "thuthesis-example.out:9 special 0": 1,
+                  "thuthesis-example.out:10 special 0": 1,
+                  "thuthesis-example.out:11 special 0": 1,
+                  "thuthesis-example.out:12 special 0": 1,
+                  "thuthesis-example.out:13 special 0": 1,
+                  "thuthesis-example.out:14 special 0": 1,
+                  "thuthesis-example.out:15 special 0": 1,
+                  "thuthesis-example.out:16 special 0": 1,
+                  "thuthesis-example.out:17 special 0": 1,
+                  "thuthesis-example.out:18 special 0": 1,
+                  "thuthesis-example.out:19 special 0": 1,
+                  "thuthesis-example.out:20 special 0": 1,
+                  "thuthesis-example.out:21 special 0": 1,
+                  "thuthesis-example.out:22 special 0": 1,
+                  "thuthesis-example.out:23 special 0": 1,
+                  "thuthesis-example.out:24 special 0": 1,
+                  "thuthesis-example.out:25 special 0": 1,
+                  "thuthesis-example.out:26 special 0": 1,
+                  "thuthesis-example.out:27 special 0": 1,
+                  "thuthesis-example.out:28 special 0": 1,
+                  "thuthesis-example.out:29 special 0": 1,
+                  "thuthesis-example.out:30 special 0": 1,
+                  "thuthesis-example.out:31 special 0": 1,
+                  "thuthesis-example.out:32 special 0": 1,
+                  "thuthesis-example.out:33 special 0": 1,
+                  "thuthesis-example.out:34 special 0": 1,
+                  "thuthesis-example.out:35 special 0": 1,
+                  "thuthesis-example.out:36 special 0": 1,
+                  "thuthesis-example.out:37 special 0": 1,
+                  "thuthesis-example.out:38 special 0": 1,
+                  "thuthesis-example.out:39 special 0": 1,
+                  "thuthesis-example.tex:22 open 4": 1,
+                  "thuthesis-example.tex:22 special 0": 3
+                },
+                "body_line": 23,
+                "trace": "thu-dissertation-restored-4.json.gz",
+                "sha256": "5b774285f080fef56e7cc53540028117ecfcf0bf79bdfd4da471437f580e6a90"
+              }
+            ]
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [
+                "Package hyperref Warning: Rerun to get /PageLabels entry.",
+                "LaTeX Warning: Reference `fig:example' on page 4 undefined on input line 7.",
+                "LaTeX Warning: Reference `fig:subfig-a' on page 4 undefined on input line 25.",
+                "LaTeX Warning: Reference `fig:subfig-b' on page 4 undefined on input line 25.",
+                "LaTeX Warning: Reference `tab:three-line' on page 4 undefined on input line 41.",
+                "Package longtable Warning: Column widths have changed",
+                "LaTeX Warning: Reference `eq:example' on page 7 undefined on input line 64.",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `dupont1974bone' on page 9 undefined on input",
+                "Package natbib Warning: Citation `zhengkaiqing1987' on page 9 undefined on inpu",
+                "Package natbib Warning: Citation `jiangxizhou1980' on page 9 undefined on input",
+                "Package natbib Warning: Citation `jianduju1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `merkt1995rotational' on page 9 undefined on i",
+                "Package natbib Warning: Citation `mellinger1996laser' on page 9 undefined on in",
+                "Package natbib Warning: Citation `bixon1996dynamics' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `mahui1995' on page 9 undefined on input line",
+                "Package natbib Warning: Citation `carlson1981two' on page 9 undefined on input",
+                "Package natbib Warning: Citation `taylor1983scanning' on page 9 undefined on in",
+                "Package natbib Warning: Citation `taylor1981study' on page 9 undefined on input",
+                "Package natbib Warning: Citation `shimizu1983laser' on page 9 undefined on inpu",
+                "Package natbib Warning: Citation `atkinson1982experimental' on page 9 undefined",
+                "Package natbib Warning: Citation `kusch1975perturbations' on page 9 undefined o",
+                "Package natbib Warning: Citation `guangxi1993' on page 9 undefined on input lin",
+                "Package natbib Warning: Citation `huosini1989guwu' on page 9 undefined on input",
+                "Package natbib Warning: Citation `wangfuzhi1865songlun' on page 9 undefined on",
+                "Package natbib Warning: Citation `zhaoyaodong1998xinshidai' on page 9 undefined",
+                "Package natbib Warning: Citation `biaozhunhua2002tushu' on page 9 undefined on",
+                "Package natbib Warning: Citation `chubanzhuanye2004' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `who1970factors' on page 9 undefined on input",
+                "Package natbib Warning: Citation `peebles2001probability' on page 9 undefined o",
+                "Package natbib Warning: Citation `baishunong1998zhiwu' on page 9 undefined on i",
+                "Package natbib Warning: Citation `weinstein1974pathogenic' on page 9 undefined",
+                "Package natbib Warning: Citation `hanjiren1985lun' on page 9 undefined on input",
+                "Package natbib Warning: Citation `dizhi1936dizhi' on page 9 undefined on input",
+                "Package natbib Warning: Citation `tushuguan1957tushuguanxue' on page 9 undefine",
+                "Package natbib Warning: Citation `aaas1883science' on page 9 undefined on input",
+                "Package natbib Warning: Citation `fugang2000fengsha' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `xiaoyu2001chubanye' on page 9 undefined on in",
+                "Package natbib Warning: Citation `oclc2000about' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `scitor2000project' on page 9 undefined on inp",
+                "LaTeX Warning: Reference `fig:appendix-figure' on page 10 undefined on input li",
+                "LaTeX Warning: Reference `tab:appendix-table' on page 10 undefined on input lin",
+                "LaTeX Warning: Reference `eq:appendix-equation' on page 10 undefined on input l",
+                "Package natbib Warning: Citation `carlson1981two' on page 11 undefined on input",
+                "Package natbib Warning: Citation `carlson1981two' on page 11 undefined on input",
+                "Package natbib Warning: Citation `taylor1983scanning' on page 11 undefined on i",
+                "Package natbib Warning: Citation `taylor1981study' on page 11 undefined on inpu",
+                "Package natbib Warning: There were undefined citations.",
+                "Package longtable Warning: Table widths have changed. Rerun LaTeX.",
+                "LaTeX Warning: There were undefined references.",
+                "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.",
+                "Package rerunfilecheck Warning: File `thuthesis-example.out' has changed."
+              ],
+              "files": {
+                "bu.aux": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "thuthesis-example-appendix-a.aux": "33451fc0985d290bbf482caf4e258dc73ab6a37b419072b3ccbecd973350ea71",
+                "thuthesis-example.aux": "63730a4e8aef8cdd4a6e9901208c1bc1550939f7374567b070903a4b05ee3f45",
+                "thuthesis-example.lof": "def86dc6c812c11a618362ea24d0b0fd22fbb460d400d44a8b436d0b46d3fd40",
+                "thuthesis-example.lot": "4bb2201fe6edb2daa10b30648f6d6dbade7c95402930e758971a3999210f5998",
+                "thuthesis-example.out": "10704941ede7ed9b548cd7f25f5739a15ff75fd8a27a5c0f9284127f3656f039",
+                "thuthesis-example.toc": "3b1907e153023efd0432118392ca6873463a5eed88aee0c2fd767c526d3b116d"
+              },
+              "xdv": "20626a4247dd7b2d683a63ae56e354bf1080760f608208a2d01bfbf5e6e1858b"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `zhangkun1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `zhukezhen1973' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `dupont1974bone' on page 9 undefined on input",
+                "Package natbib Warning: Citation `zhengkaiqing1987' on page 9 undefined on inpu",
+                "Package natbib Warning: Citation `jiangxizhou1980' on page 9 undefined on input",
+                "Package natbib Warning: Citation `jianduju1994' on page 9 undefined on input li",
+                "Package natbib Warning: Citation `merkt1995rotational' on page 9 undefined on i",
+                "Package natbib Warning: Citation `mellinger1996laser' on page 9 undefined on in",
+                "Package natbib Warning: Citation `bixon1996dynamics' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `mahui1995' on page 9 undefined on input line",
+                "Package natbib Warning: Citation `carlson1981two' on page 9 undefined on input",
+                "Package natbib Warning: Citation `taylor1983scanning' on page 9 undefined on in",
+                "Package natbib Warning: Citation `taylor1981study' on page 9 undefined on input",
+                "Package natbib Warning: Citation `shimizu1983laser' on page 9 undefined on inpu",
+                "Package natbib Warning: Citation `atkinson1982experimental' on page 9 undefined",
+                "Package natbib Warning: Citation `kusch1975perturbations' on page 9 undefined o",
+                "Package natbib Warning: Citation `guangxi1993' on page 9 undefined on input lin",
+                "Package natbib Warning: Citation `huosini1989guwu' on page 9 undefined on input",
+                "Package natbib Warning: Citation `wangfuzhi1865songlun' on page 9 undefined on",
+                "Package natbib Warning: Citation `zhaoyaodong1998xinshidai' on page 9 undefined",
+                "Package natbib Warning: Citation `biaozhunhua2002tushu' on page 9 undefined on",
+                "Package natbib Warning: Citation `chubanzhuanye2004' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `who1970factors' on page 9 undefined on input",
+                "Package natbib Warning: Citation `peebles2001probability' on page 9 undefined o",
+                "Package natbib Warning: Citation `baishunong1998zhiwu' on page 9 undefined on i",
+                "Package natbib Warning: Citation `weinstein1974pathogenic' on page 9 undefined",
+                "Package natbib Warning: Citation `hanjiren1985lun' on page 9 undefined on input",
+                "Package natbib Warning: Citation `dizhi1936dizhi' on page 9 undefined on input",
+                "Package natbib Warning: Citation `tushuguan1957tushuguanxue' on page 9 undefine",
+                "Package natbib Warning: Citation `aaas1883science' on page 9 undefined on input",
+                "Package natbib Warning: Citation `fugang2000fengsha' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `xiaoyu2001chubanye' on page 9 undefined on in",
+                "Package natbib Warning: Citation `oclc2000about' on page 9 undefined on input l",
+                "Package natbib Warning: Citation `scitor2000project' on page 9 undefined on inp",
+                "Package natbib Warning: Citation `carlson1981two' on page 13 undefined on input",
+                "Package natbib Warning: Citation `carlson1981two' on page 13 undefined on input",
+                "Package natbib Warning: Citation `taylor1983scanning' on page 13 undefined on i",
+                "Package natbib Warning: Citation `taylor1981study' on page 13 undefined on inpu",
+                "Package natbib Warning: There were undefined citations.",
+                "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.",
+                "Package rerunfilecheck Warning: File `thuthesis-example.out' has changed."
+              ],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "a0e3d0adb60671b145db5639b885c4e2414f80ebec2ff0d6ab7006353d20b9ea"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "thuthesis-example-appendix-a.aux": "33451fc0985d290bbf482caf4e258dc73ab6a37b419072b3ccbecd973350ea71",
+                "thuthesis-example.aux": "63730a4e8aef8cdd4a6e9901208c1bc1550939f7374567b070903a4b05ee3f45",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "def86dc6c812c11a618362ea24d0b0fd22fbb460d400d44a8b436d0b46d3fd40",
+                "thuthesis-example.lot": "4bb2201fe6edb2daa10b30648f6d6dbade7c95402930e758971a3999210f5998",
+                "thuthesis-example.out": "10704941ede7ed9b548cd7f25f5739a15ff75fd8a27a5c0f9284127f3656f039",
+                "thuthesis-example.toc": "3b1907e153023efd0432118392ca6873463a5eed88aee0c2fd767c526d3b116d"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "thuthesis-example-appendix-a.aux": "33451fc0985d290bbf482caf4e258dc73ab6a37b419072b3ccbecd973350ea71",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "63730a4e8aef8cdd4a6e9901208c1bc1550939f7374567b070903a4b05ee3f45",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "def86dc6c812c11a618362ea24d0b0fd22fbb460d400d44a8b436d0b46d3fd40",
+                "thuthesis-example.lot": "4bb2201fe6edb2daa10b30648f6d6dbade7c95402930e758971a3999210f5998",
+                "thuthesis-example.out": "10704941ede7ed9b548cd7f25f5739a15ff75fd8a27a5c0f9284127f3656f039",
+                "thuthesis-example.toc": "3b1907e153023efd0432118392ca6873463a5eed88aee0c2fd767c526d3b116d"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "cd51ea08f44b12c8ef3b66b8bc5c9a03b770d0d539b5346fa16232fed9295753",
+          "pages": 34
+        },
+        "unchanged": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 204666449,
+            "breakdown_ns": {
+              "other_inputs": 23199288,
+              "engine_and_base": 31320035,
+              "font_state": 106014877,
+              "directory_state": 10827296,
+              "snapshot": 30013667,
+              "remaining": 3291286
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "cd51ea08f44b12c8ef3b66b8bc5c9a03b770d0d539b5346fa16232fed9295753",
+          "pages": 34
+        },
+        "first": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 217316246,
+            "breakdown_ns": {
+              "other_inputs": 23763718,
+              "engine_and_base": 28589514,
+              "font_state": 107280293,
+              "directory_state": 22890518,
+              "snapshot": 30085849,
+              "remaining": 4706354
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [
+                "Package rerunfilecheck Warning: File `thuthesis-example.out' has changed."
+              ],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "ac21d5feaad8f091b637565423121ad6c0f2cbaf60c3a2280d26b0eef3bc8718"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "5cb470288c3c02cf93df091d251270b00162aca30edb39b19e2eb221b7502f6e"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "5cb470288c3c02cf93df091d251270b00162aca30edb39b19e2eb221b7502f6e"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "5cb470288c3c02cf93df091d251270b00162aca30edb39b19e2eb221b7502f6e"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "68a7490502cdaa1067304652d3e8196255fea3e09c49648afe9bfe6d6fa44f32",
+          "pages": 34
+        },
+        "last": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 201558212,
+            "breakdown_ns": {
+              "other_inputs": 24460837,
+              "engine_and_base": 27767320,
+              "font_state": 103089139,
+              "directory_state": 13182925,
+              "snapshot": 29689857,
+              "remaining": 3368134
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              },
+              "xdv": "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "c652e685bc5e395fecdf2f81b29710e034d3ccd0d9baa2caad3035e0dd28e15f",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "24ce2b7c1a66b5c8c00d6d50d97859d44ae44509ec36a801c3fb66698183750f"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "d1d6b466716209374266f9cf8ff0c95ce6842e100898aafd1320343a096f3c8c",
+          "pages": 34
+        },
+        "page": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 207399130,
+            "breakdown_ns": {
+              "other_inputs": 24808350,
+              "engine_and_base": 31145579,
+              "font_state": 107576328,
+              "directory_state": 10820896,
+              "snapshot": 29809969,
+              "remaining": 3238008
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [
+                "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right."
+              ],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "d8de678262f5b73a9c76253d2fc5347c7980864709cd16eff0563b1108a9db72"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "931f87b90c8351e48b82fde2659795b7ae964e88093121c76e0ca2581f57f72c"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "931f87b90c8351e48b82fde2659795b7ae964e88093121c76e0ca2581f57f72c"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "931f87b90c8351e48b82fde2659795b7ae964e88093121c76e0ca2581f57f72c"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "6953aec54baf4f0026f1a405076c630bdb4e6312fcd29a2344a22bbec4a9eead",
+          "pages": 35
+        },
+        "xref": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 195568673,
+            "breakdown_ns": {
+              "other_inputs": 23351615,
+              "engine_and_base": 27579485,
+              "font_state": 101503940,
+              "directory_state": 10735013,
+              "snapshot": 29301294,
+              "remaining": 3097326
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              },
+              "xdv": "df61b3ce7e267b65c1be6f4a18d96d0d4862166e66fa44102724919da87c31a1"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "35e8adb234b27ee3249df87b490ec8902f7c409817d28c4fa76b99717c3a0ab5",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "c0b80b9938aba8c98e617548865e74d70b77eecd87396ffeb03ca3ed133863c1",
+                "thuthesis-example.toc": "238a037ce8b4d510f3b55c38c1ba13225c21689bdbd61df881ae28c98b067241"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "9948bc08ad047bc5014f9ec8841755bbedb52d46af94ccf863af5fe759c9f33b",
+          "pages": 35
+        },
+        "dependency": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 196948520,
+            "breakdown_ns": {
+              "other_inputs": 23371533,
+              "engine_and_base": 28349726,
+              "font_state": 101943702,
+              "directory_state": 10589079,
+              "snapshot": 29577262,
+              "remaining": 3117218
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [
+                "Package rerunfilecheck Warning: File `thuthesis-example.out' has changed."
+              ],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "148c765af0358689cde78947677d58aa61361bc36384f45678b207a49e183a17",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "630e062ad3f24ab7fea2e380fce8c3dc3079f67a6abee246cdf79adae092b902",
+                "thuthesis-example.toc": "b771395a4fc8f6a3e3516d07827d76b4bc75b90a4e6ed0ed961b60c809ed296f"
+              },
+              "xdv": "c4d2828c12775b7b8aa5e36ce1748a836850f36d3cc01ece1f1d90bf85052d35"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "148c765af0358689cde78947677d58aa61361bc36384f45678b207a49e183a17",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "630e062ad3f24ab7fea2e380fce8c3dc3079f67a6abee246cdf79adae092b902",
+                "thuthesis-example.toc": "b771395a4fc8f6a3e3516d07827d76b4bc75b90a4e6ed0ed961b60c809ed296f"
+              },
+              "xdv": "ef21ec3ebb72ee531c456727d27237e7b03b922a53221cc572c859a2be9bf49b"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "148c765af0358689cde78947677d58aa61361bc36384f45678b207a49e183a17",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "630e062ad3f24ab7fea2e380fce8c3dc3079f67a6abee246cdf79adae092b902",
+                "thuthesis-example.toc": "b771395a4fc8f6a3e3516d07827d76b4bc75b90a4e6ed0ed961b60c809ed296f"
+              },
+              "xdv": "ef21ec3ebb72ee531c456727d27237e7b03b922a53221cc572c859a2be9bf49b"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "148c765af0358689cde78947677d58aa61361bc36384f45678b207a49e183a17",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "630e062ad3f24ab7fea2e380fce8c3dc3079f67a6abee246cdf79adae092b902",
+                "thuthesis-example.toc": "b771395a4fc8f6a3e3516d07827d76b4bc75b90a4e6ed0ed961b60c809ed296f"
+              },
+              "xdv": "ef21ec3ebb72ee531c456727d27237e7b03b922a53221cc572c859a2be9bf49b"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "148c765af0358689cde78947677d58aa61361bc36384f45678b207a49e183a17",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "630e062ad3f24ab7fea2e380fce8c3dc3079f67a6abee246cdf79adae092b902",
+                "thuthesis-example.toc": "b771395a4fc8f6a3e3516d07827d76b4bc75b90a4e6ed0ed961b60c809ed296f"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "148c765af0358689cde78947677d58aa61361bc36384f45678b207a49e183a17",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "383142a2d3d97075ceaf2017f24873192020d8a337477e956a77b3db86d2c534",
+                "thuthesis-example.lot": "66263f282c8b5a503be04985bb116a4111a707cb152c0e0ab217983e9dc1def6",
+                "thuthesis-example.out": "630e062ad3f24ab7fea2e380fce8c3dc3079f67a6abee246cdf79adae092b902",
+                "thuthesis-example.toc": "b771395a4fc8f6a3e3516d07827d76b4bc75b90a4e6ed0ed961b60c809ed296f"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "17ae98f6256192938d36c414936e435d5e3c75215e7e6faffff54856e0bcc9c0",
+          "pages": 35
+        },
+        "undo": {
+          "prepare": {
+            "hit": true,
+            "elapsed_ns": 195087455,
+            "breakdown_ns": {
+              "other_inputs": 23375551,
+              "engine_and_base": 27588384,
+              "font_state": 100642303,
+              "directory_state": 10696802,
+              "snapshot": 29658794,
+              "remaining": 3125621
+            },
+            "hash_bytes": {
+              "other_inputs": 26785810,
+              "engine_and_base": 34953031,
+              "snapshot": 40774942
+            },
+            "format_bytes": 40774942,
+            "audit": {}
+          },
+          "passes": [
+            {
+              "exit": 0,
+              "diagnostics": [
+                "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.",
+                "Package rerunfilecheck Warning: File `thuthesis-example.out' has changed."
+              ],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "aa95630c43d7dafcc5779f0a29896489b05383589e9fb33315e3c1490a613300"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            },
+            {
+              "exit": 0,
+              "diagnostics": [],
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              },
+              "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+            }
+          ],
+          "tools": [
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              }
+            },
+            {
+              "after": 1,
+              "argv": [
+                "bibtex",
+                "thuthesis-example-appendix-a"
+              ],
+              "exit": 0,
+              "files": {
+                "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+                "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+                "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+                "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+                "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+                "thuthesis-example.lof": "5e30dc7982992994e001f819edf33cf6cbc995a7780e60f050b47931493e4db8",
+                "thuthesis-example.lot": "7c8c2909ca3c7fdef5b77f002f1528e205b7cc368af7fdb49bd391d4e8593852",
+                "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3",
+                "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365"
+              }
+            }
+          ],
+          "convergence": 4,
+          "final_sha256": "cd51ea08f44b12c8ef3b66b8bc5c9a03b770d0d539b5346fa16232fed9295753",
+          "pages": 34
+        }
+      }
+    }
+  },
+  "tools": {
+    "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+    "bangtex_preamble.py": "3e6419abba3cd39e12f78a132a472791b5780655b46cb886ec46451ef4ae262e",
+    "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+  },
+  "pdf_policy": "every",
+  "probe_sha256": "65e2cf9f786bd8869dd579d2bb334130b2220edb1fe6a1b546a3b28943098780"
+}

@@ -1,0 +1,3552 @@
+{
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/phase2/before/bangtex",
+    "engine_sha256": "dc1fec41c79e193e8b66b2901bb2ac24650c7a99fc49a9637a8c99bedf2842e7",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)",
+      "makeindex": "ee3420c9185e5383b66a2d0e8fdbcba614244988bbe5e5f73834a256cb137ee3"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "baseline_sha256": "186ae3c0e102dd6c9d590ad9fee1e4d2ad651219e4ed02118a1e4f8160c631bc",
+  "action": "xdv",
+  "engines": {
+    "before": "dc1fec41c79e193e8b66b2901bb2ac24650c7a99fc49a9637a8c99bedf2842e7",
+    "macro": "f4d20216356173ff97570e4169d24138ecdbe3c64d3ed9441f15ed6c26387240",
+    "format": "d509da0ff7b86d0849ce506ffc38d4e0fb190878ab8324ad6d650972ea2228d1",
+    "cache": "d509da0ff7b86d0849ce506ffc38d4e0fb190878ab8324ad6d650972ea2228d1",
+    "probe": "6e6ece5d244cf9d485626e318ae2efd7ab77219a7314f4d387b2ffe939d5049e",
+    "plain_probe": "6e6ece5d244cf9d485626e318ae2efd7ab77219a7314f4d387b2ffe939d5049e"
+  },
+  "cases": {
+    "startup-page": {
+      "xdv": [
+        "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 246802193,
+            "read_ns": 156290432,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 756059,
+              "back_input": 18851,
+              "expand": 37258,
+              "get_x_token": 102625,
+              "get_x_token_attempt": 143025,
+              "macro_call": 28604,
+              "file_catcode": 23423,
+              "simple_cs": 27501,
+              "dont_expand": 732,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 11430,
+                "samples": 13,
+                "ns": 1159
+              },
+              "control_sequence": {
+                "count": 188702,
+                "samples": 175,
+                "ns": 6751
+              },
+              "ordinary_char": {
+                "count": 434167,
+                "samples": 411,
+                "ns": 13709
+              },
+              "parameter": {
+                "count": 42044,
+                "samples": 38,
+                "ns": 1631
+              },
+              "other_char": {
+                "count": 120986,
+                "samples": 119,
+                "ns": 4510
+              },
+              "end_list": {
+                "count": 70089,
+                "samples": 55,
+                "ns": 2590
+              },
+              "outer_or_suppressed": {
+                "count": 779,
+                "samples": 1,
+                "ns": 60
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 102625,
+              "samples": 117,
+              "ns": 29010
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 123539940,
+            "read_ns": 30209557,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 756059,
+              "back_input": 18851,
+              "expand": 37258,
+              "get_x_token": 102625,
+              "get_x_token_attempt": 143025,
+              "macro_call": 28604,
+              "file_catcode": 23423,
+              "simple_cs": 27501,
+              "dont_expand": 732,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 11430,
+                "samples": 13,
+                "ns": 1141
+              },
+              "control_sequence": {
+                "count": 188702,
+                "samples": 175,
+                "ns": 6615
+              },
+              "ordinary_char": {
+                "count": 434167,
+                "samples": 411,
+                "ns": 13777
+              },
+              "parameter": {
+                "count": 42044,
+                "samples": 38,
+                "ns": 1650
+              },
+              "other_char": {
+                "count": 120986,
+                "samples": 119,
+                "ns": 4331
+              },
+              "end_list": {
+                "count": 70089,
+                "samples": 55,
+                "ns": 2509
+              },
+              "outer_or_suppressed": {
+                "count": 779,
+                "samples": 1,
+                "ns": 60
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 102625,
+              "samples": 117,
+              "ns": 34569
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+    },
+    "macro-expansion": {
+      "xdv": [
+        "efe97a5cbb6408df5230a01db89501970da9947f507fb704d940e124a89d9bfe"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 252632573,
+            "read_ns": 156879771,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 118096182,
+              "back_input": 8018964,
+              "expand": 11237429,
+              "get_x_token": 66948359,
+              "get_x_token_attempt": 74989003,
+              "macro_call": 4828714,
+              "file_catcode": 23658,
+              "simple_cs": 17628511,
+              "dont_expand": 1600732,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 11585,
+                "samples": 8,
+                "ns": 942
+              },
+              "control_sequence": {
+                "count": 44991012,
+                "samples": 43901,
+                "ns": 1442304
+              },
+              "ordinary_char": {
+                "count": 61771330,
+                "samples": 60364,
+                "ns": 1971684
+              },
+              "parameter": {
+                "count": 1642137,
+                "samples": 1634,
+                "ns": 63258
+              },
+              "other_char": {
+                "count": 9721478,
+                "samples": 9386,
+                "ns": 304784
+              },
+              "end_list": {
+                "count": 8070414,
+                "samples": 7883,
+                "ns": 262398
+              },
+              "outer_or_suppressed": {
+                "count": 1600782,
+                "samples": 1522,
+                "ns": 51219
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 66948359,
+              "samples": 65294,
+              "ns": 3323609
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 134460631,
+            "read_ns": 34607625,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 118096182,
+              "back_input": 8018964,
+              "expand": 11237429,
+              "get_x_token": 66948359,
+              "get_x_token_attempt": 74989003,
+              "macro_call": 4828714,
+              "file_catcode": 23658,
+              "simple_cs": 17628511,
+              "dont_expand": 1600732,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 11585,
+                "samples": 8,
+                "ns": 1281
+              },
+              "control_sequence": {
+                "count": 44991012,
+                "samples": 43901,
+                "ns": 1435404
+              },
+              "ordinary_char": {
+                "count": 61771330,
+                "samples": 60364,
+                "ns": 1947588
+              },
+              "parameter": {
+                "count": 1642137,
+                "samples": 1634,
+                "ns": 63967
+              },
+              "other_char": {
+                "count": 9721478,
+                "samples": 9386,
+                "ns": 310476
+              },
+              "end_list": {
+                "count": 8070414,
+                "samples": 7883,
+                "ns": 265667
+              },
+              "outer_or_suppressed": {
+                "count": 1600782,
+                "samples": 1522,
+                "ns": 50568
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 66948359,
+              "samples": 65294,
+              "ns": 3298015
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+    },
+    "thu-dissertation": {
+      "xdv": [
+        "20626a4247dd7b2d683a63ae56e354bf1080760f608208a2d01bfbf5e6e1858b",
+        "a0e3d0adb60671b145db5639b885c4e2414f80ebec2ff0d6ab7006353d20b9ea",
+        "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+        "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 249254711,
+            "read_ns": 156074059,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 95246199,
+              "back_input": 2096889,
+              "expand": 3683922,
+              "get_x_token": 10274565,
+              "get_x_token_attempt": 14557065,
+              "macro_call": 3222553,
+              "file_catcode": 1300684,
+              "simple_cs": 6727221,
+              "dont_expand": 68335,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 765520,
+                "samples": 713,
+                "ns": 68462
+              },
+              "control_sequence": {
+                "count": 26395393,
+                "samples": 25940,
+                "ns": 948920
+              },
+              "ordinary_char": {
+                "count": 53946531,
+                "samples": 52516,
+                "ns": 1728437
+              },
+              "parameter": {
+                "count": 4970612,
+                "samples": 4836,
+                "ns": 208200
+              },
+              "other_char": {
+                "count": 14069318,
+                "samples": 13762,
+                "ns": 508860
+              },
+              "end_list": {
+                "count": 8044782,
+                "samples": 7795,
+                "ns": 363826
+              },
+              "outer_or_suppressed": {
+                "count": 69637,
+                "samples": 66,
+                "ns": 3309
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10274565,
+              "samples": 9886,
+              "ns": 2694582
+            }
+          },
+          {
+            "load_ns": 248778136,
+            "read_ns": 156687818,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 97301943,
+              "back_input": 2159657,
+              "expand": 3768907,
+              "get_x_token": 10701329,
+              "get_x_token_attempt": 15124599,
+              "macro_call": 3314058,
+              "file_catcode": 1337341,
+              "simple_cs": 6894318,
+              "dont_expand": 71377,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 801553,
+                "samples": 742,
+                "ns": 70262
+              },
+              "control_sequence": {
+                "count": 27006947,
+                "samples": 26315,
+                "ns": 944014
+              },
+              "ordinary_char": {
+                "count": 55112942,
+                "samples": 53741,
+                "ns": 1773629
+              },
+              "parameter": {
+                "count": 5065879,
+                "samples": 4966,
+                "ns": 213237
+              },
+              "other_char": {
+                "count": 14308006,
+                "samples": 14048,
+                "ns": 522428
+              },
+              "end_list": {
+                "count": 8235997,
+                "samples": 7909,
+                "ns": 366584
+              },
+              "outer_or_suppressed": {
+                "count": 72705,
+                "samples": 58,
+                "ns": 3025
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10701329,
+              "samples": 10406,
+              "ns": 2762485
+            }
+          },
+          {
+            "load_ns": 248945078,
+            "read_ns": 155867578,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 97374606,
+              "back_input": 2162774,
+              "expand": 3771944,
+              "get_x_token": 10711701,
+              "get_x_token_attempt": 15136313,
+              "macro_call": 3312985,
+              "file_catcode": 1340108,
+              "simple_cs": 6904923,
+              "dont_expand": 71547,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 804304,
+                "samples": 764,
+                "ns": 84146
+              },
+              "control_sequence": {
+                "count": 27029394,
+                "samples": 26329,
+                "ns": 946915
+              },
+              "ordinary_char": {
+                "count": 55139704,
+                "samples": 53754,
+                "ns": 1751578
+              },
+              "parameter": {
+                "count": 5069236,
+                "samples": 4958,
+                "ns": 210387
+              },
+              "other_char": {
+                "count": 14328598,
+                "samples": 14031,
+                "ns": 518446
+              },
+              "end_list": {
+                "count": 8240632,
+                "samples": 8045,
+                "ns": 377493
+              },
+              "outer_or_suppressed": {
+                "count": 72816,
+                "samples": 64,
+                "ns": 3107
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10711701,
+              "samples": 10317,
+              "ns": 2711453
+            }
+          },
+          {
+            "load_ns": 247971969,
+            "read_ns": 156248885,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 97374606,
+              "back_input": 2162774,
+              "expand": 3771944,
+              "get_x_token": 10711701,
+              "get_x_token_attempt": 15136313,
+              "macro_call": 3312985,
+              "file_catcode": 1340108,
+              "simple_cs": 6904923,
+              "dont_expand": 71547,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 804304,
+                "samples": 764,
+                "ns": 89309
+              },
+              "control_sequence": {
+                "count": 27029394,
+                "samples": 26329,
+                "ns": 936939
+              },
+              "ordinary_char": {
+                "count": 55139704,
+                "samples": 53754,
+                "ns": 1763760
+              },
+              "parameter": {
+                "count": 5069236,
+                "samples": 4958,
+                "ns": 210327
+              },
+              "other_char": {
+                "count": 14328598,
+                "samples": 14031,
+                "ns": 526237
+              },
+              "end_list": {
+                "count": 8240632,
+                "samples": 8045,
+                "ns": 374741
+              },
+              "outer_or_suppressed": {
+                "count": 72816,
+                "samples": 64,
+                "ns": 3177
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10711701,
+              "samples": 10317,
+              "ns": 2764728
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 122417305,
+            "read_ns": 29367628,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 95246199,
+              "back_input": 2096889,
+              "expand": 3683922,
+              "get_x_token": 10274565,
+              "get_x_token_attempt": 14557065,
+              "macro_call": 3222553,
+              "file_catcode": 1300684,
+              "simple_cs": 6727221,
+              "dont_expand": 68335,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 765520,
+                "samples": 713,
+                "ns": 69157
+              },
+              "control_sequence": {
+                "count": 26395393,
+                "samples": 25940,
+                "ns": 915937
+              },
+              "ordinary_char": {
+                "count": 53946531,
+                "samples": 52516,
+                "ns": 1704761
+              },
+              "parameter": {
+                "count": 4970612,
+                "samples": 4836,
+                "ns": 201176
+              },
+              "other_char": {
+                "count": 14069318,
+                "samples": 13762,
+                "ns": 502142
+              },
+              "end_list": {
+                "count": 8044782,
+                "samples": 7795,
+                "ns": 361859
+              },
+              "outer_or_suppressed": {
+                "count": 69637,
+                "samples": 66,
+                "ns": 3359
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10274565,
+              "samples": 9886,
+              "ns": 2663768
+            }
+          },
+          {
+            "load_ns": 126521871,
+            "read_ns": 30820932,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 97301943,
+              "back_input": 2159657,
+              "expand": 3768907,
+              "get_x_token": 10701329,
+              "get_x_token_attempt": 15124599,
+              "macro_call": 3314058,
+              "file_catcode": 1337341,
+              "simple_cs": 6894318,
+              "dont_expand": 71377,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 801553,
+                "samples": 742,
+                "ns": 72033
+              },
+              "control_sequence": {
+                "count": 27006947,
+                "samples": 26315,
+                "ns": 939620
+              },
+              "ordinary_char": {
+                "count": 55112942,
+                "samples": 53741,
+                "ns": 1748190
+              },
+              "parameter": {
+                "count": 5065879,
+                "samples": 4966,
+                "ns": 213165
+              },
+              "other_char": {
+                "count": 14308006,
+                "samples": 14048,
+                "ns": 515954
+              },
+              "end_list": {
+                "count": 8235997,
+                "samples": 7909,
+                "ns": 372111
+              },
+              "outer_or_suppressed": {
+                "count": 72705,
+                "samples": 58,
+                "ns": 2830
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10701329,
+              "samples": 10406,
+              "ns": 2761613
+            }
+          },
+          {
+            "load_ns": 126070362,
+            "read_ns": 30236890,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 97374606,
+              "back_input": 2162774,
+              "expand": 3771944,
+              "get_x_token": 10711701,
+              "get_x_token_attempt": 15136313,
+              "macro_call": 3312985,
+              "file_catcode": 1340108,
+              "simple_cs": 6904923,
+              "dont_expand": 71547,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 804304,
+                "samples": 764,
+                "ns": 85360
+              },
+              "control_sequence": {
+                "count": 27029394,
+                "samples": 26329,
+                "ns": 942163
+              },
+              "ordinary_char": {
+                "count": 55139704,
+                "samples": 53754,
+                "ns": 1767469
+              },
+              "parameter": {
+                "count": 5069236,
+                "samples": 4958,
+                "ns": 209375
+              },
+              "other_char": {
+                "count": 14328598,
+                "samples": 14031,
+                "ns": 515732
+              },
+              "end_list": {
+                "count": 8240632,
+                "samples": 8045,
+                "ns": 375488
+              },
+              "outer_or_suppressed": {
+                "count": 72816,
+                "samples": 64,
+                "ns": 3166
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10711701,
+              "samples": 10317,
+              "ns": 2728407
+            }
+          },
+          {
+            "load_ns": 124553758,
+            "read_ns": 30608421,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 97374606,
+              "back_input": 2162774,
+              "expand": 3771944,
+              "get_x_token": 10711701,
+              "get_x_token_attempt": 15136313,
+              "macro_call": 3312985,
+              "file_catcode": 1340108,
+              "simple_cs": 6904923,
+              "dont_expand": 71547,
+              "caret_rescan": 166,
+              "scantokens": 40
+            },
+            "branches": {
+              "file": {
+                "count": 804304,
+                "samples": 764,
+                "ns": 83529
+              },
+              "control_sequence": {
+                "count": 27029394,
+                "samples": 26329,
+                "ns": 959271
+              },
+              "ordinary_char": {
+                "count": 55139704,
+                "samples": 53754,
+                "ns": 1762724
+              },
+              "parameter": {
+                "count": 5069236,
+                "samples": 4958,
+                "ns": 213526
+              },
+              "other_char": {
+                "count": 14328598,
+                "samples": 14031,
+                "ns": 517745
+              },
+              "end_list": {
+                "count": 8240632,
+                "samples": 8045,
+                "ns": 380383
+              },
+              "outer_or_suppressed": {
+                "count": 72816,
+                "samples": 64,
+                "ns": 3188
+              },
+              "alignment": {
+                "count": 220,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 10711701,
+              "samples": 10317,
+              "ns": 2745222
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881"
+    },
+    "beamer-conference": {
+      "xdv": [
+        "6b86d0bd0402824eb155ccd8b29ebc08bac508ce5d5528c5c1c13f65ec0ca80b",
+        "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6",
+        "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 253207597,
+            "read_ns": 157840637,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 143926183,
+              "back_input": 5967266,
+              "expand": 9501067,
+              "get_x_token": 23571254,
+              "get_x_token_attempt": 33041544,
+              "macro_call": 5683824,
+              "file_catcode": 1016139,
+              "simple_cs": 12360764,
+              "dont_expand": 81930,
+              "caret_rescan": 150,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 673090,
+                "samples": 666,
+                "ns": 53820
+              },
+              "control_sequence": {
+                "count": 57277994,
+                "samples": 55575,
+                "ns": 2037367
+              },
+              "ordinary_char": {
+                "count": 65488529,
+                "samples": 64105,
+                "ns": 2120342
+              },
+              "parameter": {
+                "count": 6673988,
+                "samples": 6447,
+                "ns": 291817
+              },
+              "other_char": {
+                "count": 20403591,
+                "samples": 19937,
+                "ns": 740209
+              },
+              "end_list": {
+                "count": 14348911,
+                "samples": 14135,
+                "ns": 667816
+              },
+              "outer_or_suppressed": {
+                "count": 82971,
+                "samples": 73,
+                "ns": 3672
+              },
+              "alignment": {
+                "count": 232,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 23571254,
+              "samples": 23035,
+              "ns": 3662465
+            }
+          },
+          {
+            "load_ns": 252015347,
+            "read_ns": 157967305,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 249391082,
+              "back_input": 10737141,
+              "expand": 16694373,
+              "get_x_token": 41734472,
+              "get_x_token_attempt": 58440200,
+              "macro_call": 9656339,
+              "file_catcode": 1027254,
+              "simple_cs": 23444962,
+              "dont_expand": 129988,
+              "caret_rescan": 150,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 683805,
+                "samples": 683,
+                "ns": 56077
+              },
+              "control_sequence": {
+                "count": 105393640,
+                "samples": 102568,
+                "ns": 3635231
+              },
+              "ordinary_char": {
+                "count": 110170463,
+                "samples": 107931,
+                "ns": 3552187
+              },
+              "parameter": {
+                "count": 10699936,
+                "samples": 10465,
+                "ns": 471228
+              },
+              "other_char": {
+                "count": 33012148,
+                "samples": 31978,
+                "ns": 1195986
+              },
+              "end_list": {
+                "count": 24366158,
+                "samples": 23762,
+                "ns": 1084395
+              },
+              "outer_or_suppressed": {
+                "count": 131023,
+                "samples": 130,
+                "ns": 6165
+              },
+              "alignment": {
+                "count": 232,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 41734472,
+              "samples": 40398,
+              "ns": 6069865
+            }
+          },
+          {
+            "load_ns": 252246786,
+            "read_ns": 157741395,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 249391082,
+              "back_input": 10737141,
+              "expand": 16694373,
+              "get_x_token": 41734472,
+              "get_x_token_attempt": 58440200,
+              "macro_call": 9656339,
+              "file_catcode": 1027254,
+              "simple_cs": 23444962,
+              "dont_expand": 129988,
+              "caret_rescan": 150,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 683805,
+                "samples": 683,
+                "ns": 54720
+              },
+              "control_sequence": {
+                "count": 105393640,
+                "samples": 102568,
+                "ns": 3604713
+              },
+              "ordinary_char": {
+                "count": 110170463,
+                "samples": 107931,
+                "ns": 3552312
+              },
+              "parameter": {
+                "count": 10699936,
+                "samples": 10465,
+                "ns": 443231
+              },
+              "other_char": {
+                "count": 33012148,
+                "samples": 31978,
+                "ns": 1194834
+              },
+              "end_list": {
+                "count": 24366158,
+                "samples": 23762,
+                "ns": 1071171
+              },
+              "outer_or_suppressed": {
+                "count": 131023,
+                "samples": 130,
+                "ns": 6285
+              },
+              "alignment": {
+                "count": 232,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 41734472,
+              "samples": 40398,
+              "ns": 5902712
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 139538456,
+            "read_ns": 34782287,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 143926183,
+              "back_input": 5967266,
+              "expand": 9501067,
+              "get_x_token": 23571254,
+              "get_x_token_attempt": 33041544,
+              "macro_call": 5683824,
+              "file_catcode": 1016139,
+              "simple_cs": 12360764,
+              "dont_expand": 81930,
+              "caret_rescan": 150,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 673090,
+                "samples": 666,
+                "ns": 57644
+              },
+              "control_sequence": {
+                "count": 57277994,
+                "samples": 55575,
+                "ns": 2007228
+              },
+              "ordinary_char": {
+                "count": 65488529,
+                "samples": 64105,
+                "ns": 2109165
+              },
+              "parameter": {
+                "count": 6673988,
+                "samples": 6447,
+                "ns": 287781
+              },
+              "other_char": {
+                "count": 20403591,
+                "samples": 19937,
+                "ns": 753934
+              },
+              "end_list": {
+                "count": 14348911,
+                "samples": 14135,
+                "ns": 655289
+              },
+              "outer_or_suppressed": {
+                "count": 82971,
+                "samples": 73,
+                "ns": 3707
+              },
+              "alignment": {
+                "count": 232,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 23571254,
+              "samples": 23035,
+              "ns": 3579595
+            }
+          },
+          {
+            "load_ns": 130325030,
+            "read_ns": 33437090,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 249391082,
+              "back_input": 10737141,
+              "expand": 16694373,
+              "get_x_token": 41734472,
+              "get_x_token_attempt": 58440200,
+              "macro_call": 9656339,
+              "file_catcode": 1027254,
+              "simple_cs": 23444962,
+              "dont_expand": 129988,
+              "caret_rescan": 150,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 683805,
+                "samples": 683,
+                "ns": 54447
+              },
+              "control_sequence": {
+                "count": 105393640,
+                "samples": 102568,
+                "ns": 3667602
+              },
+              "ordinary_char": {
+                "count": 110170463,
+                "samples": 107931,
+                "ns": 3626340
+              },
+              "parameter": {
+                "count": 10699936,
+                "samples": 10465,
+                "ns": 458523
+              },
+              "other_char": {
+                "count": 33012148,
+                "samples": 31978,
+                "ns": 1255150
+              },
+              "end_list": {
+                "count": 24366158,
+                "samples": 23762,
+                "ns": 1100986
+              },
+              "outer_or_suppressed": {
+                "count": 131023,
+                "samples": 130,
+                "ns": 11826
+              },
+              "alignment": {
+                "count": 232,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 41734472,
+              "samples": 40398,
+              "ns": 5930030
+            }
+          },
+          {
+            "load_ns": 128596823,
+            "read_ns": 32962207,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 249391082,
+              "back_input": 10737141,
+              "expand": 16694373,
+              "get_x_token": 41734472,
+              "get_x_token_attempt": 58440200,
+              "macro_call": 9656339,
+              "file_catcode": 1027254,
+              "simple_cs": 23444962,
+              "dont_expand": 129988,
+              "caret_rescan": 150,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 683805,
+                "samples": 683,
+                "ns": 55126
+              },
+              "control_sequence": {
+                "count": 105393640,
+                "samples": 102568,
+                "ns": 3820638
+              },
+              "ordinary_char": {
+                "count": 110170463,
+                "samples": 107931,
+                "ns": 3657866
+              },
+              "parameter": {
+                "count": 10699936,
+                "samples": 10465,
+                "ns": 483772
+              },
+              "other_char": {
+                "count": 33012148,
+                "samples": 31978,
+                "ns": 1245542
+              },
+              "end_list": {
+                "count": 24366158,
+                "samples": 23762,
+                "ns": 1125358
+              },
+              "outer_or_suppressed": {
+                "count": 131023,
+                "samples": 130,
+                "ns": 6142
+              },
+              "alignment": {
+                "count": 232,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 41734472,
+              "samples": 40398,
+              "ns": 6024815
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a"
+    },
+    "chess-lecture": {
+      "xdv": [
+        "fef584e6c97e477249ca17360fded8acb7438041e25e1425765d52bfed7ee4cb",
+        "918871cc1ad0591a9de912d021fbc795aad0213b0b3ed7d0cf55a2dc0f171b56"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 253862910,
+            "read_ns": 157680119,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 478873927,
+              "back_input": 22250163,
+              "expand": 27882824,
+              "get_x_token": 68429173,
+              "get_x_token_attempt": 94560603,
+              "macro_call": 15523560,
+              "file_catcode": 1178082,
+              "simple_cs": 44547438,
+              "dont_expand": 2370523,
+              "caret_rescan": 141,
+              "scantokens": 12
+            },
+            "branches": {
+              "file": {
+                "count": 799470,
+                "samples": 759,
+                "ns": 76753
+              },
+              "control_sequence": {
+                "count": 185022068,
+                "samples": 179941,
+                "ns": 6417260
+              },
+              "ordinary_char": {
+                "count": 211240848,
+                "samples": 206532,
+                "ns": 6735246
+              },
+              "parameter": {
+                "count": 19038743,
+                "samples": 18769,
+                "ns": 829394
+              },
+              "other_char": {
+                "count": 79440507,
+                "samples": 77694,
+                "ns": 2828631
+              },
+              "end_list": {
+                "count": 42549601,
+                "samples": 41200,
+                "ns": 1918645
+              },
+              "outer_or_suppressed": {
+                "count": 2371249,
+                "samples": 2287,
+                "ns": 81430
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 68429173,
+              "samples": 67078,
+              "ns": 9898858
+            }
+          },
+          {
+            "load_ns": 251992507,
+            "read_ns": 156518808,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 478923138,
+              "back_input": 22252794,
+              "expand": 27886806,
+              "get_x_token": 68440955,
+              "get_x_token_attempt": 94576450,
+              "macro_call": 15525103,
+              "file_catcode": 1178402,
+              "simple_cs": 44550354,
+              "dont_expand": 2370535,
+              "caret_rescan": 141,
+              "scantokens": 12
+            },
+            "branches": {
+              "file": {
+                "count": 799762,
+                "samples": 757,
+                "ns": 77840
+              },
+              "control_sequence": {
+                "count": 185034949,
+                "samples": 180094,
+                "ns": 6279766
+              },
+              "ordinary_char": {
+                "count": 211271622,
+                "samples": 206473,
+                "ns": 6695887
+              },
+              "parameter": {
+                "count": 19041277,
+                "samples": 18521,
+                "ns": 812250
+              },
+              "other_char": {
+                "count": 79445767,
+                "samples": 78075,
+                "ns": 2802300
+              },
+              "end_list": {
+                "count": 42554788,
+                "samples": 41580,
+                "ns": 1903155
+              },
+              "outer_or_suppressed": {
+                "count": 2371257,
+                "samples": 2262,
+                "ns": 80867
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 68440955,
+              "samples": 66564,
+              "ns": 10021528
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 125624921,
+            "read_ns": 30518015,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 478873927,
+              "back_input": 22250163,
+              "expand": 27882824,
+              "get_x_token": 68429173,
+              "get_x_token_attempt": 94560603,
+              "macro_call": 15523560,
+              "file_catcode": 1178082,
+              "simple_cs": 44547438,
+              "dont_expand": 2370523,
+              "caret_rescan": 141,
+              "scantokens": 12
+            },
+            "branches": {
+              "file": {
+                "count": 799470,
+                "samples": 759,
+                "ns": 77649
+              },
+              "control_sequence": {
+                "count": 185022068,
+                "samples": 179941,
+                "ns": 6349670
+              },
+              "ordinary_char": {
+                "count": 211240848,
+                "samples": 206532,
+                "ns": 6731146
+              },
+              "parameter": {
+                "count": 19038743,
+                "samples": 18769,
+                "ns": 831726
+              },
+              "other_char": {
+                "count": 79440507,
+                "samples": 77694,
+                "ns": 2786857
+              },
+              "end_list": {
+                "count": 42549601,
+                "samples": 41200,
+                "ns": 1908898
+              },
+              "outer_or_suppressed": {
+                "count": 2371249,
+                "samples": 2287,
+                "ns": 85901
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 68429173,
+              "samples": 67078,
+              "ns": 9916953
+            }
+          },
+          {
+            "load_ns": 124448243,
+            "read_ns": 30168653,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 478923138,
+              "back_input": 22252794,
+              "expand": 27886806,
+              "get_x_token": 68440955,
+              "get_x_token_attempt": 94576450,
+              "macro_call": 15525103,
+              "file_catcode": 1178402,
+              "simple_cs": 44550354,
+              "dont_expand": 2370535,
+              "caret_rescan": 141,
+              "scantokens": 12
+            },
+            "branches": {
+              "file": {
+                "count": 799762,
+                "samples": 757,
+                "ns": 75531
+              },
+              "control_sequence": {
+                "count": 185034949,
+                "samples": 180094,
+                "ns": 6418240
+              },
+              "ordinary_char": {
+                "count": 211271622,
+                "samples": 206473,
+                "ns": 6792501
+              },
+              "parameter": {
+                "count": 19041277,
+                "samples": 18521,
+                "ns": 812616
+              },
+              "other_char": {
+                "count": 79445767,
+                "samples": 78075,
+                "ns": 2876284
+              },
+              "end_list": {
+                "count": 42554788,
+                "samples": 41580,
+                "ns": 1924382
+              },
+              "outer_or_suppressed": {
+                "count": 2371257,
+                "samples": 2262,
+                "ns": 86219
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 68440955,
+              "samples": 66564,
+              "ns": 9937572
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c"
+    },
+    "exam-table": {
+      "xdv": [
+        "9e4c1e5a308c2a7dd304d9bcf2d97fda47c7319e32976c2cf6d3bd85b18dcb79",
+        "1f67594a47b31839e353381aa613f8055d11a427d9a73bbcd9c04d4129501eb5",
+        "1f67594a47b31839e353381aa613f8055d11a427d9a73bbcd9c04d4129501eb5"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 250240611,
+            "read_ns": 157717407,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 63877399,
+              "back_input": 772142,
+              "expand": 1661032,
+              "get_x_token": 3198425,
+              "get_x_token_attempt": 4695922,
+              "macro_call": 1102140,
+              "file_catcode": 751974,
+              "simple_cs": 1254100,
+              "dont_expand": 33957,
+              "caret_rescan": 24,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 462472,
+                "samples": 438,
+                "ns": 59516
+              },
+              "control_sequence": {
+                "count": 10327289,
+                "samples": 10042,
+                "ns": 360362
+              },
+              "ordinary_char": {
+                "count": 45121587,
+                "samples": 43929,
+                "ns": 1405637
+              },
+              "parameter": {
+                "count": 1704250,
+                "samples": 1725,
+                "ns": 75999
+              },
+              "other_char": {
+                "count": 7931813,
+                "samples": 7771,
+                "ns": 292912
+              },
+              "end_list": {
+                "count": 2914941,
+                "samples": 2790,
+                "ns": 189299
+              },
+              "outer_or_suppressed": {
+                "count": 34336,
+                "samples": 33,
+                "ns": 1618
+              },
+              "alignment": {
+                "count": 18,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 3198425,
+              "samples": 3077,
+              "ns": 1422036
+            }
+          },
+          {
+            "load_ns": 251555177,
+            "read_ns": 156722772,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 63887395,
+              "back_input": 772424,
+              "expand": 1661439,
+              "get_x_token": 3199901,
+              "get_x_token_attempt": 4698002,
+              "macro_call": 1102549,
+              "file_catcode": 752293,
+              "simple_cs": 1254686,
+              "dont_expand": 33963,
+              "caret_rescan": 24,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 462760,
+                "samples": 439,
+                "ns": 38851
+              },
+              "control_sequence": {
+                "count": 10330653,
+                "samples": 10037,
+                "ns": 359876
+              },
+              "ordinary_char": {
+                "count": 45125757,
+                "samples": 43920,
+                "ns": 1407993
+              },
+              "parameter": {
+                "count": 1705067,
+                "samples": 1744,
+                "ns": 75012
+              },
+              "other_char": {
+                "count": 7933983,
+                "samples": 7771,
+                "ns": 278207
+              },
+              "end_list": {
+                "count": 2916206,
+                "samples": 2804,
+                "ns": 193465
+              },
+              "outer_or_suppressed": {
+                "count": 34341,
+                "samples": 32,
+                "ns": 1632
+              },
+              "alignment": {
+                "count": 18,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 3199901,
+              "samples": 3068,
+              "ns": 1030594
+            }
+          },
+          {
+            "load_ns": 250621368,
+            "read_ns": 156837059,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 63887395,
+              "back_input": 772424,
+              "expand": 1661439,
+              "get_x_token": 3199901,
+              "get_x_token_attempt": 4698002,
+              "macro_call": 1102549,
+              "file_catcode": 752293,
+              "simple_cs": 1254686,
+              "dont_expand": 33963,
+              "caret_rescan": 24,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 462760,
+                "samples": 439,
+                "ns": 38670
+              },
+              "control_sequence": {
+                "count": 10330653,
+                "samples": 10037,
+                "ns": 359829
+              },
+              "ordinary_char": {
+                "count": 45125757,
+                "samples": 43920,
+                "ns": 1407143
+              },
+              "parameter": {
+                "count": 1705067,
+                "samples": 1744,
+                "ns": 74866
+              },
+              "other_char": {
+                "count": 7933983,
+                "samples": 7771,
+                "ns": 278686
+              },
+              "end_list": {
+                "count": 2916206,
+                "samples": 2804,
+                "ns": 202473
+              },
+              "outer_or_suppressed": {
+                "count": 34341,
+                "samples": 32,
+                "ns": 1551
+              },
+              "alignment": {
+                "count": 18,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 3199901,
+              "samples": 3068,
+              "ns": 1030948
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 122620939,
+            "read_ns": 30356313,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 63877399,
+              "back_input": 772142,
+              "expand": 1661032,
+              "get_x_token": 3198425,
+              "get_x_token_attempt": 4695922,
+              "macro_call": 1102140,
+              "file_catcode": 751974,
+              "simple_cs": 1254100,
+              "dont_expand": 33957,
+              "caret_rescan": 24,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 462472,
+                "samples": 438,
+                "ns": 38282
+              },
+              "control_sequence": {
+                "count": 10327289,
+                "samples": 10042,
+                "ns": 361494
+              },
+              "ordinary_char": {
+                "count": 45121587,
+                "samples": 43929,
+                "ns": 1408128
+              },
+              "parameter": {
+                "count": 1704250,
+                "samples": 1725,
+                "ns": 74647
+              },
+              "other_char": {
+                "count": 7931813,
+                "samples": 7771,
+                "ns": 281814
+              },
+              "end_list": {
+                "count": 2914941,
+                "samples": 2790,
+                "ns": 182498
+              },
+              "outer_or_suppressed": {
+                "count": 34336,
+                "samples": 33,
+                "ns": 1662
+              },
+              "alignment": {
+                "count": 18,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 3198425,
+              "samples": 3077,
+              "ns": 1101885
+            }
+          },
+          {
+            "load_ns": 121484472,
+            "read_ns": 29106631,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 63887395,
+              "back_input": 772424,
+              "expand": 1661439,
+              "get_x_token": 3199901,
+              "get_x_token_attempt": 4698002,
+              "macro_call": 1102549,
+              "file_catcode": 752293,
+              "simple_cs": 1254686,
+              "dont_expand": 33963,
+              "caret_rescan": 24,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 462760,
+                "samples": 439,
+                "ns": 38444
+              },
+              "control_sequence": {
+                "count": 10330653,
+                "samples": 10037,
+                "ns": 359339
+              },
+              "ordinary_char": {
+                "count": 45125757,
+                "samples": 43920,
+                "ns": 1409415
+              },
+              "parameter": {
+                "count": 1705067,
+                "samples": 1744,
+                "ns": 75814
+              },
+              "other_char": {
+                "count": 7933983,
+                "samples": 7771,
+                "ns": 281883
+              },
+              "end_list": {
+                "count": 2916206,
+                "samples": 2804,
+                "ns": 196255
+              },
+              "outer_or_suppressed": {
+                "count": 34341,
+                "samples": 32,
+                "ns": 1691
+              },
+              "alignment": {
+                "count": 18,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 3199901,
+              "samples": 3068,
+              "ns": 1024102
+            }
+          },
+          {
+            "load_ns": 120388625,
+            "read_ns": 29609196,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 63887395,
+              "back_input": 772424,
+              "expand": 1661439,
+              "get_x_token": 3199901,
+              "get_x_token_attempt": 4698002,
+              "macro_call": 1102549,
+              "file_catcode": 752293,
+              "simple_cs": 1254686,
+              "dont_expand": 33963,
+              "caret_rescan": 24,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 462760,
+                "samples": 439,
+                "ns": 38722
+              },
+              "control_sequence": {
+                "count": 10330653,
+                "samples": 10037,
+                "ns": 362811
+              },
+              "ordinary_char": {
+                "count": 45125757,
+                "samples": 43920,
+                "ns": 1419372
+              },
+              "parameter": {
+                "count": 1705067,
+                "samples": 1744,
+                "ns": 75359
+              },
+              "other_char": {
+                "count": 7933983,
+                "samples": 7771,
+                "ns": 281272
+              },
+              "end_list": {
+                "count": 2916206,
+                "samples": 2804,
+                "ns": 201661
+              },
+              "outer_or_suppressed": {
+                "count": 34341,
+                "samples": 32,
+                "ns": 1510
+              },
+              "alignment": {
+                "count": 18,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 3199901,
+              "samples": 3068,
+              "ns": 1023445
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797"
+    },
+    "ams-guide": {
+      "xdv": [
+        "b865e7b6470e4dd8cc33b1e6dca11574b6f0fc4ea0bce0ae3c7dc9fe5daeaaf1",
+        "6b25f9a4126d4444ecc238ab5a2c28a7d56b2773c64ed3d68aeb0def7515bde1",
+        "2ebd613e49efc93817009737ff2501291aa3399a9336e31aa4c6404699b137de"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 254632557,
+            "read_ns": 158820370,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 15504724,
+              "back_input": 473392,
+              "expand": 854647,
+              "get_x_token": 2424203,
+              "get_x_token_attempt": 3357577,
+              "macro_call": 649014,
+              "file_catcode": 474455,
+              "simple_cs": 1074475,
+              "dont_expand": 9780,
+              "caret_rescan": 110,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 316334,
+                "samples": 300,
+                "ns": 31687
+              },
+              "control_sequence": {
+                "count": 4972660,
+                "samples": 4855,
+                "ns": 190844
+              },
+              "ordinary_char": {
+                "count": 8094503,
+                "samples": 7845,
+                "ns": 271351
+              },
+              "parameter": {
+                "count": 810878,
+                "samples": 806,
+                "ns": 37769
+              },
+              "other_char": {
+                "count": 2109645,
+                "samples": 2105,
+                "ns": 85687
+              },
+              "end_list": {
+                "count": 1543054,
+                "samples": 1515,
+                "ns": 73874
+              },
+              "outer_or_suppressed": {
+                "count": 11634,
+                "samples": 11,
+                "ns": 571
+              },
+              "alignment": {
+                "count": 585,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 2424203,
+              "samples": 2376,
+              "ns": 498251
+            }
+          },
+          {
+            "load_ns": 255496831,
+            "read_ns": 158232170,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 15863035,
+              "back_input": 484140,
+              "expand": 870009,
+              "get_x_token": 2478879,
+              "get_x_token_attempt": 3427206,
+              "macro_call": 660106,
+              "file_catcode": 499624,
+              "simple_cs": 1099130,
+              "dont_expand": 9897,
+              "caret_rescan": 110,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 340790,
+                "samples": 322,
+                "ns": 30059
+              },
+              "control_sequence": {
+                "count": 5062065,
+                "samples": 4965,
+                "ns": 191974
+              },
+              "ordinary_char": {
+                "count": 8296601,
+                "samples": 8021,
+                "ns": 284369
+              },
+              "parameter": {
+                "count": 828042,
+                "samples": 846,
+                "ns": 38116
+              },
+              "other_char": {
+                "count": 2151924,
+                "samples": 2146,
+                "ns": 86959
+              },
+              "end_list": {
+                "count": 1574086,
+                "samples": 1530,
+                "ns": 72252
+              },
+              "outer_or_suppressed": {
+                "count": 11711,
+                "samples": 17,
+                "ns": 872
+              },
+              "alignment": {
+                "count": 585,
+                "samples": 1,
+                "ns": 69
+              }
+            },
+            "get_x_token": {
+              "count": 2478879,
+              "samples": 2387,
+              "ns": 444467
+            }
+          },
+          {
+            "load_ns": 259669416,
+            "read_ns": 159775448,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 15863035,
+              "back_input": 484140,
+              "expand": 870009,
+              "get_x_token": 2478879,
+              "get_x_token_attempt": 3427206,
+              "macro_call": 660106,
+              "file_catcode": 499624,
+              "simple_cs": 1099130,
+              "dont_expand": 9897,
+              "caret_rescan": 110,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 340790,
+                "samples": 321,
+                "ns": 29730
+              },
+              "control_sequence": {
+                "count": 5062065,
+                "samples": 4972,
+                "ns": 190135
+              },
+              "ordinary_char": {
+                "count": 8296601,
+                "samples": 8010,
+                "ns": 285509
+              },
+              "parameter": {
+                "count": 828042,
+                "samples": 854,
+                "ns": 39547
+              },
+              "other_char": {
+                "count": 2151924,
+                "samples": 2144,
+                "ns": 87740
+              },
+              "end_list": {
+                "count": 1574086,
+                "samples": 1529,
+                "ns": 71668
+              },
+              "outer_or_suppressed": {
+                "count": 11711,
+                "samples": 15,
+                "ns": 740
+              },
+              "alignment": {
+                "count": 585,
+                "samples": 1,
+                "ns": 60
+              }
+            },
+            "get_x_token": {
+              "count": 2478879,
+              "samples": 2389,
+              "ns": 455925
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 138074535,
+            "read_ns": 35428865,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 15504724,
+              "back_input": 473392,
+              "expand": 854647,
+              "get_x_token": 2424203,
+              "get_x_token_attempt": 3357577,
+              "macro_call": 649014,
+              "file_catcode": 474455,
+              "simple_cs": 1074475,
+              "dont_expand": 9780,
+              "caret_rescan": 110,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 316334,
+                "samples": 300,
+                "ns": 28893
+              },
+              "control_sequence": {
+                "count": 4972660,
+                "samples": 4855,
+                "ns": 189469
+              },
+              "ordinary_char": {
+                "count": 8094503,
+                "samples": 7845,
+                "ns": 272285
+              },
+              "parameter": {
+                "count": 810878,
+                "samples": 806,
+                "ns": 36798
+              },
+              "other_char": {
+                "count": 2109645,
+                "samples": 2105,
+                "ns": 84969
+              },
+              "end_list": {
+                "count": 1543054,
+                "samples": 1515,
+                "ns": 73251
+              },
+              "outer_or_suppressed": {
+                "count": 11634,
+                "samples": 11,
+                "ns": 629
+              },
+              "alignment": {
+                "count": 585,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 2424203,
+              "samples": 2376,
+              "ns": 517886
+            }
+          },
+          {
+            "load_ns": 134356134,
+            "read_ns": 35058406,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 15863035,
+              "back_input": 484140,
+              "expand": 870009,
+              "get_x_token": 2478879,
+              "get_x_token_attempt": 3427206,
+              "macro_call": 660106,
+              "file_catcode": 499624,
+              "simple_cs": 1099130,
+              "dont_expand": 9897,
+              "caret_rescan": 110,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 340790,
+                "samples": 322,
+                "ns": 29611
+              },
+              "control_sequence": {
+                "count": 5062065,
+                "samples": 4965,
+                "ns": 198302
+              },
+              "ordinary_char": {
+                "count": 8296601,
+                "samples": 8021,
+                "ns": 284524
+              },
+              "parameter": {
+                "count": 828042,
+                "samples": 846,
+                "ns": 39189
+              },
+              "other_char": {
+                "count": 2151924,
+                "samples": 2146,
+                "ns": 88005
+              },
+              "end_list": {
+                "count": 1574086,
+                "samples": 1530,
+                "ns": 73680
+              },
+              "outer_or_suppressed": {
+                "count": 11711,
+                "samples": 17,
+                "ns": 890
+              },
+              "alignment": {
+                "count": 585,
+                "samples": 1,
+                "ns": 80
+              }
+            },
+            "get_x_token": {
+              "count": 2478879,
+              "samples": 2387,
+              "ns": 451144
+            }
+          },
+          {
+            "load_ns": 136704253,
+            "read_ns": 35278132,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 15863035,
+              "back_input": 484140,
+              "expand": 870009,
+              "get_x_token": 2478879,
+              "get_x_token_attempt": 3427206,
+              "macro_call": 660106,
+              "file_catcode": 499624,
+              "simple_cs": 1099130,
+              "dont_expand": 9897,
+              "caret_rescan": 110,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 340790,
+                "samples": 321,
+                "ns": 29946
+              },
+              "control_sequence": {
+                "count": 5062065,
+                "samples": 4972,
+                "ns": 193051
+              },
+              "ordinary_char": {
+                "count": 8296601,
+                "samples": 8010,
+                "ns": 276628
+              },
+              "parameter": {
+                "count": 828042,
+                "samples": 854,
+                "ns": 39330
+              },
+              "other_char": {
+                "count": 2151924,
+                "samples": 2144,
+                "ns": 86270
+              },
+              "end_list": {
+                "count": 1574086,
+                "samples": 1529,
+                "ns": 74216
+              },
+              "outer_or_suppressed": {
+                "count": 11711,
+                "samples": 15,
+                "ns": 961
+              },
+              "alignment": {
+                "count": 585,
+                "samples": 1,
+                "ns": 90
+              }
+            },
+            "get_x_token": {
+              "count": 2478879,
+              "samples": 2389,
+              "ns": 455599
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f"
+    },
+    "indexed-handbook": {
+      "xdv": [
+        "4e68002e0fee64cdb92384a8f744b90fc91f669b7be0a711c4b14d50720c26c3",
+        "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+        "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+        "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 261386144,
+            "read_ns": 159590789,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11295564,
+              "back_input": 345243,
+              "expand": 645026,
+              "get_x_token": 1511881,
+              "get_x_token_attempt": 2132811,
+              "macro_call": 438992,
+              "file_catcode": 325302,
+              "simple_cs": 652308,
+              "dont_expand": 8299,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 199135,
+                "samples": 200,
+                "ns": 18252
+              },
+              "control_sequence": {
+                "count": 3395967,
+                "samples": 3342,
+                "ns": 126615
+              },
+              "ordinary_char": {
+                "count": 5810253,
+                "samples": 5614,
+                "ns": 193127
+              },
+              "parameter": {
+                "count": 710054,
+                "samples": 753,
+                "ns": 33203
+              },
+              "other_char": {
+                "count": 1880855,
+                "samples": 1851,
+                "ns": 72051
+              },
+              "end_list": {
+                "count": 1208683,
+                "samples": 1167,
+                "ns": 59447
+              },
+              "outer_or_suppressed": {
+                "count": 9394,
+                "samples": 11,
+                "ns": 629
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 110
+              }
+            },
+            "get_x_token": {
+              "count": 1511881,
+              "samples": 1504,
+              "ns": 382255
+            }
+          },
+          {
+            "load_ns": 259298776,
+            "read_ns": 158897391,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11666957,
+              "back_input": 356457,
+              "expand": 662980,
+              "get_x_token": 1581434,
+              "get_x_token_attempt": 2224524,
+              "macro_call": 455826,
+              "file_catcode": 340311,
+              "simple_cs": 682395,
+              "dont_expand": 8359,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 213345,
+                "samples": 211,
+                "ns": 18646
+              },
+              "control_sequence": {
+                "count": 3508038,
+                "samples": 3452,
+                "ns": 127882
+              },
+              "ordinary_char": {
+                "count": 6011052,
+                "samples": 5884,
+                "ns": 201764
+              },
+              "parameter": {
+                "count": 726323,
+                "samples": 708,
+                "ns": 30511
+              },
+              "other_char": {
+                "count": 1925119,
+                "samples": 1893,
+                "ns": 72916
+              },
+              "end_list": {
+                "count": 1242929,
+                "samples": 1184,
+                "ns": 55535
+              },
+              "outer_or_suppressed": {
+                "count": 9448,
+                "samples": 6,
+                "ns": 338
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 129
+              }
+            },
+            "get_x_token": {
+              "count": 1581434,
+              "samples": 1598,
+              "ns": 389829
+            }
+          },
+          {
+            "load_ns": 254858809,
+            "read_ns": 157730798,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11666957,
+              "back_input": 356457,
+              "expand": 662980,
+              "get_x_token": 1581434,
+              "get_x_token_attempt": 2224524,
+              "macro_call": 455826,
+              "file_catcode": 340311,
+              "simple_cs": 682395,
+              "dont_expand": 8359,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 213345,
+                "samples": 211,
+                "ns": 18379
+              },
+              "control_sequence": {
+                "count": 3508038,
+                "samples": 3457,
+                "ns": 136189
+              },
+              "ordinary_char": {
+                "count": 6011052,
+                "samples": 5880,
+                "ns": 195126
+              },
+              "parameter": {
+                "count": 726323,
+                "samples": 706,
+                "ns": 31265
+              },
+              "other_char": {
+                "count": 1925119,
+                "samples": 1897,
+                "ns": 73461
+              },
+              "end_list": {
+                "count": 1242929,
+                "samples": 1175,
+                "ns": 55785
+              },
+              "outer_or_suppressed": {
+                "count": 9448,
+                "samples": 6,
+                "ns": 360
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 100
+              }
+            },
+            "get_x_token": {
+              "count": 1581434,
+              "samples": 1604,
+              "ns": 375332
+            }
+          },
+          {
+            "load_ns": 258191884,
+            "read_ns": 158921033,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11666957,
+              "back_input": 356457,
+              "expand": 662980,
+              "get_x_token": 1581434,
+              "get_x_token_attempt": 2224524,
+              "macro_call": 455826,
+              "file_catcode": 340311,
+              "simple_cs": 682395,
+              "dont_expand": 8359,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 213345,
+                "samples": 211,
+                "ns": 18277
+              },
+              "control_sequence": {
+                "count": 3508038,
+                "samples": 3457,
+                "ns": 134890
+              },
+              "ordinary_char": {
+                "count": 6011052,
+                "samples": 5880,
+                "ns": 197284
+              },
+              "parameter": {
+                "count": 726323,
+                "samples": 706,
+                "ns": 32058
+              },
+              "other_char": {
+                "count": 1925119,
+                "samples": 1897,
+                "ns": 73472
+              },
+              "end_list": {
+                "count": 1242929,
+                "samples": 1175,
+                "ns": 56718
+              },
+              "outer_or_suppressed": {
+                "count": 9448,
+                "samples": 6,
+                "ns": 330
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 110
+              }
+            },
+            "get_x_token": {
+              "count": 1581434,
+              "samples": 1604,
+              "ns": 382884
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 130419625,
+            "read_ns": 34201807,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11295564,
+              "back_input": 345243,
+              "expand": 645026,
+              "get_x_token": 1511881,
+              "get_x_token_attempt": 2132811,
+              "macro_call": 438992,
+              "file_catcode": 325302,
+              "simple_cs": 652308,
+              "dont_expand": 8299,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 199135,
+                "samples": 200,
+                "ns": 18534
+              },
+              "control_sequence": {
+                "count": 3395967,
+                "samples": 3342,
+                "ns": 128180
+              },
+              "ordinary_char": {
+                "count": 5810253,
+                "samples": 5614,
+                "ns": 190735
+              },
+              "parameter": {
+                "count": 710054,
+                "samples": 753,
+                "ns": 32819
+              },
+              "other_char": {
+                "count": 1880855,
+                "samples": 1851,
+                "ns": 72965
+              },
+              "end_list": {
+                "count": 1208683,
+                "samples": 1167,
+                "ns": 55974
+              },
+              "outer_or_suppressed": {
+                "count": 9394,
+                "samples": 11,
+                "ns": 590
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 229
+              }
+            },
+            "get_x_token": {
+              "count": 1511881,
+              "samples": 1504,
+              "ns": 384799
+            }
+          },
+          {
+            "load_ns": 133762139,
+            "read_ns": 34136679,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11666957,
+              "back_input": 356457,
+              "expand": 662980,
+              "get_x_token": 1581434,
+              "get_x_token_attempt": 2224524,
+              "macro_call": 455826,
+              "file_catcode": 340311,
+              "simple_cs": 682395,
+              "dont_expand": 8359,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 213345,
+                "samples": 211,
+                "ns": 18676
+              },
+              "control_sequence": {
+                "count": 3508038,
+                "samples": 3452,
+                "ns": 133684
+              },
+              "ordinary_char": {
+                "count": 6011052,
+                "samples": 5884,
+                "ns": 199684
+              },
+              "parameter": {
+                "count": 726323,
+                "samples": 708,
+                "ns": 33393
+              },
+              "other_char": {
+                "count": 1925119,
+                "samples": 1893,
+                "ns": 73325
+              },
+              "end_list": {
+                "count": 1242929,
+                "samples": 1184,
+                "ns": 56984
+              },
+              "outer_or_suppressed": {
+                "count": 9448,
+                "samples": 6,
+                "ns": 350
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 131
+              }
+            },
+            "get_x_token": {
+              "count": 1581434,
+              "samples": 1598,
+              "ns": 375271
+            }
+          },
+          {
+            "load_ns": 132912440,
+            "read_ns": 33725209,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11666957,
+              "back_input": 356457,
+              "expand": 662980,
+              "get_x_token": 1581434,
+              "get_x_token_attempt": 2224524,
+              "macro_call": 455826,
+              "file_catcode": 340311,
+              "simple_cs": 682395,
+              "dont_expand": 8359,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 213345,
+                "samples": 211,
+                "ns": 18726
+              },
+              "control_sequence": {
+                "count": 3508038,
+                "samples": 3457,
+                "ns": 130768
+              },
+              "ordinary_char": {
+                "count": 6011052,
+                "samples": 5880,
+                "ns": 208909
+              },
+              "parameter": {
+                "count": 726323,
+                "samples": 706,
+                "ns": 31672
+              },
+              "other_char": {
+                "count": 1925119,
+                "samples": 1897,
+                "ns": 73195
+              },
+              "end_list": {
+                "count": 1242929,
+                "samples": 1175,
+                "ns": 56378
+              },
+              "outer_or_suppressed": {
+                "count": 9448,
+                "samples": 6,
+                "ns": 360
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 110
+              }
+            },
+            "get_x_token": {
+              "count": 1581434,
+              "samples": 1604,
+              "ns": 379273
+            }
+          },
+          {
+            "load_ns": 134598312,
+            "read_ns": 33546487,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 11666957,
+              "back_input": 356457,
+              "expand": 662980,
+              "get_x_token": 1581434,
+              "get_x_token_attempt": 2224524,
+              "macro_call": 455826,
+              "file_catcode": 340311,
+              "simple_cs": 682395,
+              "dont_expand": 8359,
+              "caret_rescan": 90,
+              "scantokens": 3
+            },
+            "branches": {
+              "file": {
+                "count": 213345,
+                "samples": 211,
+                "ns": 18941
+              },
+              "control_sequence": {
+                "count": 3508038,
+                "samples": 3457,
+                "ns": 134243
+              },
+              "ordinary_char": {
+                "count": 6011052,
+                "samples": 5880,
+                "ns": 200337
+              },
+              "parameter": {
+                "count": 726323,
+                "samples": 706,
+                "ns": 31688
+              },
+              "other_char": {
+                "count": 1925119,
+                "samples": 1897,
+                "ns": 74217
+              },
+              "end_list": {
+                "count": 1242929,
+                "samples": 1175,
+                "ns": 57328
+              },
+              "outer_or_suppressed": {
+                "count": 9448,
+                "samples": 6,
+                "ns": 329
+              },
+              "alignment": {
+                "count": 706,
+                "samples": 2,
+                "ns": 140
+              }
+            },
+            "get_x_token": {
+              "count": 1581434,
+              "samples": 1604,
+              "ns": 378582
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42"
+    },
+    "polyglot-math": {
+      "xdv": [
+        "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+        "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 271287313,
+            "read_ns": 163810408,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 38386777,
+              "back_input": 497399,
+              "expand": 976921,
+              "get_x_token": 2391193,
+              "get_x_token_attempt": 3503708,
+              "macro_call": 882848,
+              "file_catcode": 366930,
+              "simple_cs": 2458448,
+              "dont_expand": 19309,
+              "caret_rescan": 26,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 224608,
+                "samples": 206,
+                "ns": 25275
+              },
+              "control_sequence": {
+                "count": 8599393,
+                "samples": 8365,
+                "ns": 301311
+              },
+              "ordinary_char": {
+                "count": 24260032,
+                "samples": 23524,
+                "ns": 770549
+              },
+              "parameter": {
+                "count": 1581456,
+                "samples": 1572,
+                "ns": 66672
+              },
+              "other_char": {
+                "count": 5283246,
+                "samples": 5170,
+                "ns": 186586
+              },
+              "end_list": {
+                "count": 2383246,
+                "samples": 2402,
+                "ns": 111504
+              },
+              "outer_or_suppressed": {
+                "count": 19520,
+                "samples": 18,
+                "ns": 878
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 2391193,
+              "samples": 2319,
+              "ns": 668460
+            }
+          },
+          {
+            "load_ns": 263451662,
+            "read_ns": 160806823,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 38386906,
+              "back_input": 497410,
+              "expand": 976933,
+              "get_x_token": 2391176,
+              "get_x_token_attempt": 3503686,
+              "macro_call": 882847,
+              "file_catcode": 367020,
+              "simple_cs": 2458434,
+              "dont_expand": 19309,
+              "caret_rescan": 26,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 224690,
+                "samples": 205,
+                "ns": 17925
+              },
+              "control_sequence": {
+                "count": 8599310,
+                "samples": 8357,
+                "ns": 298674
+              },
+              "ordinary_char": {
+                "count": 24260195,
+                "samples": 23525,
+                "ns": 791076
+              },
+              "parameter": {
+                "count": 1581463,
+                "samples": 1584,
+                "ns": 67018
+              },
+              "other_char": {
+                "count": 5283215,
+                "samples": 5187,
+                "ns": 188485
+              },
+              "end_list": {
+                "count": 2383255,
+                "samples": 2377,
+                "ns": 112582
+              },
+              "outer_or_suppressed": {
+                "count": 19519,
+                "samples": 17,
+                "ns": 769
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 2391176,
+              "samples": 2324,
+              "ns": 669623
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 142700367,
+            "read_ns": 36433937,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 38386777,
+              "back_input": 497399,
+              "expand": 976921,
+              "get_x_token": 2391193,
+              "get_x_token_attempt": 3503708,
+              "macro_call": 882848,
+              "file_catcode": 366930,
+              "simple_cs": 2458448,
+              "dont_expand": 19309,
+              "caret_rescan": 26,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 224608,
+                "samples": 206,
+                "ns": 17907
+              },
+              "control_sequence": {
+                "count": 8599393,
+                "samples": 8365,
+                "ns": 299331
+              },
+              "ordinary_char": {
+                "count": 24260032,
+                "samples": 23524,
+                "ns": 779718
+              },
+              "parameter": {
+                "count": 1581456,
+                "samples": 1572,
+                "ns": 67575
+              },
+              "other_char": {
+                "count": 5283246,
+                "samples": 5170,
+                "ns": 201442
+              },
+              "end_list": {
+                "count": 2383246,
+                "samples": 2402,
+                "ns": 112070
+              },
+              "outer_or_suppressed": {
+                "count": 19520,
+                "samples": 18,
+                "ns": 850
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 2391193,
+              "samples": 2319,
+              "ns": 670320
+            }
+          },
+          {
+            "load_ns": 138354640,
+            "read_ns": 36507045,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 38386906,
+              "back_input": 497410,
+              "expand": 976933,
+              "get_x_token": 2391176,
+              "get_x_token_attempt": 3503686,
+              "macro_call": 882847,
+              "file_catcode": 367020,
+              "simple_cs": 2458434,
+              "dont_expand": 19309,
+              "caret_rescan": 26,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 224690,
+                "samples": 205,
+                "ns": 17363
+              },
+              "control_sequence": {
+                "count": 8599310,
+                "samples": 8357,
+                "ns": 300004
+              },
+              "ordinary_char": {
+                "count": 24260195,
+                "samples": 23525,
+                "ns": 782450
+              },
+              "parameter": {
+                "count": 1581463,
+                "samples": 1584,
+                "ns": 65624
+              },
+              "other_char": {
+                "count": 5283215,
+                "samples": 5187,
+                "ns": 186596
+              },
+              "end_list": {
+                "count": 2383255,
+                "samples": 2377,
+                "ns": 110167
+              },
+              "outer_or_suppressed": {
+                "count": 19519,
+                "samples": 17,
+                "ns": 802
+              },
+              "alignment": {
+                "count": 0,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 2391176,
+              "samples": 2324,
+              "ns": 669444
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b"
+    },
+    "ieee-paper": {
+      "xdv": [
+        "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d",
+        "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d"
+      ],
+      "traces": {
+        "probe": [
+          {
+            "load_ns": 251351236,
+            "read_ns": 157072933,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 2322829,
+              "back_input": 60382,
+              "expand": 87072,
+              "get_x_token": 312884,
+              "get_x_token_attempt": 424500,
+              "macro_call": 78452,
+              "file_catcode": 63691,
+              "simple_cs": 90677,
+              "dont_expand": 1910,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 42455,
+                "samples": 54,
+                "ns": 7807
+              },
+              "control_sequence": {
+                "count": 502402,
+                "samples": 444,
+                "ns": 17984
+              },
+              "ordinary_char": {
+                "count": 1460649,
+                "samples": 1400,
+                "ns": 47274
+              },
+              "parameter": {
+                "count": 84750,
+                "samples": 76,
+                "ns": 3469
+              },
+              "other_char": {
+                "count": 315215,
+                "samples": 322,
+                "ns": 12332
+              },
+              "end_list": {
+                "count": 168142,
+                "samples": 157,
+                "ns": 7801
+              },
+              "outer_or_suppressed": {
+                "count": 2112,
+                "samples": 3,
+                "ns": 151
+              },
+              "alignment": {
+                "count": 63,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 312884,
+              "samples": 300,
+              "ns": 67627
+            }
+          },
+          {
+            "load_ns": 251488461,
+            "read_ns": 156885748,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 2323112,
+              "back_input": 60395,
+              "expand": 87086,
+              "get_x_token": 312960,
+              "get_x_token_attempt": 424574,
+              "macro_call": 78451,
+              "file_catcode": 63993,
+              "simple_cs": 90661,
+              "dont_expand": 1910,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 42738,
+                "samples": 55,
+                "ns": 5073
+              },
+              "control_sequence": {
+                "count": 502306,
+                "samples": 462,
+                "ns": 18367
+              },
+              "ordinary_char": {
+                "count": 1460773,
+                "samples": 1402,
+                "ns": 47751
+              },
+              "parameter": {
+                "count": 84763,
+                "samples": 86,
+                "ns": 3807
+              },
+              "other_char": {
+                "count": 315190,
+                "samples": 317,
+                "ns": 12227
+              },
+              "end_list": {
+                "count": 168163,
+                "samples": 153,
+                "ns": 7373
+              },
+              "outer_or_suppressed": {
+                "count": 2110,
+                "samples": 2,
+                "ns": 100
+              },
+              "alignment": {
+                "count": 63,
+                "samples": 1,
+                "ns": 70
+              }
+            },
+            "get_x_token": {
+              "count": 312960,
+              "samples": 279,
+              "ns": 64199
+            }
+          }
+        ],
+        "plain_probe": [
+          {
+            "load_ns": 126065710,
+            "read_ns": 31322270,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 2322829,
+              "back_input": 60382,
+              "expand": 87072,
+              "get_x_token": 312884,
+              "get_x_token_attempt": 424500,
+              "macro_call": 78452,
+              "file_catcode": 63691,
+              "simple_cs": 90677,
+              "dont_expand": 1910,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 42455,
+                "samples": 54,
+                "ns": 7574
+              },
+              "control_sequence": {
+                "count": 502402,
+                "samples": 444,
+                "ns": 18222
+              },
+              "ordinary_char": {
+                "count": 1460649,
+                "samples": 1400,
+                "ns": 48522
+              },
+              "parameter": {
+                "count": 84750,
+                "samples": 76,
+                "ns": 3333
+              },
+              "other_char": {
+                "count": 315215,
+                "samples": 322,
+                "ns": 12585
+              },
+              "end_list": {
+                "count": 168142,
+                "samples": 157,
+                "ns": 7756
+              },
+              "outer_or_suppressed": {
+                "count": 2112,
+                "samples": 3,
+                "ns": 170
+              },
+              "alignment": {
+                "count": 63,
+                "samples": 0,
+                "ns": 0
+              }
+            },
+            "get_x_token": {
+              "count": 312884,
+              "samples": 300,
+              "ns": 75295
+            }
+          },
+          {
+            "load_ns": 124782578,
+            "read_ns": 31526201,
+            "read_calls": 31483,
+            "bytes": 39764916,
+            "calls": {
+              "get_next": 2323112,
+              "back_input": 60395,
+              "expand": 87086,
+              "get_x_token": 312960,
+              "get_x_token_attempt": 424574,
+              "macro_call": 78451,
+              "file_catcode": 63993,
+              "simple_cs": 90661,
+              "dont_expand": 1910,
+              "caret_rescan": 0,
+              "scantokens": 0
+            },
+            "branches": {
+              "file": {
+                "count": 42738,
+                "samples": 55,
+                "ns": 4891
+              },
+              "control_sequence": {
+                "count": 502306,
+                "samples": 462,
+                "ns": 19025
+              },
+              "ordinary_char": {
+                "count": 1460773,
+                "samples": 1402,
+                "ns": 47577
+              },
+              "parameter": {
+                "count": 84763,
+                "samples": 86,
+                "ns": 4148
+              },
+              "other_char": {
+                "count": 315190,
+                "samples": 317,
+                "ns": 12382
+              },
+              "end_list": {
+                "count": 168163,
+                "samples": 153,
+                "ns": 7588
+              },
+              "outer_or_suppressed": {
+                "count": 2110,
+                "samples": 2,
+                "ns": 110
+              },
+              "alignment": {
+                "count": 63,
+                "samples": 1,
+                "ns": 60
+              }
+            },
+            "get_x_token": {
+              "count": 312960,
+              "samples": 279,
+              "ns": 63249
+            }
+          }
+        ]
+      },
+      "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83"
+    }
+  },
+  "prepare": [
+    {
+      "wall_s": 0.18280484434217215,
+      "cpu_s": 0.16408635699999996
+    },
+    {
+      "wall_s": 0.18221030943095684,
+      "cpu_s": 0.16363214700000006
+    },
+    {
+      "wall_s": 0.19335062243044376,
+      "cpu_s": 0.164009438
+    },
+    {
+      "wall_s": 0.1828119046986103,
+      "cpu_s": 0.164096075
+    },
+    {
+      "wall_s": 0.18227116111665964,
+      "cpu_s": 0.163578836
+    },
+    {
+      "wall_s": 0.19324229005724192,
+      "cpu_s": 0.16379853700000002
+    },
+    {
+      "wall_s": 0.1694259075447917,
+      "cpu_s": 0.16119087599999998
+    },
+    {
+      "wall_s": 0.16840367298573256,
+      "cpu_s": 0.160226194
+    },
+    {
+      "wall_s": 0.1687127621844411,
+      "cpu_s": 0.160151335
+    },
+    {
+      "wall_s": 0.17602597922086716,
+      "cpu_s": 0.16802449799999997
+    },
+    {
+      "wall_s": 0.1731934705749154,
+      "cpu_s": 0.16653183699999996
+    },
+    {
+      "wall_s": 0.17887588031589985,
+      "cpu_s": 0.16638460700000002
+    }
+  ],
+  "gzip_bytes": 11187415,
+  "plain_bytes": 39764916,
+  "plain_sha256": "35d7e5245bd309fd3401647c72c28039de3d01f46cecb7bdce2954cf2567b905",
+  "cpu_affinity": {
+    "11": [
+      "chess-lecture"
+    ],
+    "15": [
+      "thu-dissertation",
+      "exam-table",
+      "startup-page"
+    ],
+    "22": [
+      "beamer-conference",
+      "macro-expansion",
+      "ieee-paper"
+    ],
+    "35": [
+      "indexed-handbook",
+      "ams-guide",
+      "polyglot-math"
+    ]
+  }
+}

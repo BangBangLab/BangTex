@@ -1,0 +1,10 @@
+\documentclass[fontset=fandol,openany]{ctexbook}
+\usepackage{hyperref}
+\begin{document}
+\frontmatter
+\chapter*{摘要}前言与正文采用不同的页码。 \label{abs}\clearpage
+\chapter*{Abstract}A paired abstract for the numbering test.
+\tableofcontents\listoffigures\listoftables
+\mainmatter
+\input{first}\input{second}
+\end{document}

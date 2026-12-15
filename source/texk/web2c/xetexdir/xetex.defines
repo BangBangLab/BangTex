@@ -54,6 +54,8 @@ authorization from the copyright holders.
 @define function makexdvglypharraydata();
 @define function xdvbufferbyte();
 @define procedure fprintf();
+@define type bangtexformat;
+@define procedure wdiscard();
 @define type unicodefile;
 @define function uopenin();
 @define function uopenout();

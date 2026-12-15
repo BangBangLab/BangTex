@@ -7,21 +7,20 @@ import subprocess
 import tempfile
 import unittest
 
+try:
+    from . import oracle, test_support
+except ImportError:
+    import oracle
+    import test_support
+
 
 @unittest.skipUnless(os.environ.get("BANGTEX_TEST_ENGINE"), "set BANGTEX_TEST_ENGINE")
 class NativeFontFormatTest(unittest.TestCase):
     def setUp(self):
-        self.engine = Path(os.environ["BANGTEX_TEST_ENGINE"]).resolve(strict=True)
+        self.engine = test_support.resolve_engine(required=True)
         self.env = os.environ.copy()
-        self.env.setdefault(
-            "TEXMFCNF",
-            "/etc/texmf/web2c:/usr/share/texmf/web2c:/usr/share/texlive/texmf-dist/web2c",
-        )
-        local_fmt = self.engine.parent / "formats" / "xelatex.fmt"
-        if local_fmt.is_file():
-            self.base_texformats = str(local_fmt.parent) + os.pathsep
-        else:
-            self.base_texformats = self.env.get("TEXFORMATS", "")
+        self.env.setdefault("TEXMFCNF", test_support.DEFAULT_TEXMFCNF)
+        self.base_texformats = test_support.local_texformats(self.engine, self.env)
 
     def _env_with_cache(self, cache_dir: Path, *, plain: bool = False) -> dict[str, str]:
         env = dict(self.env)
@@ -31,6 +30,20 @@ class NativeFontFormatTest(unittest.TestCase):
         else:
             env.pop("BANGTEX_PLAIN_FMT", None)
         return env
+
+    def test_invalid_format_rejected_before_reading_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "damaged.fmt").write_bytes(b"not a format")
+            (work / "read.tex").write_text("\\message{SHOULD-NOT-RUN}\\end\n")
+            result = subprocess.run(
+                [str(self.engine), "-no-pdf", "-no-shell-escape", "-halt-on-error",
+                 "-interaction=nonstopmode", "-fmt=damaged", "read.tex"],
+                cwd=work, env=self._env_with_cache(work), capture_output=True, timeout=60)
+            self.assertGreater(result.returncode, 0)
+            self.assertIn(b"Fatal format file error", result.stdout + result.stderr)
+            self.assertNotIn(b"SHOULD-NOT-RUN", result.stdout)
+            self.assertFalse((work / "read.xdv").exists())
 
     def test_plain_and_gzip_format_dump_headers(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,26 +148,17 @@ English ligatures: -- --- ``quoted'' fi fl.
             )
             self.assertEqual(fast.returncode, 0, fast.stdout + fast.stderr)
 
-            ref_txt = subprocess.check_output(
-                ["pdftotext", str(work / "full.pdf"), "-"], text=True
-            )
-            fmt_txt = subprocess.check_output(
-                ["pdftotext", str(work / "fromfmt.pdf"), "-"], text=True
-            )
-            self.assertEqual(ref_txt, fmt_txt)
-
-            ref_ppm = subprocess.check_output(
-                ["pdftoppm", "-r", "96", str(work / "full.pdf")]
-            )
-            fmt_ppm = subprocess.check_output(
-                ["pdftoppm", "-r", "96", str(work / "fromfmt.pdf")]
-            )
-            self.assertEqual(ref_ppm, fmt_ppm)
+            ref_fp = oracle.fingerprint(work / "full.pdf", {})
+            fmt_fp = oracle.fingerprint(work / "fromfmt.pdf", {})
+            self.assertEqual(ref_fp["pages"], fmt_fp["pages"])
+            self.assertEqual(ref_fp["page_fingerprints"], fmt_fp["page_fingerprints"])
 
     def test_missing_native_font_rejects_stale_format_cleanly(self):
-        kpse = subprocess.check_output(
-            ["kpsewhich", "FandolSong-Regular.otf"], text=True
-        ).strip()
+        proc = subprocess.run(
+            ["kpsewhich", "FandolSong-Regular.otf"],
+            capture_output=True, text=True, timeout=30,
+        )
+        kpse = proc.stdout.strip() if proc.returncode == 0 else ""
         if not kpse:
             self.skipTest("FandolSong-Regular.otf not installed")
         with tempfile.TemporaryDirectory() as tmp:
@@ -186,3 +190,59 @@ English ligatures: -- --- ``quoted'' fi fl.
             self.assertNotEqual(res.returncode, 0)
             self.assertGreater(res.returncode, 0)  # clean exit, not signal/crash
             self.assertIn("Fatal format file error", res.stdout + res.stderr)
+
+    def test_corrupt_format_never_runs_body_then_same_path_recovers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            env = self._env_with_cache(work)
+            flags = [str(self.engine), "-no-pdf", "-no-shell-escape", "-halt-on-error",
+                     "-interaction=nonstopmode"]
+            fmt = test_support.seed_minimal_format(
+                self.engine, work, env, "private", "\\def\\marker{loaded}", timeout=30
+            )
+            (work / "body.tex").write_text("\\message{BODY-\\marker}\\end\n")
+            good = fmt.read_bytes()
+            variants = test_support.corrupt_format_variants(good)
+            for name, data, error in (
+                    ("short plain", variants["short-plain"], b"Could not undump 8 1-byte item(s)"),
+                    ("short gzip", variants["short-gzip"], b"Could not undump"),
+                    ("bad crc", variants["crc"], b"Could not undump"),
+                    ("trailer", variants["trailer"], b"Could not close format file"),
+                    ("version", variants["bad-version-plain"], b"Fatal format file error"),
+                    ("invalid header and trailer", variants["bad-header-and-trailer"],
+                     b"Fatal format file error")):
+                with self.subTest(name=name):
+                    (work / "body.log").unlink(missing_ok=True)
+                    (work / "body.xdv").unlink(missing_ok=True)
+                    fmt.write_bytes(data)
+                    result = subprocess.run([*flags, "-fmt=private", "body.tex"], cwd=work,
+                                            env=env, capture_output=True, timeout=30)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(error, result.stderr + result.stdout)
+                    if error != b"Could not close format file":
+                        self.assertNotIn(b"Could not close format file", result.stderr)
+                    self.assertNotIn(b"BODY-", result.stdout)
+                    self.assertFalse((work / "body.log").exists())
+                    self.assertFalse((work / "body.xdv").exists())
+            fmt.write_bytes(good)
+            result = subprocess.run([*flags, "-fmt=private", "-recorder", "body.tex"],
+                                    cwd=work, env=env, capture_output=True, check=True, timeout=30)
+            self.assertIn(b"BODY-loaded", result.stdout)
+            files = (work / "body.fls").read_text().splitlines()
+            self.assertEqual(sum(line.startswith("INPUT ") and line.endswith("private.fmt")
+                                 for line in files), 1)
+
+    def test_outer_command_in_argument_preserves_first_diagnostic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "outer.tex").write_text(
+                "\\catcode123=1 \\catcode125=2 \\catcode35=6\n"
+                "\\outer\\def\\forbidden{bad}\\def\\pass#1{#1}\n"
+                "\\pass{\\forbidden}\\message{SHOULD-NOT-RUN}\\end\n")
+            result = subprocess.run([str(self.engine), "-ini", "-etex", "-halt-on-error",
+                                     "-no-pdf", "-interaction=nonstopmode", "outer.tex"],
+                                    cwd=work, env=self.env, capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(b"Forbidden control sequence found while scanning use of \\pass",
+                          result.stdout)
+            self.assertIn(b"l.3 \\pass{\\forbidden", result.stdout)

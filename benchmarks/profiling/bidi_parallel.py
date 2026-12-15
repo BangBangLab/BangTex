@@ -1,7 +1,6 @@
 """Measure the ideal upper bound for parallel layout of runs within a single node."""
 
 import argparse
-import json
 import os
 from pathlib import Path
 import re
@@ -11,7 +10,7 @@ import subprocess
 import tempfile
 import time
 
-from ablation import bench
+from common import bench, execution, paired_trials, require_new_output, write_json_atomic
 
 HERE = Path(__file__).resolve().parent
 REV = "167c6c5e"
@@ -52,11 +51,10 @@ def run_job(engine, fmt, key):
             inputs = bench.prepare(case, job)
             args = [case["main"]]
             stem = Path(case["main"]).stem
-        argv = [str(engine), "-progname=xelatex", f"-fmt={fmt}", "-no-pdf", "-no-shell-escape",
-                "-halt-on-error", "-interaction=nonstopmode", *args]
+        argv = execution.xelatex_cmd(engine, args[-1], fmt, no_pdf=True, extra=args[:-1])
         start = time.perf_counter_ns()
         p = subprocess.run(argv, cwd=job, env={**os.environ, **bench.FIXED_ENV},
-                           capture_output=True, timeout=180, check=True)
+                           stdin=subprocess.DEVNULL, capture_output=True, timeout=180, check=True)
         wall = time.perf_counter_ns() - start
         match = re.search(rb"^BIDI_BOUND ([0-9 ]+)$", p.stderr, re.M)
         result = {"process_wall_ns": wall}
@@ -65,36 +63,38 @@ def run_job(engine, fmt, key):
             if len(values) != len(KEYS):
                 raise ValueError("invalid probe record")
             result.update(zip(KEYS, values))
-        bench.timed(["xdvipdfmx", "-q", "-E", "-o", stem + ".pdf", stem + ".xdv"], job, 180)
+        bench.timed(execution.driver_cmd(stem), job, 180)
         return result, inputs, bench.digest(job / (stem + ".xdv")), bench.fingerprint(job / (stem + ".pdf"), case)
 
 
 def measure(args):
     probe = args.work / "bangtex"
-    if args.output.exists():
-        raise ValueError("output already exists")
+    require_new_output(args.output, message="output already exists")
     report = {"revision": REV, "control_sha256": bench.digest(args.control),
               "probe_sha256": bench.digest(probe), "fmt_sha256": bench.digest(args.fmt), "cases": {}}
     for key in ("mixed-bidi", "persian-dropcap", "bidi_runs", "cjk-paragraphs"):
         reference = None
-        results = {"control": [], "probe": []}
-        for i in range(4):
-            for label in (("control", "probe") if i % 2 == 0 else ("probe", "control")):
-                sample, inputs, xdv, oracle = run_job(probe if label == "probe" else args.control, args.fmt, key)
-                if reference is None:
-                    reference = (xdv, oracle)
-                if (xdv, oracle) != reference or (label == "probe") != ("nodes" in sample):
-                    raise ValueError(f"probe or output mismatch: {key} {label}")
-                results[label].append(sample)
+        last = {}
+
+        def one(label, _):
+            nonlocal reference
+            sample, inputs, xdv, oracle = run_job(probe if label == "probe" else args.control, args.fmt, key)
+            if reference is None:
+                reference = (xdv, oracle)
+            if (xdv, oracle) != reference or (label == "probe") != ("nodes" in sample):
+                raise ValueError(f"probe or output mismatch: {key} {label}")
+            last.update(inputs=inputs, xdv=xdv)
+            return sample
+
+        results = paired_trials(("control", "probe"), one, warmups=0, pairs=4)
         med = statistics.median
         frac = med(s["saved_wall_ns"] / s["process_wall_ns"] for s in results["probe"])
-        report["cases"][key] = {"inputs_sha256": inputs, "xdv_sha256": xdv, "oracle_matched": True,
-                                "samples": results, "ideal_saved_wall_fraction": frac,
-                                "ideal_engine_speedup": 1 / (1-frac)}
+        report["cases"][key] = {"inputs_sha256": last["inputs"], "xdv_sha256": last["xdv"],
+                                "oracle_matched": True, "samples": results,
+                                "ideal_saved_wall_fraction": frac,
+                                "ideal_engine_speedup": 1 / (1 - frac)}
         print(key, f"{frac:.3%}", flush=True)
-    with args.output.open("x") as handle:
-        json.dump(report, handle, indent=2)
-        handle.write("\n")
+    write_json_atomic(args.output, report)
 
 
 if __name__ == "__main__":
@@ -114,5 +114,5 @@ if __name__ == "__main__":
     else:
         if not all((a.control, a.fmt, a.output)):
             parser.error("measure requires --control --fmt --output")
-        a.control, a.fmt = a.control.resolve(strict=True), a.fmt.resolve(strict=True)
+        a.control, a.fmt = Path(bench.executable(a.control)), a.fmt.resolve(strict=True)
         measure(a)

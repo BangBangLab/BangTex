@@ -1,0 +1,28 @@
+\documentclass[twoside,openright]{book}
+\usepackage{longtable,makeidx,fancyhdr,hyperref}
+\makeindex
+\pagestyle{fancy}\fancyhf{}\fancyhead[LE,RO]{\thepage}\fancyhead[LO,RE]{\leftmark}
+\newcount\rowid
+\newcommand\rowentry[1]{#1 & Calibration record #1 & \number\numexpr#1*37\relax\\}
+\begin{document}
+\tableofcontents
+\chapter{Calibration}\index{Calibration}
+A note at the start.\footnote{Initial calibration note.}
+\begin{longtable}{r l r}
+\textbf{Number}&\textbf{Initial heading}&\textbf{Total}\\\hline\endfirsthead
+\multicolumn{3}{c}{Continued calibration}\\\hline\endhead
+\multicolumn{3}{r}{Next page}\\\endfoot
+\hline\endlastfoot
+\input{rows}
+\end{longtable}
+\chapter{Measurements}\index{Measurements}\index{Calibration!verification}
+\loop
+\advance\rowid by 1
+\section{Reading \number\rowid}
+Every calibration step includes the preceding reading and two independent measurements.
+A discrepancy triggers another comparison against the reference instrument.
+\footnote{Reading \number\rowid\space confirmed.}\index{Reading!\number\rowid}
+\ifnum\rowid<48\repeat
+\chapter{Closure}Final record.\index{Closure}
+\printindex
+\end{document}

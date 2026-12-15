@@ -505,6 +505,7 @@ help_formats (kpathsea kpse, string *argv)
     }
 
     printf ("  [variables: %s]\n", envvar_list);
+    free ((void *) envvar_list);
     
     printf ("  [original path (from %s) = %s]\n",
             kpse->format_info[f].path_source, kpse->format_info[f].raw_path);

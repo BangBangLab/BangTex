@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "host": "epyc-lab",
+  "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+  "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+  "report_sha256": "6e58cc596310df998f1766568fd8287fa5cca6026cc5b709e12dbee1b11c7b0f",
+  "reference_sha256": "9feb867a21b8ffdba19314d6ee7d581bc99e64fe5d177c8700c6102bfea4842c",
+  "seed": 20261213,
+  "profiles": {
+    "quick": {
+      "matched": 14,
+      "repeats": 1,
+      "sha256": "3ec46a7d78ea08035c5d84c90ffb92e405fd786fd40cac334b9555cdf5bfca68",
+      "pages": 19,
+      "reference_sha256": "afe8449496d6bb79a2f9fee1557919064e0a2d9162a4e0fe6934a26ba0844b05"
+    },
+    "full": {
+      "matched": 77,
+      "repeats": 1,
+      "sha256": "6f10d369a11a1399eba7de5323795b3b8b9c85fac40bbef9308741285704d7be",
+      "pages": 482,
+      "reference_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c"
+    },
+    "stress": {
+      "matched": 4,
+      "repeats": 2,
+      "sha256": "77d72d8c79a00c7a3dc6d4438df3dfe38fd5c3d66d350d2ef3589633ffa4411c",
+      "pages": 262,
+      "reference_sha256": "f17649244c14da228073e124cc50d12e5262c23d6ec05f3d0f0da54658d1be23"
+    }
+  },
+  "python": {
+    "prefetch_off": 128,
+    "prefetch_on": 128,
+    "failed": 0,
+    "skipped": 0,
+    "modules": {
+      "test_bangtex": 3,
+      "test_bench": 6,
+      "test_casefold": 9,
+      "test_engine": 4,
+      "test_fmt_cache": 6,
+      "test_format_leaks": 2,
+      "test_format_stream": 1,
+      "test_glyph_cache": 1,
+      "test_multipass": 12,
+      "test_native_fmt": 6,
+      "test_oracle": 3,
+      "test_output_dir": 2,
+      "test_phase0": 9,
+      "test_phase1": 6,
+      "test_phase2": 3,
+      "test_phase3": 5,
+      "test_phase4": 9,
+      "test_phase5": 6,
+      "test_phase6": 7,
+      "test_phase7": 11,
+      "test_phase8": 10,
+      "test_tfm_cache": 7
+    }
+  },
+  "web2c": {
+    "passed": 111,
+    "failed": 0,
+    "skipped": 0,
+    "tests": {
+      "web2c": [
+        "tangle.test",
+        "bibtex.test",
+        "dvicopy.test",
+        "dvitype.test",
+        "gftodvi.test",
+        "gftopk.test",
+        "gftype.test",
+        "mft.test",
+        "patgen.test",
+        "pktogf.test",
+        "pktype.test",
+        "pltotf.test",
+        "pooltype.test",
+        "tftopl.test",
+        "vftovp.test",
+        "vptovf.test",
+        "weave.test",
+        "tests/bibtex-openout-test.pl",
+        "tests/bibtex-longline-test.pl",
+        "tests/bibtex-mem.test",
+        "ctiedir/ctie.test",
+        "cwebdir/cweave.test",
+        "tiedir/tie.test",
+        "triptest.test",
+        "tests/write18-quote-test.pl",
+        "mftraptest.test",
+        "mfluadir/mfluatraptest.test",
+        "mfluajitdir/mfluajittraptest.test",
+        "mplibdir/dvitomp.test",
+        "mplibdir/mptraptest.test",
+        "pmpostdir/pmpost.test",
+        "pmpostdir/pmpsamp.test",
+        "pmpostdir/upmpost.test",
+        "pmpostdir/upmpsamp.test",
+        "ptexdir/pbibtex.test",
+        "ptexdir/pdvitype.test",
+        "ptexdir/ppltotf.test",
+        "ptexdir/ptftopl.test",
+        "ptexdir/pbibtex-openout-test.pl",
+        "ptexdir/pbibtex-longline-test.pl",
+        "ptexdir/pbibtex-mem.test",
+        "ptexdir/nissya.test",
+        "ptexdir/sample.test",
+        "ptexdir/yokotate.test",
+        "eptexdir/eptriptest.test",
+        "eptexdir/pdfprimitive.test",
+        "uptexdir/uptriptest.test",
+        "uptexdir/upbibtex.test",
+        "uptexdir/updvitype.test",
+        "uptexdir/uppltotf.test",
+        "uptexdir/uptftopl.test",
+        "uptexdir/yokotate.test",
+        "euptexdir/euptriptest.test",
+        "euptexdir/pdfprimitive.test",
+        "pdftexdir/wprob.test",
+        "pdftexdir/pdftex.test",
+        "pdftexdir/pdfimage.test",
+        "pdftexdir/ttf2afm.test",
+        "pdftexdir/pdftosrc.test",
+        "luatexdir/luatex.test",
+        "luatexdir/luaimage.test",
+        "luatexdir/luajittex.test",
+        "luatexdir/luajitimage.test",
+        "xetexdir/xetex-xdv-font.test",
+        "xetexdir/xetex-native-dump.test",
+        "xetexdir/xetex-format-tokens.test",
+        "xetexdir/xetex-write-order.test",
+        "xetexdir/xetex-filedump.test",
+        "xetexdir/xetex-bug73.test",
+        "xetexdir/xetex.test",
+        "omegaware/odvicopy.test",
+        "omegaware/odvitype.test",
+        "omegaware/otangle.test",
+        "omegaware/bad.test",
+        "omegaware/charwd.test",
+        "omegaware/check.test",
+        "omegaware/help.test",
+        "omegaware/level1.test",
+        "omegaware/ligkern.test",
+        "omegaware/ofonts.test",
+        "omegaware/omfonts.test",
+        "omegaware/overbmp.test",
+        "omegaware/realnum.test",
+        "omegaware/repeat.test",
+        "omegaware/selectfont.test",
+        "omegaware/shorten.test",
+        "omegaware/specialhex.test",
+        "omegaware/version.test",
+        "omegaware/vrepeat.test",
+        "omegaware/yannis.test",
+        "alephdir/aleph.test",
+        "synctexdir/synctex.test",
+        "libmd5/md5.test"
+      ],
+      "omegafonts": [
+        "bad.test",
+        "charwd.test",
+        "check.test",
+        "help.test",
+        "level1.test",
+        "ligkern.test",
+        "ofonts.test",
+        "omfonts.test",
+        "overbmp.test",
+        "realnum.test",
+        "repeat.test",
+        "selectfont.test",
+        "shorten.test",
+        "specialhex.test",
+        "version.test",
+        "yannis.test"
+      ],
+      "otps": [
+        "otp2ocp.test",
+        "outocp.test"
+      ]
+    }
+  },
+  "probe_sha256": {
+    "probe": "cee52b6f2cfb01358cf7653890f69d58b38158ee00135dc5be31a5e85e69de2f",
+    "sanitize": "9f35850b585a14abe7fb273ea4a536f9ca43f9af3ce6dfb89aa5695663d34d8b",
+    "phase6": "16434fcd64dbfe43a1b452236f4a86bc116d9a8ac4b8106c8e7551c4e654073d",
+    "phase7": "89e3662c5c51c685607f50476f5f259c20d794d9b18fae714c0bf1a48b1b9b59"
+  },
+  "preamble_histories": {
+    "edit-chapters": {
+      "matched": 6,
+      "reference": "phase7-checks.json",
+      "records_sha256": "5946698a810d9ef210f2535478ee279afcf8d0071cf8796d8894c03722d49c35"
+    },
+    "edit-font": {
+      "matched": 4,
+      "reference": "phase7-checks.json",
+      "records_sha256": "1d9650909648691e178f17514236dbe5fe8bf84406f07d3a7add7eb25089d461"
+    },
+    "edit-image": {
+      "matched": 4,
+      "reference": "phase7-checks.json",
+      "records_sha256": "a076b0a8beb36b131bed9ef1092e5b51378d06ba9d9e8c01537a9d6732b69d87"
+    },
+    "polyglot-math": {
+      "matched": 6,
+      "reference": "phase7-checks.json",
+      "records_sha256": "3b68f2e89b0614c704bdc1d6a58eaa398a5c2844781d94528d835bf59daffaa7"
+    },
+    "bibtex-citations": {
+      "matched": 2,
+      "reference": "phase7-checks.json",
+      "records_sha256": "4795bf21ddbca36f16ac393b8069a31e4fcf055935d75c6caed825aa49f9c317"
+    },
+    "thu-dissertation": {
+      "matched": 8,
+      "reference": "phase7-data/thu-dissertation-edits.json",
+      "records_sha256": "986c88f1f5c1755d0deeb48e011e85847c9a683874630d7603da8cf90cac158f"
+    },
+    "exam-table": {
+      "matched": 4,
+      "reference": "phase7-data/exam-table-edits.json",
+      "records_sha256": "c9a1ff7e892081ab3365f5c27d078c03df1c2cc7c34e48f12d01ced22c5ab63a"
+    }
+  },
+  "asan_ubsan": {
+    "tests": [
+      "test_phase8.FontChecks.test_concurrent_inventory_and_config_are_both_required",
+      "test_phase8.FontChecks.test_inventory_timeout_is_not_a_hit",
+      "test_phase8.FontChecks.test_live_fontconfig_same_stat_change_and_font_appearance",
+      "test_phase8.FontChecks.test_single_core_and_resource_failure_are_serial",
+      "test_phase8.FontChecks.test_snapshot_hash_never_overrides_stale_dependency",
+      "test_phase8.LiveCheckpoint.test_live_error_does_not_repeat_prior_effects",
+      "test_phase8.LiveCheckpoint.test_live_pending_write_page_and_read_ahead",
+      "test_phase8.Reproduction.test_changed_prefix_and_incomplete_journal",
+      "test_phase8.Reproduction.test_reject_bad_measurement_or_incomplete_replay",
+      "test_phase8.Reproduction.test_saved_reports_and_reference"
+    ],
+    "body": {
+      "thu-dissertation": {
+        "actions": [
+          "full",
+          "checked",
+          "checked",
+          "checked"
+        ],
+        "history_sha256": "dfb9ff12270584738c38318396c4a859f82ffc7d6ac2ee12f1177e022e62d502"
+      },
+      "indexed-handbook": {
+        "actions": [
+          "checked",
+          "checked",
+          "checked",
+          "checked"
+        ],
+        "history_sha256": "4560d7ddd56e42f0dddf6c51d37dcecd2b1bd0e804a62d9e3f2c27f1e4eda98c"
+      }
+    }
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "sources": {
+    "body-bilingual-thesis.json": "972d43271db497d96375d81fa91965c1267a44833a39ec767d883a7362b62ae8",
+    "body-edit-chapters.json": "687f4196bdd651e2fa989fac50da31a1a24ccaad0edcc894dae8ba2862266815",
+    "body-indexed-handbook.json": "d821f6d2370da90b0414ea1b57781f8786fe7a7e3aa4e947d6ab7c2032959a9c",
+    "body-section-bibliographies.json": "b04ddc52754c959e6f116377727d65439f8b2c8c24996dc66cefc16f513d7c5f",
+    "body-thu-dissertation.json": "087b1e6d482d2d6a88d16cb46314a73e86c56fc99ebbe34e33be0bd7ce9f404d",
+    "font-single.json": "26b70b8c2eacaa8151985f08ca81e288f571cb9456f15890528fac1b69a71eb5",
+    "font-thu-recheck.json": "25cb33a3d102634024b9fd12cda3e95b5cef6c3b9ee1b8617791f55f285becf1",
+    "font.json": "4384e96510d594aa5fecf0ae398a3b029f625a78fb67cb06520a62e66fc5551a",
+    "queries-single.json": "29899bef3430e952231b6a08cd74135d7f1a9bfc41f3fc7ded48f9ac3143023a",
+    "queries.json": "cdcf6c9cce231409f192bae32113ca447beec4d82dbd5b2835535d787c87070e"
+  },
+  "tools": {
+    "before": {
+      "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+      "bangtex_preamble.py": "3e6419abba3cd39e12f78a132a472791b5780655b46cb886ec46451ef4ae262e",
+      "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+    },
+    "candidate": {
+      "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+      "bangtex_preamble.py": "2210ffcdd61dbc8171c18189136538356e40c827c03b78f33d1e7a8f8681c4a5",
+      "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+    }
+  },
+  "queries": {
+    "single": {
+      "pairs": 6,
+      "wins": 4,
+      "delta_ms": -0.021731480956077576,
+      "gain_pct": 0.02033936040660711,
+      "before": {
+        "median_s": 0.10684446571394801,
+        "stdev_s": 0.0013637710074372463
+      },
+      "candidate": {
+        "median_s": 0.10682273423299193,
+        "stdev_s": 0.0012534878178698367
+      },
+      "recheck": false,
+      "config_files": 93
+    },
+    "multi": {
+      "pairs": 6,
+      "wins": 6,
+      "delta_ms": -33.0290193669498,
+      "gain_pct": 32.3818708255644,
+      "before": {
+        "median_s": 0.10199849028140306,
+        "stdev_s": 0.0020815126518912972
+      },
+      "candidate": {
+        "median_s": 0.06896947091445327,
+        "stdev_s": 0.0023314848735467887
+      },
+      "recheck": false,
+      "config_files": 93
+    }
+  },
+  "font": {
+    "thu-dissertation": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -93.75935699790716,
+        "gain_pct": 46.88192705843745,
+        "before": {
+          "median_s": 0.19999040756374598,
+          "stdev_s": 0.004012357538829163
+        },
+        "candidate": {
+          "median_s": 0.10623105056583881,
+          "stdev_s": 0.0010330982292600516
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 4,
+        "delta_ms": -29.735407326370478,
+        "gain_pct": 0.4597679072779193,
+        "before": {
+          "median_s": 6.467482148203999,
+          "stdev_s": 0.038212674382335,
+          "median_cpu_s": 7.0003305000000005,
+          "max_peak_kib": 292344
+        },
+        "candidate": {
+          "median_s": 6.437746740877628,
+          "stdev_s": 0.05459550148618202,
+          "median_cpu_s": 7.062309,
+          "max_peak_kib": 292240
+        },
+        "recheck": false
+      },
+      "body": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -73.95886396989226,
+        "gain_pct": 1.161302128008812,
+        "before": {
+          "median_s": 6.3686152109876275,
+          "stdev_s": 0.06122740221745158,
+          "median_cpu_s": 6.8850485,
+          "max_peak_kib": 292212
+        },
+        "candidate": {
+          "median_s": 6.294656347017735,
+          "stdev_s": 0.045026910613069834,
+          "median_cpu_s": 6.9028565,
+          "max_peak_kib": 292256
+        },
+        "recheck": false
+      }
+    },
+    "exam-table": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -77.9866585507989,
+        "gain_pct": 42.73336958393884,
+        "before": {
+          "median_s": 0.18249592604115605,
+          "stdev_s": 0.0028731111558999117
+        },
+        "candidate": {
+          "median_s": 0.10450926749035716,
+          "stdev_s": 0.003379645888300127
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 5,
+        "delta_ms": -73.40845186263323,
+        "gain_pct": 2.7522553191646426,
+        "before": {
+          "median_s": 2.667210827115923,
+          "stdev_s": 0.09796576463057069,
+          "median_cpu_s": 2.6728,
+          "max_peak_kib": 218420
+        },
+        "candidate": {
+          "median_s": 2.59380237525329,
+          "stdev_s": 0.0919761475686625,
+          "median_cpu_s": 2.6798425,
+          "max_peak_kib": 218456
+        },
+        "recheck": false
+      },
+      "body": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -61.56208319589496,
+        "gain_pct": 2.341001851888447,
+        "before": {
+          "median_s": 2.629732357803732,
+          "stdev_s": 0.024158615694481887,
+          "median_cpu_s": 2.635368,
+          "max_peak_kib": 218380
+        },
+        "candidate": {
+          "median_s": 2.568170274607837,
+          "stdev_s": 0.00756620275394021,
+          "median_cpu_s": 2.6516495,
+          "max_peak_kib": 218476
+        },
+        "recheck": false
+      }
+    },
+    "polyglot-math": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -91.64914209395647,
+        "gain_pct": 47.43765267481634,
+        "before": {
+          "median_s": 0.19319915072992444,
+          "stdev_s": 0.004054324903920563
+        },
+        "candidate": {
+          "median_s": 0.10155000863596797,
+          "stdev_s": 0.001411181395087953
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -77.61889696121216,
+        "gain_pct": 7.30367813883408,
+        "before": {
+          "median_s": 1.0627370961010456,
+          "stdev_s": 0.0040535375240992105,
+          "median_cpu_s": 1.0882545,
+          "max_peak_kib": 234524
+        },
+        "candidate": {
+          "median_s": 0.9851181991398335,
+          "stdev_s": 0.006806253277641997,
+          "median_cpu_s": 1.0981085,
+          "max_peak_kib": 234640
+        },
+        "recheck": false
+      }
+    },
+    "bibtex-citations": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -75.55983308702707,
+        "gain_pct": 42.72972797812218,
+        "before": {
+          "median_s": 0.17683200119063258,
+          "stdev_s": 0.0029392632494502245
+        },
+        "candidate": {
+          "median_s": 0.10127216810360551,
+          "stdev_s": 0.003820579640875761
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -68.03409336134791,
+        "gain_pct": 5.3184105802094095,
+        "before": {
+          "median_s": 1.2792185246944427,
+          "stdev_s": 0.011669113972214767,
+          "median_cpu_s": 1.283367,
+          "max_peak_kib": 218476
+        },
+        "candidate": {
+          "median_s": 1.2111844313330948,
+          "stdev_s": 0.012124987935078388,
+          "median_cpu_s": 1.2933625,
+          "max_peak_kib": 218528
+        },
+        "recheck": false
+      }
+    }
+  },
+  "single": {
+    "exam-table": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 2,
+        "delta_ms": 1.4735721051692963,
+        "gain_pct": -0.850297306551373,
+        "before": {
+          "median_s": 0.17330080829560757,
+          "stdev_s": 0.0030520832302442604
+        },
+        "candidate": {
+          "median_s": 0.17477438040077686,
+          "stdev_s": 0.0017839464011845203
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 2,
+        "delta_ms": 1.1414340697228909,
+        "gain_pct": -0.04373480247523709,
+        "before": {
+          "median_s": 2.609898765105754,
+          "stdev_s": 0.008042303028999415,
+          "median_cpu_s": 2.607073,
+          "max_peak_kib": 218404
+        },
+        "candidate": {
+          "median_s": 2.611040199175477,
+          "stdev_s": 0.0038762653812785615,
+          "median_cpu_s": 2.6081725000000002,
+          "max_peak_kib": 218476
+        },
+        "recheck": false
+      },
+      "body": {
+        "pairs": 6,
+        "wins": 3,
+        "delta_ms": 5.680014379322529,
+        "gain_pct": -0.21579784921399447,
+        "before": {
+          "median_s": 2.632099624723196,
+          "stdev_s": 0.04820215759775958,
+          "median_cpu_s": 2.6292809999999998,
+          "max_peak_kib": 218532
+        },
+        "candidate": {
+          "median_s": 2.6377796391025186,
+          "stdev_s": 0.018361409548968016,
+          "median_cpu_s": 2.6350625,
+          "max_peak_kib": 218528
+        },
+        "recheck": false
+      }
+    },
+    "bibtex-citations": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 5,
+        "delta_ms": -1.4491616748273373,
+        "gain_pct": 0.8335809280794915,
+        "before": {
+          "median_s": 0.17384774843230844,
+          "stdev_s": 0.0024948096695635315
+        },
+        "candidate": {
+          "median_s": 0.1723985867574811,
+          "stdev_s": 0.0022286963543680606
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 2,
+        "delta_ms": 10.2725881151855,
+        "gain_pct": -0.809777198656092,
+        "before": {
+          "median_s": 1.2685696920379996,
+          "stdev_s": 0.010077804588357395,
+          "median_cpu_s": 1.2659694999999997,
+          "max_peak_kib": 218472
+        },
+        "candidate": {
+          "median_s": 1.2788422801531851,
+          "stdev_s": 0.008999700257735216,
+          "median_cpu_s": 1.276243,
+          "max_peak_kib": 218432
+        },
+        "recheck": false
+      }
+    }
+  },
+  "recheck": {
+    "thu-dissertation": {
+      "prepare": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -88.29591469839215,
+        "gain_pct": 45.08430037984469,
+        "before": {
+          "median_s": 0.1958462567999959,
+          "stdev_s": 0.002492793018952871
+        },
+        "candidate": {
+          "median_s": 0.10755034210160375,
+          "stdev_s": 0.0017280394751587383
+        },
+        "recheck": false
+      },
+      "unchanged": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -102.07581799477339,
+        "gain_pct": 1.5978315830659673,
+        "before": {
+          "median_s": 6.388396566733718,
+          "stdev_s": 0.02774692487193279,
+          "median_cpu_s": 6.8895695,
+          "max_peak_kib": 292256
+        },
+        "candidate": {
+          "median_s": 6.2863207487389445,
+          "stdev_s": 0.025528460477609545,
+          "median_cpu_s": 6.895956,
+          "max_peak_kib": 292252
+        },
+        "recheck": false
+      },
+      "body": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -43.78199111670256,
+        "gain_pct": 0.6886404466383222,
+        "before": {
+          "median_s": 6.357743192464113,
+          "stdev_s": 0.04616715157389223,
+          "median_cpu_s": 6.8774524999999995,
+          "max_peak_kib": 292300
+        },
+        "candidate": {
+          "median_s": 6.313961201347411,
+          "stdev_s": 0.020243098606429807,
+          "median_cpu_s": 6.9258075,
+          "max_peak_kib": 292188
+        },
+        "recheck": false
+      }
+    }
+  },
+  "regressions": [],
+  "body": {
+    "bilingual-thesis": {
+      "credited_s": 0.050942174,
+      "overhead_s": 0.268779974,
+      "estimated_s": -0.2178378,
+      "estimated_pct": -7.067164393302608,
+      "reference_s": 3.0823932751081884,
+      "stdev_s": 0.028230219243821263,
+      "clears_cost_gate": false,
+      "zero_external_hash_pct": -0.9776070835394075,
+      "checked": 3,
+      "fallback": 0,
+      "largest_journal": 44550,
+      "largest_private_kib": 3444
+    },
+    "edit-chapters": {
+      "credited_s": 0.0,
+      "overhead_s": 0.0,
+      "estimated_s": 0.0,
+      "estimated_pct": 0.0,
+      "reference_s": 1.2069903500378132,
+      "stdev_s": 0.010379139041193364,
+      "clears_cost_gate": false,
+      "zero_external_hash_pct": 0.0,
+      "checked": 0,
+      "fallback": 2,
+      "largest_journal": 0,
+      "largest_private_kib": 0
+    },
+    "indexed-handbook": {
+      "credited_s": 0.378525038,
+      "overhead_s": 0.254674001,
+      "estimated_s": 0.123851037,
+      "estimated_pct": 3.523345296249604,
+      "reference_s": 3.5151546779088676,
+      "stdev_s": 0.038557651460491116,
+      "clears_cost_gate": false,
+      "zero_external_hash_pct": 7.441059041976565,
+      "checked": 4,
+      "fallback": 0,
+      "largest_journal": 287959,
+      "largest_private_kib": 3744
+    },
+    "section-bibliographies": {
+      "credited_s": 0.142764307,
+      "overhead_s": 0.138771478,
+      "estimated_s": 0.003992829,
+      "estimated_pct": 0.08074440213141221,
+      "reference_s": 4.945022682193667,
+      "stdev_s": 0.04016217267496606,
+      "clears_cost_gate": false,
+      "zero_external_hash_pct": 1.606381024015068,
+      "checked": 2,
+      "fallback": 1,
+      "largest_journal": 647746,
+      "largest_private_kib": 4708
+    },
+    "thu-dissertation": {
+      "credited_s": 0.935872792,
+      "overhead_s": 0.511499621,
+      "estimated_s": 0.424373171,
+      "estimated_pct": 4.750256367335046,
+      "reference_s": 8.93368985131383,
+      "stdev_s": 0.0737009812725472,
+      "clears_cost_gate": false,
+      "zero_external_hash_pct": 8.005896297091802,
+      "checked": 3,
+      "fallback": 1,
+      "largest_journal": 448176,
+      "largest_private_kib": 9808
+    }
+  },
+  "clears_cost_gate": [],
+  "meets_project_count": false
+}

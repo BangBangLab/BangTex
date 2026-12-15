@@ -1,0 +1,5 @@
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**native-dump
+(./native-dump.tex NATIVE-RELOADED )
+No pages of output.

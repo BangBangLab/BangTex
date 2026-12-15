@@ -1,0 +1,1422 @@
+{
+  "sources": {
+    "beamer-conference-survey.json": "38ea79062ef05c9ae54104997a2dddf99f6e63c29507b2108771cb62da6b3440",
+    "bibtex-citations-controls.json": "dc8c0e9258eda682eb1aedc2cf9969d8cfeda4f2ffb0a3f4f5c356f79b4a9765",
+    "bibtex-citations-survey.json": "49bc72574c4857d34b65354d102db5038d8548b34fb318a95e37e414110da88c",
+    "bilingual-thesis-survey.json": "d555f62cc5ee2f094524c16bd7c76d54f8a16ce6c2a2970cd22de9ab9f568d78",
+    "chess-lecture-survey.json": "389669ddf760df0d5cc8ab5c1dbf4fd404a52eba8fe81014f0a5d8952a54b14e",
+    "exam-table-edits.json": "77d287d7e68d96f0f89de3f8846d6c961cf2a7ff474e63b31e141dc3bcfa0a96",
+    "exam-table-final.json": "83b48786513844c00025b88927284b9b045206a443c3af75d54faa6b0e27a127",
+    "exam-table-survey.json": "f872b855efc6a93324a8d29b106564e854c9c5c683168c67ce45b79945746ded",
+    "exam-table-timing.json": "19a7918951dbe8ce2d8fb21d482ace8c080b1fd7a2e3f46f1605507f41e72e32",
+    "ieee-paper-controls.json": "a7a254ffc6aab6feda1ac326c33501001e95fd1b467a600d61fe660814f46263",
+    "polyglot-math-controls.json": "d704897e5d68d6d6828b678493b8055f80be9a0c551969794a390394ffcc8bb7",
+    "polyglot-math-recheck.json": "8b9783ff0b6995ad7a3dad986c8a854ef1b256cabb01e2d94f9c82dce34e2803",
+    "polyglot-math-survey.json": "02f0619a8d6a03975b83731ada65f4dad02ede1f5e5931ff0e49a25233ac976f",
+    "section-bibliographies-survey.json": "dd0f38d0e975f6ad165f176f395d74eb360f06370996d56f9bc3a56aa4b0fe75",
+    "thu-dissertation-edits.json": "6dc25ea11c602198279e8d113062499e312ec54be637493555d1be6550109ab8",
+    "thu-dissertation-final.json": "553337c551be6137aa743029494f429335b549f29dc4aeba380c09ffaf64e962",
+    "thu-dissertation-survey.json": "e979ef13a55500047ebf1a693f80d0ad91c1e8388e2a5fe05ce65ccd83377b78",
+    "thu-dissertation-timing.json": "dc8ac89f0822c7c138ef08093e791762e09ca442696239135b4cfec94b766acd"
+  },
+  "tools": {
+    "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+    "bangtex_preamble.py": "3e6419abba3cd39e12f78a132a472791b5780655b46cb886ec46451ef4ae262e",
+    "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+  },
+  "before": {
+    "bangtex-multipass": "0fa157aa974b2acdbd576dce10b4f681ea03c8b66880463f6879c4e792953ed2",
+    "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e",
+    "bangtex_preamble.py": "effa9302a4ad57a3e66e6aece2e9dd577f4631da518fac6b37ab244a0f08a97e"
+  },
+  "survey": {
+    "beamer-conference": {
+      "initial": {
+        "passes": 3,
+        "preamble_ns": 1784444340,
+        "begin_document_ns": 195884544,
+        "format_ns": 775711754,
+        "reload_ns": 23110,
+        "class_sites": {
+          "pgfmathfunctions.random.code.tex:31 calendar 0": 3,
+          "pgfmathfunctions.random.code.tex:32 calendar 3": 3,
+          "xcolor.sty:1462 special 0": 3,
+          "hxetex.def:79 special 0": 3,
+          "hxetex.def:80 special 0": 3,
+          "hxetex.def:226 special 0": 3
+        },
+        "font_ns": 112231684,
+        "lookup_ns": 18212060,
+        "events": {
+          "input": 527,
+          "line": 270,
+          "write_16": 6,
+          "calendar": 21,
+          "timer": 3,
+          "lookup": 1123,
+          "write_0": 18,
+          "write_17": 1545,
+          "leave": 524,
+          "lookup_failed": 46,
+          "openin": 39,
+          "font": 6,
+          "special": 1022,
+          "page_break": 3,
+          "read": 549,
+          "open": 6,
+          "write_1": 15,
+          "paragraph": 9
+        },
+        "top_files_ns": {
+          "beamer.cls": 1297803986,
+          "beamerbaserequires.sty": 559629049,
+          "beamerbasefont.sty": 214799587,
+          "hyperref.sty": 183771768,
+          "pgfcore.sty": 134698563,
+          "size11.clo": 114549494,
+          "tikz.sty": 95361131,
+          "pgfmath.sty": 70758601
+        }
+      },
+      "unchanged": {
+        "passes": 3,
+        "preamble_ns": 1790443760,
+        "begin_document_ns": 231578995,
+        "format_ns": 779949147,
+        "reload_ns": 19610,
+        "class_sites": {
+          "pgfmathfunctions.random.code.tex:31 calendar 0": 3,
+          "pgfmathfunctions.random.code.tex:32 calendar 3": 3,
+          "xcolor.sty:1462 special 0": 3,
+          "hxetex.def:79 special 0": 3,
+          "hxetex.def:80 special 0": 3,
+          "hxetex.def:226 special 0": 3
+        },
+        "font_ns": 111945248,
+        "lookup_ns": 18349051,
+        "events": {
+          "input": 531,
+          "line": 270,
+          "write_16": 6,
+          "calendar": 21,
+          "timer": 3,
+          "lookup": 1125,
+          "write_0": 15,
+          "write_17": 1545,
+          "leave": 528,
+          "lookup_failed": 36,
+          "openin": 39,
+          "font": 6,
+          "special": 1437,
+          "page_break": 3,
+          "read": 549,
+          "open": 6,
+          "write_1": 15,
+          "paragraph": 9
+        },
+        "top_files_ns": {
+          "beamer.cls": 1270775116,
+          "beamerbaserequires.sty": 544851509,
+          "beamerbasefont.sty": 198671811,
+          "hyperref.sty": 179315435,
+          "pgfcore.sty": 133925958,
+          "size11.clo": 114409777,
+          "tikz.sty": 95321529,
+          "pgfmath.sty": 69663977
+        }
+      }
+    },
+    "bibtex-citations": {
+      "initial": {
+        "passes": 3,
+        "preamble_ns": 155926795,
+        "begin_document_ns": 155364629,
+        "format_ns": 774732552,
+        "reload_ns": 10530,
+        "class_sites": {},
+        "font_ns": 114474110,
+        "lookup_ns": 1381111,
+        "events": {
+          "input": 17,
+          "line": 6,
+          "write_16": 6,
+          "calendar": 15,
+          "timer": 3,
+          "lookup": 44,
+          "write_0": 4,
+          "write_17": 108,
+          "font": 3,
+          "leave": 14,
+          "page_break": 3,
+          "lookup_failed": 2,
+          "open": 3,
+          "write_1": 3
+        },
+        "top_files_ns": {
+          "article.cls": 124123274,
+          "size10.clo": 117343205,
+          "l3backend-xetex.def": 5191851,
+          "ts1cmr.fd": 404302,
+          "main.aux": 43771
+        }
+      },
+      "unchanged": {
+        "passes": 3,
+        "preamble_ns": 191344462,
+        "begin_document_ns": 190660742,
+        "format_ns": 784303459,
+        "reload_ns": 23602,
+        "class_sites": {},
+        "font_ns": 147300584,
+        "lookup_ns": 1339270,
+        "events": {
+          "input": 18,
+          "line": 6,
+          "write_16": 6,
+          "calendar": 15,
+          "timer": 3,
+          "lookup": 45,
+          "write_0": 3,
+          "write_17": 108,
+          "font": 3,
+          "leave": 15,
+          "page_break": 3,
+          "open": 3,
+          "write_1": 3
+        },
+        "top_files_ns": {
+          "article.cls": 157721219,
+          "size10.clo": 150457824,
+          "l3backend-xetex.def": 5368737,
+          "ts1cmr.fd": 484314,
+          "main.aux": 72742
+        }
+      }
+    },
+    "bilingual-thesis": {
+      "initial": {
+        "passes": 3,
+        "preamble_ns": 1460004372,
+        "begin_document_ns": 344880245,
+        "format_ns": 783914170,
+        "reload_ns": 11461,
+        "class_sites": {},
+        "font_ns": 129461818,
+        "lookup_ns": 9538139,
+        "events": {
+          "input": 174,
+          "line": 9,
+          "write_16": 15,
+          "calendar": 15,
+          "timer": 3,
+          "lookup": 473,
+          "write_17": 804,
+          "leave": 171,
+          "write_0": 8,
+          "font": 27,
+          "page_break": 3,
+          "pseudo": 69,
+          "lookup_failed": 47,
+          "special": 21,
+          "open": 6,
+          "write_1": 9
+        },
+        "top_files_ns": {
+          "ctexbook.cls": 1102993370,
+          "ctex-engine-xetex.def": 719590837,
+          "xeCJK.sty": 708496781,
+          "fontspec.sty": 358190797,
+          "fontspec-xetex.sty": 345942327,
+          "hyperref.sty": 227245423,
+          "book.cls": 135224369,
+          "bk10.clo": 128440799
+        }
+      },
+      "unchanged": {
+        "passes": 3,
+        "preamble_ns": 1364564334,
+        "begin_document_ns": 302961958,
+        "format_ns": 761146159,
+        "reload_ns": 13670,
+        "class_sites": {},
+        "font_ns": 112207555,
+        "lookup_ns": 9075190,
+        "events": {
+          "input": 177,
+          "line": 9,
+          "write_16": 15,
+          "calendar": 15,
+          "timer": 3,
+          "lookup": 474,
+          "write_17": 804,
+          "leave": 174,
+          "write_0": 6,
+          "font": 27,
+          "page_break": 3,
+          "pseudo": 69,
+          "lookup_failed": 39,
+          "special": 24,
+          "open": 6,
+          "write_1": 9
+        },
+        "top_files_ns": {
+          "ctexbook.cls": 1050316686,
+          "ctex-engine-xetex.def": 688608806,
+          "xeCJK.sty": 677971075,
+          "fontspec.sty": 332453611,
+          "fontspec-xetex.sty": 321114669,
+          "hyperref.sty": 215286263,
+          "book.cls": 117737656,
+          "bk10.clo": 111059801
+        }
+      }
+    },
+    "chess-lecture": {
+      "initial": {
+        "passes": 2,
+        "preamble_ns": 1274290425,
+        "begin_document_ns": 121445034,
+        "format_ns": 505945357,
+        "reload_ns": 6410,
+        "class_sites": {
+          "pgfmathfunctions.random.code.tex:31 calendar 0": 2,
+          "pgfmathfunctions.random.code.tex:32 calendar 3": 2,
+          "xcolor.sty:1462 special 0": 2,
+          "hxetex.def:79 special 0": 2,
+          "hxetex.def:80 special 0": 2,
+          "hxetex.def:226 special 0": 2
+        },
+        "font_ns": 72607685,
+        "lookup_ns": 14428091,
+        "events": {
+          "input": 410,
+          "line": 40,
+          "write_16": 4,
+          "calendar": 14,
+          "timer": 2,
+          "lookup": 916,
+          "write_0": 23,
+          "write_17": 1294,
+          "leave": 408,
+          "lookup_failed": 54,
+          "openin": 20,
+          "font": 4,
+          "special": 47,
+          "page_break": 2,
+          "open": 4,
+          "write_1": 6,
+          "pseudo": 24
+        },
+        "top_files_ns": {
+          "beamer.cls": 837735069,
+          "beamerbaserequires.sty": 358344317,
+          "chessboard.sty": 236864393,
+          "beamerbasefont.sty": 130734076,
+          "hyperref.sty": 118723154,
+          "pgfcore.sty": 88460179,
+          "pst-node.sty": 80836535,
+          "size11.clo": 74055397
+        }
+      },
+      "unchanged": {
+        "passes": 2,
+        "preamble_ns": 1268382512,
+        "begin_document_ns": 121376282,
+        "format_ns": 502732955,
+        "reload_ns": 9310,
+        "class_sites": {
+          "pgfmathfunctions.random.code.tex:31 calendar 0": 2,
+          "pgfmathfunctions.random.code.tex:32 calendar 3": 2,
+          "xcolor.sty:1462 special 0": 2,
+          "hxetex.def:79 special 0": 2,
+          "hxetex.def:80 special 0": 2,
+          "hxetex.def:226 special 0": 2
+        },
+        "font_ns": 73501878,
+        "lookup_ns": 14561450,
+        "events": {
+          "input": 414,
+          "line": 40,
+          "write_16": 4,
+          "calendar": 14,
+          "timer": 2,
+          "lookup": 918,
+          "write_0": 20,
+          "write_17": 1294,
+          "leave": 412,
+          "lookup_failed": 44,
+          "openin": 20,
+          "font": 4,
+          "special": 48,
+          "page_break": 2,
+          "open": 4,
+          "write_1": 6,
+          "pseudo": 24
+        },
+        "top_files_ns": {
+          "beamer.cls": 836364035,
+          "beamerbaserequires.sty": 355289792,
+          "chessboard.sty": 233868811,
+          "beamerbasefont.sty": 130518377,
+          "hyperref.sty": 119756803,
+          "pgfcore.sty": 88971812,
+          "pst-node.sty": 78869317,
+          "size11.clo": 75162020
+        }
+      }
+    },
+    "exam-table": {
+      "initial": {
+        "passes": 3,
+        "preamble_ns": 2513154961,
+        "begin_document_ns": 87539843,
+        "format_ns": 763517082,
+        "reload_ns": 12241,
+        "class_sites": {},
+        "font_ns": 118267174,
+        "lookup_ns": 10093446,
+        "events": {
+          "input": 287,
+          "line": 93,
+          "write_16": 6,
+          "calendar": 21,
+          "timer": 3,
+          "lookup": 518,
+          "write_0": 4,
+          "write_17": 984,
+          "leave": 284,
+          "lookup_failed": 14,
+          "font": 3,
+          "pseudo": 9,
+          "page_break": 3,
+          "openin": 6,
+          "special": 3,
+          "open": 3,
+          "write_1": 9
+        },
+        "top_files_ns": {
+          "scrartcl.cls": 1738547575,
+          "exsheets.sty": 671276740,
+          "pgfcore.sty": 219936929,
+          "scrsize11pt.clo": 120894840,
+          "exsheets_headings.cfg": 117180900,
+          "pgfcore.code.tex": 91611551,
+          "cntformats.sty": 61315215,
+          "scrkbase.sty": 57635337
+        }
+      },
+      "unchanged": {
+        "passes": 3,
+        "preamble_ns": 2456302956,
+        "begin_document_ns": 84095352,
+        "format_ns": 763416875,
+        "reload_ns": 6470,
+        "class_sites": {},
+        "font_ns": 108755044,
+        "lookup_ns": 9597591,
+        "events": {
+          "input": 288,
+          "line": 93,
+          "write_16": 6,
+          "calendar": 21,
+          "timer": 3,
+          "lookup": 519,
+          "write_0": 3,
+          "write_17": 984,
+          "leave": 285,
+          "lookup_failed": 12,
+          "font": 3,
+          "pseudo": 9,
+          "page_break": 3,
+          "openin": 6,
+          "special": 3,
+          "open": 3,
+          "write_1": 9
+        },
+        "top_files_ns": {
+          "scrartcl.cls": 1693069595,
+          "exsheets.sty": 663892692,
+          "pgfcore.sty": 220065511,
+          "exsheets_headings.cfg": 116632775,
+          "scrsize11pt.clo": 111070670,
+          "pgfcore.code.tex": 93115945,
+          "cntformats.sty": 60477700,
+          "scrkbase.sty": 57178944
+        }
+      }
+    },
+    "polyglot-math": {
+      "initial": {
+        "passes": 2,
+        "preamble_ns": 1037564615,
+        "begin_document_ns": 45133022,
+        "format_ns": 517389186,
+        "reload_ns": 12291,
+        "class_sites": {},
+        "font_ns": 84983979,
+        "lookup_ns": 10207540,
+        "events": {
+          "input": 43,
+          "line": 18,
+          "write_16": 4,
+          "calendar": 10,
+          "timer": 2,
+          "lookup": 199,
+          "write_0": 5,
+          "write_17": 376,
+          "font": 36,
+          "leave": 41,
+          "page_break": 2,
+          "lookup_failed": 74,
+          "open": 2,
+          "write_1": 2
+        },
+        "top_files_ns": {
+          "unicode-math.sty": 340787647,
+          "unicode-math-xetex.sty": 326470318,
+          "fontspec.sty": 228756526,
+          "fontspec-xetex.sty": 224650666,
+          "book.cls": 84186544,
+          "bk10.clo": 79173799,
+          "amsmath.sty": 21703296,
+          "unicode-math-table.tex": 9518839
+        }
+      },
+      "unchanged": {
+        "passes": 2,
+        "preamble_ns": 1005828784,
+        "begin_document_ns": 43593786,
+        "format_ns": 518156927,
+        "reload_ns": 6180,
+        "class_sites": {},
+        "font_ns": 80600350,
+        "lookup_ns": 10042825,
+        "events": {
+          "input": 44,
+          "line": 18,
+          "write_16": 4,
+          "calendar": 10,
+          "timer": 2,
+          "lookup": 200,
+          "write_0": 4,
+          "write_17": 376,
+          "font": 36,
+          "leave": 42,
+          "page_break": 2,
+          "lookup_failed": 72,
+          "open": 2,
+          "write_1": 2
+        },
+        "top_files_ns": {
+          "unicode-math.sty": 325491149,
+          "unicode-math-xetex.sty": 311750736,
+          "fontspec.sty": 217880059,
+          "fontspec-xetex.sty": 213909101,
+          "book.cls": 78718625,
+          "bk10.clo": 74244794,
+          "amsmath.sty": 20789449,
+          "unicode-math-table.tex": 9349473
+        }
+      }
+    },
+    "section-bibliographies": {
+      "initial": {
+        "passes": 3,
+        "preamble_ns": 2176938646,
+        "begin_document_ns": 178216178,
+        "format_ns": 762792939,
+        "reload_ns": 11970,
+        "class_sites": {},
+        "font_ns": 110634789,
+        "lookup_ns": 10592240,
+        "events": {
+          "input": 194,
+          "line": 105,
+          "write_16": 6,
+          "calendar": 15,
+          "timer": 3,
+          "lookup": 543,
+          "write_0": 9,
+          "write_17": 1095,
+          "font": 3,
+          "leave": 191,
+          "page_break": 3,
+          "lookup_failed": 65,
+          "openin": 9,
+          "read": 105355,
+          "pseudo": 93,
+          "special": 21,
+          "open": 9,
+          "write_1": 18,
+          "write_3": 3
+        },
+        "top_files_ns": {
+          "biblatex.sty": 1519559613,
+          "blx-unicode.def": 671609041,
+          "blx-dm.def": 417123561,
+          "hyperref.sty": 172624412,
+          "book.cls": 120142197,
+          "bk10.clo": 113279037,
+          "csquotes.sty": 51678842,
+          "biblatex.def": 48589213
+        }
+      },
+      "unchanged": {
+        "passes": 3,
+        "preamble_ns": 2425315041,
+        "begin_document_ns": 189728452,
+        "format_ns": 734879598,
+        "reload_ns": 13142,
+        "class_sites": {},
+        "font_ns": 107548367,
+        "lookup_ns": 10052729,
+        "events": {
+          "input": 198,
+          "line": 105,
+          "write_16": 6,
+          "calendar": 15,
+          "timer": 3,
+          "lookup": 546,
+          "write_0": 6,
+          "write_17": 1095,
+          "font": 3,
+          "leave": 195,
+          "page_break": 3,
+          "lookup_failed": 54,
+          "openin": 9,
+          "read": 105357,
+          "pseudo": 93,
+          "special": 24,
+          "open": 9,
+          "write_1": 18,
+          "write_3": 3
+        },
+        "top_files_ns": {
+          "biblatex.sty": 1746884716,
+          "blx-unicode.def": 863928674,
+          "blx-dm.def": 436522035,
+          "hyperref.sty": 182254094,
+          "book.cls": 117465269,
+          "bk10.clo": 110153924,
+          "csquotes.sty": 52419884,
+          "biblatex.def": 50608481
+        }
+      }
+    },
+    "thu-dissertation": {
+      "initial": {
+        "passes": 4,
+        "preamble_ns": 4757100241,
+        "begin_document_ns": 259337172,
+        "format_ns": 1018562575,
+        "reload_ns": 25121,
+        "class_sites": {
+          "xcolor.sty:1462 special 0": 4
+        },
+        "font_ns": 167162227,
+        "lookup_ns": 28465985,
+        "events": {
+          "input": 468,
+          "line": 88,
+          "write_16": 8,
+          "calendar": 20,
+          "timer": 4,
+          "lookup": 1536,
+          "write_0": 26,
+          "write_17": 2712,
+          "leave": 464,
+          "lookup_failed": 340,
+          "font": 132,
+          "page_break": 4,
+          "pseudo": 148,
+          "special": 142,
+          "open": 8,
+          "write_1": 20
+        },
+        "top_files_ns": {
+          "thuthesis.cls": 2135585208,
+          "thusetup.tex": 2024064643,
+          "ctexbook.cls": 1364717946,
+          "ctex-engine-xetex.def": 937794240,
+          "xeCJK.sty": 923103440,
+          "fontspec.sty": 450199758,
+          "fontspec-xetex.sty": 434306922,
+          "siunitx.sty": 295585193
+        }
+      },
+      "unchanged": {
+        "passes": 4,
+        "preamble_ns": 4737826378,
+        "begin_document_ns": 258980437,
+        "format_ns": 1025715404,
+        "reload_ns": 26360,
+        "class_sites": {
+          "xcolor.sty:1462 special 0": 4
+        },
+        "font_ns": 166992707,
+        "lookup_ns": 28774997,
+        "events": {
+          "input": 472,
+          "line": 88,
+          "write_16": 8,
+          "calendar": 20,
+          "timer": 4,
+          "lookup": 1540,
+          "write_0": 24,
+          "write_17": 2712,
+          "leave": 468,
+          "lookup_failed": 332,
+          "font": 132,
+          "page_break": 4,
+          "pseudo": 148,
+          "special": 184,
+          "open": 8,
+          "write_1": 20
+        },
+        "top_files_ns": {
+          "thuthesis.cls": 2126304107,
+          "thusetup.tex": 2013960647,
+          "ctexbook.cls": 1353501653,
+          "ctex-engine-xetex.def": 925645784,
+          "xeCJK.sty": 911427969,
+          "fontspec.sty": 447480263,
+          "fontspec-xetex.sty": 431954270,
+          "siunitx.sty": 293128456
+        }
+      }
+    }
+  },
+  "edits": {
+    "exam-table": {
+      "states": 4,
+      "passes": 12,
+      "restored": {
+        "passes": 3,
+        "preamble_ns": 769658054,
+        "begin_document_ns": 85640133,
+        "format_ns": 498822008,
+        "reload_ns": 112165348,
+        "class_sites": {},
+        "font_ns": 0,
+        "lookup_ns": 8183625,
+        "events": {
+          "input": 260,
+          "line": 93,
+          "write_16": 6,
+          "lookup": 437,
+          "leave": 257,
+          "write_17": 813,
+          "openin": 6,
+          "special": 3,
+          "calendar": 6,
+          "lookup_failed": 2,
+          "write_0": 1,
+          "open": 3,
+          "write_1": 9
+        },
+        "top_files_ns": {
+          "exsheets.sty": 674698979,
+          "pgfcore.sty": 222325728,
+          "exsheets_headings.cfg": 117057441,
+          "pgfcore.code.tex": 92830283,
+          "cntformats.sty": 62282580,
+          "cnltx-base.sty": 53822623,
+          "exsheets_headings.def": 49110176,
+          "xcolor.sty": 45496529
+        }
+      },
+      "format_bytes": 39975834,
+      "build_ns": 1553904338,
+      "median_hit_ns": 184990117,
+      "hit_parts_ns": {
+        "other_inputs": 5572563,
+        "engine_and_base": 27418251,
+        "font_state": 105545323,
+        "directory_state": 13637589,
+        "snapshot": 30051908,
+        "remaining": 1455096
+      }
+    },
+    "thu-dissertation": {
+      "states": 8,
+      "passes": 32,
+      "restored": {
+        "passes": 4,
+        "preamble_ns": 2601719602,
+        "begin_document_ns": 253569689,
+        "format_ns": 656333996,
+        "reload_ns": 156185153,
+        "class_sites": {},
+        "font_ns": 15251413,
+        "lookup_ns": 16259901,
+        "events": {
+          "input": 188,
+          "line": 88,
+          "write_16": 8,
+          "special": 142,
+          "lookup": 756,
+          "leave": 184,
+          "write_17": 1244,
+          "lookup_failed": 240,
+          "font": 100,
+          "pseudo": 28,
+          "write_0": 10,
+          "open": 8,
+          "write_1": 20
+        },
+        "top_files_ns": {
+          "thusetup.tex": 2017480904,
+          "siunitx.sty": 290321333,
+          "hyperref.sty": 250829508,
+          "unicode-math.sty": 134709485,
+          "unicode-math-xetex.sty": 124239101,
+          "translations.sty": 68556554,
+          "hxetex.def": 53282435,
+          "nameref.sty": 44674845
+        }
+      },
+      "format_bytes": 40774942,
+      "build_ns": 1615355574,
+      "median_hit_ns": 201558212,
+      "hit_parts_ns": {
+        "other_inputs": 23375551,
+        "engine_and_base": 28349726,
+        "font_state": 103089139,
+        "directory_state": 10820896,
+        "snapshot": 29689857,
+        "remaining": 3238008
+      }
+    }
+  },
+  "timing": {
+    "last": {
+      "exam-table": {
+        "stages": {
+          "initial": {
+            "plain": {
+              "median_s": 3.892753591760993,
+              "stdev_s": 0.04985439315568302,
+              "median_cpu_s": 3.8696349999999997,
+              "max_peak_kib": 216724
+            },
+            "profile": {
+              "median_s": 3.777765130624175,
+              "stdev_s": 0.14495936574147678,
+              "median_cpu_s": 3.7468934999999997,
+              "max_peak_kib": 218480
+            },
+            "pairs": 6,
+            "wins": 5,
+            "delta_ms": -114.98846113681793,
+            "gain_pct": 2.9539106040564866,
+            "meets_gate": false
+          },
+          "unchanged": {
+            "plain": {
+              "median_s": 3.779887360520661,
+              "stdev_s": 0.05754478826030026,
+              "median_cpu_s": 3.7636709999999995,
+              "max_peak_kib": 216688
+            },
+            "profile": {
+              "median_s": 2.333515825215727,
+              "stdev_s": 0.018520417301350973,
+              "median_cpu_s": 2.3246059999999997,
+              "max_peak_kib": 218444
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1446.3715353049338,
+            "gain_pct": 38.264937479663494,
+            "meets_gate": true
+          },
+          "body": {
+            "plain": {
+              "median_s": 3.7971138269640505,
+              "stdev_s": 0.24293290653687788,
+              "median_cpu_s": 3.777342,
+              "max_peak_kib": 216624
+            },
+            "profile": {
+              "median_s": 2.334111869800836,
+              "stdev_s": 0.02760233301385916,
+              "median_cpu_s": 2.3227189999999998,
+              "max_peak_kib": 218476
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1463.0019571632147,
+            "gain_pct": 38.52931525976785,
+            "meets_gate": true
+          },
+          "rebuild": {
+            "plain": {
+              "median_s": 3.757876232266426,
+              "stdev_s": 0.310592613149241,
+              "median_cpu_s": 3.7484184999999997,
+              "max_peak_kib": 216720
+            },
+            "profile": {
+              "median_s": 3.737007291521877,
+              "stdev_s": 0.023386140599456477,
+              "median_cpu_s": 3.7227900000000003,
+              "max_peak_kib": 218532
+            },
+            "pairs": 6,
+            "wins": 4,
+            "delta_ms": -20.868940744549036,
+            "gain_pct": 0.5553386927797388,
+            "meets_gate": false
+          }
+        },
+        "hit_gate": true,
+        "additional_hits_to_break_even": 0
+      },
+      "thu-dissertation": {
+        "stages": {
+          "initial": {
+            "plain": {
+              "median_s": 7.927939223125577,
+              "stdev_s": 0.11455809812326517,
+              "median_cpu_s": 8.0248215,
+              "max_peak_kib": 292340
+            },
+            "profile": {
+              "median_s": 7.3865150129422545,
+              "stdev_s": 0.12713737422459195,
+              "median_cpu_s": 7.478367,
+              "max_peak_kib": 292236
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -541.4242101833224,
+            "gain_pct": 6.829318375751459,
+            "meets_gate": false
+          },
+          "unchanged": {
+            "plain": {
+              "median_s": 7.854859522543848,
+              "stdev_s": 0.07413545445037506,
+              "median_cpu_s": 7.964748,
+              "max_peak_kib": 292468
+            },
+            "profile": {
+              "median_s": 6.009659077506512,
+              "stdev_s": 0.07929606905132303,
+              "median_cpu_s": 6.128888,
+              "max_peak_kib": 292172
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1845.2004450373352,
+            "gain_pct": 23.491195988184334,
+            "meets_gate": true
+          },
+          "body": {
+            "plain": {
+              "median_s": 7.794161390978843,
+              "stdev_s": 0.07547663095792517,
+              "median_cpu_s": 7.8853385,
+              "max_peak_kib": 292388
+            },
+            "profile": {
+              "median_s": 5.969114275183529,
+              "stdev_s": 0.05646402492548752,
+              "median_cpu_s": 6.080615999999999,
+              "max_peak_kib": 292112
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1825.0471157953143,
+            "gain_pct": 23.415567425992357,
+            "meets_gate": true
+          },
+          "rebuild": {
+            "plain": {
+              "median_s": 7.768744100816548,
+              "stdev_s": 0.0710381135047861,
+              "median_cpu_s": 7.8678805,
+              "max_peak_kib": 292400
+            },
+            "profile": {
+              "median_s": 7.445154298096895,
+              "stdev_s": 0.18217036095179104,
+              "median_cpu_s": 7.5431215,
+              "max_peak_kib": 292288
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -323.58980271965265,
+            "gain_pct": 4.165278177789911,
+            "meets_gate": false
+          }
+        },
+        "hit_gate": true,
+        "additional_hits_to_break_even": 0
+      }
+    },
+    "every": {
+      "exam-table": {
+        "stages": {
+          "initial": {
+            "plain": {
+              "median_s": 4.3851664792746305,
+              "stdev_s": 0.04375066817485314,
+              "median_cpu_s": 4.367998,
+              "max_peak_kib": 216776
+            },
+            "profile": {
+              "median_s": 4.173597755841911,
+              "stdev_s": 0.06883636954510625,
+              "median_cpu_s": 4.152248,
+              "max_peak_kib": 218424
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -211.5687234327197,
+            "gain_pct": 4.82464518582465,
+            "meets_gate": false
+          },
+          "unchanged": {
+            "plain": {
+              "median_s": 4.240144398994744,
+              "stdev_s": 0.0903237543172016,
+              "median_cpu_s": 4.2189695,
+              "max_peak_kib": 216616
+            },
+            "profile": {
+              "median_s": 2.7486883434467018,
+              "stdev_s": 0.045884094014719747,
+              "median_cpu_s": 2.7407769999999996,
+              "max_peak_kib": 218420
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1491.456055548042,
+            "gain_pct": 35.174652445837395,
+            "meets_gate": true
+          },
+          "body": {
+            "plain": {
+              "median_s": 4.216898606158793,
+              "stdev_s": 0.05273909574749979,
+              "median_cpu_s": 4.1891795,
+              "max_peak_kib": 216792
+            },
+            "profile": {
+              "median_s": 2.780408859718591,
+              "stdev_s": 0.24571722540604604,
+              "median_cpu_s": 2.7592165,
+              "max_peak_kib": 218392
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1436.489746440202,
+            "gain_pct": 34.06507674484287,
+            "meets_gate": true
+          },
+          "rebuild": {
+            "plain": {
+              "median_s": 4.2456161002628505,
+              "stdev_s": 0.0918552153400929,
+              "median_cpu_s": 4.204488,
+              "max_peak_kib": 216760
+            },
+            "profile": {
+              "median_s": 4.280497707892209,
+              "stdev_s": 0.1918576497792593,
+              "median_cpu_s": 4.206138,
+              "max_peak_kib": 218476
+            },
+            "pairs": 6,
+            "wins": 3,
+            "delta_ms": 34.88160762935877,
+            "gain_pct": -0.8215911850155022,
+            "meets_gate": false
+          }
+        },
+        "hit_gate": true,
+        "additional_hits_to_break_even": 0
+      },
+      "thu-dissertation": {
+        "stages": {
+          "initial": {
+            "plain": {
+              "median_s": 8.20075628021732,
+              "stdev_s": 0.11072522344038556,
+              "median_cpu_s": 8.676755,
+              "max_peak_kib": 292444
+            },
+            "profile": {
+              "median_s": 7.737251016777009,
+              "stdev_s": 0.3028248521003285,
+              "median_cpu_s": 8.237666,
+              "max_peak_kib": 292268
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -463.50526344031096,
+            "gain_pct": 5.651981934378714,
+            "meets_gate": false
+          },
+          "unchanged": {
+            "plain": {
+              "median_s": 8.315930220298469,
+              "stdev_s": 0.0692759118418586,
+              "median_cpu_s": 8.7354825,
+              "max_peak_kib": 292328
+            },
+            "profile": {
+              "median_s": 6.493972141761333,
+              "stdev_s": 0.16382291640015398,
+              "median_cpu_s": 6.905524,
+              "max_peak_kib": 292180
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1821.9580785371363,
+            "gain_pct": 21.909251644390825,
+            "meets_gate": true
+          },
+          "body": {
+            "plain": {
+              "median_s": 8.383777019102126,
+              "stdev_s": 0.3184058510189823,
+              "median_cpu_s": 8.837663500000001,
+              "max_peak_kib": 292232
+            },
+            "profile": {
+              "median_s": 6.5421340726315975,
+              "stdev_s": 0.12959908251443614,
+              "median_cpu_s": 6.964212,
+              "max_peak_kib": 292112
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1841.6429464705288,
+            "gain_pct": 21.966745325816916,
+            "meets_gate": true
+          },
+          "rebuild": {
+            "plain": {
+              "median_s": 8.524648866150528,
+              "stdev_s": 0.6360726648295589,
+              "median_cpu_s": 8.893979000000002,
+              "max_peak_kib": 292412
+            },
+            "profile": {
+              "median_s": 7.860463663004339,
+              "stdev_s": 0.19297594694662207,
+              "median_cpu_s": 8.264989,
+              "max_peak_kib": 292012
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -664.1852031461895,
+            "gain_pct": 7.791349691639738,
+            "meets_gate": false
+          }
+        },
+        "hit_gate": true,
+        "additional_hits_to_break_even": 0
+      }
+    }
+  },
+  "controls": {
+    "bibtex-citations": {
+      "last_plain": {
+        "initial": {
+          "pairs": 6,
+          "wins": 3,
+          "delta_ms": 3.62583389505744,
+          "gain_pct": -0.25491191102930966,
+          "before": {
+            "median_s": 1.422387004364282,
+            "stdev_s": 0.04220383918295598,
+            "median_cpu_s": 1.386758,
+            "max_peak_kib": 216644
+          },
+          "candidate": {
+            "median_s": 1.4260128382593393,
+            "stdev_s": 0.03332057586946518,
+            "median_cpu_s": 1.387686,
+            "max_peak_kib": 216772
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 3,
+          "delta_ms": -5.175349768251181,
+          "gain_pct": 0.40064489357217736,
+          "before": {
+            "median_s": 1.2917548310942948,
+            "stdev_s": 0.053158473550201805,
+            "median_cpu_s": 1.2682905,
+            "max_peak_kib": 216796
+          },
+          "candidate": {
+            "median_s": 1.2865794813260436,
+            "stdev_s": 0.03400611355812773,
+            "median_cpu_s": 1.2444859999999998,
+            "max_peak_kib": 216828
+          },
+          "recheck": false
+        }
+      },
+      "preamble": {
+        "initial": {
+          "pairs": 6,
+          "wins": 2,
+          "delta_ms": 4.704977851361036,
+          "gain_pct": -0.2102901897507392,
+          "before": {
+            "median_s": 2.2373739150352776,
+            "stdev_s": 0.04003919125610622,
+            "median_cpu_s": 2.213647,
+            "max_peak_kib": 218504
+          },
+          "candidate": {
+            "median_s": 2.2420788928866386,
+            "stdev_s": 0.06979313173765127,
+            "median_cpu_s": 2.2197585,
+            "max_peak_kib": 218452
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 2,
+          "delta_ms": 8.732861839234829,
+          "gain_pct": -0.6403523315215764,
+          "before": {
+            "median_s": 1.3637588885612786,
+            "stdev_s": 0.029573875353302637,
+            "median_cpu_s": 1.350307,
+            "max_peak_kib": 218448
+          },
+          "candidate": {
+            "median_s": 1.3724917504005134,
+            "stdev_s": 0.026345773545574,
+            "median_cpu_s": 1.3528904999999998,
+            "max_peak_kib": 218532
+          },
+          "recheck": false
+        }
+      }
+    },
+    "ieee-paper": {
+      "last_plain": {
+        "initial": {
+          "pairs": 6,
+          "wins": 3,
+          "delta_ms": -3.388728015124798,
+          "gain_pct": 0.3022894274441801,
+          "before": {
+            "median_s": 1.1210210174322128,
+            "stdev_s": 0.030960941887688467,
+            "median_cpu_s": 1.0904615,
+            "max_peak_kib": 218156
+          },
+          "candidate": {
+            "median_s": 1.117632289417088,
+            "stdev_s": 0.016138779441363497,
+            "median_cpu_s": 1.0964239999999998,
+            "max_peak_kib": 218232
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 2,
+          "delta_ms": 1.7503183335065842,
+          "gain_pct": -0.17975797820968253,
+          "before": {
+            "median_s": 0.973708288744092,
+            "stdev_s": 0.021149914427375453,
+            "median_cpu_s": 0.9487629999999999,
+            "max_peak_kib": 218348
+          },
+          "candidate": {
+            "median_s": 0.9754586070775986,
+            "stdev_s": 0.026043410196191077,
+            "median_cpu_s": 0.953136,
+            "max_peak_kib": 218388
+          },
+          "recheck": false
+        }
+      }
+    },
+    "polyglot-math": {
+      "last_plain": {
+        "initial": {
+          "pairs": 6,
+          "wins": 3,
+          "delta_ms": -16.680624801665545,
+          "gain_pct": 0.8265368391726091,
+          "before": {
+            "median_s": 2.0181344631128013,
+            "stdev_s": 0.03172577572238517,
+            "median_cpu_s": 2.0141535,
+            "max_peak_kib": 234712
+          },
+          "candidate": {
+            "median_s": 2.0014538383111358,
+            "stdev_s": 0.03746384607653307,
+            "median_cpu_s": 1.9912449999999997,
+            "max_peak_kib": 234624
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 1,
+          "delta_ms": 26.85416815802455,
+          "gain_pct": -1.4494692751905403,
+          "before": {
+            "median_s": 1.8526897132396698,
+            "stdev_s": 0.03779046687951399,
+            "median_cpu_s": 1.856227,
+            "max_peak_kib": 234956
+          },
+          "candidate": {
+            "median_s": 1.8795438813976943,
+            "stdev_s": 0.03776879428605019,
+            "median_cpu_s": 1.868914,
+            "max_peak_kib": 234740
+          },
+          "recheck": false
+        }
+      },
+      "preamble": {
+        "initial": {
+          "pairs": 6,
+          "wins": 0,
+          "delta_ms": 32.611876260489225,
+          "gain_pct": -1.3408194180968058,
+          "before": {
+            "median_s": 2.4322347827255726,
+            "stdev_s": 0.043394468030665004,
+            "median_cpu_s": 2.4342889999999997,
+            "max_peak_kib": 234328
+          },
+          "candidate": {
+            "median_s": 2.464846658986062,
+            "stdev_s": 0.05112363722687411,
+            "median_cpu_s": 2.4573845,
+            "max_peak_kib": 234392
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 1,
+          "delta_ms": 33.99800369516015,
+          "gain_pct": -3.059200520143923,
+          "before": {
+            "median_s": 1.111336228903383,
+            "stdev_s": 0.029548752027070743,
+            "median_cpu_s": 1.1142759999999998,
+            "max_peak_kib": 234556
+          },
+          "candidate": {
+            "median_s": 1.1453342325985432,
+            "stdev_s": 0.04100224402268143,
+            "median_cpu_s": 1.1539085,
+            "max_peak_kib": 234488
+          },
+          "recheck": true
+        }
+      }
+    }
+  },
+  "rechecks": {
+    "polyglot-math": {
+      "last_plain": {
+        "initial": {
+          "pairs": 6,
+          "wins": 3,
+          "delta_ms": 0.2613193355500698,
+          "gain_pct": -0.01323289775401193,
+          "before": {
+            "median_s": 1.974770306609571,
+            "stdev_s": 0.015948462763246032,
+            "median_cpu_s": 1.9664405,
+            "max_peak_kib": 234884
+          },
+          "candidate": {
+            "median_s": 1.975031625945121,
+            "stdev_s": 0.02368689286322606,
+            "median_cpu_s": 1.962429,
+            "max_peak_kib": 234864
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 1,
+          "delta_ms": 35.524170845746994,
+          "gain_pct": -1.9697727982698643,
+          "before": {
+            "median_s": 1.8034653984941542,
+            "stdev_s": 0.045279972344126306,
+            "median_cpu_s": 1.8189875,
+            "max_peak_kib": 234936
+          },
+          "candidate": {
+            "median_s": 1.8389895693399012,
+            "stdev_s": 0.017871522094799957,
+            "median_cpu_s": 1.8410545,
+            "max_peak_kib": 234832
+          },
+          "recheck": false
+        }
+      },
+      "preamble": {
+        "initial": {
+          "pairs": 6,
+          "wins": 5,
+          "delta_ms": -49.671107437461615,
+          "gain_pct": 1.9960348850368126,
+          "before": {
+            "median_s": 2.488488944247365,
+            "stdev_s": 0.048750442907627964,
+            "median_cpu_s": 2.456201,
+            "max_peak_kib": 234568
+          },
+          "candidate": {
+            "median_s": 2.4388178368099034,
+            "stdev_s": 0.051945461222572265,
+            "median_cpu_s": 2.43172,
+            "max_peak_kib": 234480
+          },
+          "recheck": false
+        },
+        "unchanged": {
+          "pairs": 6,
+          "wins": 3,
+          "delta_ms": 3.647259436547756,
+          "gain_pct": -0.32276073345538503,
+          "before": {
+            "median_s": 1.1300195651128888,
+            "stdev_s": 0.06116571929708192,
+            "median_cpu_s": 1.1329725,
+            "max_peak_kib": 234504
+          },
+          "candidate": {
+            "median_s": 1.1336668245494366,
+            "stdev_s": 0.010745221209505352,
+            "median_cpu_s": 1.12717,
+            "max_peak_kib": 234688
+          },
+          "recheck": false
+        }
+      }
+    }
+  },
+  "regressions": [],
+  "qualified": [
+    "thu-master-fandol",
+    "scrartcl"
+  ]
+}

@@ -1,39 +1,97 @@
 #!/usr/bin/env python3
-"""Build a trusted document whose intermediate passes do not need to produce PDF."""
+"""Build a trusted document with fixed TeX passes and ordered BibTeX steps."""
 
 import argparse
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
+import zlib
+
+
+def bibtex_step(value):
+    number, sep, stem = value.partition(":")
+    if not number.isdecimal() or (sep and (
+            not re.fullmatch(r"[\w][\w .-]*", stem) or stem.endswith((" ", "."))
+            or stem.lower().endswith(".aux"))):
+        raise argparse.ArgumentTypeError("expected N or N:STEM with a local job name (no .aux)")
+    return int(number), stem or None
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", type=Path)
     parser.add_argument("--passes", type=int, required=True, help="fixed number of TeX passes")
-    parser.add_argument("--bibtex-after", type=int, help="run BibTeX after this pass")
+    parser.add_argument("--bibtex-after", action="append", type=bibtex_step, default=[],
+                        metavar="N[:STEM]", help="run BibTeX after pass N (repeatable, in order); "
+                        "STEM defaults to the document job name")
+    parser.add_argument("--pdf-every-pass", action="store_true",
+                        help="generate PDF on every pass instead of only on the last pass")
     parser.add_argument("--engine", default="bangtex", help="path or executable on PATH")
     parser.add_argument("--format", type=Path, help="matching private .fmt")
+    parser.add_argument("--format-cache", type=Path, metavar="DIR",
+                        help="reuse a verified plain copy of an explicit trusted gzip --format "
+                             "in a private directory")
+    parser.add_argument("--preamble-cache", type=Path, metavar="DIR",
+                        help="private cache for a trusted static preamble (experimental)")
+    parser.add_argument("--preamble-config", type=Path, metavar="FILE",
+                        help="reviewed JSON preamble declaration and dependencies")
     args = parser.parse_args()
-    if args.passes < 1 or (args.bibtex_after is not None and not 1 <= args.bibtex_after < args.passes):
-        parser.error("passes must be positive and a BibTeX step must precede the last pass")
+    if args.format_cache and not args.format:
+        parser.error("--format-cache requires an explicit trusted --format")
+    if args.preamble_cache or args.preamble_config:
+        if not (args.preamble_cache and args.preamble_config and args.format):
+            parser.error("--preamble-cache requires --preamble-config and an explicit trusted --format")
+    if args.passes < 1:
+        parser.error("passes must be positive")
     doc = args.document.absolute()
     if doc.suffix != ".tex" or not doc.is_file() or doc.name.startswith("-"):
         parser.error("expected an existing .tex document whose name does not begin with '-'")
+    tasks = {}
+    for number, stem in args.bibtex_after:
+        if not 1 <= number < args.passes:
+            parser.error("a BibTeX step must follow a TeX pass and precede the last pass")
+        names = tasks.setdefault(number, [])
+        stem = stem or doc.stem
+        if stem in names:
+            parser.error(f"duplicate BibTeX step after pass {number}: {stem}")
+        names.append(stem)
     path = shutil.which(args.engine)
     if not path:
         parser.error(f"executable not found: {args.engine}")
     argv = [str(Path(path).absolute()), "-progname=xelatex", "-interaction=nonstopmode",
             "-file-line-error", "-halt-on-error", "-no-shell-escape"]
     if args.format:
-        argv.append(f"-fmt={args.format.resolve(strict=True)}")
+        fmt = args.format.resolve(strict=True)
+        if args.format_cache or args.preamble_cache:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+        precompiled = False
+        if args.preamble_cache:
+            from bangtex_preamble import materialize as precompile
+            try:
+                fmt, hit = precompile(argv[0], fmt, doc, args.preamble_config, args.preamble_cache)
+                precompiled = True
+                print(f"{parser.prog}: preamble cache {'hit' if hit else 'built'}", file=sys.stderr)
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                print(f"{parser.prog}: warning: preamble cache unavailable ({exc}), "
+                      "running the complete document", file=sys.stderr)
+        if args.format_cache and not precompiled:
+            # Prepare once before starting TeX. Never retry a failed pass.
+            from bangtex_format_cache import materialize
+            try:
+                fmt = materialize(fmt, args.format_cache)
+            except (OSError, EOFError, ValueError, zlib.error) as exc:
+                print(f"{parser.prog}: warning: format cache unavailable ({exc}), "
+                      f"using {fmt}", file=sys.stderr)
+        argv.append(f"-fmt={fmt}")
     for number in range(1, args.passes + 1):
         # Keep real shipout (including deferred writes and driver specials) on every pass.
-        subprocess.run([*argv, *(["-no-pdf"] if number < args.passes else []), doc.name],
+        xdv = number < args.passes and not args.pdf_every_pass
+        subprocess.run([*argv, *(["-no-pdf"] if xdv else []), doc.name],
                        cwd=doc.parent, check=True)
-        if number == args.bibtex_after:
-            subprocess.run(["bibtex", doc.stem], cwd=doc.parent, check=True)
+        for stem in tasks.get(number, []):
+            subprocess.run(["bibtex", stem], cwd=doc.parent, check=True)
 
 
 if __name__ == "__main__":

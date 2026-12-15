@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\protected\def\live{old}\def\snapshot{old}
+\begingroup\xdef\saved{\live/\snapshot}\endgroup
+\protected\def\live{new}\def\snapshot{new}Result \saved.
+\end{document}

@@ -436,6 +436,7 @@ init_maketex (kpathsea kpse, kpse_file_format_type fmt,
                                   kpse_src_client_cnf);
   }
 
+  free (progval);
   free (PROG);
 }
 
@@ -448,9 +449,9 @@ init_maketex (kpathsea kpse, kpse_file_format_type fmt,
   NULL
 
 static string
-remove_dbonly (const_string path)
+remove_dbonly (string path)
 {
-  string ret = XTALLOC(strlen (path) + 1, char), q=ret;
+  string q = path;
   const_string p=path;
   boolean new_elt=true;
 
@@ -463,7 +464,7 @@ remove_dbonly (const_string path)
     }
   }
   *q = '\0';
-  return(ret);
+  return path;
 }
 
 /* Same as concatn but puts a space between each element.  All this just
@@ -502,7 +503,7 @@ kpathsea_init_format (kpathsea kpse, kpse_file_format_type format)
   /* If we get called twice, don't redo all the work.  */
   if (! FMT_INFO.path) {
     /* Don't care about the list of variable names.  */
-    (void) kpathsea_init_format_return_varlist (kpse, format);
+    free ((void *) kpathsea_init_format_return_varlist (kpse, format));
   }
   
   return FMT_INFO.path;
@@ -1114,6 +1115,7 @@ find_file_generic (kpathsea kpse, const_string const_name,
       target[count++] = xstrdup (name);
     }
     target[count] = NULL;
+    free (ret);
     ret = kpathsea_path_search_list_generic (kpse, FMT_INFO.path,
                                              target, true, all);
   }
@@ -1126,6 +1128,7 @@ find_file_generic (kpathsea kpse, const_string const_name,
   /* If nothing was found, call mktex* to create a missing file.  Since
      this returns a single string, morph it into a list.  */
   if (! *ret && must_exist && allow_generation) {
+    free (ret);
     ret = XTALLOC (2, string);
     ret[0] = kpathsea_make_tex (kpse, format, name);
     if (ret[0]) {
@@ -1195,13 +1198,12 @@ kpathsea_name_ok (kpathsea kpse, const_string fname, const_string check_var,
      We default to "paranoid".  The error messages from TeX may be puzzling.
      This function contains several return and goto statements, be careful.  */
 
-  const_string open_choice = kpathsea_var_value (kpse, check_var);
-
-  if (!open_choice)
-    open_choice = default_choice;
+  string value = kpathsea_var_value (kpse, check_var);
+  const_string open_choice = value ? value : default_choice;
+  string texmfoutput = NULL;
 
   if (*open_choice == 'a' || *open_choice == 'y' || *open_choice == '1')
-    return true;
+    goto ok;
 
 #if defined (unix) && !defined (MSDOS)
   {
@@ -1224,11 +1226,11 @@ kpathsea_name_ok (kpathsea kpse, const_string fname, const_string check_var,
 #endif
 
   if (*open_choice == 'r' || *open_choice == 'n' || *open_choice == '0')
-    return true;
+    goto ok;
 
   /* Paranoia originally supplied by Charles Karney.  */
   if (kpathsea_absolute_p (kpse, fname, false)) {
-    const_string texmfoutput = kpathsea_var_value (kpse, "TEXMFOUTPUT");
+    texmfoutput = kpathsea_var_value (kpse, "TEXMFOUTPUT");
     /* Absolute pathname is only OK if TEXMFOUTPUT is set, it's not empty,
        fname begins the TEXMFOUTPUT, and is followed by / */
     if (!texmfoutput || *texmfoutput == '\0'
@@ -1254,7 +1256,9 @@ kpathsea_name_ok (kpathsea kpse, const_string fname, const_string check_var,
     }
   }
 
-  /* We passed all tests.  */
+ ok:
+  free (texmfoutput);
+  free (value);
   return true;
 
  not_ok: /* Some test failed.  */
@@ -1262,6 +1266,8 @@ kpathsea_name_ok (kpathsea kpse, const_string fname, const_string check_var,
     fprintf (stderr, "\n%s: Not %s %s (%s = %s).\n",
              kpse->invocation_name, ok_type_name[action], fname,
              check_var, open_choice);
+  free (texmfoutput);
+  free (value);
   return false;
 }
 

@@ -32,7 +32,14 @@ authorization from the copyright holders.
 
 /* additional declarations we want to slip in for xetex */
 
+/* Keep the hot expansion loop cache-line aligned when adding external
+   calls (for example, pthreads) shifts the start of the linker's text. */
+#if defined(__GNUC__) && defined(__linux__) && defined(__x86_64__)
+extern void expand(void) __attribute__((aligned(64)));
+#endif
+
 extern const char *bangtexbanner; /* shared with the Web2C command-line banner */
+#define XETEX_TOO_BIG_CHAR 65536L
 #define bangtexopenmetric(f,probe) bangtex_open_tfm(&(f), (probe))
 extern boolean bangtex_reload_native_fonts(void);
 #define bangtexreloadnativefonts() bangtex_reload_native_fonts()

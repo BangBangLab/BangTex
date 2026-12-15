@@ -1,9 +1,6 @@
 """Measure peak engine RSS and targeted strdup leaks, separately from PDF timing."""
 
 import argparse
-import hashlib
-import json
-import os
 from pathlib import Path
 import re
 import statistics
@@ -11,8 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import bench
+from common import bench, execution, oracle_digest, require_new_output, write_json_atomic
 
 
 SOURCE = Path(__file__).with_suffix(".tex").resolve()
@@ -21,16 +17,20 @@ SOURCE = Path(__file__).with_suffix(".tex").resolve()
 def run(binary, fmt, count, *, lsan=None):
     with tempfile.TemporaryDirectory(prefix="xetex-shaper-memory-") as tmp:
         job = Path(tmp)
-        cmd = [str(binary), "-progname=xelatex", f"-fmt={fmt}", "-no-pdf",
-               "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode", "-jobname=probe",
-               r"\def\StressCount{" + str(count) + r"}\input{" + str(SOURCE) + "}"]
-        env = {**os.environ, **bench.FIXED_ENV}
+        cmd = execution.xelatex_cmd(
+            binary,
+            r"\def\StressCount{" + str(count) + r"}\input{" + str(SOURCE) + "}",
+            fmt,
+            no_pdf=True,
+            extra=("-jobname=probe",),
+        )
+        env = execution.clean_env(fixed=True)
         if lsan:
             env.update(LD_PRELOAD=str(lsan), LSAN_OPTIONS="exitcode=0:fast_unwind_on_malloc=0")
         else:
             cmd = ["/usr/bin/time", "-f", "%M", "-o", "peak-kib", *cmd]
-        proc = subprocess.run(cmd, cwd=job, env=env, text=True, errors="replace",
-                              capture_output=True, timeout=300)
+        proc = subprocess.run(cmd, cwd=job, env=env, stdin=subprocess.DEVNULL,
+                              text=True, errors="replace", capture_output=True, timeout=300)
         if proc.returncode:
             raise RuntimeError((proc.stdout + proc.stderr)[-2000:])
         if lsan:
@@ -43,11 +43,10 @@ def run(binary, fmt, count, *, lsan=None):
             return {"direct_bytes": sum(b for b, _ in losses),
                     "direct_allocations": sum(n for _, n in losses)}
         peak = int((job / "peak-kib").read_text())
-        subprocess.run(["xdvipdfmx", "-q", "-E", "-o", "probe.pdf", "probe.xdv"],
-                       check=True, cwd=job, env=env, timeout=60)
+        subprocess.run(execution.driver_cmd("probe"), check=True, cwd=job, env=env, timeout=60)
         sig = bench.fingerprint(job / "probe.pdf", {"expect_pages": 1,
                                                      "expect_text": ["Shaping probe complete."]})
-        return peak, hashlib.sha256(json.dumps(sig, sort_keys=True).encode()).hexdigest()
+        return peak, oracle_digest(sig)
 
 
 def main():
@@ -59,10 +58,11 @@ def main():
     p.add_argument("--lsan", type=Path, help="optional GCC liblsan.so (debug symbols required)")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
-    if args.count < 1 or args.output.exists():
-        p.error("use a positive count and a new report path")
+    require_new_output(args.output, p, "use a new report path")
+    if args.count < 1:
+        p.error("use a positive count")
     fmt = args.format.resolve(strict=True)
-    engines = {k: getattr(args, k).resolve(strict=True) for k in ("before", "after")}
+    engines = {k: Path(bench.executable(getattr(args, k))) for k in ("before", "after")}
     report = {"source_sha256": bench.digest(SOURCE), "format_sha256": bench.digest(fmt),
               "engine_sha256": {k: bench.digest(v) for k, v in engines.items()},
               "count": args.count, "peak_rss_kib": {k: [] for k in engines}}
@@ -82,10 +82,7 @@ def main():
                           **{k: run(v, fmt, 256, lsan=lib) for k, v in engines.items()}}
         if not report["lsan"]["before"]["direct_allocations"]:
             raise ValueError("reference showed no targeted leak; check symbols and reference version")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x") as out:
-        json.dump(report, out, indent=2)
-        out.write("\n")
+    write_json_atomic(args.output, report)
     if args.lsan and report["lsan"]["after"]["direct_allocations"]:
         sys.exit("candidate still leaks from layoutChars -> strdup")
 

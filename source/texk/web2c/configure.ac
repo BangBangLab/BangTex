@@ -1,6 +1,6 @@
 dnl Process this file with Autoconf to produce a configure script for Web2c.
 dnl
-dnl   Copyright (C) 2009-2014 Peter Breitenlohner <tex-live@tug.org>
+dnl   Copyright (C) 2009-2015 Peter Breitenlohner <tex-live@tug.org>
 dnl
 dnl   This file is free software; the copyright holder
 dnl   gives unlimited permission to copy and/or distribute it,
@@ -153,11 +153,7 @@ AS_IF([test "x$enable_aleph:$enable_xetex:$enable_omfonts" = xno:no:yes],
 AM_CONDITIONAL([OTANGLE],
                [test "x$enable_otangle" = xyes])[]dnl
 
-AM_CONDITIONAL([MF], [test "x$enable_mf" != xno])
-AM_CONDITIONAL([MFN], [test "x$enable_mf_nowin" != xno])
-
 # Handle --with-mf-x-toolkit and --with-x
-test "x$enable_mf" = xno || enable_mf=yes
 AS_CASE([$with_mf_x_toolkit],
         [yes|no], [],
         [''], [with_mf_x_toolkit=no],
@@ -167,7 +163,12 @@ AS_CASE([$with_mf_x_toolkit],
              with_mf_x_toolkit=no])
 test "x$with_x_toolkit" = xyes && with_x=yes
 test "x$with_x" = xno && with_x_toolkit=no
-: ${with_x=$enable_mf} # tell PATH_XTRA to use X for Metafont, if not specified.
+
+dnl Generate MF* conditionals and set with_x.
+m4_foreach([Kpse_Prog], [kpse_mf_progs],
+           [m4_ifset([Kpse_Prog],
+                     [KPSE_XMF_COND(Kpse_Prog)])])[]dnl
+: ${with_x=yes}
 
 # Distinguish no X at all, no toolkit, or toolkit.
 AC_PATH_XTRA
@@ -240,6 +241,39 @@ AC_TYPE_SIGNAL
 KPSE_KPATHSEA_FLAGS
 KPSE_PTEXENC_FLAGS
 KPSE_ZLIB_FLAGS
+
+dnl The refill/error model is verified against the tree's gzread. Keep
+dnl all other configurations synchronous, with no pthread link dependency.
+BANGTEX_THREAD_FLAGS=
+AS_CASE([$host_os], [linux*], [
+  AS_IF([test -n "$ZLIB_DEPEND" && test "x$enable_xetex" != xno], [
+    AC_CACHE_CHECK([for pthreads and pread for BangTex format prefetch],
+                   [bangtex_cv_fmt_prefetch], [
+      bt_save_CFLAGS=$CFLAGS
+      CFLAGS="$CFLAGS -pthread"
+      AC_LINK_IFELSE([AC_LANG_PROGRAM([[
+#include <pthread.h>
+#include <unistd.h>
+static void *bt_worker(void *arg) { return arg; }
+]], [[
+pthread_t t;
+pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t ready = PTHREAD_COND_INITIALIZER;
+char c;
+pthread_mutex_lock(&lock);
+pthread_cond_signal(&ready);
+pthread_mutex_unlock(&lock);
+pthread_create(&t, 0, bt_worker, 0);
+pthread_join(t, 0);
+return pread(0, &c, 1, 0) < 0;
+]])], [bangtex_cv_fmt_prefetch=yes], [bangtex_cv_fmt_prefetch=no])
+      CFLAGS=$bt_save_CFLAGS
+    ])
+    AS_IF([test "x$bangtex_cv_fmt_prefetch" = xyes], [BANGTEX_THREAD_FLAGS=-pthread])
+  ])
+])
+AC_SUBST([BANGTEX_THREAD_FLAGS])
+AM_CONDITIONAL([BANGTEX_PREFETCH], [test -n "$BANGTEX_THREAD_FLAGS"])
 KPSE_LUA52_FLAGS
 KPSE_LUAJIT_FLAGS
 KPSE_LIBPNG_FLAGS
@@ -283,25 +317,20 @@ else
 fi
 AC_SUBST([KPATHSEA_PATHS_H])
 
-# Check of poppler 0.25 or better
-AS_CASE([$with_system_poppler],
-        [yes], [dnl
+dnl Check for Object::initCmd(const char *) etc
 KPSE_ADD_FLAGS([poppler])
 AC_LANG_PUSH([C++])
-AC_MSG_CHECKING([for StructTreeRoot.h (poppler 0.25 or better)])
-AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <stdio.h>
-#include <StructTreeRoot.h>]],
-                                   [[PDFDoc *doc;
-                                     Dict *dict;
-                                     StructTreeRoot root(doc, dict);]])],
-                  [kpse_cv_have_StructTreeRoot_h=yes],
-                  [kpse_cv_have_StructTreeRoot_h=no])
-AC_MSG_RESULT([$kpse_cv_have_StructTreeRoot_h])
-AC_LANG_POP([C++])],
-        [kpse_cv_have_StructTreeRoot_h=yes])
-if test "x$kpse_cv_have_StructTreeRoot_h" = xyes; then
-  AC_DEFINE([HAVE_STRUCTTREEROOT_H], 1,
-            [Define to 1 if you have the <StructTreeRoot.h> header file.])
+AC_MSG_CHECKING([for Object::[initCmd(const char*)] etc])
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <Object.h>]],
+                                   [[Object *obj; const char *name;
+obj->initCmd(name)->isStream(name);]])],
+                  [kpse_cv_have_Object_initCmd_const_charp=yes],
+                  [kpse_cv_have_Object_initCmd_const_charp=no])
+AC_MSG_RESULT([$kpse_cv_have_Object_initCmd_const_charp])
+AC_LANG_POP([C++])
+if test "x$kpse_cv_have_Object_initCmd_const_charp" = xyes; then
+  AC_DEFINE([HAVE_OBJECT_INITCMD_CONST_CHARP], 1,
+            [Define to 1 if you have the `Object::initCmd(const char*)' function.])
 fi
 KPSE_RESTORE_FLAGS
 

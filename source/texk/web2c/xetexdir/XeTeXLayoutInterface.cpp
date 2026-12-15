@@ -494,9 +494,13 @@ getGraphiteFeatureSettingLabel(XeTeXLayoutEngine engine, uint32_t featureID, uin
 }
 
 bool
-findGraphiteFeature(XeTeXLayoutEngine engine, const char* s, const char* e, hb_tag_t* f, int* v)
+findGraphiteFeature(XeTeXFont font, const char* s, const char* e, hb_tag_t* f, int* v)
     /* s...e is a "feature=setting" string; look for this in the font */
 {
+    // Feature queries only borrow the face. No owning engine or buffer is needed.
+    XeTeXLayoutEngine_rec query = {};
+    query.font = (XeTeXFontInst*)font;
+    XeTeXLayoutEngine engine = &query;
     *f = 0;
     *v = 0;
     while (*s == ' ' || *s == '\t')
@@ -662,6 +666,13 @@ deleteLayoutEngine(XeTeXLayoutEngine engine)
     hb_buffer_destroy(engine->hbBuffer);
     delete engine->font;
     free(engine->shaper);
+    free(engine->features);
+    if (engine->ShaperList) {
+        for (char **p = engine->ShaperList; *p; ++p)
+            free(*p);
+        free(engine->ShaperList);
+    }
+    delete engine;
 }
 
 #if !HB_VERSION_ATLEAST(2,5,0)
@@ -726,7 +737,7 @@ layoutChars(XeTeXLayoutEngine engine, uint16_t chars[], int32_t offset, int32_t 
         // here for sake of backward compatibility. Since "ot" shaper never
         // fails, we set the shaper list to just include it.
         engine->ShaperList = (char**) xcalloc(2, sizeof(char*));
-        engine->ShaperList[0] = (char*) "ot";
+        engine->ShaperList[0] = xstrdup("ot");
         engine->ShaperList[1] = NULL;
     }
 

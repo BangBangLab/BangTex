@@ -32,7 +32,8 @@ class CompileProtocol(unittest.TestCase):
                 args = SimpleNamespace(mode=mode, timeout=17)
                 times = {"engine": 2, "bibtex": 3, "xdvipdfmx": 5}
                 with self.subTest(mode=mode), patch.object(
-                    bench, "timed", side_effect=lambda argv, cwd, timeout: times[argv[0]]
+                    bench, "execute", side_effect=lambda argv, cwd, timeout: SimpleNamespace(
+                        seconds=times[argv[0]], user=1, system=0.1, peak_kib=120, code=0, output="")
                 ) as timed:
                     sample, pdf = bench.compile_once(case, work, args, "engine", work / "x.fmt")
                     commands = [c.args[0] for c in timed.call_args_list]

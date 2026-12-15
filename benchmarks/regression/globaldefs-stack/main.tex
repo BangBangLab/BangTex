@@ -1,0 +1,7 @@
+\documentclass{article}
+\begin{document}
+\def\status{before}
+\begingroup\globaldefs=-1 \gdef\status{local}\xdef\dummy{ignored}
+\begingroup\globaldefs=1 \def\keep{survived}\endgroup\endgroup
+Result \status/\keep.
+\end{document}

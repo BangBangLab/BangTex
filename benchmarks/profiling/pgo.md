@@ -8,6 +8,13 @@ the original build tree, or the project's default build flags. The driver
 refuses to train if relinking the untouched objects does not exactly reproduce
 the supplied control executable. Missing or mismatched profiles are errors.
 
+For a default `./build.sh --make --parallel` build, pass `--strip` to
+`pgo.py build`. This strips the temporary control before the equality check
+and strips the trained binary before hashing it for `build.json`. The
+supplied executable stays intact. Omit the switch for a `--nostrip` build.
+See the [TexBang and XJTU benchmark](texbang-xjtu.md) for the current
+release commands and an independent thesis workload.
+
 Use a configured release build of the intended revision, GCC and GNU make.
 The paths below match the local `fdb31782` build. The build subcommand needs
 a new output directory. The compare step reuses that exact build and requires

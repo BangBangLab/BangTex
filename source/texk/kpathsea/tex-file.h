@@ -61,7 +61,7 @@ extern KPSEDLL const_string kpathsea_init_format (kpathsea kpse,
 
 /* Like kpathsea_init_format, but return the list of (environment/config)
    variable names considered, which is not otherwise saved.  This is
-   only used by kpsewhich --help.  */
+   only used by kpsewhich --help. The caller owns the returned string.  */
 extern KPSEDLL const_string kpathsea_init_format_return_varlist (kpathsea kpse,
   kpse_file_format_type format);
 

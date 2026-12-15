@@ -1,0 +1,11 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\TeXXeTstate=1
+\setbox0=\hbox{\primary\beginR شَمس42אבג\endR}
+\setbox2=\hbox{\secondary abcאבג12شَمس}
+\setbox4=\hbox{\primary\beginR شَمس42אבג\endR}
+\ifdim\wd0=\wd4\else\errmessage{Direction leaked}\fi
+\copy0\quad\copy2\quad\copy4
+\end{document}

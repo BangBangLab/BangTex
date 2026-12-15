@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "command": "phase8-queries",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    10
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "fontconfig": {
+      "samples": {
+        "before": [
+          {
+            "total_s": 0.10725382436066866,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10813268180936575,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10611919313669205,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10643510706722736,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10968444868922234,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10641374625265598,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          }
+        ],
+        "candidate": [
+          {
+            "total_s": 0.10640041623264551,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.1075491663068533,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.1086536543443799,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10724505223333836,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10589010268449783,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          },
+          {
+            "total_s": 0.10516446176916361,
+            "cache": "none",
+            "oracle_sha256": "50d8b539a27f5afac9b057b5acc5b56ae55b1019fe3a6b5eb9fd8678243c736e",
+            "config_files": 93
+          }
+        ]
+      },
+      "summary": {
+        "pairs": 6,
+        "wins": 4,
+        "delta_ms": -0.021731480956077576,
+        "gain_pct": 0.02033936040660711,
+        "before": {
+          "median_s": 0.10684446571394801,
+          "stdev_s": 0.0013637710074372463
+        },
+        "candidate": {
+          "median_s": 0.10682273423299193,
+          "stdev_s": 0.0012534878178698367
+        },
+        "recheck": false
+      }
+    }
+  },
+  "warmups": 1,
+  "pairs": 6,
+  "order": "AB/BA",
+  "tools": {
+    "before": {
+      "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+      "bangtex_preamble.py": "3e6419abba3cd39e12f78a132a472791b5780655b46cb886ec46451ef4ae262e",
+      "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+    },
+    "candidate": {
+      "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+      "bangtex_preamble.py": "2210ffcdd61dbc8171c18189136538356e40c827c03b78f33d1e7a8f8681c4a5",
+      "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+    }
+  }
+}

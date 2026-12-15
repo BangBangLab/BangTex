@@ -5,6 +5,25 @@ They do not optimize or patch XeTeX. Run them **after** baseline collection,
 never concurrently with another timed workload. Use the environment and
 unstripped optimized binary described in [the build notes](../BUILD-ORIGINAL.md).
 
+The [Phase 8 report](phase8.md) describes overlapping Fontconfig checks,
+the Linux copy-on-write experiment and [offline verification](phase8_report.py)
+against the saved Phase 6 edit histories.
+The [Phase 7 report](phase7.md) covers the isolated preamble probe, two
+[reviewed class examples](phase7-examples), paired multi-pass CLI timings
+and offline verification of the [saved traces](phase7-traces.zip).
+The [Phase 6 report](phase6.md) explains the edit histories, offline
+checkpoint cost model and replay of the saved traces. The [Phase 5
+report](phase5.md) lists configuration checks, per-host timing results,
+and the `phase5.py` commands for fresh measurements and aggregation.
+The [Phase 4 report](phase4.md) covers ls-R construction, multi-pass PDF
+workflows and guarded preamble reuse, including repeatable edit checks.
+The [Phase 3 report](phase3.md) covers Web2C restoration, leak and macro
+regressions, sequential gzip prefetch, timing gates and reproduction.
+The [Phase 2 report](phase2.md) describes the blocking byte stream and
+verified format cache. The [Phase 1 analysis](phase1.md) includes disjoint
+CPU samples and first-use tracing. The original XeTeX measurements below
+remain unchanged.
+
 ## Observed results
 
 The [CPU profile](original-cpu.json) is from repository revision bc89c789,

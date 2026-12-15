@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\setbox0=\hbox{\vrule width 11pt height 7pt depth 3pt}
+\typeout{BT:box=\number\wd0,\number\ht0,\number\dp0}
+\ifdim\dimexpr\wd0-\ht0-\dp0=1pt \copy0 Valid.\else\errmessage{Stale dimensions}\fi
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass{article}
+\begin{document}
+\newinsert\notes\count\notes=1000 \dimen\notes=100pt \skip\notes=0pt
+\newtoks\saved\saved=\expandafter{\the\output}
+\newwrite\w\immediate\openout\w=output.probe
+\output={\xdef\recent{\botmark}\immediate\write\w{\firstmark/\botmark}
+  \shipout\vbox{\unvbox255\ifvoid\notes\else\unvbox\notes\fi}}
+One\mark{A}\insert\notes{\hbox{Note one}}\par\penalty-10000
+\noindent Saw \recent.\mark{B}\par\penalty-10000
+\immediate\closeout\w\output=\expandafter{\the\saved}
+\end{document}

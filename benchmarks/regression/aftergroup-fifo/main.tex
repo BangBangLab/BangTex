@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\def\word{A}\def\one{\xdef\trace{\word1}}\def\two{\xdef\trace{\trace2}}
+\begingroup\def\word{B}\aftergroup\one\aftergroup\two\endgroup
+Trace \trace.
+\end{document}

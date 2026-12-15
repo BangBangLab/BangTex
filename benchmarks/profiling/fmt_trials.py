@@ -2,7 +2,6 @@
 
 import argparse
 import ctypes
-import json
 import mmap
 import os
 from pathlib import Path
@@ -11,8 +10,9 @@ import statistics
 import tempfile
 import time
 
-from ablation import bench, trial
-from fmt_cache import materialize
+from common import (bench, load_json, materialize, paired_trials, require_new_output,
+                    validate_baseline, write_json_atomic)
+from ablation import trial
 
 
 def condition_pages(path, cold):
@@ -41,17 +41,18 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pairs", type=int, default=4)
     args = parser.parse_args()
-    if args.output.exists() or args.pairs < 2 or args.pairs % 2:
-        parser.error("use a new output path and a positive even pair count")
-    base = json.loads(args.baseline.read_text())
+    require_new_output(args.output, parser)
+    if args.pairs < 2 or args.pairs % 2:
+        parser.error("use a positive even pair count")
+    base = load_json(args.baseline)
     engine, source = bench.executable(args.engine), args.format.resolve(strict=True)
     cases = bench.select(bench.catalog(), ["startup-page", "ams-guide"])
     current = bench.environment(engine, source, cases)
-    for key in ("engine_sha256", "format_sha256", "font_inventory_sha256", "cpu", "fixed_env"):
-        if base["environment"][key] != current[key]:
-            parser.error(f"reference engine/environment differs: {key}")
-    if base["errors"] or base["mode"] != "pdf":
-        parser.error("expected a successful PDF-mode reference")
+    try:
+        validate_baseline(base, current,
+                          fields=("engine_sha256", "format_sha256", "font_inventory_sha256", "cpu", "fixed_env"))
+    except ValueError as exc:
+        parser.error(str(exc))
     report = {"engine_sha256": current["engine_sha256"], "format_sha256": current["format_sha256"],
               "baseline_sha256": bench.digest(args.baseline), "pairs": args.pairs,
               "protocol": "mincore on private format copy before first pass only; later passes natural",
@@ -73,24 +74,22 @@ def main():
             ref = base["cases"][key]
             for cold in (False, True):
                 cond = case_data["cold" if cold else "warm"] = {}
-                samples = cond["samples"] = {k: [] for k in formats}
-                for n in range(args.pairs):
-                    for label in (("gzip", "plain") if n % 2 == 0 else ("plain", "gzip")):
-                        fmt = formats[label]
-                        pages = condition_pages(fmt, cold)
-                        sample = trial(case, engine, fmt, ref, [], 240)
-                        samples[label].append({"pages_before": pages, "wall_s": sample["wall_s"],
-                                               "pass_wall_s": sample["pass_wall_s"]})
+
+                def one(label, _):
+                    fmt = formats[label]
+                    pages = condition_pages(fmt, cold)
+                    sample = trial(case, engine, fmt, ref, [], 240)
+                    return {"pages_before": pages, "wall_s": sample["wall_s"],
+                            "pass_wall_s": sample["pass_wall_s"]}
+
+                samples = cond["samples"] = paired_trials(("gzip", "plain"), one, warmups=0, pairs=args.pairs)
                 cond["residency_verified"] = all(s["pages_before"]["resident"] ==
                     (0 if cold else s["pages_before"]["pages"]) for v in samples.values() for s in v)
                 cond["median_s"] = {k: statistics.median(s["wall_s"] for s in v)
                                     for k, v in samples.items()}
                 print(key, "cold" if cold else "warm", cond["residency_verified"], cond["median_s"], flush=True)
             case_data["oracle_matched"] = True
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x") as out:
-        json.dump(report, out, indent=2)
-        out.write("\n")
+    write_json_atomic(args.output, report)
 
 
 if __name__ == "__main__":

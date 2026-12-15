@@ -1,0 +1,15 @@
+\catcode123=1 \catcode125=2 \catcode35=6 \catcode38=4
+\ifx\stored\undefined
+  \def\stored#1,#2;{[#2:#1]}
+  \protected\def\guard{protected}
+  \expandafter\dump
+\fi
+\def\outerarg#1{\stored {#1},two;}
+\def\word{before}
+\edef\later{\guard/\noexpand\word/\outerarg{one}}
+\def\word{after}
+\message{EXPAND(\later)}
+\setbox0=\vbox{\halign{\message{LEFT(#)}&\message{RIGHT(#)}\cr
+  \outerarg{A}&\stored B,C;\cr
+  {D&E}&\guard\cr}}
+\end

@@ -18,6 +18,15 @@ was derived; they do not imply endorsement.
   [BangTex release report](benchmarks/BANGTEX-RESULTS.md) describe the
   downstream work. Their results are not claims made by upstream.
 
+The separate full Web2C build restores tools, engines, tests and libraries
+from TeX Live r39133. See the [source inventory and license links](source/WEB2C-SOURCES.md)
+and the [upstream checksums](source/texlive-39133.sha256). The additions
+include GNU MP, GNU MPFR, Cairo, Pixman, Lua, LuaJIT, Xpdf, zziplib and
+ptexenc. The tree also carries [GPL v3](source/libs/licenses/GPL-3) and
+[LGPL v3](source/libs/licenses/LGPL-3). BangTex's private format reader,
+its optional background decompressor and the downstream fixes are local
+changes.
+
 ## Copyright and redistribution
 
 The original [XeTeX COPYING notice](COPYING) remains in force for the XeTeX

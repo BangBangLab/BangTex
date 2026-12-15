@@ -1,0 +1,8 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\setbox0=\hbox{\primary ffi}\setbox2=\hbox{\primary f\kern0pt fi}
+\ifdim\wd0=\wd2\errmessage{Joined split ligature}\fi
+\typeout{BT:liga=\number\wd0,\number\wd2}\copy0\quad\copy2
+\end{document}

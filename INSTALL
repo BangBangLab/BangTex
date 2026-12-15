@@ -9,17 +9,19 @@ Native build (Linux)
 Install a C/C++ toolchain, GNU Make, pkg-config, Autoconf, Automake,
 Libtool, Flex, Bison, Texinfo and Fontconfig development headers. Use a
 TeX Live installation for macro packages, fonts, the xelatex.ini input
-and the xdvipdfmx driver. From the repository root, on modern GCC:
+and the xdvipdfmx driver. Run these commands from the repository root.
 
-  ac_cv_header_stdc=yes CFLAGS='-O2 -g -fcommon' \
-    CXXFLAGS='-O2 -g -std=gnu++11' ./build.sh --parallel --nostrip
+  ./build.sh --parallel
   ./build/bangtex --version
 
 The script bootstraps missing configure scripts, builds in build/bangtex-obj
 and places the executable in build/bangtex. Use ./build.sh --make --parallel
-for incremental rebuilds. On native Unix builds the script links a driver
-found on PATH into build/ if no driver is already present there. PDF output
-requires xdvipdfmx alongside the binary; -no-pdf only writes XDV.
+for incremental rebuilds. The default GCC flags include -fcommon and
+-std=gnu++11 for the bundled sources. Set CFLAGS or CXXFLAGS to override
+the defaults. Add --nostrip to keep debug symbols. On native Unix builds
+the script links a driver found on PATH into build/ if no driver is
+already present there. PDF output requires xdvipdfmx alongside the binary.
+Use -no-pdf to write XDV only.
 
 Generate a private XeLaTeX format
 ----------------------------------
@@ -40,17 +42,186 @@ paths on Unix. To select a format explicitly, use -fmt=/absolute/path/to/name.fm
 Historical build and benchmark notes in benchmarks/ deliberately refer to
 the original XeTeX snapshots and are not BangTex installation instructions.
 
+Filename database startup
+-------------------------
+BangTex builds the bundled Kpathsea ls-R index with a temporary tail
+pointer per bucket. It preserves insertion order across all databases.
+Set BANGTEX_FAST_LSR=0 to select the original builder for a job. Other
+Web2C programs keep their existing defaults. Failure to allocate this
+temporary table falls back to the original builder. There is no persistent
+filename index or change to missing-font generation.
+
+Optional gzip prefetch on Linux
+--------------------------------
+On Linux with the bundled zlib and a successful pthread and pread link
+check, one worker can decompress a regular gzip format while the main
+thread restores TeX tables. Enable it for an individual invocation.
+
+  BANGTEX_FMT_PREFETCH=1 ./build/bangtex -fmt="$PWD/build/formats/xelatex.fmt" paper.tex
+
+Unset the variable or use any other value to run synchronously. Plain
+formats, non-regular inputs and format writes always use the synchronous
+path. Other platforms, system-zlib builds and startup allocation or thread
+creation failures also use that path. Errors after consumption starts are
+reported in the original read order. They never cause a second TeX run.
+
+The queue holds at most 8 MiB of decompressed data, in addition to the
+input buffer, decoder state and worker stack. A reusable plain format can
+be faster for repeated builds. See benchmarks/profiling/phase3.md for the
+measured costs and the scope of the tests.
+
 Fixed-count multi-pass projects
 -------------------------------
-When a project does not need a PDF from its intermediate passes, run the
-optional helper from the repository root, e.g. for a three-pass BibTeX job:
+Run the optional helper from the repository root. This example schedules
+three TeX passes and a BibTeX job after the first pass.
 
   tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
     --passes 3 --bibtex-after 1 /path/to/paper.tex
 
-The helper runs in the document directory, writes XDV on intermediate
-passes, and produces the PDF on the last pass. All TeX passes, auxiliary
-files, deferred writes and the requested BibTeX step are retained. It does
-not detect convergence, clean the directory or enable shell escape. Keep
-using normal PDF passes for workflows that inspect previous PDFs, rely on
-per-pass driver side effects, or that must support arbitrary build recipes.
+The helper runs in the document directory. By default it writes XDV on
+intermediate passes and produces the PDF on the last pass. Add
+--pdf-every-pass if the job reads earlier PDFs or needs the driver's side
+effects on every pass. Both policies keep all TeX passes, auxiliary files
+and deferred writes.
+
+Repeat --bibtex-after N[:STEM] to schedule more jobs. N must be at least
+one and less than --passes. STEM is a local job name without a directory
+or .aux extension and defaults to the document stem. Jobs after the same
+pass run in command-line order. Duplicate jobs on a pass are rejected
+before TeX starts. A failed pass or BibTeX job stops the sequence. Use a
+separate build recipe for convergence detection, Biber or other tools.
+The helper leaves the working directory intact and disables shell escape.
+
+For a trusted gzip format built by the matching engine, add
+--format-cache build/format-cache to the command above. Use a private,
+trusted directory. The helper verifies or prepares one plain copy before
+the first pass. It reuses the same snapshot until the invocation finishes.
+A new invocation checks both source and cache contents. Preparation errors
+produce a warning and use the original format. Engine errors stop the job.
+No cache is used by default. Old snapshots are retained for concurrent jobs.
+When no job uses the directory, it is safe to remove it to reclaim space.
+
+Reviewed static preambles (experimental)
+----------------------------------------
+Use this option only for a trusted, fixed-pass project with a static
+preamble and a private cache. Both PDF policies above are supported.
+This experiment targets Linux with Fontconfig (fc-list and
+fc-conflist), the bundled Kpathsea and a matching private XeLaTeX format.
+
+Try the supplied two-pass example in a working copy. It uses Latin Modern
+Math and Fandol Song. Run the helper twice to see the build and hit messages.
+
+  job=$(mktemp -d)
+  cp benchmarks/profiling/preamble-example/* "$job/"
+  tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+    --passes 2 --preamble-config "$job/bangtex.json" \
+    --preamble-cache "$PWD/build/preambles" "$job/main.tex"
+
+The first command in main.tex must input the configured file. In this
+example it is \input{preamble.tex}. The separate file starts with the
+following guard, on its own line.
+
+  \ifdefined\BangTexPreambleLoaded\expandafter\endinput\fi
+
+The tool sets this reserved marker immediately before dumping. An ordinary
+XeLaTeX invocation reads the preamble in full. Keep the guard in place,
+include the file exactly once, and leave \begin{document} in main.tex.
+The tool runs the original main file in the project directory each pass.
+
+The JSON configuration for this example is
+
+  {"static": true, "preamble": "preamble.tex", "dependencies": []}
+
+The configuration path is relative to the caller. The preamble is a
+simple .tex filename next to the main file. Add other static project
+inputs to dependencies using paths relative to the main file. Review
+the class, packages, fonts and configuration before setting static to
+true. Keep all inputs stable during a job. The tool cannot prove that
+arbitrary TeX code is safe to replay. Compare the project against full
+compilation before relying on it.
+
+Use one literal declaration per line. Without a profile, supported classes
+are article, book and report. The package list is amsmath, amssymb, booktabs,
+fontspec, geometry, graphicx, unicode-math, xcolor and xeCJK. Simple font
+selections, new font families, counters and literal new commands are
+accepted. Use whole-line comments. Keep dynamic inputs, conditional
+logic, time or random values, writes and auxiliary reads out of the
+preamble. Unrecognized declarations or preamble warnings cause fallback.
+
+Two optional profiles cover exact class declarations reviewed with TeX
+Live 2023 on Linux. Try either thu-master-fandol or scrartcl in a fresh
+directory. The example runs two complete three-pass builds.
+
+  job=$(mktemp -d)
+  cp benchmarks/profiling/phase7-examples/thu-master-fandol/* "$job/"
+  for run in 1 2; do
+    tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+      --passes 3 --pdf-every-pass --preamble-config "$job/pre.json" \
+      --preamble-cache "$PWD/build/preambles" "$job/main.tex"
+  done
+
+The example starts main.tex with \input{pre.tex}. Its pre.json contains
+
+  {"static": true, "preamble": "pre.tex", "profile": "thu-master-fandol"}
+
+Copy the matching guarded pre.tex exactly. Keep thusetup.tex, exsheets,
+and any other project setup in the main document after that input. The
+THU example registers a deferred CJK font fallback before selecting the
+master's class. Begin-document hooks run on every pass. For the full
+benchmark with two bibliographies, first prepare a fresh $job directory
+with the Python snippet in benchmarks/profiling/phase7.md. Then run
+
+  tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+    --passes 4 --pdf-every-pass --bibtex-after 1 \
+    --bibtex-after 1:thuthesis-example-appendix-a --format-cache build/format-cache \
+    --preamble-cache build/preambles --preamble-config "$job/pre.json" \
+    "$job/thuthesis-example.tex"
+
+Profiles require the reviewed declarations, dependency contents and set
+of failed file searches. A different package or font installation can
+trigger a warning and a full build. Look for "preamble cache built" on
+first use and "preamble cache hit" on reuse. Loading a snapshot omits
+ordinary package loading messages. Use a full build for a complete log.
+
+Every invocation checks the engine, source format, project identity,
+environment, declared inputs, recorded packages, fonts, font mappings,
+search paths, filename databases and Fontconfig state. When more than
+one CPU is available via Linux affinity, a single helper thread overlaps
+the font inventory with configuration and engine checks, then the snapshot
+hash with dependency checks. It finishes before TeX starts. With one CPU
+or no affinity information, the helper runs these checks serially. Existing
+snapshots remain usable under the same validation rules. A new entry is
+dumped and test-loaded in a private temporary directory. Concurrent jobs
+can share the cache with separate output directories. The initial build
+cost and storage can outweigh reuse for short preambles. The cache keeps
+older generations. Remove them only when no jobs are using them.
+
+Preparation failures warn and select a complete compilation. If both
+cache options were supplied, --format-cache is used for that fallback.
+An error in a document pass or BibTeX stops the job without a retry.
+Omit both --preamble-config and --preamble-cache to disable the experiment.
+See benchmarks/profiling/phase4.md and benchmarks/profiling/phase7.md for
+the project examples. benchmarks/profiling/phase8.md covers validation
+costs and the isolated body checkpoint experiment.
+
+Check this checkout
+-------------------
+  make -C build/bangtex-obj/texk/web2c check-bangtex
+
+This builds the Web2C manual with makeinfo and runs the registered XeTeX
+tests. To exercise the wider Web2C suite, build it in a separate tree.
+
+  ./build.sh --full --parallel
+  make -C build/full-obj/texk/web2c check
+  make -C build/full-obj/texk/kpathsea check
+
+Use ./build.sh --full --make --parallel to rebuild that tree. The full
+build leaves build/bangtex and its private formats alone. No system
+installation or source download is performed. The Web2C tests use Perl,
+kpsewhich and local TeX Live files, including MetaPost inputs and fonts,
+eptex, euptex and their formats. Check the test summaries for skipped
+dependencies. Run the upstream checks with the installation's default
+TEXMFCNF. The daily tree's generic check can also build extra programs
+on demand. Use check-bangtex for the small daily test set.
+
+See source/WEB2C-SOURCES.md for source revisions and license notices.

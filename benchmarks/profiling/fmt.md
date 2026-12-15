@@ -15,15 +15,25 @@ plain_fmt=$(python3 benchmarks/profiling/fmt_cache.py "$gzip_fmt" --cache-dir "$
 "$engine" -progname=xelatex -fmt="$plain_fmt" -no-shell-escape your-document.tex
 ```
 
-Prepare once per preview session and reuse the returned absolute path. Run
-the helper again after rebuilding/replacing the source format. Its SHA-256,
-not the source timestamp, selects a cache directory. The filename inside
-is the SHA-256 of the uncompressed bytes. On lookup the helper verifies
-the cached file; a miss or damage triggers full gzip decoding including CRC
-verification, then atomic publication from a temporary file on the same
-filesystem. Invalid/truncated input cannot publish a partial format. Use a
-private cache root. Old versions remain available to running jobs; remove
-obsolete cache directories when no job is using them.
+For a fixed recipe, use [bangtex-multipass](../../tools/bangtex-multipass)
+with an explicit trusted `--format` and `--format-cache DIR`. See [INSTALL](../../INSTALL)
+for the intermediate PDF policy. The helper verifies or prepares one copy
+before starting TeX. A preparation failure warns and selects the original
+path. Once TeX starts, engine and BibTeX errors stop the recipe.
+
+Both entry points share [one implementation](../../tools/bangtex_format_cache.py).
+The SHA-256 of a snapshot of the gzip bytes selects a directory. A file name
+is the hex SHA-256 of the concatenated binary source and decoded SHA-256
+digests, plus `.fmt`. This binds each file to its source. Older unbound
+entries cause a miss. Each lookup hashes the complete cached file. A miss or
+damage triggers full gzip decoding with CRC verification and atomic publication
+on the same filesystem. Incomplete input cannot publish a partial format.
+
+Use a private, trusted cache. Checksums detect damage and accidental swaps.
+They cannot authenticate data in an attacker-writable directory. Old versions
+remain available to running jobs. Remove obsolete cache directories when no
+job is using them. The standalone CLI returns an absolute path to reuse until
+you rebuild or replace the source format.
 
 ## Experiment
 

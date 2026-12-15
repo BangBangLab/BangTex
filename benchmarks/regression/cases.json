@@ -1,0 +1,698 @@
+[
+  {
+    "id": "link-destinations",
+    "description": "Verify TOC, pass-specific labels, rerun diagnostics and both link directions.",
+    "main": "main.tex",
+    "passes": 2,
+    "expect_pages": 3,
+    "links": [
+      [
+        2,
+        "ForwardLink",
+        3
+      ],
+      [
+        3,
+        "BackwardLink",
+        2
+      ]
+    ],
+    "quick": true,
+    "rounds": {
+      "1": {
+        "messages": [
+          "undefined"
+        ],
+        "files": {
+          "main.aux": [
+            "\\newlabel{sec:end}{{2}{3}",
+            "\\newlabel{sec:survey}{{1}{2}"
+          ],
+          "main.toc": [
+            "Survey",
+            "Appendix"
+          ]
+        }
+      },
+      "2": {
+        "forbid": [
+          "undefined references",
+          "Rerun to get cross-references right"
+        ]
+      }
+    }
+  },
+  {
+    "id": "active-nesting",
+    "description": "Restore category codes after two nested input files.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Value inside/outside."
+    ],
+    "quick": true
+  },
+  {
+    "id": "aftergroup-fifo",
+    "description": "Tokens queued in a group must run once, in FIFO order, in the restored scope.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Trace A12."
+    ]
+  },
+  {
+    "id": "conditional-skip",
+    "description": "Never execute assignments or input in a skipped nested branch.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Chosen 13."
+    ]
+  },
+  {
+    "id": "protected-expansion",
+    "description": "Protected control sequences must survive an expanded global definition.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Result new/old."
+    ]
+  },
+  {
+    "id": "rescan-tokens",
+    "description": "Retokenize a character as active without changing its stored category.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Rescan active, original !."
+    ]
+  },
+  {
+    "id": "globaldefs-stack",
+    "description": "Restore a negative globaldefs assignment across a nested group.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Result before/survived."
+    ]
+  },
+  {
+    "id": "paragraph-feedback",
+    "description": "Line count immediately controls the next paragraph width.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "quick": true,
+    "rounds": {
+      "1": {
+        "messages": [
+          "BT:lines=3"
+        ]
+      }
+    }
+  },
+  {
+    "id": "box-feedback",
+    "description": "Read width, height and depth in scaled points before any shipout.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "messages": [
+          "BT:box=720896,458752,196608"
+        ]
+      }
+    },
+    "quick": true
+  },
+  {
+    "id": "baseline-probe",
+    "description": "At shipout the saved baseline positions must differ by exactly 18pt.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        900,
+        300
+      ]
+    ]
+  },
+  {
+    "id": "forced-discretionary",
+    "description": "Forced discretionary takes both pre-break and post-break material.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "StartLEFT",
+      "RIGHTend."
+    ]
+  },
+  {
+    "id": "split-vbox",
+    "description": "Vsplit removes the first component and preserves its own marks.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Split A/A.",
+      "First",
+      "Second"
+    ]
+  },
+  {
+    "id": "liga-boundary",
+    "description": "A zero kern between input segments must break a ligature.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "quick": true,
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "combining-stack",
+    "description": "Canonical accents and a second combining mark preserve advances.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "zero-width-controls",
+    "description": "Embedded zero-width characters must not acquire an advance.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "font-scale",
+    "description": "Switching size must neither overwrite existing boxes nor reuse wrong advances.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "rounds": {
+      "1": {
+        "messages": [
+          "BT:scale=448320,896640"
+        ]
+      }
+    },
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "rtl-reentry",
+    "description": "Repeated LTR/RTL switches must leave earlier glyph data and advances intact.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "feature-reentry",
+    "description": "Switching features repeatedly keeps distinct ffi widths.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "glyph-depth",
+    "description": "True glyph metrics distinguish ascenders from descenders.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "regions": [
+      [
+        1,
+        500,
+        480,
+        1100,
+        290
+      ]
+    ],
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+    }
+  },
+  {
+    "id": "copied-writes",
+    "description": "Deferred writes in copied boxes fire once per shipped copy with current state.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 2,
+    "expect_files": {
+      "events.probe": [
+        "first/1\nsecond/2\n"
+      ]
+    },
+    "quick": true
+  },
+  {
+    "id": "discarded-writes",
+    "description": "A discarded box must not emit a write or a delayed openout.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "absent": [
+          "lost.probe"
+        ]
+      }
+    },
+    "expect_text": [
+      "Kept"
+    ]
+  },
+  {
+    "id": "stream-reopen",
+    "description": "Reusing a write stream must keep deferred output with the correct file.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 2,
+    "expect_files": {
+      "one.probe": [
+        "one\n"
+      ],
+      "two.probe": [
+        "two\n"
+      ]
+    }
+  },
+  {
+    "id": "output-reentry",
+    "description": "Custom output publishes marks, an insertion and immediate events before later input.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 2,
+    "expect_text": [
+      "Note one",
+      "Saw A."
+    ],
+    "expect_files": {
+      "output.probe": [
+        "A/A\nB/B\n"
+      ]
+    }
+  },
+  {
+    "id": "path-collisions",
+    "description": "Two same-named inputs from distinct subdirectories retain their identities.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Left Right Left"
+    ]
+  },
+  {
+    "id": "case-priority",
+    "description": "An exact match must win when case variants coexist.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Upper Lower"
+    ],
+    "aliases": {
+      "Alpha.tex": "upper.tex",
+      "alpha.tex": "lower.tex"
+    }
+  },
+  {
+    "id": "miss-then-create",
+    "description": "A missing input must become visible as soon as it is closed for writing.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "expect_text": [
+      "Now present."
+    ],
+    "quick": true
+  },
+  {
+    "id": "binary-dump",
+    "description": "Read all byte values, a high-bit range, EOF and a truncated tail.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "all_bytes": true,
+    "quick": true,
+    "expect_files": {
+      "dump.probe": [
+        "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF\n7F8081\ntail[FEFF]\nend[]\n"
+      ]
+    }
+  },
+  {
+    "id": "warning-retention",
+    "description": "A nonfatal warning must survive without suppressing subsequent output.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "messages": [
+          "Package Probe Warning: Keep this warning"
+        ]
+      }
+    },
+    "expect_text": [
+      "Finished."
+    ]
+  },
+  {
+    "id": "recover-undefined",
+    "description": "Check the first undefined error, no later side effects and clean recovery.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "exit": 1,
+        "messages": [
+          "Undefined control sequence",
+          "broken.tex:1:"
+        ],
+        "absent": [
+          "main.pdf",
+          "late.probe"
+        ]
+      }
+    },
+    "edits": [
+      {
+        "name": "repair",
+        "replace": {
+          "broken.tex": "Recovered.\n"
+        }
+      }
+    ],
+    "repaired": {
+      "expect_text": [
+        "Recovered."
+      ],
+      "expect_files": {
+        "late.probe": [
+          "success\n"
+        ]
+      }
+    },
+    "quick": true
+  },
+  {
+    "id": "recover-missing",
+    "description": "Check the first missing error, no later side effects and clean recovery.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "exit": 1,
+        "messages": [
+          "missing-phase-zero",
+          "broken.tex:1:"
+        ],
+        "absent": [
+          "main.pdf",
+          "late.probe"
+        ]
+      }
+    },
+    "edits": [
+      {
+        "name": "repair",
+        "replace": {
+          "broken.tex": "Recovered.\n"
+        }
+      }
+    ],
+    "repaired": {
+      "expect_text": [
+        "Recovered."
+      ],
+      "expect_files": {
+        "late.probe": [
+          "success\n"
+        ]
+      }
+    },
+    "quick": false
+  },
+  {
+    "id": "recover-image",
+    "description": "Check the first image error, no later side effects and clean recovery.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "exit": 1,
+        "messages": [
+          "bad.png",
+          "broken.tex:1:"
+        ],
+        "absent": [
+          "main.pdf",
+          "late.probe"
+        ]
+      }
+    },
+    "edits": [
+      {
+        "name": "repair",
+        "replace": {
+          "broken.tex": "Recovered.\n"
+        }
+      }
+    ],
+    "repaired": {
+      "expect_text": [
+        "Recovered."
+      ],
+      "expect_files": {
+        "late.probe": [
+          "success\n"
+        ]
+      }
+    },
+    "quick": false
+  },
+  {
+    "id": "recover-write",
+    "description": "Check the first write error, no later side effects and clean recovery.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "rounds": {
+      "1": {
+        "exit": 1,
+        "messages": [
+          "absent/path.tex",
+          "broken.tex:1:"
+        ],
+        "absent": [
+          "main.pdf",
+          "late.probe"
+        ]
+      }
+    },
+    "edits": [
+      {
+        "name": "repair",
+        "replace": {
+          "broken.tex": "Recovered.\n"
+        }
+      }
+    ],
+    "repaired": {
+      "expect_text": [
+        "Recovered."
+      ],
+      "expect_files": {
+        "late.probe": [
+          "success\n"
+        ]
+      }
+    },
+    "quick": false
+  },
+  {
+    "id": "edit-chapters",
+    "description": "Compare unchanged, first/last chapter edits, dependency replacement and undo.",
+    "main": "main.tex",
+    "passes": 2,
+    "expect_pages": 2,
+    "edits": [
+      {
+        "name": "unchanged",
+        "replace": {}
+      },
+      {
+        "name": "first",
+        "replace": {
+          "first.tex": "\\section{Changed}\\label{first} \\theme. See \\pageref{last}."
+        }
+      },
+      {
+        "name": "last",
+        "replace": {
+          "last.tex": "\\section{Modified}\\label{last} See \\ref{first}."
+        }
+      },
+      {
+        "name": "dependency",
+        "replace": {
+          "theme.tex": "\\def\\theme{New}"
+        }
+      },
+      {
+        "name": "undo",
+        "replace": {
+          "first.tex": null,
+          "last.tex": null,
+          "theme.tex": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "edit-image",
+    "description": "Replace a graphic at the same path, then restore it.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "edits": [
+      {
+        "name": "replace",
+        "replace": {
+          "current.pdf": {
+            "from": "example-image-b.pdf"
+          }
+        }
+      },
+      {
+        "name": "undo",
+        "replace": {
+          "current.pdf": null
+        }
+      }
+    ],
+    "resources": {
+      "example-image-a.pdf": "613c2745667cf07dd1140234f2efb4147f3c7b3f8d6c6bd574f4668f371bb96c",
+      "example-image-b.pdf": "25b85f1e8a6c530ebf98cfd83e91e4225037b8dbc29aef7316a7d77008088ff5"
+    },
+    "aliases": {
+      "current.pdf": "example-image-a.pdf"
+    }
+  },
+  {
+    "id": "edit-font",
+    "description": "Replace a local font file without changing its filename.",
+    "main": "main.tex",
+    "passes": 1,
+    "expect_pages": 1,
+    "edits": [
+      {
+        "name": "replace",
+        "replace": {
+          "current.ttf": {
+            "from": "DejaVuSerif.ttf"
+          }
+        }
+      },
+      {
+        "name": "undo",
+        "replace": {
+          "current.ttf": null
+        }
+      }
+    ],
+    "aliases": {
+      "current.ttf": "DejaVuSans.ttf"
+    },
+    "resources": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "DejaVuSerif.ttf": "8f2c103bfa3fd5de71f1b92b18f21906b5a26871fb7e19a9a4c9af539c3cc7ab"
+    }
+  }
+]

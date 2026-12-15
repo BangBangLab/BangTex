@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "command": "survey",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    38,
+    39
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "polyglot-math": {
+      "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+      "states": {
+        "initial": {
+          "passes": [
+            {
+              "preamble_ns": 506234171,
+              "exclusive_ns": {
+                "main.tex": 292055433,
+                "lookup": 5089040,
+                "book.cls": 2358279,
+                "bk10.clo": 795295,
+                "font": 42256028,
+                "unicode-math.sty": 3376948,
+                "expl3.sty": 2078840,
+                "l3backend-xetex.def": 1428152,
+                "unicode-math-xetex.sty": 29038858,
+                "xparse.sty": 626638,
+                "l3keys2e.sty": 414352,
+                "fontspec.sty": 1980037,
+                "fontspec-xetex.sty": 107004843,
+                "fontenc.sty": 207977,
+                "fontspec.cfg": 261667,
+                "fix-cm.sty": 1552186,
+                "ts1enc.def": 531485,
+                "amsmath.sty": 8262401,
+                "amstext.sty": 1399691,
+                "amsgen.sty": 146134,
+                "amsbsy.sty": 309429,
+                "amsopn.sty": 406702,
+                "unicode-math-table.tex": 4653756
+              },
+              "inclusive_ns": {
+                "lookup": 66337543,
+                "reload": 6730,
+                "format": 252465531,
+                "font": 45669563,
+                "bk10.clo": 39006883,
+                "book.cls": 41398662,
+                "l3backend-xetex.def": 1428152,
+                "expl3.sty": 3532094,
+                "xparse.sty": 626638,
+                "l3keys2e.sty": 414352,
+                "fontenc.sty": 207977,
+                "fontspec.cfg": 261667,
+                "fontspec-xetex.sty": 107804036,
+                "fontspec.sty": 109806604,
+                "ts1enc.def": 531485,
+                "fix-cm.sty": 2096391,
+                "amsgen.sty": 146134,
+                "amstext.sty": 1570226,
+                "amsbsy.sty": 309429,
+                "amsopn.sty": 406702,
+                "amsmath.sty": 10622921,
+                "unicode-math-table.tex": 4653756,
+                "unicode-math-xetex.sty": 157426649,
+                "unicode-math.sty": 164391733
+              },
+              "events": {
+                "input": 21,
+                "line": 9,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 99,
+                "write_0": 3,
+                "write_17": 188,
+                "font": 18,
+                "leave": 20,
+                "page_break": 1,
+                "lookup_failed": 38,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:9 open 1": 1
+              },
+              "body_line": 10,
+              "trace": "polyglot-math-initial-1.json.gz",
+              "sha256": "7d26adef7015a9b43c4d4def9ce88144cfc1e19e14ceccd4f728923ea7fe97a3"
+            },
+            {
+              "preamble_ns": 531330444,
+              "exclusive_ns": {
+                "main.tex": 304037359,
+                "lookup": 5118500,
+                "book.cls": 2586285,
+                "bk10.clo": 1136274,
+                "font": 42727951,
+                "unicode-math.sty": 3480312,
+                "expl3.sty": 2231155,
+                "l3backend-xetex.def": 1564266,
+                "unicode-math-xetex.sty": 30591065,
+                "xparse.sty": 686090,
+                "l3keys2e.sty": 440113,
+                "fontspec.sty": 2078541,
+                "fontspec-xetex.sty": 116031285,
+                "fontenc.sty": 223677,
+                "fontspec.cfg": 274038,
+                "fix-cm.sty": 1681210,
+                "ts1enc.def": 578547,
+                "amsmath.sty": 8652344,
+                "amstext.sty": 1454044,
+                "amsgen.sty": 138494,
+                "amsbsy.sty": 310619,
+                "amsopn.sty": 430832,
+                "unicode-math-table.tex": 4865083,
+                "main.aux": 12360
+              },
+              "inclusive_ns": {
+                "lookup": 60385408,
+                "reload": 5561,
+                "format": 264923655,
+                "font": 46168770,
+                "bk10.clo": 40166916,
+                "book.cls": 42787882,
+                "l3backend-xetex.def": 1564266,
+                "expl3.sty": 3821342,
+                "xparse.sty": 686090,
+                "l3keys2e.sty": 440113,
+                "fontenc.sty": 223677,
+                "fontspec.cfg": 274038,
+                "fontspec-xetex.sty": 116846630,
+                "fontspec.sty": 118949922,
+                "ts1enc.def": 578547,
+                "fix-cm.sty": 2273457,
+                "amsgen.sty": 138494,
+                "amstext.sty": 1614728,
+                "amsbsy.sty": 310619,
+                "amsopn.sty": 430832,
+                "amsmath.sty": 11080375,
+                "unicode-math-table.tex": 4865083,
+                "unicode-math-xetex.sty": 169043669,
+                "unicode-math.sty": 176395914,
+                "main.aux": 12360
+              },
+              "events": {
+                "input": 22,
+                "line": 9,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 100,
+                "write_0": 2,
+                "write_17": 188,
+                "font": 18,
+                "leave": 21,
+                "page_break": 1,
+                "lookup_failed": 36,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:9 open 1": 1
+              },
+              "body_line": 10,
+              "trace": "polyglot-math-initial-2.json.gz",
+              "sha256": "6fbe7798212210cbf1fbf3cc361bf27e48995755309a5620433c845dcc581be4"
+            }
+          ],
+          "control_s": [
+            0.879258431494236,
+            0.8717583119869232
+          ],
+          "probe_s": [
+            0.8818161962553859,
+            0.9142365651205182
+          ],
+          "oracle_sha256": "fb5101bffb3cdb5f890085a01d5fde56ea2cd8bae1993453f8afbc5c05b7e793",
+          "xdv": [
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+          ],
+          "diagnostics": [
+            [],
+            []
+          ]
+        },
+        "unchanged": {
+          "passes": [
+            {
+              "preamble_ns": 503179620,
+              "exclusive_ns": {
+                "main.tex": 292121661,
+                "lookup": 4920044,
+                "book.cls": 2215996,
+                "bk10.clo": 685450,
+                "font": 40595818,
+                "unicode-math.sty": 3305988,
+                "expl3.sty": 2077700,
+                "l3backend-xetex.def": 1408982,
+                "unicode-math-xetex.sty": 28725728,
+                "xparse.sty": 629809,
+                "l3keys2e.sty": 408672,
+                "fontspec.sty": 1988149,
+                "fontspec-xetex.sty": 106475847,
+                "fontenc.sty": 198106,
+                "fontspec.cfg": 272568,
+                "fix-cm.sty": 1537985,
+                "ts1enc.def": 536976,
+                "amsmath.sty": 8129328,
+                "amstext.sty": 1385992,
+                "amsgen.sty": 133593,
+                "amsbsy.sty": 289719,
+                "amsopn.sty": 413141,
+                "unicode-math-table.tex": 4709017,
+                "main.aux": 13351
+              },
+              "inclusive_ns": {
+                "lookup": 64221561,
+                "reload": 3890,
+                "format": 265823011,
+                "font": 43891383,
+                "bk10.clo": 37392885,
+                "book.cls": 39642711,
+                "l3backend-xetex.def": 1408982,
+                "expl3.sty": 3512733,
+                "xparse.sty": 629809,
+                "l3keys2e.sty": 408672,
+                "fontenc.sty": 198106,
+                "fontspec.cfg": 272568,
+                "fontspec-xetex.sty": 107262589,
+                "fontspec.sty": 109272259,
+                "ts1enc.def": 536976,
+                "fix-cm.sty": 2087832,
+                "amsgen.sty": 133593,
+                "amstext.sty": 1542576,
+                "amsbsy.sty": 289719,
+                "amsopn.sty": 413141,
+                "amsmath.sty": 10448056,
+                "unicode-math-table.tex": 4709017,
+                "unicode-math-xetex.sty": 156436540,
+                "unicode-math.sty": 163304111,
+                "main.aux": 13351
+              },
+              "events": {
+                "input": 22,
+                "line": 9,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 100,
+                "write_0": 2,
+                "write_17": 188,
+                "font": 18,
+                "leave": 21,
+                "page_break": 1,
+                "lookup_failed": 36,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:9 open 1": 1
+              },
+              "body_line": 10,
+              "trace": "polyglot-math-unchanged-1.json.gz",
+              "sha256": "fc721bd62b6dce267c1d642276bab834f4d67490c57a34d52b4538ddf74aa81d"
+            },
+            {
+              "preamble_ns": 502649164,
+              "exclusive_ns": {
+                "main.tex": 293100338,
+                "lookup": 5122781,
+                "book.cls": 2190914,
+                "bk10.clo": 679600,
+                "font": 40004532,
+                "unicode-math.sty": 3315489,
+                "expl3.sty": 2056518,
+                "l3backend-xetex.def": 1427592,
+                "unicode-math-xetex.sty": 28523044,
+                "xparse.sty": 621588,
+                "l3keys2e.sty": 401792,
+                "fontspec.sty": 1939688,
+                "fontspec-xetex.sty": 105916670,
+                "fontenc.sty": 192765,
+                "fontspec.cfg": 241988,
+                "fix-cm.sty": 1511674,
+                "ts1enc.def": 501125,
+                "amsmath.sty": 8052466,
+                "amstext.sty": 1393701,
+                "amsgen.sty": 125763,
+                "amsbsy.sty": 287138,
+                "amsopn.sty": 389211,
+                "unicode-math-table.tex": 4640456,
+                "main.aux": 12331
+              },
+              "inclusive_ns": {
+                "lookup": 53718664,
+                "reload": 2290,
+                "format": 252333916,
+                "font": 43513825,
+                "bk10.clo": 36851909,
+                "book.cls": 39075914,
+                "l3backend-xetex.def": 1427592,
+                "expl3.sty": 3509052,
+                "xparse.sty": 621588,
+                "l3keys2e.sty": 401792,
+                "fontenc.sty": 192765,
+                "fontspec.cfg": 241988,
+                "fontspec-xetex.sty": 106646512,
+                "fontspec.sty": 108607800,
+                "ts1enc.def": 501125,
+                "fix-cm.sty": 2025479,
+                "amsgen.sty": 125763,
+                "amstext.sty": 1541295,
+                "amsbsy.sty": 287138,
+                "amsopn.sty": 389211,
+                "amsmath.sty": 10341393,
+                "unicode-math-table.tex": 4640456,
+                "unicode-math-xetex.sty": 155314196,
+                "unicode-math.sty": 162187038,
+                "main.aux": 12331
+              },
+              "events": {
+                "input": 22,
+                "line": 9,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 100,
+                "write_0": 2,
+                "write_17": 188,
+                "font": 18,
+                "leave": 21,
+                "page_break": 1,
+                "lookup_failed": 36,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:9 open 1": 1
+              },
+              "body_line": 10,
+              "trace": "polyglot-math-unchanged-2.json.gz",
+              "sha256": "3d444593fb68033c7082d89963c995dfaa62297fedb9ac944dff08f8952ae292"
+            }
+          ],
+          "control_s": [
+            0.9018854815512896,
+            0.8760838769376278
+          ],
+          "probe_s": [
+            0.8904509171843529,
+            0.8666421677917242
+          ],
+          "oracle_sha256": "fb5101bffb3cdb5f890085a01d5fde56ea2cd8bae1993453f8afbc5c05b7e793",
+          "xdv": [
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+          ],
+          "diagnostics": [
+            [],
+            []
+          ]
+        }
+      }
+    }
+  },
+  "tools": {
+    "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+    "bangtex_preamble.py": "effa9302a4ad57a3e66e6aece2e9dd577f4631da518fac6b37ab244a0f08a97e",
+    "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+  },
+  "pdf_policy": "every",
+  "probe_sha256": "65e2cf9f786bd8869dd579d2bb334130b2220edb1fe6a1b546a3b28943098780"
+}

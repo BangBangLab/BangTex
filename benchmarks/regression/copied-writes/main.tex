@@ -1,0 +1,7 @@
+\documentclass{article}
+\begin{document}
+\newwrite\events\immediate\openout\events=events.probe
+\def\state{never}\setbox0=\hbox{Copy\write\events{\state/\thepage}}
+\def\state{first}\copy0\clearpage\def\state{second}\box0\clearpage
+\immediate\closeout\events
+\end{document}

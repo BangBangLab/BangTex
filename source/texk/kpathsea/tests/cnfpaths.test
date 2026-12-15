@@ -1,0 +1,30 @@
+#! /bin/sh
+# Exercise ownership of continued lines, expanded paths and search lists.
+set -eu
+dir=cnfpaths-$$
+mkdir "$dir"
+trap 'rm -rf "$dir"' 0
+mkdir "$dir/one" "$dir/two" "$dir/empty"
+touch "$dir/one/shared.tex" "$dir/two/shared.tex"
+TEXMFCNF=$dir
+export TEXMFCNF
+unset TEXINPUTS TEXINPUTS_kpsewhich TEXMFDBS
+cat >"$dir/texmf.cnf" <<'EOF'
+BT_CONT = one\
+two\
+three
+TEXINPUTS = $TEXMFCNF/{one,{two,one}}
+TEXMFDBS = !!$TEXMFCNF
+EOF
+printf 'BT_FINAL = last\\' >>"$dir/texmf.cnf"
+printf './empty:\n\n./one:\nshared.tex\n./two:\nshared.tex\n./empty:\n' >"$dir/ls-R"
+test "$(./kpsewhich --var-value=BT_CONT 2>"$dir/warn")" = onetwothree
+test "$(grep -c 'Last line of file ends with' "$dir/warn")" = 1
+test "$(./kpsewhich --var-value=BT_FINAL)" = last
+test "$(./kpsewhich --expand-braces='x{a,{b,c}}{1,2}')" = xa1:xb1:xc1:xa2:xb2:xc2
+test "$(./kpsewhich --expand-path='$TEXMFCNF/{one,two}')" = "$dir/one:$dir/two"
+test "$(./kpsewhich shared.tex)" = "$dir/one/shared.tex"
+# Uniqify keeps the last occurrence of a duplicated path.
+test "$(./kpsewhich --all shared.tex)" = "$dir/two/shared.tex
+$dir/one/shared.tex"
+if ./kpsewhich --must-exist absent.tex; then exit 1; fi

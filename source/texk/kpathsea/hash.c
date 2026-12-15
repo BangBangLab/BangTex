@@ -133,6 +133,25 @@ hash_insert_normalized (hash_table_type *table,
     }
 }
 
+/* A single owner for the node and its filename. The directory remains
+   shared by all its files. The normal hash and lookup order are unchanged.  */
+void
+hash_insert_db (hash_table_type *table, hash_element_type **tails,
+                const_string key, size_t length, const_string value)
+{
+  unsigned n = hash_normalized (*table, key);
+  hash_element_type *node = (hash_element_type *) xmalloc (sizeof (*node) + length + 1);
+
+  node->key = memcpy (node + 1, key, length + 1);
+  node->value = value;
+  node->next = NULL;
+  if (tails[n])
+    tails[n]->next = node;
+  else
+    table->buckets[n] = node;
+  tails[n] = node;
+}
+
 /* Remove a (KEY, VALUE) pair.  */
 
 void
@@ -260,7 +279,8 @@ hash_free (hash_table_type table)
     p = (struct hash_element_struct *)table.buckets;
     while (p != NULL) {
         q = p->next;
-        free ((char *)p->key);
+        if (p->key != (const_string) (p + 1))
+            free ((char *)p->key);
         free ((char *)p->value);
         free (p);
         p = q;

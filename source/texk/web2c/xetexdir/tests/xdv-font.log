@@ -1,0 +1,5 @@
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**xdv-font
+(./xdv-font.tex [0] )
+Output written on xdv-font.xdv (1 page, 320 bytes).

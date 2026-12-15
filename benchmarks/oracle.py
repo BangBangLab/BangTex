@@ -1,9 +1,8 @@
 """Same-toolchain output oracle for XeLaTeX workloads.
 
-Run outside the timed region. Text layout, page geometry, 96-DPI RGB pixels
-and TeX sidecars are compared, not PDF serialization, metadata, link targets
-or accessibility structure. Raster hashes require matching Poppler and fonts;
-they cannot rule out differences below raster resolution.
+Compare text, geometry, 96-DPI pixels and sidecars outside the timed region.
+Cases can opt into link and 300-DPI region checks. PDF serialization, metadata
+and accessibility structure are outside this oracle. Use matching Poppler and fonts.
 """
 
 import hashlib
@@ -16,6 +15,9 @@ from pathlib import Path
 
 DPI = 96
 SIDECARS = {".aux", ".toc", ".out", ".lof", ".lot", ".nav", ".snm", ".bbl", ".idx"}
+CONVERGENCE_EXTS = SIDECARS | {".ind", ".bcf", ".probe", ".vrb"}
+EVIDENCE_EXTS = (".log", *sorted(CONVERGENCE_EXTS))
+DIAGNOSTIC_RE = re.compile(r"Warning:|Missing character:|^! |^.*:\d+: |^BT:")
 
 
 class OracleError(ValueError):
@@ -23,7 +25,7 @@ class OracleError(ValueError):
 
 
 def _run(*args):
-    proc = subprocess.run(args, capture_output=True, env={**os.environ, "LC_ALL": "C"})
+    proc = subprocess.run(args, capture_output=True, timeout=180, env={**os.environ, "LC_ALL": "C"})
     if proc.returncode:
         raise OracleError(f"{args[0]} failed: {proc.stderr.decode(errors='replace').strip()}")
     return proc.stdout
@@ -90,6 +92,8 @@ def fingerprint(pdf: Path, case: dict) -> dict:
     whitespace). expect_files checks literal UTF-8 substrings. Fingerprint
     common job sidecars and explicitly asserted files except volatile logs.
     """
+    if not Path(pdf).is_file():
+        raise OracleError(f"expected output missing: {Path(pdf).name}")
     pdf = Path(pdf).resolve(strict=True)
     pages = _geometry(pdf)
     if "expect_pages" in case and len(pages) != case["expect_pages"]:
@@ -121,5 +125,84 @@ def fingerprint(pdf: Path, case: dict) -> dict:
                     hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                     for path in sorted(sidecars)}
     _render(pdf, pages)
-    return {"schema": 1, "raster_dpi": DPI, "pages": len(pages),
-            "page_fingerprints": pages, "sidecars": side_digests}
+    result = {"schema": 1, "raster_dpi": DPI, "pages": len(pages),
+              "page_fingerprints": pages, "sidecars": side_digests}
+    if "links" in case:
+        result["links"] = check_links(pdf, case["links"])
+    for box in case.get("regions", []):
+        if len(box) != 5 or not 1 <= box[0] <= len(pages):
+            raise OracleError(f"invalid page or region: {box}")
+        page = pages[box[0] - 1]
+        page.setdefault("regions_300dpi", []).append(region(pdf, *box))
+    return result
+
+
+def links(pdf):
+    """Keep duplicate links, their labels and the absolute PDF page numbers."""
+    import xml.etree.ElementTree as ET
+
+    xml = _run("pdftohtml", "-q", "-i", "-xml", "-stdout", str(pdf))
+    found = []
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError as exc:
+        raise OracleError(f"cannot parse internal links: {exc}") from exc
+    for page in root.findall("page"):
+        for a in page.iter("a"):
+            target = a.get("href", "").rpartition("#")[2]
+            if target.isdigit():
+                found.append([int(page.get("number")), " ".join("".join(a.itertext()).split()),
+                              int(target)])
+    return sorted(found)
+
+
+def check_links(pdf, expected):
+    found = links(pdf)
+    for source, label, target in expected:
+        actual = [end for start, text, end in found if start == source and text == label]
+        if not actual or any(end != target for end in actual):
+            raise OracleError(f"page {source} link {label!r}: expected page {target}, got {actual}")
+    return found
+
+
+def region(pdf, page, x, y, width, height):
+    """Coordinates in pixels, measured from the top left of a 300 DPI page."""
+    raster = _run("pdftoppm", "-r", "300", "-f", str(page), "-l", str(page),
+                  "-x", str(x), "-y", str(y), "-W", str(width), "-H", str(height),
+                  "-singlefile", str(pdf))
+    header = f"P6\n{width} {height}\n255\n".encode()
+    if not raster.startswith(header) or len(raster) != len(header) + 3 * width * height:
+        raise OracleError(f"page {page}: invalid or cropped 300 DPI region")
+    return hashlib.sha256(raster).hexdigest()
+
+
+def file_state(work):
+    """Include per-chapter auxiliaries and index data in the convergence test."""
+    return {p.relative_to(work).as_posix(): hashlib.sha256(
+                p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for p in sorted(work.rglob("*")) if p.is_file() and p.suffix in CONVERGENCE_EXTS}
+
+
+def pass_record(work, output, code, expected):
+    """Use stable messages, never compare a full engine banner or memory statistics."""
+    normalized = output.replace(str(work), "<job>").replace("\r\n", "\n")
+    diagnostics = [line.strip() for line in normalized.splitlines()
+                   if DIAGNOSTIC_RE.search(line)]
+    for message in expected.get("messages", []):
+        if message not in normalized:
+            raise OracleError(f"missing diagnostic {message!r}")
+    for message in expected.get("forbid", []):
+        if message in normalized:
+            raise OracleError(f"unexpected diagnostic {message!r}")
+    for name in expected.get("absent", []):
+        if (work / name).exists():
+            raise OracleError(f"stale or unexpected {name}")
+    for name, markers in expected.get("files", {}).items():
+        path = work / name
+        if not path.is_file():
+            raise OracleError(f"missing {name}")
+        content = path.read_text(errors="replace")
+        for marker in markers:
+            if marker not in content:
+                raise OracleError(f"{name} missing {marker!r}")
+    return {"exit": code, "diagnostics": diagnostics, "files": file_state(work)}

@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "command": "survey",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    40,
+    41
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "bibtex-citations": {
+      "inputs_sha256": "98adcbf79839c5e72a95b24b0764bdfac9eb8eaf2c5146d37a43a204e3b9bcfa",
+      "states": {
+        "initial": {
+          "passes": [
+            {
+              "preamble_ns": 51671333,
+              "exclusive_ns": {
+                "main.tex": 8342916,
+                "lookup": 557705,
+                "article.cls": 2230987,
+                "size10.clo": 812654,
+                "font": 37861857,
+                "l3backend-xetex.def": 1725440,
+                "ts1cmr.fd": 139774
+              },
+              "inclusive_ns": {
+                "lookup": 61430816,
+                "reload": 3460,
+                "format": 272427046,
+                "font": 38009342,
+                "size10.clo": 38821996,
+                "article.cls": 41086263,
+                "l3backend-xetex.def": 1725440,
+                "ts1cmr.fd": 139774
+              },
+              "events": {
+                "input": 5,
+                "line": 2,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 14,
+                "write_0": 2,
+                "write_17": 36,
+                "font": 1,
+                "leave": 4,
+                "page_break": 1,
+                "lookup_failed": 2,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:2 open 1": 1
+              },
+              "body_line": 3,
+              "trace": "bibtex-citations-initial-1.json.gz",
+              "sha256": "441b102c30598f6c7dd58c267222d6fcb7b57fdf129439a5ec62e7d04c845d46"
+            },
+            {
+              "preamble_ns": 52081645,
+              "exclusive_ns": {
+                "main.tex": 8497410,
+                "lookup": 406642,
+                "article.cls": 2254546,
+                "size10.clo": 827105,
+                "font": 38222358,
+                "l3backend-xetex.def": 1732650,
+                "main.aux": 9030,
+                "ts1cmr.fd": 131904
+              },
+              "inclusive_ns": {
+                "lookup": 62760597,
+                "reload": 4340,
+                "format": 250264727,
+                "font": 38374133,
+                "size10.clo": 39201238,
+                "article.cls": 41487795,
+                "l3backend-xetex.def": 1732650,
+                "main.aux": 9030,
+                "ts1cmr.fd": 131904
+              },
+              "events": {
+                "input": 6,
+                "line": 2,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 15,
+                "write_0": 1,
+                "write_17": 36,
+                "font": 1,
+                "leave": 5,
+                "page_break": 1,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:2 open 1": 1
+              },
+              "body_line": 3,
+              "trace": "bibtex-citations-initial-2.json.gz",
+              "sha256": "e43076a85b4cad2b706288d4f50f18c2424fe16092ed8048b2e6c9278c62bf7e"
+            },
+            {
+              "preamble_ns": 52173817,
+              "exclusive_ns": {
+                "main.tex": 8489605,
+                "lookup": 416764,
+                "article.cls": 2197675,
+                "size10.clo": 778752,
+                "font": 38389895,
+                "l3backend-xetex.def": 1733761,
+                "main.aux": 34741,
+                "ts1cmr.fd": 132624
+              },
+              "inclusive_ns": {
+                "lookup": 58156723,
+                "reload": 2730,
+                "format": 252040779,
+                "font": 38541219,
+                "size10.clo": 39319971,
+                "article.cls": 41549216,
+                "l3backend-xetex.def": 1733761,
+                "main.aux": 34741,
+                "ts1cmr.fd": 132624
+              },
+              "events": {
+                "input": 6,
+                "line": 2,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 15,
+                "write_0": 1,
+                "write_17": 36,
+                "font": 1,
+                "leave": 5,
+                "page_break": 1,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:2 open 1": 1
+              },
+              "body_line": 3,
+              "trace": "bibtex-citations-initial-3.json.gz",
+              "sha256": "c3a2055fb0061ac87ef62521ff82cb9e533373bece2229c537033e8b8069eff6"
+            }
+          ],
+          "control_s": [
+            0.4291385253891349,
+            0.39368036575615406,
+            0.38670457247644663
+          ],
+          "probe_s": [
+            0.41460229828953743,
+            0.40162581764161587,
+            0.3941099178045988
+          ],
+          "oracle_sha256": "edb8ac94aed962baeafc30b6102e2a80a6b663a726b39bb3d28626eacf168ad1",
+          "xdv": [
+            "fe460c57f41c2360c7e6783e6c213346afcac665c8b20818804988ceeafff029",
+            "98871df3722ba0077f48602f6f7ef769ffc360a5422fc6ad2755c57195fbcfbc",
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638"
+          ],
+          "diagnostics": [
+            [
+              "LaTeX Warning: Citation `atlas' on page 1 undefined on input line 4.",
+              "LaTeX Warning: Citation `protocol' on page 1 undefined on input line 4.",
+              "LaTeX Warning: Citation `atlas' on page 2 undefined on input line 7.",
+              "LaTeX Warning: Citation `signal' on page 2 undefined on input line 7.",
+              "LaTeX Warning: There were undefined references."
+            ],
+            [
+              "LaTeX Warning: Citation `atlas' on page 1 undefined on input line 4.",
+              "LaTeX Warning: Citation `protocol' on page 1 undefined on input line 4.",
+              "LaTeX Warning: Citation `atlas' on page 2 undefined on input line 7.",
+              "LaTeX Warning: Citation `signal' on page 2 undefined on input line 7.",
+              "LaTeX Warning: There were undefined references.",
+              "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right."
+            ],
+            []
+          ]
+        },
+        "unchanged": {
+          "passes": [
+            {
+              "preamble_ns": 54322241,
+              "exclusive_ns": {
+                "main.tex": 8678156,
+                "lookup": 410913,
+                "article.cls": 2311177,
+                "size10.clo": 967978,
+                "font": 40055713,
+                "l3backend-xetex.def": 1736320,
+                "main.aux": 22390,
+                "ts1cmr.fd": 139594
+              },
+              "inclusive_ns": {
+                "lookup": 53682702,
+                "reload": 13721,
+                "format": 257597121,
+                "font": 40220558,
+                "size10.clo": 41188536,
+                "article.cls": 43531775,
+                "l3backend-xetex.def": 1736320,
+                "main.aux": 22390,
+                "ts1cmr.fd": 139594
+              },
+              "events": {
+                "input": 6,
+                "line": 2,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 15,
+                "write_0": 1,
+                "write_17": 36,
+                "font": 1,
+                "leave": 5,
+                "page_break": 1,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:2 open 1": 1
+              },
+              "body_line": 3,
+              "trace": "bibtex-citations-unchanged-1.json.gz",
+              "sha256": "523df1d5b87ebfd90fe7b2789c45bac28249bb6fb1fa6e26fdaad22dde728633"
+            },
+            {
+              "preamble_ns": 77873850,
+              "exclusive_ns": {
+                "main.tex": 9051644,
+                "lookup": 473045,
+                "article.cls": 2250876,
+                "size10.clo": 785762,
+                "font": 63243412,
+                "l3backend-xetex.def": 1837394,
+                "main.aux": 25251,
+                "ts1cmr.fd": 206466
+              },
+              "inclusive_ns": {
+                "lookup": 52333154,
+                "reload": 3390,
+                "format": 256128238,
+                "font": 63420897,
+                "size10.clo": 64206659,
+                "article.cls": 66489427,
+                "l3backend-xetex.def": 1837394,
+                "main.aux": 25251,
+                "ts1cmr.fd": 206466
+              },
+              "events": {
+                "input": 6,
+                "line": 2,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 15,
+                "write_0": 1,
+                "write_17": 36,
+                "font": 1,
+                "leave": 5,
+                "page_break": 1,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:2 open 1": 1
+              },
+              "body_line": 3,
+              "trace": "bibtex-citations-unchanged-2.json.gz",
+              "sha256": "4b061ce3957b9a7191b3c3ef3cd78d09745514c21b01112e382b8ebba8753342"
+            },
+            {
+              "preamble_ns": 59148371,
+              "exclusive_ns": {
+                "main.tex": 9238268,
+                "lookup": 455312,
+                "article.cls": 2603548,
+                "size10.clo": 891406,
+                "font": 44001459,
+                "l3backend-xetex.def": 1795023,
+                "main.aux": 25101,
+                "ts1cmr.fd": 138254
+              },
+              "inclusive_ns": {
+                "lookup": 59582593,
+                "reload": 6491,
+                "format": 270578100,
+                "font": 44171223,
+                "size10.clo": 45062629,
+                "article.cls": 47700017,
+                "l3backend-xetex.def": 1795023,
+                "main.aux": 25101,
+                "ts1cmr.fd": 138254
+              },
+              "events": {
+                "input": 6,
+                "line": 2,
+                "write_16": 2,
+                "calendar": 5,
+                "timer": 1,
+                "lookup": 15,
+                "write_0": 1,
+                "write_17": 36,
+                "font": 1,
+                "leave": 5,
+                "page_break": 1,
+                "open": 1,
+                "write_1": 1
+              },
+              "sites": {
+                "main.tex:1 calendar 0": 2,
+                "main.tex:1 calendar 1": 1,
+                "main.tex:1 calendar 2": 1,
+                "main.tex:1 calendar 3": 1,
+                "main.tex:1 timer 1": 1,
+                "main.tex:2 open 1": 1
+              },
+              "body_line": 3,
+              "trace": "bibtex-citations-unchanged-3.json.gz",
+              "sha256": "68fe892b8cc1b6ebe882b91a8bcde5eb9d1578074fdd725048cfd8d7a1ae84a5"
+            }
+          ],
+          "control_s": [
+            0.409037034958601,
+            0.38177478685975075,
+            0.39704511407762766
+          ],
+          "probe_s": [
+            0.4389656698331237,
+            0.41881887149065733,
+            0.42809746228158474
+          ],
+          "oracle_sha256": "09c2c662167d6f9d47ca19ad636021db1f0a252e23a004f57b470d8b28f337b0",
+          "xdv": [
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638",
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638",
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638"
+          ],
+          "diagnostics": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    }
+  },
+  "tools": {
+    "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+    "bangtex_preamble.py": "effa9302a4ad57a3e66e6aece2e9dd577f4631da518fac6b37ab244a0f08a97e",
+    "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+  },
+  "pdf_policy": "every",
+  "probe_sha256": "65e2cf9f786bd8869dd579d2bb334130b2220edb1fe6a1b546a3b28943098780"
+}

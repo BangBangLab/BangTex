@@ -1,0 +1,18 @@
+\documentclass{beamer}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\section{Measurements}
+\begin{frame}[label=graph]{Successive estimates}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=4.8cm,xmin=0,xmax=4,ymin=0,ymax=16]
+\addplot[blue,mark=*] coordinates {(0,0)(1,1)(2,4)};
+\only<2->{\addplot[red,mark=square] coordinates {(2,4)(3,9)};}
+\only<3>{\addplot[green,mark=triangle] coordinates {(3,9)(4,16)};}
+\end{axis}
+\end{tikzpicture}
+\only<1>{Start plot}\only<2>{Middle plot}\only<3>{Final plot}
+\end{frame}
+\begin{frame}{Review}\hyperlink{graph<2>}{Replay}\end{frame}
+\againframe<2>{graph}
+\end{document}

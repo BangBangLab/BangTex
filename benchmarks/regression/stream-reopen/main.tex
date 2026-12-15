@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\newwrite\w\immediate\openout\w=one.probe
+First\write\w{one}\clearpage\immediate\closeout\w
+\immediate\openout\w=two.probe Second\write\w{two}\clearpage\immediate\closeout\w
+\end{document}

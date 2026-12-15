@@ -1,0 +1,16 @@
+\documentclass[twocolumn]{article}
+\usepackage{amsmath,subcaption,hyperref}
+\title{Sampling rates under a two-column constraint}\author{Layout Group}
+\newcount\batch
+\begin{document}\maketitle
+\section{Observations}
+The paired charts in Figure~\ref{both} follow \cite{pair}.
+\begin{figure*}[t]\centering
+\subcaptionbox{Left chart\label{left}}{\rule{.35\textwidth}{30pt}}\qquad
+\subcaptionbox{Right chart\label{right}}{\rule{.35\textwidth}{25pt}}
+\caption{Paired samples}\label{both}\end{figure*}
+\input{results}
+\appendix\section{Error estimates}\label{app}
+Right panel \ref{right}. Final observation in equation~\eqref{r24}.
+\bibliographystyle{unsrt}\bibliography{papers}
+\end{document}

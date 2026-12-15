@@ -1,0 +1,9 @@
+\loop
+\advance\batch by 1
+\paragraph{Sample \number\batch.}
+Repeated measurements appear in the opposite column.\footnote{Check \number\batch.}
+\begin{align}
+r_{\number\batch} &= \sum_{i=1}^{\number\batch} x_i \label{r\number\batch}\\
+d_{\number\batch} &= r_{\number\batch} - \overline{x}
+\end{align}
+\ifnum\batch<24\repeat

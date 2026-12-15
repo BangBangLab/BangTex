@@ -324,7 +324,7 @@ xetex_ch_synctex = \
 xetex_post_ch_synctex = \
 	synctexdir/synctex-xe-rec.ch3
 
-dist_xetex_SOURCES += \
+xetex_dist += \
 	synctexdir/synctex.c \
 	synctexdir/synctex.h \
 	synctexdir/synctex-common.h \

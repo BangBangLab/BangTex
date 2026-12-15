@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "command": "timing",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    24,
+    25
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "exam-table": {
+      "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+      "samples": {
+        "plain": [
+          {
+            "initial": {
+              "total_s": 3.996984305791557,
+              "cpu_s": 3.980214,
+              "peak_kib": 216712,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "unchanged": {
+              "total_s": 3.907532730139792,
+              "cpu_s": 3.8923159999999997,
+              "peak_kib": 216616,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "body": {
+              "total_s": 4.383529110811651,
+              "cpu_s": 4.11144,
+              "peak_kib": 216620,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            },
+            "rebuild": {
+              "total_s": 4.513773773796856,
+              "cpu_s": 4.347142,
+              "peak_kib": 216520,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.894672492519021,
+              "cpu_s": 3.866651,
+              "peak_kib": 216636,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "unchanged": {
+              "total_s": 3.7707624239847064,
+              "cpu_s": 3.7629789999999996,
+              "peak_kib": 216356,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "body": {
+              "total_s": 3.7818755730986595,
+              "cpu_s": 3.7579719999999996,
+              "peak_kib": 216540,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            },
+            "rebuild": {
+              "total_s": 3.7621219931170344,
+              "cpu_s": 3.748074,
+              "peak_kib": 216544,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.890834691002965,
+              "cpu_s": 3.872619,
+              "peak_kib": 216724,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "unchanged": {
+              "total_s": 3.7890122970566154,
+              "cpu_s": 3.764363,
+              "peak_kib": 216464,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "body": {
+              "total_s": 3.784414868801832,
+              "cpu_s": 3.753431,
+              "peak_kib": 216624,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            },
+            "rebuild": {
+              "total_s": 3.72718857601285,
+              "cpu_s": 3.7195590000000003,
+              "peak_kib": 216588,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.911614858545363,
+              "cpu_s": 3.892219,
+              "peak_kib": 216708,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "unchanged": {
+              "total_s": 3.8529650336131454,
+              "cpu_s": 3.825217,
+              "peak_kib": 216572,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "body": {
+              "total_s": 3.818337340839207,
+              "cpu_s": 3.796712,
+              "peak_kib": 216604,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            },
+            "rebuild": {
+              "total_s": 3.749933023005724,
+              "cpu_s": 3.748763,
+              "peak_kib": 216640,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.8492087507620454,
+              "cpu_s": 3.837803,
+              "peak_kib": 216648,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "unchanged": {
+              "total_s": 3.770204874686897,
+              "cpu_s": 3.759055,
+              "peak_kib": 216688,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "body": {
+              "total_s": 3.809812785126269,
+              "cpu_s": 3.797155,
+              "peak_kib": 216264,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            },
+            "rebuild": {
+              "total_s": 3.777339984662831,
+              "cpu_s": 3.776494,
+              "peak_kib": 216640,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.88252005726099,
+              "cpu_s": 3.858463,
+              "peak_kib": 216480,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "unchanged": {
+              "total_s": 3.769569033756852,
+              "cpu_s": 3.735596,
+              "peak_kib": 216464,
+              "cache": "plain",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39764916
+            },
+            "body": {
+              "total_s": 3.7592036081478,
+              "cpu_s": 3.749667,
+              "peak_kib": 216248,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            },
+            "rebuild": {
+              "total_s": 3.7536304714158177,
+              "cpu_s": 3.729214,
+              "peak_kib": 216720,
+              "cache": "plain",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39764916
+            }
+          }
+        ],
+        "profile": [
+          {
+            "initial": {
+              "total_s": 4.088244464248419,
+              "cpu_s": 3.992518,
+              "peak_kib": 218440,
+              "cache": "built",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "unchanged": {
+              "total_s": 2.3688279623165727,
+              "cpu_s": 2.343705,
+              "peak_kib": 218440,
+              "cache": "hit",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "body": {
+              "total_s": 2.328731609508395,
+              "cpu_s": 2.3238779999999997,
+              "peak_kib": 217964,
+              "cache": "hit",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39980832
+            },
+            "rebuild": {
+              "total_s": 3.7477853503078222,
+              "cpu_s": 3.7413800000000004,
+              "peak_kib": 218532,
+              "cache": "built",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 79961664
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.792440677061677,
+              "cpu_s": 3.7927280000000003,
+              "peak_kib": 218320,
+              "cache": "built",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "unchanged": {
+              "total_s": 2.330058160237968,
+              "cpu_s": 2.3283940000000003,
+              "peak_kib": 218008,
+              "cache": "hit",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "body": {
+              "total_s": 2.28910843282938,
+              "cpu_s": 2.278735,
+              "peak_kib": 218260,
+              "cache": "hit",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39980832
+            },
+            "rebuild": {
+              "total_s": 3.7205000780522823,
+              "cpu_s": 3.695922,
+              "peak_kib": 218244,
+              "cache": "built",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 79961664
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.716017005033791,
+              "cpu_s": 3.6863219999999997,
+              "peak_kib": 218308,
+              "cache": "built",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "unchanged": {
+              "total_s": 2.325115974061191,
+              "cpu_s": 2.3205,
+              "peak_kib": 218340,
+              "cache": "hit",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "body": {
+              "total_s": 2.3394921300932765,
+              "cpu_s": 2.32156,
+              "peak_kib": 218268,
+              "cache": "hit",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39980832
+            },
+            "rebuild": {
+              "total_s": 3.726229232735932,
+              "cpu_s": 3.719901,
+              "peak_kib": 218344,
+              "cache": "built",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 79961664
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.763089584186673,
+              "cpu_s": 3.7381699999999998,
+              "peak_kib": 218248,
+              "cache": "built",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "unchanged": {
+              "total_s": 2.3157166596502066,
+              "cpu_s": 2.300599,
+              "peak_kib": 218268,
+              "cache": "hit",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "body": {
+              "total_s": 2.363925874233246,
+              "cpu_s": 2.345532,
+              "peak_kib": 218308,
+              "cache": "hit",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39980832
+            },
+            "rebuild": {
+              "total_s": 3.7258306769654155,
+              "cpu_s": 3.7090099999999997,
+              "peak_kib": 218416,
+              "cache": "built",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 79961664
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.68283227737993,
+              "cpu_s": 3.685741,
+              "peak_kib": 218480,
+              "cache": "built",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "unchanged": {
+              "total_s": 2.336973490193486,
+              "cpu_s": 2.3247199999999997,
+              "peak_kib": 218232,
+              "cache": "hit",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "body": {
+              "total_s": 2.3405400132760406,
+              "cpu_s": 2.325779,
+              "peak_kib": 218476,
+              "cache": "hit",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39980832
+            },
+            "rebuild": {
+              "total_s": 3.7803527573123574,
+              "cpu_s": 3.7733879999999997,
+              "peak_kib": 218400,
+              "cache": "built",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 79961664
+            }
+          },
+          {
+            "initial": {
+              "total_s": 3.7953960029408336,
+              "cpu_s": 3.755617,
+              "peak_kib": 218236,
+              "cache": "built",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "unchanged": {
+              "total_s": 2.3447243981063366,
+              "cpu_s": 2.324492,
+              "peak_kib": 218444,
+              "cache": "hit",
+              "oracle_sha256": "943e1b33a111a532bff778d5a9912be4b3ae12d738b47eb6873575376f6a7d83",
+              "bytes": 39980832
+            },
+            "body": {
+              "total_s": 2.3011558363214135,
+              "cpu_s": 2.2843970000000002,
+              "peak_kib": 218388,
+              "cache": "hit",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 39980832
+            },
+            "rebuild": {
+              "total_s": 3.758307103998959,
+              "cpu_s": 3.7256790000000004,
+              "peak_kib": 218392,
+              "cache": "built",
+              "oracle_sha256": "a7646dfc3d12d7ad048c60ddb8ceb34a22f6f9051d82c2782814479c221233db",
+              "bytes": 79961664
+            }
+          }
+        ]
+      },
+      "summary": {
+        "stages": {
+          "initial": {
+            "plain": {
+              "median_s": 3.892753591760993,
+              "stdev_s": 0.04985439315568302,
+              "median_cpu_s": 3.8696349999999997,
+              "max_peak_kib": 216724
+            },
+            "profile": {
+              "median_s": 3.777765130624175,
+              "stdev_s": 0.14495936574147678,
+              "median_cpu_s": 3.7468934999999997,
+              "max_peak_kib": 218480
+            },
+            "pairs": 6,
+            "wins": 5,
+            "delta_ms": -114.98846113681793,
+            "gain_pct": 2.9539106040564866,
+            "meets_gate": false
+          },
+          "unchanged": {
+            "plain": {
+              "median_s": 3.779887360520661,
+              "stdev_s": 0.05754478826030026,
+              "median_cpu_s": 3.7636709999999995,
+              "max_peak_kib": 216688
+            },
+            "profile": {
+              "median_s": 2.333515825215727,
+              "stdev_s": 0.018520417301350973,
+              "median_cpu_s": 2.3246059999999997,
+              "max_peak_kib": 218444
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1446.3715353049338,
+            "gain_pct": 38.264937479663494,
+            "meets_gate": true
+          },
+          "body": {
+            "plain": {
+              "median_s": 3.7971138269640505,
+              "stdev_s": 0.24293290653687788,
+              "median_cpu_s": 3.777342,
+              "max_peak_kib": 216624
+            },
+            "profile": {
+              "median_s": 2.334111869800836,
+              "stdev_s": 0.02760233301385916,
+              "median_cpu_s": 2.3227189999999998,
+              "max_peak_kib": 218476
+            },
+            "pairs": 6,
+            "wins": 6,
+            "delta_ms": -1463.0019571632147,
+            "gain_pct": 38.52931525976785,
+            "meets_gate": true
+          },
+          "rebuild": {
+            "plain": {
+              "median_s": 3.757876232266426,
+              "stdev_s": 0.310592613149241,
+              "median_cpu_s": 3.7484184999999997,
+              "max_peak_kib": 216720
+            },
+            "profile": {
+              "median_s": 3.737007291521877,
+              "stdev_s": 0.023386140599456477,
+              "median_cpu_s": 3.7227900000000003,
+              "max_peak_kib": 218532
+            },
+            "pairs": 6,
+            "wins": 4,
+            "delta_ms": -20.868940744549036,
+            "gain_pct": 0.5553386927797388,
+            "meets_gate": false
+          }
+        },
+        "hit_gate": true,
+        "additional_hits_to_break_even": 0
+      }
+    }
+  },
+  "tools": {
+    "bangtex-multipass": "5e015b47bf307b665624e0d5b95b5c6e0ef3a1260712b17abb9305149e0ce57e",
+    "bangtex_preamble.py": "3e6419abba3cd39e12f78a132a472791b5780655b46cb886ec46451ef4ae262e",
+    "bangtex_format_cache.py": "c06f8e90989dbcb4ab68cecb5654fd0bfafca8b4c553ab8af5f97dd171fcf15e"
+  },
+  "pdf_policy": "last",
+  "warmups": 1,
+  "pairs": 6,
+  "order": "AB/BA"
+}

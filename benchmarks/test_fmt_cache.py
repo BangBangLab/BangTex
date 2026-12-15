@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 try:
     from .profiling.fmt_cache import materialize
@@ -54,3 +55,27 @@ class FormatCache(unittest.TestCase):
         path.write_bytes(b"broken format!!")
         self.assertEqual(self.prepare().read_bytes(), b"original format")
         self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_wrong_entry_with_valid_plain_checksum_is_ignored(self):
+        first = self.prepare()
+        self.src.write_bytes(gzip.compress(b"second", mtime=0))
+        second = self.prepare()
+        second.unlink()
+        (second.parent / first.name).write_bytes(first.read_bytes())
+        self.assertEqual(self.prepare().read_bytes(), b"second")
+
+    def test_failed_publication_cleans_temporary_file(self):
+        with patch("os.replace", side_effect=PermissionError("read only")):
+            with self.assertRaises(PermissionError):
+                self.prepare()
+        self.assertFalse(any(p.is_file() for p in self.cache.rglob("*")))
+        self.assertEqual(self.prepare().read_bytes(), b"original format")
+
+    def test_refuses_redirected_entry(self):
+        first = self.prepare()
+        entry = first.parent
+        moved = self.root / "old"
+        entry.rename(moved)
+        entry.symlink_to(moved, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.prepare()

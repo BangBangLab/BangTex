@@ -1,0 +1,7 @@
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**format-tokens
+(./format-tokens.tex EXPAND(\guard /after/[two:one]) LEFT([two:A])
+RIGHT([C:B]) LEFT({D&E}) RIGHT(\guard ) )
+No pages of output.

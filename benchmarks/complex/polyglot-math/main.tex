@@ -1,0 +1,26 @@
+\documentclass{book}
+\usepackage{unicode-math}
+\setmathfont{XITSMath-Regular.otf}
+\newfontfamily\zh{FandolSong-Regular.otf}
+\newfontfamily\jp{HaranoAjiMincho-Regular.otf}
+\newfontfamily\kr{UnBatang.ttf}
+\newfontfamily\ar[Script=Arabic]{DejaVuSans.ttf}
+\newcount\example
+\begin{document}
+\TeXXeTstate=1 \tracinglostchars=3
+\chapter{Mixed scripts}
+\setbox0=\hbox{\zh 宽}\setbox2=\hbox{\zh 宽宽}
+\ifdim\wd2=2\wd0\else\errmessage{Unexpected CJK metrics}\fi
+\loop
+\advance\example by 1
+\noindent Example \number\example.
+{\zh 中文公式与标点。}{\jp 日本語の数学。}{\kr 수학 공식}
+\hbox{\beginR\ar العَرَبِيَّة 123\endR}
+\(\hat{x}_i=\sqrt{a_i^2+b_i^2}\) é.
+\[
+\left\langle \sum_{i=1}^{\number\example}\frac{\alpha_i}{1+\beta_i^2},
+\int_0^\infty e^{-t^2}\,dt\right\rangle
+\]
+\ifnum\example<45\repeat
+Examples complete: \the\example.
+\end{document}

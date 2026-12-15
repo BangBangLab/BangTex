@@ -1,0 +1,9 @@
+\input{pre.tex}
+\thusetup{title = {重复编译示例}, author = {示例作者}}
+\begin{document}
+\mainmatter
+\chapter{导言区缓存}
+修改本章内容后重新编译。第二章见第~\pageref{last}~页。
+\chapter{另一章}\label{last}
+\textcolor{blue}{颜色和中文字体应与完整编译一致。}
+\end{document}

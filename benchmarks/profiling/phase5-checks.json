@@ -1,0 +1,1493 @@
+{
+  "native": {
+    "bangtex-obj-kpathsea-check": [
+      "tests/cnfnewline.test",
+      "tests/cnfpaths.test",
+      "tests/kpseaccess.test",
+      "tests/kpsereadlink.test",
+      "tests/kpsestat.test",
+      "tests/kpsewhich.test"
+    ],
+    "bangtex-obj-web2c-check-bangtex": [
+      "xetexdir/xetex-xdv-font.test",
+      "xetexdir/xetex-native-dump.test",
+      "xetexdir/xetex-format-tokens.test",
+      "xetexdir/xetex-write-order.test",
+      "xetexdir/xetex-filedump.test",
+      "xetexdir/xetex-bug73.test",
+      "xetexdir/xetex.test"
+    ],
+    "bangtex-obj-web2c-check": [
+      "tangle.test",
+      "bibtex.test",
+      "dvicopy.test",
+      "dvitype.test",
+      "gftodvi.test",
+      "gftopk.test",
+      "gftype.test",
+      "mft.test",
+      "patgen.test",
+      "pktogf.test",
+      "pktype.test",
+      "pltotf.test",
+      "pooltype.test",
+      "tftopl.test",
+      "vftovp.test",
+      "vptovf.test",
+      "weave.test",
+      "tests/bibtex-openout-test.pl",
+      "tests/bibtex-longline-test.pl",
+      "tests/bibtex-mem.test",
+      "ctiedir/ctie.test",
+      "cwebdir/cweave.test",
+      "tiedir/tie.test",
+      "triptest.test",
+      "tests/write18-quote-test.pl",
+      "mftraptest.test",
+      "mfluadir/mfluatraptest.test",
+      "mfluajitdir/mfluajittraptest.test",
+      "mplibdir/dvitomp.test",
+      "mplibdir/mptraptest.test",
+      "pmpostdir/pmpost.test",
+      "pmpostdir/pmpsamp.test",
+      "pmpostdir/upmpost.test",
+      "pmpostdir/upmpsamp.test",
+      "ptexdir/pbibtex.test",
+      "ptexdir/pdvitype.test",
+      "ptexdir/ppltotf.test",
+      "ptexdir/ptftopl.test",
+      "ptexdir/pbibtex-openout-test.pl",
+      "ptexdir/pbibtex-longline-test.pl",
+      "ptexdir/pbibtex-mem.test",
+      "ptexdir/nissya.test",
+      "ptexdir/sample.test",
+      "ptexdir/yokotate.test",
+      "eptexdir/eptriptest.test",
+      "eptexdir/pdfprimitive.test",
+      "uptexdir/uptriptest.test",
+      "uptexdir/upbibtex.test",
+      "uptexdir/updvitype.test",
+      "uptexdir/uppltotf.test",
+      "uptexdir/uptftopl.test",
+      "uptexdir/yokotate.test",
+      "euptexdir/euptriptest.test",
+      "euptexdir/pdfprimitive.test",
+      "pdftexdir/wprob.test",
+      "pdftexdir/pdftex.test",
+      "pdftexdir/pdfimage.test",
+      "pdftexdir/ttf2afm.test",
+      "pdftexdir/pdftosrc.test",
+      "luatexdir/luatex.test",
+      "luatexdir/luaimage.test",
+      "luatexdir/luajittex.test",
+      "luatexdir/luajitimage.test",
+      "xetexdir/xetex-xdv-font.test",
+      "xetexdir/xetex-native-dump.test",
+      "xetexdir/xetex-format-tokens.test",
+      "xetexdir/xetex-write-order.test",
+      "xetexdir/xetex-filedump.test",
+      "xetexdir/xetex-bug73.test",
+      "xetexdir/xetex.test",
+      "omegaware/odvicopy.test",
+      "omegaware/odvitype.test",
+      "omegaware/otangle.test",
+      "omegaware/bad.test",
+      "omegaware/charwd.test",
+      "omegaware/check.test",
+      "omegaware/help.test",
+      "omegaware/level1.test",
+      "omegaware/ligkern.test",
+      "omegaware/ofonts.test",
+      "omegaware/omfonts.test",
+      "omegaware/overbmp.test",
+      "omegaware/realnum.test",
+      "omegaware/repeat.test",
+      "omegaware/selectfont.test",
+      "omegaware/shorten.test",
+      "omegaware/specialhex.test",
+      "omegaware/version.test",
+      "omegaware/vrepeat.test",
+      "omegaware/yannis.test",
+      "alephdir/aleph.test",
+      "synctexdir/synctex.test",
+      "libmd5/md5.test",
+      "bad.test",
+      "charwd.test",
+      "check.test",
+      "help.test",
+      "level1.test",
+      "ligkern.test",
+      "ofonts.test",
+      "omfonts.test",
+      "overbmp.test",
+      "realnum.test",
+      "repeat.test",
+      "selectfont.test",
+      "shorten.test",
+      "specialhex.test",
+      "version.test",
+      "yannis.test",
+      "otp2ocp.test",
+      "outocp.test"
+    ],
+    "full-obj-kpathsea-check": [
+      "tests/cnfnewline.test",
+      "tests/cnfpaths.test",
+      "tests/kpseaccess.test",
+      "tests/kpsereadlink.test",
+      "tests/kpsestat.test",
+      "tests/kpsewhich.test"
+    ],
+    "full-obj-web2c-check": [
+      "tangle.test",
+      "bibtex.test",
+      "dvicopy.test",
+      "dvitype.test",
+      "gftodvi.test",
+      "gftopk.test",
+      "gftype.test",
+      "mft.test",
+      "patgen.test",
+      "pktogf.test",
+      "pktype.test",
+      "pltotf.test",
+      "pooltype.test",
+      "tftopl.test",
+      "vftovp.test",
+      "vptovf.test",
+      "weave.test",
+      "tests/bibtex-openout-test.pl",
+      "tests/bibtex-longline-test.pl",
+      "tests/bibtex-mem.test",
+      "ctiedir/ctie.test",
+      "cwebdir/cweave.test",
+      "tiedir/tie.test",
+      "triptest.test",
+      "tests/write18-quote-test.pl",
+      "mftraptest.test",
+      "mfluadir/mfluatraptest.test",
+      "mfluajitdir/mfluajittraptest.test",
+      "mplibdir/dvitomp.test",
+      "mplibdir/mptraptest.test",
+      "pmpostdir/pmpost.test",
+      "pmpostdir/pmpsamp.test",
+      "pmpostdir/upmpost.test",
+      "pmpostdir/upmpsamp.test",
+      "etexdir/wprob.test",
+      "etexdir/etriptest.test",
+      "ptexdir/ptriptest.test",
+      "ptexdir/pbibtex.test",
+      "ptexdir/pdvitype.test",
+      "ptexdir/ppltotf.test",
+      "ptexdir/ptftopl.test",
+      "ptexdir/pbibtex-openout-test.pl",
+      "ptexdir/pbibtex-longline-test.pl",
+      "ptexdir/pbibtex-mem.test",
+      "ptexdir/nissya.test",
+      "ptexdir/sample.test",
+      "ptexdir/yokotate.test",
+      "eptexdir/eptriptest.test",
+      "eptexdir/pdfprimitive.test",
+      "uptexdir/uptriptest.test",
+      "uptexdir/upbibtex.test",
+      "uptexdir/updvitype.test",
+      "uptexdir/uppltotf.test",
+      "uptexdir/uptftopl.test",
+      "uptexdir/yokotate.test",
+      "euptexdir/euptriptest.test",
+      "euptexdir/pdfprimitive.test",
+      "pdftexdir/wprob.test",
+      "pdftexdir/pdftex.test",
+      "pdftexdir/pdfimage.test",
+      "pdftexdir/ttf2afm.test",
+      "pdftexdir/pdftosrc.test",
+      "luatexdir/luatex.test",
+      "luatexdir/luaimage.test",
+      "luatexdir/luajittex.test",
+      "luatexdir/luajitimage.test",
+      "xetexdir/xetex-xdv-font.test",
+      "xetexdir/xetex-native-dump.test",
+      "xetexdir/xetex-format-tokens.test",
+      "xetexdir/xetex-write-order.test",
+      "xetexdir/xetex-filedump.test",
+      "xetexdir/xetex-bug73.test",
+      "xetexdir/xetex.test",
+      "omegaware/odvicopy.test",
+      "omegaware/odvitype.test",
+      "omegaware/otangle.test",
+      "omegaware/bad.test",
+      "omegaware/charwd.test",
+      "omegaware/check.test",
+      "omegaware/help.test",
+      "omegaware/level1.test",
+      "omegaware/ligkern.test",
+      "omegaware/ofonts.test",
+      "omegaware/omfonts.test",
+      "omegaware/overbmp.test",
+      "omegaware/realnum.test",
+      "omegaware/repeat.test",
+      "omegaware/selectfont.test",
+      "omegaware/shorten.test",
+      "omegaware/specialhex.test",
+      "omegaware/version.test",
+      "omegaware/vrepeat.test",
+      "omegaware/yannis.test",
+      "alephdir/aleph.test",
+      "synctexdir/synctex.test",
+      "libmd5/md5.test",
+      "bad.test",
+      "charwd.test",
+      "check.test",
+      "help.test",
+      "level1.test",
+      "ligkern.test",
+      "ofonts.test",
+      "omfonts.test",
+      "overbmp.test",
+      "realnum.test",
+      "repeat.test",
+      "selectfont.test",
+      "shorten.test",
+      "specialhex.test",
+      "version.test",
+      "yannis.test",
+      "otp2ocp.test",
+      "outocp.test"
+    ]
+  },
+  "tests": {
+    "python-0": [
+      "test_bangtex.BangTexIdentity.test_default_format_banner_and_primitives",
+      "test_bangtex.BangTexIdentity.test_explicit_format_and_progname_override_default",
+      "test_bangtex.BangTexIdentity.test_version_and_help",
+      "test_bench.CompareReports.test_changed_inputs_cannot_be_compared",
+      "test_bench.CompareReports.test_different_case_sets_require_explicit_subset",
+      "test_bench.CompareReports.test_faster_but_visually_different_fails",
+      "test_bench.CompileProtocol.test_each_pass_and_bibliography_are_timed_in_order",
+      "test_bench.CompileProtocol.test_fresh_work_directory_and_exclusion_of_warmup",
+      "test_bench.CompileProtocol.test_nondeterministic_runs_cannot_produce_a_baseline",
+      "test_casefold.CasefoldSearchTest.test_absolute_path_casefold",
+      "test_casefold.CasefoldSearchTest.test_deterministic_tie_breaking_between_case_variants",
+      "test_casefold.CasefoldSearchTest.test_dir_cache_invalidates_after_openout_same_pass",
+      "test_casefold.CasefoldSearchTest.test_directory_component_is_not_casefolded",
+      "test_casefold.CasefoldSearchTest.test_disabled_by_env_or_compile_default",
+      "test_casefold.CasefoldSearchTest.test_exact_case_beats_casefold",
+      "test_casefold.CasefoldSearchTest.test_explicit_relative_openin_and_input_casefold",
+      "test_casefold.CasefoldSearchTest.test_pdf_output_embeds_casefolded_graphic",
+      "test_casefold.CasefoldSearchTest.test_relative_pdf_graphic_casefold",
+      "test_engine.EngineChecks.test_first_error_stops_input",
+      "test_engine.EngineChecks.test_initex_format_roundtrip",
+      "test_engine.EngineChecks.test_missing_input_is_diagnosed",
+      "test_engine.EngineChecks.test_pdf_internal_links_resolve_to_the_intended_pages",
+      "test_fmt_cache.FormatCache.test_corrupt_source_never_publishes_partial_format",
+      "test_fmt_cache.FormatCache.test_failed_publication_cleans_temporary_file",
+      "test_fmt_cache.FormatCache.test_hit_and_stale_source",
+      "test_fmt_cache.FormatCache.test_refuses_redirected_entry",
+      "test_fmt_cache.FormatCache.test_repair_damaged_entry_and_concurrent_publish",
+      "test_fmt_cache.FormatCache.test_wrong_entry_with_valid_plain_checksum_is_ignored",
+      "test_format_leaks.FormatLeaks.test_continuations_braces_and_lookup",
+      "test_format_leaks.FormatLeaks.test_load_and_failure_exits",
+      "test_format_stream.FormatStream.test_faults",
+      "test_glyph_cache.GlyphAdvanceTest.test_collisions_faces_sizes_and_directions",
+      "test_multipass.Multipass.test_bibtex_and_final_driver",
+      "test_multipass.Multipass.test_cache_requires_explicit_format",
+      "test_multipass.Multipass.test_cache_warning_before_first_pass_only",
+      "test_multipass.Multipass.test_failed_cached_pass_is_not_retried",
+      "test_multipass.Multipass.test_invalid_recipe",
+      "test_multipass.Multipass.test_preamble_fallback_keeps_format_cache_and_bibtex_order",
+      "test_multipass.Multipass.test_preamble_options_require_a_private_format_and_a_config",
+      "test_multipass.Multipass.test_prepares_once_and_rechecks_on_next_invocation",
+      "test_multipass.Multipass.test_stops_after_first_error",
+      "test_native_fmt.NativeFontFormatTest.test_corrupt_format_never_runs_body_then_same_path_recovers",
+      "test_native_fmt.NativeFontFormatTest.test_invalid_format_rejected_before_reading_input",
+      "test_native_fmt.NativeFontFormatTest.test_missing_native_font_rejects_stale_format_cleanly",
+      "test_native_fmt.NativeFontFormatTest.test_native_opentype_cjk_math_dump_and_pixel_parity",
+      "test_native_fmt.NativeFontFormatTest.test_outer_command_in_argument_preserves_first_diagnostic",
+      "test_native_fmt.NativeFontFormatTest.test_plain_and_gzip_format_dump_headers",
+      "test_oracle.PDFOracle.test_assertions_and_sidecar_changes",
+      "test_oracle.PDFOracle.test_metadata_is_ignored_and_visual_change_is_local",
+      "test_oracle.RGBFrames.test_truncated_frame_is_not_a_valid_page",
+      "test_output_dir.OutputDirectoryPrimitivesTest.test_filesize_moddate_dump_and_md5_find_files_in_output_directory",
+      "test_output_dir.OutputDirectoryPrimitivesTest.test_paranoid_openin_still_blocks_parent_traversal_and_dotfiles",
+      "test_phase0.LinkMutation.test_invisible_link_mutation",
+      "test_phase0.ProcessAndPasses.test_all_three_external_tools_preserve_order_and_pass_state",
+      "test_phase0.ProcessAndPasses.test_convergence_checks_do_not_modify_or_time_the_fixed_pass_output",
+      "test_phase0.ProcessAndPasses.test_expected_failure_has_no_pdf_and_cannot_mask_another_error",
+      "test_phase0.ProcessAndPasses.test_signal_timeout_and_nonzero_are_distinct",
+      "test_phase0.ProcessAndPasses.test_swapped_writes_dropped_warning_dimension_drift_and_stale_file",
+      "test_phase0.Profiles.test_legacy_has_unchanged_inputs_and_new_profiles_are_selective",
+      "test_phase0.Profiles.test_missing_dependency_is_visible_and_fails_the_run",
+      "test_phase0.Profiles.test_seeded_inputs_and_reducer",
+      "test_phase1.Attribution.test_inclusive_stacks_are_counted_only_once_in_partition",
+      "test_phase1.Attribution.test_rejects_malformed_trace_and_impossible_prefetch",
+      "test_phase1.Schedule.test_do_not_overlap_work_with_itself_or_cross_a_pass_boundary",
+      "test_phase1.Schedule.test_immediate_read_must_pay_all_costs",
+      "test_phase1.Schedule.test_later_task_consumed_first_and_wait_delays_future_dispatch",
+      "test_phase1.Schedule.test_partial_overlap_and_batch_result_cost_paid_once",
+      "test_phase2.MacroGate.test_incomplete_experiment_cannot_pass",
+      "test_phase2.MacroGate.test_watch_for_regression_above_both_thresholds",
+      "test_phase2.MacroGate.test_wins_and_gain_must_both_hold_on_real_documents",
+      "test_phase3.PrefetchGate.test_only_real_projects_qualify_and_every_project_can_regress",
+      "test_phase3.PrefetchTransport.test_queue_and_fallback",
+      "test_phase3.Replay.test_crossing_reads_copy_every_byte_and_wait_only_once",
+      "test_phase3.Replay.test_invalid_trace_or_capacity",
+      "test_phase3.Replay.test_use_median_for_each_configuration",
+      "test_phase4.Database.test_collisions_across_databases_and_failed_scratch_allocation",
+      "test_phase4.LiveProject.test_atomic_concurrent_publish_and_metadata_corruption",
+      "test_phase4.LiveProject.test_changed_search_path_and_new_local_class",
+      "test_phase4.LiveProject.test_failed_restore_never_publishes",
+      "test_phase4.LiveProject.test_hits_dependency_rebuild_damage_and_first_error",
+      "test_phase4.LiveProject.test_native_dependency_and_unchanged_output",
+      "test_phase4.Project.test_only_declared_static_inputs",
+      "test_phase4.Project.test_reject_side_effects_and_unstable_inputs",
+      "test_phase4.Project.test_search_shadow_and_body_edit",
+      "test_phase5.Measurement.test_cartesian_product",
+      "test_phase5.Measurement.test_no_pooling_across_machines_and_rechecks",
+      "test_phase5.Measurement.test_no_synthetic_or_missing_wins",
+      "test_phase5.Measurement.test_reject_partial_duplicate_and_mislabeled_runs",
+      "test_phase5.Measurement.test_scoring_and_invalid_measurements",
+      "test_phase5.Measurement.test_unverified_cold_pages_fail",
+      "test_phase6.Accounting.test_charge_all_transfers_but_only_eligible_savings",
+      "test_phase6.Accounting.test_gate_requires_real_project_and_resolved_state",
+      "test_phase6.Accounting.test_missing_landmark_never_becomes_a_cache_hit",
+      "test_phase6.Accounting.test_shadow_labels_and_page_breaks",
+      "test_phase6.LiveTrace.test_catcodes_dynamic_input_and_deferred_writes",
+      "test_phase6.LiveTrace.test_failure_stops_before_late_write_and_repair_matches_clean",
+      "test_phase6.LiveTrace.test_same_path_assets_invalidate_even_with_preserved_stat_time",
+      "test_tfm_cache.FailedTFMCache.test_deduplication_is_per_name_and_per_job",
+      "test_tfm_cache.FailedTFMCache.test_default_and_invalid_values_do_not_cache",
+      "test_tfm_cache.FailedTFMCache.test_disabled_generator_stays_disabled",
+      "test_tfm_cache.FailedTFMCache.test_fifo_eviction",
+      "test_tfm_cache.FailedTFMCache.test_later_tfm_is_visible_and_successful_helper_is_used",
+      "test_tfm_cache.FailedTFMCache.test_only_positive_suppression_skips_generation",
+      "test_tfm_cache.FailedTFMCache.test_probe_setting_is_explicit"
+    ],
+    "python-1": [
+      "test_bangtex.BangTexIdentity.test_default_format_banner_and_primitives",
+      "test_bangtex.BangTexIdentity.test_explicit_format_and_progname_override_default",
+      "test_bangtex.BangTexIdentity.test_version_and_help",
+      "test_bench.CompareReports.test_changed_inputs_cannot_be_compared",
+      "test_bench.CompareReports.test_different_case_sets_require_explicit_subset",
+      "test_bench.CompareReports.test_faster_but_visually_different_fails",
+      "test_bench.CompileProtocol.test_each_pass_and_bibliography_are_timed_in_order",
+      "test_bench.CompileProtocol.test_fresh_work_directory_and_exclusion_of_warmup",
+      "test_bench.CompileProtocol.test_nondeterministic_runs_cannot_produce_a_baseline",
+      "test_casefold.CasefoldSearchTest.test_absolute_path_casefold",
+      "test_casefold.CasefoldSearchTest.test_deterministic_tie_breaking_between_case_variants",
+      "test_casefold.CasefoldSearchTest.test_dir_cache_invalidates_after_openout_same_pass",
+      "test_casefold.CasefoldSearchTest.test_directory_component_is_not_casefolded",
+      "test_casefold.CasefoldSearchTest.test_disabled_by_env_or_compile_default",
+      "test_casefold.CasefoldSearchTest.test_exact_case_beats_casefold",
+      "test_casefold.CasefoldSearchTest.test_explicit_relative_openin_and_input_casefold",
+      "test_casefold.CasefoldSearchTest.test_pdf_output_embeds_casefolded_graphic",
+      "test_casefold.CasefoldSearchTest.test_relative_pdf_graphic_casefold",
+      "test_engine.EngineChecks.test_first_error_stops_input",
+      "test_engine.EngineChecks.test_initex_format_roundtrip",
+      "test_engine.EngineChecks.test_missing_input_is_diagnosed",
+      "test_engine.EngineChecks.test_pdf_internal_links_resolve_to_the_intended_pages",
+      "test_fmt_cache.FormatCache.test_corrupt_source_never_publishes_partial_format",
+      "test_fmt_cache.FormatCache.test_failed_publication_cleans_temporary_file",
+      "test_fmt_cache.FormatCache.test_hit_and_stale_source",
+      "test_fmt_cache.FormatCache.test_refuses_redirected_entry",
+      "test_fmt_cache.FormatCache.test_repair_damaged_entry_and_concurrent_publish",
+      "test_fmt_cache.FormatCache.test_wrong_entry_with_valid_plain_checksum_is_ignored",
+      "test_format_leaks.FormatLeaks.test_continuations_braces_and_lookup",
+      "test_format_leaks.FormatLeaks.test_load_and_failure_exits",
+      "test_format_stream.FormatStream.test_faults",
+      "test_glyph_cache.GlyphAdvanceTest.test_collisions_faces_sizes_and_directions",
+      "test_multipass.Multipass.test_bibtex_and_final_driver",
+      "test_multipass.Multipass.test_cache_requires_explicit_format",
+      "test_multipass.Multipass.test_cache_warning_before_first_pass_only",
+      "test_multipass.Multipass.test_failed_cached_pass_is_not_retried",
+      "test_multipass.Multipass.test_invalid_recipe",
+      "test_multipass.Multipass.test_preamble_fallback_keeps_format_cache_and_bibtex_order",
+      "test_multipass.Multipass.test_preamble_options_require_a_private_format_and_a_config",
+      "test_multipass.Multipass.test_prepares_once_and_rechecks_on_next_invocation",
+      "test_multipass.Multipass.test_stops_after_first_error",
+      "test_native_fmt.NativeFontFormatTest.test_corrupt_format_never_runs_body_then_same_path_recovers",
+      "test_native_fmt.NativeFontFormatTest.test_invalid_format_rejected_before_reading_input",
+      "test_native_fmt.NativeFontFormatTest.test_missing_native_font_rejects_stale_format_cleanly",
+      "test_native_fmt.NativeFontFormatTest.test_native_opentype_cjk_math_dump_and_pixel_parity",
+      "test_native_fmt.NativeFontFormatTest.test_outer_command_in_argument_preserves_first_diagnostic",
+      "test_native_fmt.NativeFontFormatTest.test_plain_and_gzip_format_dump_headers",
+      "test_oracle.PDFOracle.test_assertions_and_sidecar_changes",
+      "test_oracle.PDFOracle.test_metadata_is_ignored_and_visual_change_is_local",
+      "test_oracle.RGBFrames.test_truncated_frame_is_not_a_valid_page",
+      "test_output_dir.OutputDirectoryPrimitivesTest.test_filesize_moddate_dump_and_md5_find_files_in_output_directory",
+      "test_output_dir.OutputDirectoryPrimitivesTest.test_paranoid_openin_still_blocks_parent_traversal_and_dotfiles",
+      "test_phase0.LinkMutation.test_invisible_link_mutation",
+      "test_phase0.ProcessAndPasses.test_all_three_external_tools_preserve_order_and_pass_state",
+      "test_phase0.ProcessAndPasses.test_convergence_checks_do_not_modify_or_time_the_fixed_pass_output",
+      "test_phase0.ProcessAndPasses.test_expected_failure_has_no_pdf_and_cannot_mask_another_error",
+      "test_phase0.ProcessAndPasses.test_signal_timeout_and_nonzero_are_distinct",
+      "test_phase0.ProcessAndPasses.test_swapped_writes_dropped_warning_dimension_drift_and_stale_file",
+      "test_phase0.Profiles.test_legacy_has_unchanged_inputs_and_new_profiles_are_selective",
+      "test_phase0.Profiles.test_missing_dependency_is_visible_and_fails_the_run",
+      "test_phase0.Profiles.test_seeded_inputs_and_reducer",
+      "test_phase1.Attribution.test_inclusive_stacks_are_counted_only_once_in_partition",
+      "test_phase1.Attribution.test_rejects_malformed_trace_and_impossible_prefetch",
+      "test_phase1.Schedule.test_do_not_overlap_work_with_itself_or_cross_a_pass_boundary",
+      "test_phase1.Schedule.test_immediate_read_must_pay_all_costs",
+      "test_phase1.Schedule.test_later_task_consumed_first_and_wait_delays_future_dispatch",
+      "test_phase1.Schedule.test_partial_overlap_and_batch_result_cost_paid_once",
+      "test_phase2.MacroGate.test_incomplete_experiment_cannot_pass",
+      "test_phase2.MacroGate.test_watch_for_regression_above_both_thresholds",
+      "test_phase2.MacroGate.test_wins_and_gain_must_both_hold_on_real_documents",
+      "test_phase3.PrefetchGate.test_only_real_projects_qualify_and_every_project_can_regress",
+      "test_phase3.PrefetchTransport.test_queue_and_fallback",
+      "test_phase3.Replay.test_crossing_reads_copy_every_byte_and_wait_only_once",
+      "test_phase3.Replay.test_invalid_trace_or_capacity",
+      "test_phase3.Replay.test_use_median_for_each_configuration",
+      "test_phase4.Database.test_collisions_across_databases_and_failed_scratch_allocation",
+      "test_phase4.LiveProject.test_atomic_concurrent_publish_and_metadata_corruption",
+      "test_phase4.LiveProject.test_changed_search_path_and_new_local_class",
+      "test_phase4.LiveProject.test_failed_restore_never_publishes",
+      "test_phase4.LiveProject.test_hits_dependency_rebuild_damage_and_first_error",
+      "test_phase4.LiveProject.test_native_dependency_and_unchanged_output",
+      "test_phase4.Project.test_only_declared_static_inputs",
+      "test_phase4.Project.test_reject_side_effects_and_unstable_inputs",
+      "test_phase4.Project.test_search_shadow_and_body_edit",
+      "test_phase5.Measurement.test_cartesian_product",
+      "test_phase5.Measurement.test_no_pooling_across_machines_and_rechecks",
+      "test_phase5.Measurement.test_no_synthetic_or_missing_wins",
+      "test_phase5.Measurement.test_reject_partial_duplicate_and_mislabeled_runs",
+      "test_phase5.Measurement.test_scoring_and_invalid_measurements",
+      "test_phase5.Measurement.test_unverified_cold_pages_fail",
+      "test_phase6.Accounting.test_charge_all_transfers_but_only_eligible_savings",
+      "test_phase6.Accounting.test_gate_requires_real_project_and_resolved_state",
+      "test_phase6.Accounting.test_missing_landmark_never_becomes_a_cache_hit",
+      "test_phase6.Accounting.test_shadow_labels_and_page_breaks",
+      "test_phase6.LiveTrace.test_catcodes_dynamic_input_and_deferred_writes",
+      "test_phase6.LiveTrace.test_failure_stops_before_late_write_and_repair_matches_clean",
+      "test_phase6.LiveTrace.test_same_path_assets_invalidate_even_with_preserved_stat_time",
+      "test_tfm_cache.FailedTFMCache.test_deduplication_is_per_name_and_per_job",
+      "test_tfm_cache.FailedTFMCache.test_default_and_invalid_values_do_not_cache",
+      "test_tfm_cache.FailedTFMCache.test_disabled_generator_stays_disabled",
+      "test_tfm_cache.FailedTFMCache.test_fifo_eviction",
+      "test_tfm_cache.FailedTFMCache.test_later_tfm_is_visible_and_successful_helper_is_used",
+      "test_tfm_cache.FailedTFMCache.test_only_positive_suppression_skips_generation",
+      "test_tfm_cache.FailedTFMCache.test_probe_setting_is_explicit"
+    ],
+    "san-negative": [
+      "test_phase6.Accounting.test_charge_all_transfers_but_only_eligible_savings",
+      "test_phase6.Accounting.test_gate_requires_real_project_and_resolved_state",
+      "test_phase6.Accounting.test_missing_landmark_never_becomes_a_cache_hit",
+      "test_phase6.Accounting.test_shadow_labels_and_page_breaks",
+      "test_phase6.LiveTrace.test_catcodes_dynamic_input_and_deferred_writes",
+      "test_phase6.LiveTrace.test_failure_stops_before_late_write_and_repair_matches_clean",
+      "test_phase6.LiveTrace.test_same_path_assets_invalidate_even_with_preserved_stat_time"
+    ]
+  },
+  "phase0_sha256": "186ae3c0e102dd6c9d590ad9fee1e4d2ad651219e4ed02118a1e4f8160c631bc",
+  "matched_full": 77,
+  "sanitized_probe_sha256": "c734ef601cb139d0ff45b99940ad4b012e8dcf9414d959a28f07ce8f8e75967c",
+  "sanitized_quick_sha256": "565caeea68d6eb7bbe8ffc117bca56738e67b8baf4c8c4ee99ef984fbb7013f2",
+  "sanitized_matches": 14,
+  "xdv": {
+    "action": "xdv",
+    "environment": {
+      "engine_path": "/home/wangab/BangTex/build/phase5/ref/bangtex",
+      "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+      "format_path": "/home/wangab/BangTex/build/phase5/ref/formats/xelatex.fmt",
+      "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "tools": {
+        "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+        "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+        "renderer": "pdftoppm version 24.02.0",
+        "pdfinfo": "pdfinfo version 24.02.0",
+        "pdftotext": "pdftotext version 24.02.0",
+        "pdftohtml": "pdftohtml version 24.02.0",
+        "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)",
+        "makeindex": "ee3420c9185e5383b66a2d0e8fdbcba614244988bbe5e5f73834a256cb137ee3"
+      },
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus": 64,
+      "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+      "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+      "fixed_env": {
+        "SOURCE_DATE_EPOCH": "1609459200",
+        "FORCE_SOURCE_DATE": "1",
+        "TZ": "UTC",
+        "LC_ALL": "C"
+      },
+      "font_probe_options": {
+        "XETEX_CACHE_FAILED_TFM": null,
+        "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+      }
+    },
+    "candidate_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+    "cases": {
+      "startup-page": {
+        "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+        "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8",
+        "xdv": [
+          "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "macro-expansion": {
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1",
+        "xdv": [
+          "efe97a5cbb6408df5230a01db89501970da9947f507fb704d940e124a89d9bfe"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "thu-dissertation": {
+        "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+        "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881",
+        "xdv": [
+          "20626a4247dd7b2d683a63ae56e354bf1080760f608208a2d01bfbf5e6e1858b",
+          "a0e3d0adb60671b145db5639b885c4e2414f80ebec2ff0d6ab7006353d20b9ea",
+          "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+          "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "beamer-conference": {
+        "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+        "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a",
+        "xdv": [
+          "6b86d0bd0402824eb155ccd8b29ebc08bac508ce5d5528c5c1c13f65ec0ca80b",
+          "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6",
+          "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "chess-lecture": {
+        "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+        "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c",
+        "xdv": [
+          "fef584e6c97e477249ca17360fded8acb7438041e25e1425765d52bfed7ee4cb",
+          "918871cc1ad0591a9de912d021fbc795aad0213b0b3ed7d0cf55a2dc0f171b56"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "exam-table": {
+        "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+        "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797",
+        "xdv": [
+          "9e4c1e5a308c2a7dd304d9bcf2d97fda47c7319e32976c2cf6d3bd85b18dcb79",
+          "1f67594a47b31839e353381aa613f8055d11a427d9a73bbcd9c04d4129501eb5",
+          "1f67594a47b31839e353381aa613f8055d11a427d9a73bbcd9c04d4129501eb5"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "ams-guide": {
+        "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+        "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f",
+        "xdv": [
+          "b865e7b6470e4dd8cc33b1e6dca11574b6f0fc4ea0bce0ae3c7dc9fe5daeaaf1",
+          "6b25f9a4126d4444ecc238ab5a2c28a7d56b2773c64ed3d68aeb0def7515bde1",
+          "2ebd613e49efc93817009737ff2501291aa3399a9336e31aa4c6404699b137de"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "indexed-handbook": {
+        "inputs_sha256": "1fb91c74f845bc1340e06d256715376ae6d6a0b7fc479fc8d147b3c306af7005",
+        "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42",
+        "xdv": [
+          "4e68002e0fee64cdb92384a8f744b90fc91f669b7be0a711c4b14d50720c26c3",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "polyglot-math": {
+        "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+        "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b",
+        "xdv": [
+          "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+          "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      },
+      "ieee-paper": {
+        "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+        "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83",
+        "xdv": [
+          "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d",
+          "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d"
+        ],
+        "matched": [
+          "before",
+          "candidate",
+          "off",
+          "cached",
+          "sync_plain"
+        ]
+      }
+    },
+    "plain_sha256": "35d7e5245bd309fd3401647c72c28039de3d01f46cecb7bdce2954cf2567b905"
+  },
+  "faults": {
+    "plain": {
+      "status": 0,
+      "sha256": "35d7e5245bd309fd3401647c72c28039de3d01f46cecb7bdce2954cf2567b905",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    },
+    "bad-header": {
+      "status": 1,
+      "sha256": "1411d54ef495653b824fd238e45e1a75beb64b511b1194433a9169a399283a0d",
+      "diagnostic": "(Fatal format file error; I'm stymied)",
+      "files": {}
+    },
+    "bad-header-and-crc": {
+      "status": 1,
+      "sha256": "ece936f441b48fa51b25df209f6d947eaf8417b8e7cb730c9ff0c553c59a71a9",
+      "diagnostic": "(Fatal format file error; I'm stymied)",
+      "files": {}
+    },
+    "bad-version": {
+      "status": 1,
+      "sha256": "6a10f1dceaaaf2e08cfe9d9516d3277b1dc6d259f7956ffeace0562022eb13dc",
+      "diagnostic": "(Fatal format file error; I'm stymied)",
+      "files": {}
+    },
+    "deflate-header": {
+      "status": 1,
+      "sha256": "7d0ac8ef1dad3e7174c9e021ae1973218255be20cb94d09cf6de4f4cb66c025f",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc": {
+      "status": 1,
+      "sha256": "167aa03681e9377a1b7e27b71c4215a68c8f0f492607b7bd9be950326204beb6",
+      "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "trailer": {
+      "status": 1,
+      "sha256": "54b61a9400dc39308ffabb8f02797646095805242b37408440a82c4dc76e9649",
+      "diagnostic": "bangtex: fatal: Could not close format file current.fmt.",
+      "files": {}
+    },
+    "empty": {
+      "status": 1,
+      "sha256": "458c5a203299dd326aa747fee1bbc7709bfbd560507d1603459d9f7d9eb6be76",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "members": {
+      "status": 0,
+      "sha256": "2243ad72f475941de3e9d56bba0c0874c5b5a492968b777cfcd045ccfececfe9",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    },
+    "unused-bad-member": {
+      "status": 0,
+      "sha256": "e35d333446e44ee5ef2f28adbed0e9c15b05e45b983b3688fe2aee03607e74f6",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    },
+    "short-8": {
+      "status": 1,
+      "sha256": "87bcdd44f7d4d2605074cefe3f0a5e41dfdab2700c027148a4e8273fb1d4284a",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-1048576": {
+      "status": 1,
+      "sha256": "66d881667f05ef421d5c3319e63fe49ffe62e6b9a3ee63a791e74cb1537e1e5d",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-2097152": {
+      "status": 1,
+      "sha256": "3e9ca5105d5a49e9a8882db7b4b1bfa23da5356839027d59673ba6761ee93350",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-3145728": {
+      "status": 1,
+      "sha256": "2472d1a34728726021d840a827605b4b4f18d4a14840a7e452c49a2890ae784b",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-5593707": {
+      "status": 1,
+      "sha256": "d7acfb6196b9b1b83f7390c59962abb2a4521eaa8772383ef1b2a4c4c1d5609d",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "short-11186903": {
+      "status": 1,
+      "sha256": "948cbce692ec109c9242dde00167b1421861e74a7734f07c2343df59a3486bad",
+      "diagnostic": "bangtex: fatal: Could not undump 9543 2-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-2097151": {
+      "status": 1,
+      "sha256": "657389b6440cd76f9e99aa63e85ed2d7c9a705856196525af849185eaedd2405",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-2097152": {
+      "status": 1,
+      "sha256": "ed5fe1a1a90926b9b3f1d87daa864bdda64d1dbfd1e153260ea163a51439a041",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-2097153": {
+      "status": 1,
+      "sha256": "662b610c20fe110986bc545cecb3e76bdfd25d40e199699daa58eda2dca95ac0",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-17760968": {
+      "status": 1,
+      "sha256": "6b812380c4f87f0a6bb60c2ed7645f469129e2a9fa1b585eac6fc6b066a28749",
+      "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-29433464": {
+      "status": 1,
+      "sha256": "90b5e480ac370868420bfccc77a2a5b9c99abfa310ffda821ac2e43c77f09aa2",
+      "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "crc-39764852": {
+      "status": 1,
+      "sha256": "9b7f4cd15a76a9279f59d0bc1bf8989e19f10909fd89d710e43c892b78dbf88b",
+      "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+      "files": {}
+    },
+    "recovery": {
+      "status": 0,
+      "sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "diagnostic": null,
+      "files": {
+        "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+        "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+        "log": "8f5bdad7cf248de348780270b23609b2df84537e529a099fc4062cdc285f80aa"
+      }
+    }
+  },
+  "preamble": {
+    "environment": {
+      "engine_path": "/home/wangab/BangTex/build/phase5/ref/bangtex",
+      "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+      "format_path": "/home/wangab/BangTex/build/phase5/ref/formats/xelatex.fmt",
+      "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+      "tools": {
+        "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+        "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+        "renderer": "pdftoppm version 24.02.0",
+        "pdfinfo": "pdfinfo version 24.02.0",
+        "pdftotext": "pdftotext version 24.02.0",
+        "pdftohtml": "pdftohtml version 24.02.0",
+        "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+      },
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus": 64,
+      "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+      "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+      "fixed_env": {
+        "SOURCE_DATE_EPOCH": "1609459200",
+        "FORCE_SOURCE_DATE": "1",
+        "TZ": "UTC",
+        "LC_ALL": "C"
+      },
+      "font_probe_options": {
+        "XETEX_CACHE_FAILED_TFM": null,
+        "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+      }
+    },
+    "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+    "cases": {
+      "edit-chapters": [
+        {
+          "edit": "initial",
+          "hit": false,
+          "prepare_s": 1.057079923339188,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.9995922353118658,
+              "cpu_s": 0.979276,
+              "peak_kib": 216724,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.850519417785108,
+              "cpu_s": 1.836674,
+              "peak_kib": 218484,
+              "cache": "built",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "4ea23e438f0570cfae531e1063e1c6cf01732a0e95b6d86714cd48bcabccac78",
+          "final_sha256": "5555ab0deef9ee521260eea92befd8256d742e0c5d565d994bc42737d0fa7d9f",
+          "xdv": [
+            "2b0d97e2c643db31ac03b750473948683dec488794e594faa33ca6969bb7db65",
+            "3f0507dafa1815a993f4a7049cf9cc870c65833409df0ba3cd9f45c634358a14"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "unchanged",
+          "hit": true,
+          "prepare_s": 0.1845670323818922,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.8713737409561872,
+              "cpu_s": 0.865977,
+              "peak_kib": 216400,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.99956180062145,
+              "cpu_s": 1.000819,
+              "peak_kib": 217864,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "b2ef22d1c9b602b37975a5044e06130fb57d7d1c8f2f01a0849e7540d824ee72",
+          "final_sha256": "5555ab0deef9ee521260eea92befd8256d742e0c5d565d994bc42737d0fa7d9f",
+          "xdv": [
+            "3f0507dafa1815a993f4a7049cf9cc870c65833409df0ba3cd9f45c634358a14",
+            "3f0507dafa1815a993f4a7049cf9cc870c65833409df0ba3cd9f45c634358a14"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "first",
+          "hit": true,
+          "prepare_s": 0.1888537434861064,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.8976183487102389,
+              "cpu_s": 0.897823,
+              "peak_kib": 216760,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.0615251353010535,
+              "cpu_s": 1.047565,
+              "peak_kib": 218552,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "ee9feaab63e136f58fbb2c13be146eee5b7535b0ac4f14ae85ab7934e78d456f",
+          "final_sha256": "dae81914d70d332e61d266d18c5f38822d7eb5638e4a693283e6e21fcd6269d9",
+          "xdv": [
+            "40c9928e29a9d190d98aa63cb55ad2eabf03f333a32aa65e8827dbe4b58a37c3",
+            "40c9928e29a9d190d98aa63cb55ad2eabf03f333a32aa65e8827dbe4b58a37c3"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "last",
+          "hit": true,
+          "prepare_s": 0.18928429670631886,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.8407423682510853,
+              "cpu_s": 0.8421719999999999,
+              "peak_kib": 216700,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.9673910159617662,
+              "cpu_s": 0.962456,
+              "peak_kib": 218336,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "368430666c1d3ad386face903c79a152e416ec53ba7bd9376f0bf5a4896e089a",
+          "final_sha256": "e3ab616a2c402083d4c7845f02a99dbae4d1b0446793c4893825cd749fde3d4d",
+          "xdv": [
+            "5b7495321f92bab22e6ce9c8301f09317365d69d2b55f9c32cbbd3cafd5f4cdb",
+            "5b7495321f92bab22e6ce9c8301f09317365d69d2b55f9c32cbbd3cafd5f4cdb"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "dependency",
+          "hit": true,
+          "prepare_s": 0.1780093852430582,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.8205802924931049,
+              "cpu_s": 0.820959,
+              "peak_kib": 216088,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.9560343455523252,
+              "cpu_s": 0.957182,
+              "peak_kib": 217968,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "facb27c807980b50c15ef2a1d17674770c5feb67ec5642223af5012c68bf46e2",
+          "final_sha256": "743d532fed50e73bd1193655816b516c9a64b42d0ffaba428341d6ed2c9af868",
+          "xdv": [
+            "6e1248fbf73efb65c51f8a315afef5d22f312d54d19a301639832847a90d3594",
+            "6e1248fbf73efb65c51f8a315afef5d22f312d54d19a301639832847a90d3594"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "undo",
+          "hit": true,
+          "prepare_s": 0.1878939103335142,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.8628514064475894,
+              "cpu_s": 0.864446,
+              "peak_kib": 216740,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.9900831319391727,
+              "cpu_s": 0.990372,
+              "peak_kib": 218344,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "b2ef22d1c9b602b37975a5044e06130fb57d7d1c8f2f01a0849e7540d824ee72",
+          "final_sha256": "5555ab0deef9ee521260eea92befd8256d742e0c5d565d994bc42737d0fa7d9f",
+          "xdv": [
+            "3f0507dafa1815a993f4a7049cf9cc870c65833409df0ba3cd9f45c634358a14",
+            "3f0507dafa1815a993f4a7049cf9cc870c65833409df0ba3cd9f45c634358a14"
+          ],
+          "converged_at": 2
+        }
+      ],
+      "edit-font": [
+        {
+          "edit": "initial",
+          "hit": false,
+          "prepare_s": 1.047332844696939,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.7387009896337986,
+              "cpu_s": 0.721902,
+              "peak_kib": 216256,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.6254736939445138,
+              "cpu_s": 1.6188449999999999,
+              "peak_kib": 218280,
+              "cache": "built",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "362c033ba91e6390f4f285145169d79c54e4b41fb9aec6a5b339b705d4d546d2",
+          "final_sha256": "45769c508ab973e14509cb61d88375cd7c0991defcaf4b788f67ed39245f99f2",
+          "xdv": [
+            "3970c63a03ad207045fc24c61d3ca07bdd1ee97ac3d6abbc700e3bafad6e3d71"
+          ],
+          "converged_at": null
+        },
+        {
+          "edit": "unchanged",
+          "hit": true,
+          "prepare_s": 0.18156960234045982,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.5954197645187378,
+              "cpu_s": 0.585241,
+              "peak_kib": 216472,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.7321591172367334,
+              "cpu_s": 0.706637,
+              "peak_kib": 217988,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "362c033ba91e6390f4f285145169d79c54e4b41fb9aec6a5b339b705d4d546d2",
+          "final_sha256": "45769c508ab973e14509cb61d88375cd7c0991defcaf4b788f67ed39245f99f2",
+          "xdv": [
+            "3970c63a03ad207045fc24c61d3ca07bdd1ee97ac3d6abbc700e3bafad6e3d71"
+          ],
+          "converged_at": null
+        },
+        {
+          "edit": "replace",
+          "hit": true,
+          "prepare_s": 0.18295747134834528,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.6456458773463964,
+              "cpu_s": 0.6322209999999999,
+              "peak_kib": 216136,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.7383114341646433,
+              "cpu_s": 0.726401,
+              "peak_kib": 217872,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "c3c345ec91beeaa4ed2ecf536d4561257cc6ceb9f7156b904af47980906b0d19",
+          "final_sha256": "23dca7d032a60ad3fa383f70a43cb51cf88da7a753826f101a6c915611495212",
+          "xdv": [
+            "ac4e1f34a756c65ee7ad0c0769475ffd1d22cd2c7103d80de9cac85acd9811e7"
+          ],
+          "converged_at": null
+        },
+        {
+          "edit": "undo",
+          "hit": true,
+          "prepare_s": 0.1752754095941782,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.6433291425928473,
+              "cpu_s": 0.6101219999999999,
+              "peak_kib": 215996,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.7569067040458322,
+              "cpu_s": 0.751451,
+              "peak_kib": 217776,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "362c033ba91e6390f4f285145169d79c54e4b41fb9aec6a5b339b705d4d546d2",
+          "final_sha256": "45769c508ab973e14509cb61d88375cd7c0991defcaf4b788f67ed39245f99f2",
+          "xdv": [
+            "3970c63a03ad207045fc24c61d3ca07bdd1ee97ac3d6abbc700e3bafad6e3d71"
+          ],
+          "converged_at": null
+        }
+      ],
+      "edit-image": [
+        {
+          "edit": "initial",
+          "hit": false,
+          "prepare_s": 1.0825561471283436,
+          "bytes": 39797918,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.7722793957218528,
+              "cpu_s": 0.730194,
+              "peak_kib": 216132,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.65787632483989,
+              "cpu_s": 1.6236169999999999,
+              "peak_kib": 218048,
+              "cache": "built",
+              "cache_bytes": 39802445
+            }
+          },
+          "history_sha256": "374fc7a5b218a2e93ea2ccee27e08d694ee357749fbe1e467a8b4aa0595d32b5",
+          "final_sha256": "a4967fe504ad9cf9ef03191de6b47b031b66bea42633e9e286afb72deae9f222",
+          "xdv": [
+            "7f2a958fddeb63e23c23ffba2d532240e7cb772012c7ae7604d9786426a6877d"
+          ],
+          "converged_at": null
+        },
+        {
+          "edit": "unchanged",
+          "hit": true,
+          "prepare_s": 0.18250958062708378,
+          "bytes": 39797918,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.6207616236060858,
+              "cpu_s": 0.602872,
+              "peak_kib": 216124,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.7556806039065123,
+              "cpu_s": 0.7418669999999999,
+              "peak_kib": 218284,
+              "cache": "hit",
+              "cache_bytes": 39802445
+            }
+          },
+          "history_sha256": "374fc7a5b218a2e93ea2ccee27e08d694ee357749fbe1e467a8b4aa0595d32b5",
+          "final_sha256": "a4967fe504ad9cf9ef03191de6b47b031b66bea42633e9e286afb72deae9f222",
+          "xdv": [
+            "7f2a958fddeb63e23c23ffba2d532240e7cb772012c7ae7604d9786426a6877d"
+          ],
+          "converged_at": null
+        },
+        {
+          "edit": "replace",
+          "hit": true,
+          "prepare_s": 0.18596744351089,
+          "bytes": 39797918,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.6030301451683044,
+              "cpu_s": 0.571081,
+              "peak_kib": 216640,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.7400540122762322,
+              "cpu_s": 0.699392,
+              "peak_kib": 218180,
+              "cache": "hit",
+              "cache_bytes": 39802445
+            }
+          },
+          "history_sha256": "1a0144e71120e9a1cd9f3b61ed1f62871978813c66f9f47623cb049efe78b111",
+          "final_sha256": "afaa699580e02734a590f5d36f45db375e3baaeceefab6b2db2dded4a5f85208",
+          "xdv": [
+            "7f2a958fddeb63e23c23ffba2d532240e7cb772012c7ae7604d9786426a6877d"
+          ],
+          "converged_at": null
+        },
+        {
+          "edit": "undo",
+          "hit": true,
+          "prepare_s": 0.1958489427343011,
+          "bytes": 39797918,
+          "cli": {
+            "last_plain": {
+              "total_s": 0.607304161414504,
+              "cpu_s": 0.587761,
+              "peak_kib": 216204,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 0.7276662979274988,
+              "cpu_s": 0.719024,
+              "peak_kib": 218164,
+              "cache": "hit",
+              "cache_bytes": 39802445
+            }
+          },
+          "history_sha256": "374fc7a5b218a2e93ea2ccee27e08d694ee357749fbe1e467a8b4aa0595d32b5",
+          "final_sha256": "a4967fe504ad9cf9ef03191de6b47b031b66bea42633e9e286afb72deae9f222",
+          "xdv": [
+            "7f2a958fddeb63e23c23ffba2d532240e7cb772012c7ae7604d9786426a6877d"
+          ],
+          "converged_at": null
+        }
+      ],
+      "polyglot-math": [
+        {
+          "edit": "initial",
+          "hit": false,
+          "prepare_s": 1.5328586734831333,
+          "bytes": 40239672,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.938050682656467,
+              "cpu_s": 1.9358289999999998,
+              "peak_kib": 234828,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 2.4411593517288566,
+              "cpu_s": 2.435779,
+              "peak_kib": 234536,
+              "cache": "built",
+              "cache_bytes": 40246543
+            }
+          },
+          "history_sha256": "29d89f7235c1c68f088089bc518536bba31e5e68b25e43a3b5eec6e3abc66c21",
+          "final_sha256": "4d56edc126305fca04a23023463b2c716a35ddca9ec13e11eb67b54269263ad9",
+          "xdv": [
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "unchanged",
+          "hit": true,
+          "prepare_s": 0.19102718774229288,
+          "bytes": 40239672,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.791851126588881,
+              "cpu_s": 1.782142,
+              "peak_kib": 234824,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.10465600900352,
+              "cpu_s": 1.102014,
+              "peak_kib": 234496,
+              "cache": "hit",
+              "cache_bytes": 40246543
+            }
+          },
+          "history_sha256": "29d89f7235c1c68f088089bc518536bba31e5e68b25e43a3b5eec6e3abc66c21",
+          "final_sha256": "4d56edc126305fca04a23023463b2c716a35ddca9ec13e11eb67b54269263ad9",
+          "xdv": [
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "body",
+          "hit": true,
+          "prepare_s": 0.19165889639407396,
+          "bytes": 40239672,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.8266309220343828,
+              "cpu_s": 1.8168,
+              "peak_kib": 234912,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.116161678917706,
+              "cpu_s": 1.1134849999999998,
+              "peak_kib": 234300,
+              "cache": "hit",
+              "cache_bytes": 40246543
+            }
+          },
+          "history_sha256": "39dc487d025724848c89fcf25fb10e706eee74f5e51487c5195f04785ec95716",
+          "final_sha256": "48f39257a8c96713cdb6cfd175caec357ded859c7b9382c87b440056ecf594e1",
+          "xdv": [
+            "ac6d63d9b92b3968a3b9052f83d7d9c73dfd07c5d4ac876532e48245cfe34b84",
+            "ac6d63d9b92b3968a3b9052f83d7d9c73dfd07c5d4ac876532e48245cfe34b84"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "preamble",
+          "hit": false,
+          "prepare_s": 1.5253264233469963,
+          "bytes": 40239716,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.832534753717482,
+              "cpu_s": 1.83232,
+              "peak_kib": 234548,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 2.4051596987992525,
+              "cpu_s": 2.41867,
+              "peak_kib": 234232,
+              "cache": "built",
+              "cache_bytes": 80493130
+            }
+          },
+          "history_sha256": "469690d0a74bfb9b404ac523e105ec148b60c36b17c41bfb637096573241a98b",
+          "final_sha256": "91a136c09e4bb5fdd2d95fc380f69b5750c794965e7451ac5c0661c3a5496b07",
+          "xdv": [
+            "584e90c20d8cd5db3ee24661d18482d95504ea0d22dd50aad94d667350c4ba1a",
+            "584e90c20d8cd5db3ee24661d18482d95504ea0d22dd50aad94d667350c4ba1a"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "preamble-only",
+          "hit": false,
+          "prepare_s": 1.5161959072574973,
+          "bytes": 40239716,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.8343240292742848,
+              "cpu_s": 1.8303399999999999,
+              "peak_kib": 234516,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 2.4428375754505396,
+              "cpu_s": 2.4523580000000003,
+              "peak_kib": 234316,
+              "cache": "built",
+              "cache_bytes": 120739717
+            }
+          },
+          "history_sha256": "c30601b39a7cda4d1b81bc8b29fadbee914eec27ce3474b22b8b2de46b828c09",
+          "final_sha256": "c960ab57a8f2d5ea096066ebd0930431af692e9676869a4a75fa114820f3740c",
+          "xdv": [
+            "b219805ce01e8cba92b3889d5eaffe83ea01c0d9c7e0bfdf8c1f0e3ede81e641",
+            "b219805ce01e8cba92b3889d5eaffe83ea01c0d9c7e0bfdf8c1f0e3ede81e641"
+          ],
+          "converged_at": 2
+        },
+        {
+          "edit": "undo",
+          "hit": true,
+          "prepare_s": 0.1978682829067111,
+          "bytes": 40239672,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.7863101800903678,
+              "cpu_s": 1.798551,
+              "peak_kib": 234680,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.098222461529076,
+              "cpu_s": 1.1074789999999999,
+              "peak_kib": 234176,
+              "cache": "hit",
+              "cache_bytes": 120739717
+            }
+          },
+          "history_sha256": "29d89f7235c1c68f088089bc518536bba31e5e68b25e43a3b5eec6e3abc66c21",
+          "final_sha256": "4d56edc126305fca04a23023463b2c716a35ddca9ec13e11eb67b54269263ad9",
+          "xdv": [
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+            "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+          ],
+          "converged_at": 2
+        }
+      ],
+      "bibtex-citations": [
+        {
+          "edit": "initial",
+          "hit": false,
+          "prepare_s": 1.0334804952144623,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.347627030685544,
+              "cpu_s": 1.311003,
+              "peak_kib": 216560,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 2.1703288042917848,
+              "cpu_s": 2.140519,
+              "peak_kib": 218268,
+              "cache": "built",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "e4a953c540c3f805a5119327874f598f6222ad05019444b5da777206b54bc657",
+          "final_sha256": "311bb22efbd2ac0c9caa8846992137dac01f36339969f8ecd6ce6dd9e03f0c15",
+          "xdv": [
+            "fe460c57f41c2360c7e6783e6c213346afcac665c8b20818804988ceeafff029",
+            "98871df3722ba0077f48602f6f7ef769ffc360a5422fc6ad2755c57195fbcfbc",
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638"
+          ],
+          "converged_at": 3
+        },
+        {
+          "edit": "unchanged",
+          "hit": true,
+          "prepare_s": 0.17859540786594152,
+          "bytes": 39776656,
+          "cli": {
+            "last_plain": {
+              "total_s": 1.2209173133596778,
+              "cpu_s": 1.199827,
+              "peak_kib": 216660,
+              "cache_bytes": 39764916
+            },
+            "preamble": {
+              "total_s": 1.3181159337982535,
+              "cpu_s": 1.321914,
+              "peak_kib": 218228,
+              "cache": "hit",
+              "cache_bytes": 39780386
+            }
+          },
+          "history_sha256": "51382904cf8762726694fb5097926ce1d1c20d439ea0c3811ff45adf46004e78",
+          "final_sha256": "311bb22efbd2ac0c9caa8846992137dac01f36339969f8ecd6ce6dd9e03f0c15",
+          "xdv": [
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638",
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638",
+            "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638"
+          ],
+          "converged_at": 3
+        }
+      ]
+    }
+  }
+}

@@ -280,6 +280,7 @@ kpathsea_path_expand (kpathsea kpse, const_string path)
       }
     }
   }
+  free (xpath);
   /* Get rid of trailing ':', if any. */
   if (len != 0)
     ret[len - 1] = 0;
@@ -308,6 +309,8 @@ static void expand_append (str_list_type* partial,
     new_string[len]=0;
     str_list_add(&tmp, new_string);
     str_list_concat_elements(partial, tmp);
+    free (new_string);
+    str_list_free (&tmp);
 }
 
 
@@ -330,17 +333,29 @@ brace_expand (kpathsea kpse, const_string *text)
             expand_append(&partial, *text, p);
             ++p;
             recurse = brace_expand(kpse, &p);
+            /* concat_elements copies strings. Only concat transfers them. */
             str_list_concat_elements(&partial, recurse);
+            while (STR_LIST_LENGTH (recurse) > 0) {
+                free (STR_LIST_LAST_ELT (recurse));
+                --STR_LIST_LENGTH (recurse);
+            }
             str_list_free(&recurse);
             /* Check for missing closing brace. */
             if (*p != '}') {
                 WARNING1 ("kpathsea: %s: Unmatched {", *text);
+                *text = p;
+                break;
             }
             *text = p+1;
         } else if (*p == '$') {
             /* Skip ${VAR} */
             if (*(p+1) == '{')
-                for (p+=2; *p!='}';++p);
+            {
+                for (p += 2; *p && *p != '}'; ++p)
+                    ;
+                if (!*p)
+                    break;
+            }
         }
 #if defined(WIN32)
         else if (IS_KANJI(p))

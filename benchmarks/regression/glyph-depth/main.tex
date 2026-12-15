@@ -1,0 +1,9 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\XeTeXuseglyphmetrics=1
+\setbox0=\hbox{\primary H}\setbox2=\hbox{\primary g}
+\ifdim\dp0<\dp2\else\errmessage{Descender lost}\fi
+\typeout{BT:depth=\number\dp0,\number\dp2}\copy0\quad\copy2
+\end{document}

@@ -676,7 +676,9 @@ static boolean
 texmf_yesno(const_string var)
 {
   string value = kpse_var_value (var);
-  return value && (*value == 't' || *value == 'y' || *value == '1');
+  boolean result = value && (*value == 't' || *value == 'y' || *value == '1');
+  free (value);
+  return result;
 }
 
 #ifdef pdfTeX
@@ -709,6 +711,15 @@ maininit (int ac, string *av)
   /* Have things to record as we go along.  */
   kpse_record_input = recorder_record_input;
   kpse_record_output = recorder_record_output;
+#if defined(XeTeX) && defined(KPSE_HAS_FAST_LSR)
+  {
+    const char *option = getenv ("BANGTEX_FAST_LSR");
+    kpse_def->fast_lsr = !option || !STREQ (option, "0");
+    option = getenv ("BANGTEX_PREAMBLE_RECORD");
+    kpse_def->record_preload_input = option && STREQ (option, "1")
+                                    ? recorder_record_input : NULL;
+  }
+#endif
 
 #if defined(__SyncTeX__)
   /* 0 means "disable Synchronize TeXnology".
@@ -732,14 +743,12 @@ maininit (int ac, string *av)
   enc = kpse_var_value("command_line_encoding");
   get_command_line_args_utf8(enc, &argc, &argv);
 #endif
-#if IS_pTeX && !IS_upTeX && !defined(WIN32)
-  ptenc_get_command_line_args(&argc, &argv);
-#endif
+/* As in Web2C 2015, ptexenc 1.3.4 uses the original Unix arguments. */
 
   /* If the user says --help or --version, we need to notice early.  And
      since we want the --ini option, have to do it before getting into
      the web (which would read the base file, etc.).  */
-#if ((IS_upTeX || defined(XeTeX) || defined(pdfTeX)) && defined(WIN32)) || (IS_pTeX && !IS_upTeX && !defined(WIN32))
+#if (IS_upTeX || defined(XeTeX) || defined(pdfTeX)) && defined(WIN32)
   parse_options (argc, argv);
 #else
   parse_options (ac, av);
@@ -907,7 +916,8 @@ maininit (int ac, string *av)
       dump_name = (virversion ? "plain" : kpse_program_name);
     }
   }
-  
+  free (main_input_file);
+
 #ifdef TeX
   /* Sanity check: -mltex, -enc, -etex only work in combination with -ini. */
   if (!iniversion) {
@@ -944,6 +954,8 @@ maininit (int ac, string *av)
       with_ext = concat (dump_name, DUMP_EXT);
     }
     DUMP_VAR = concat (" ", with_ext); /* adjust array for Pascal */
+    if (with_ext != dump_name)
+      free ((void *) with_ext);
     DUMP_LENGTH_VAR = strlen (DUMP_VAR + 1);
   } else {
     /* For dump_name to be NULL is a bug.  */
@@ -1988,6 +2000,7 @@ parse_first_line (const_string filename)
             /* Tell TeX/MF/MP we have a %&name line... */
             dumpline = true;
           }
+          free (d_name);
           free (f_name);
         }
         parse++;
@@ -2745,17 +2758,22 @@ swap_items (char *p, int nitems, int size)
 
 void
 #ifdef XeTeX
-do_dump (char *p, int item_size, int nitems,  gzFile out_file)
+do_dump (char *p, int item_size, int nitems,  bangtexformat out_file)
 #else
 do_dump (char *p, int item_size, int nitems,  FILE *out_file)
 #endif
 {
+#ifdef XeTeX
+  int bytes = bangtex_format_bytes (item_size, nitems);
+  if (bytes < 0)
+    FATAL2 ("Invalid format write of %d %d-byte item(s)", nitems, item_size);
+#endif
 #if !defined (WORDS_BIGENDIAN) && !defined (NO_DUMP_SHARE)
   swap_items (p, nitems, item_size);
 #endif
 
 #ifdef XeTeX
-  if (gzwrite (out_file, p, item_size * nitems) != item_size * nitems)
+  if (!bangtex_format_write (out_file, p, bytes))
 #else
   if (fwrite (p, item_size, nitems, out_file) != nitems)
 #endif
@@ -2775,61 +2793,16 @@ do_dump (char *p, int item_size, int nitems,  FILE *out_file)
 
 /* Here is the dual of the writing routine.  */
 
-#ifdef XeTeX
-boolean
-bangtex_w_open_in (void *f)
-{
-  FILE *fp = NULL;
-  gzFile gz;
-
-  if (!open_input (&fp, DUMP_FORMAT, FOPEN_RBIN_MODE))
-    return false;
-  gz = gzdopen (fileno (fp), FOPEN_RBIN_MODE);
-  if (gz == NULL) {
-    fclose (fp);
-    return false;
-  }
-  gzbuffer (gz, 1 << 20);
-  *(gzFile *)f = gz;
-  return true;
-}
-
-boolean
-bangtex_w_open_out (void *f)
-{
-  FILE *fp = NULL;
-  gzFile gz;
-  const char *plain_opt;
-  int plain;
-
-  if (!open_output (&fp, FOPEN_WBIN_MODE))
-    return false;
-  plain_opt = getenv ("BANGTEX_PLAIN_FMT");
-  plain = (plain_opt != NULL && STREQ (plain_opt, "1"));
-  gz = gzdopen (fileno (fp), plain ? "wbT" : FOPEN_WBIN_MODE);
-  if (gz == NULL) {
-    fclose (fp);
-    return false;
-  }
-  gzbuffer (gz, 1 << 20);
-  if (!plain && gzsetparams (gz, 1, Z_DEFAULT_STRATEGY) != Z_OK) {
-    gzclose (gz);
-    return false;
-  }
-  *(gzFile *)f = gz;
-  return true;
-}
-#endif
-
 void
 #ifdef XeTeX
-do_undump (char *p, int item_size, int nitems, gzFile in_file)
+do_undump (char *p, int item_size, int nitems, bangtexformat in_file)
 #else
 do_undump (char *p, int item_size, int nitems, FILE *in_file)
 #endif
 {
 #ifdef XeTeX
-  if (gzread (in_file, p, item_size * nitems) != item_size * nitems)
+  int bytes = bangtex_format_bytes (item_size, nitems);
+  if (!bangtex_format_read (in_file, p, bytes))
 #else
   if (fread (p, item_size, nitems, in_file) != (size_t) nitems)
 #endif
@@ -3273,10 +3246,12 @@ find_input_file (const_string orig_name)
 {
     char *file_name;
 
-    if (output_directory && !kpse_absolute_p (orig_name, false)) {
-        if (!kpse_in_name_ok (orig_name))
+    file_name = openclose_output_dir_path (orig_name);
+    if (file_name != NULL) {
+        if (!kpse_in_name_ok (orig_name)) {
+            xfree (file_name);
             return NULL;
-        file_name = concat3 (output_directory, DIR_SEP_STRING, orig_name);
+        }
         if (kpse_readable_file (file_name))
             return file_name;
         xfree (file_name);
@@ -3292,17 +3267,26 @@ find_input_file (const_string orig_name)
     return file_name;
 }
 
+static char *
+find_input_file_str (strnumber s)
+{
+#if defined(XeTeX)
+    char *orig_name = gettexstring (s);
+    char *file_name = find_input_file (orig_name);
+    xfree (orig_name);
+    return file_name;
+#else
+    return find_input_file (makecfilename (s));
+#endif
+}
+
 void getfilemoddate(integer s)
 {
     struct stat file_data;
 #if defined(XeTeX)
     int i;
-    char *orig_name = gettexstring(s);
-    char *file_name = find_input_file(orig_name);
-    xfree(orig_name);
-#else
-    char *file_name = find_input_file(makecfilename(s));
 #endif
+    char *file_name = find_input_file_str(s);
     if (file_name == NULL) {
         return;                 /* empty string or no permission */
     }
@@ -3340,13 +3324,7 @@ void getfilesize(integer s)
 {
     struct stat file_data;
     int i;
-#if defined(XeTeX)
-    char *orig_name = gettexstring(s);
-    char *file_name = find_input_file(orig_name);
-    xfree(orig_name);
-#else
-    char *file_name = find_input_file(makecfilename(s));
-#endif
+    char *file_name = find_input_file_str(s);
     if (file_name == NULL) {
         return;                 /* empty string or no permission */
     }
@@ -3389,7 +3367,8 @@ void getfiledump(integer s, int offset, int length)
     FILE *f;
     int read, i;
 #if defined(XeTeX)
-    char *readbuffer, strbuf[3];
+    unsigned char *readbuffer;
+    char strbuf[3];
     int j, k;
 #else
     poolpointer data_ptr;
@@ -3409,15 +3388,7 @@ void getfiledump(integer s, int offset, int length)
         return;
     }
 
-#if defined(XeTeX)
-    {
-        char *orig_name = gettexstring(s);
-        file_name = find_input_file(orig_name);
-        xfree(orig_name);
-    }
-#else
-    file_name = find_input_file(makecfilename(s));
-#endif
+    file_name = find_input_file_str(s);
     if (file_name == NULL) {
         return;                 /* empty string or no permission */
     }
@@ -3430,11 +3401,12 @@ void getfiledump(integer s, int offset, int length)
     }
     recorder_record_input(file_name);
     if (fseek(f, offset, SEEK_SET) != 0) {
+        fclose(f);
         xfree(file_name);
         return;
     }
 #if defined(XeTeX)
-    readbuffer = (char *)xmalloc (length + 1);
+    readbuffer = (unsigned char *)xmalloc (length);
     read = fread(readbuffer, sizeof(char), length, f);
     fclose(f);
     for (j = 0; j < read; j++) {
@@ -3504,13 +3476,7 @@ void getmd5sum(strnumber s, boolean file)
         FILE *f;
         char *file_name;
 
-#if defined(XeTeX)
-        xname = gettexstring (s);
-        file_name = find_input_file (xname);
-        xfree (xname);
-#else
-        file_name = find_input_file(makecfilename(s));
-#endif
+        file_name = find_input_file_str (s);
         if (file_name == NULL) {
             return;             /* empty string or no permission */
         }

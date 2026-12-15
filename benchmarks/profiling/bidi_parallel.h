@@ -1,9 +1,8 @@
 /* Diagnostic only: included in an isolated copy of XeTeX_ext.c. */
+#include "probe-common.h"
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 
-typedef unsigned long long BidiNs;
+typedef bt_ns BidiNs;
 struct BidiTotals { BidiNs sum, longest; };
 struct BidiNode { struct BidiTotals wall, cpu; unsigned runs; };
 static BidiNs bidi_nodes, bidi_runs, bidi_multi, bidi_max_runs, bidi_wall, bidi_cpu;
@@ -11,9 +10,7 @@ static BidiNs bidi_saved_wall, bidi_saved_cpu;
 
 static BidiNs bidi_now(clockid_t clock_id)
 {
-    struct timespec t;
-    if (clock_gettime(clock_id, &t)) abort();
-    return (BidiNs)t.tv_sec * 1000000000ULL + t.tv_nsec;
+    return bt_now_ns(clock_id);
 }
 
 static void bidi_add(struct BidiTotals *t, BidiNs elapsed)

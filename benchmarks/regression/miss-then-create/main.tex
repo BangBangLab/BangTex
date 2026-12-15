@@ -1,0 +1,7 @@
+\documentclass{article}
+\begin{document}
+\newread\inputstream\openin\inputstream=made.tex
+\ifeof\inputstream\else\errmessage{Unexpected stale input}\fi\closein\inputstream
+\newwrite\w\immediate\openout\w=made.tex\immediate\write\w{Now present.}\immediate\closeout\w
+\input{made}
+\end{document}

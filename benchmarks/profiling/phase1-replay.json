@@ -1,0 +1,4079 @@
+{
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "dc1fec41c79e193e8b66b2901bb2ac24650c7a99fc49a9637a8c99bedf2842e7",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "biber": "biber version: 2.19",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)",
+      "makeindex": "ee3420c9185e5383b66a2d0e8fdbcba614244988bbe5e5f73834a256cb137ee3"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "baseline_sha256": "186ae3c0e102dd6c9d590ad9fee1e4d2ad651219e4ed02118a1e4f8160c631bc",
+  "cases": {
+    "startup-page": {
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.40554993599653244,
+            "cpu_s": 0.404567
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21063668373972178,
+            "cpu_s": 0.210224
+          }
+        ],
+        "total_s": 0.6161866197362542,
+        "xdv": [
+          "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.44840244110673666,
+            "cpu_s": 0.447998
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.20784835517406464,
+            "cpu_s": 0.2072
+          }
+        ],
+        "total_s": 0.6562507962808013,
+        "xdv": [
+          "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "9c27b0b02e3380ed229f6b3294079f0d5bb1b6905a14bfea618c6251898b6acb"
+      ],
+      "engine": [
+        {
+          "wall_ns": 424522440,
+          "self_cpu_ns": 424511082,
+          "off_cpu_ns": 11358,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 158218326,
+          "first_gzread_ns": 8670131,
+          "read_span_ns": 258761137,
+          "read_overlap_cap_ns": 100366983
+        }
+      ],
+      "nodes": {
+        "count": 4,
+        "work_ns": 198582,
+        "duration_ns": {
+          "p50": 48555.5,
+          "p95": 86361,
+          "maximum": 86361
+        },
+        "gap_ns": {
+          "p50": 28320.0,
+          "p95": 54470,
+          "maximum": 54470
+        },
+        "peak_outstanding": 2,
+        "first_use": {
+          "dimensions": 4
+        },
+        "input_bytes": 34,
+        "output_bytes": 218,
+        "saved_ns": {
+          "ideal": {
+            "2": 91630,
+            "4": 91630,
+            "8": 91630
+          },
+          "busy": {
+            "2": 90924,
+            "4": 90924,
+            "8": 90924
+          },
+          "busy_batch8": {
+            "2": -612,
+            "4": -612,
+            "8": -612
+          },
+          "idle_batch8": {
+            "2": -36924,
+            "4": -36924,
+            "8": -36924
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "macro-expansion": {
+      "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+      "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.9164635697379708,
+            "cpu_s": 1.915873
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.20883164461702108,
+            "cpu_s": 0.208359
+          }
+        ],
+        "total_s": 2.125295214354992,
+        "xdv": [
+          "efe97a5cbb6408df5230a01db89501970da9947f507fb704d940e124a89d9bfe"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.983358939178288,
+            "cpu_s": 1.982894
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.20800104457885027,
+            "cpu_s": 0.207583
+          }
+        ],
+        "total_s": 2.1913599837571383,
+        "xdv": [
+          "efe97a5cbb6408df5230a01db89501970da9947f507fb704d940e124a89d9bfe"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "52d45aad1fb0fbc8e3aa292911cde86d7f445a313d9a98b41a8c69f83e3e3ee1"
+      ],
+      "engine": [
+        {
+          "wall_ns": 1956259945,
+          "self_cpu_ns": 1956169687,
+          "off_cpu_ns": 90258,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155939061,
+          "first_gzread_ns": 8516450,
+          "read_span_ns": 244631039,
+          "read_overlap_cap_ns": 88506946
+        }
+      ],
+      "nodes": {
+        "count": 7,
+        "work_ns": 243622,
+        "duration_ns": {
+          "p50": 27761,
+          "p95": 101360,
+          "maximum": 101360
+        },
+        "gap_ns": {
+          "p50": 55359,
+          "p95": 60159,
+          "maximum": 60159
+        },
+        "peak_outstanding": 5,
+        "first_use": {
+          "dimensions": 7
+        },
+        "input_bytes": 84,
+        "output_bytes": 504,
+        "saved_ns": {
+          "ideal": {
+            "2": 154061,
+            "4": 154061,
+            "8": 154061
+          },
+          "busy": {
+            "2": 153049,
+            "4": 153049,
+            "8": 153049
+          },
+          "busy_batch8": {
+            "2": -636,
+            "4": -636,
+            "8": -636
+          },
+          "idle_batch8": {
+            "2": -36948,
+            "4": -36948,
+            "8": -36948
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "paragraph-breaks": {
+      "inputs_sha256": "5649f62b83c37bf8122be3b967e24dc8e0a0a2501cd492720fa1931378ce14b4",
+      "oracle_sha256": "ac7f20374e45b3ba1bef3d2268e6206caff8afb33917f74a79c577c0f74dc045",
+      "pages": 39,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.4909677105024457,
+            "cpu_s": 0.49051999999999996
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2199659449979663,
+            "cpu_s": 0.219353
+          }
+        ],
+        "total_s": 0.710933655500412,
+        "xdv": [
+          "636d7207d3be7063a635512736a2ec86d3ab0cd583a891f5463bc6db10daf8a8"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.528429395519197,
+            "cpu_s": 0.527878
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23144248221069574,
+            "cpu_s": 0.23105499999999998
+          }
+        ],
+        "total_s": 0.7598718777298927,
+        "xdv": [
+          "636d7207d3be7063a635512736a2ec86d3ab0cd583a891f5463bc6db10daf8a8"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "7ffe06d01fed4a9aaeda2fa55c64d307e22e49e0c4c8a8925112c9184fe7bf36"
+      ],
+      "engine": [
+        {
+          "wall_ns": 490379983,
+          "self_cpu_ns": 490186584,
+          "off_cpu_ns": 193399,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 158345898,
+          "first_gzread_ns": 8389011,
+          "read_span_ns": 247547520,
+          "read_overlap_cap_ns": 89012553
+        }
+      ],
+      "nodes": {
+        "count": 46933,
+        "work_ns": 56874041,
+        "duration_ns": {
+          "p50": 1080,
+          "p95": 2060,
+          "maximum": 60120
+        },
+        "gap_ns": {
+          "p50": 560,
+          "p95": 67933,
+          "maximum": 889337
+        },
+        "peak_outstanding": 74,
+        "first_use": {
+          "dimensions": 40826,
+          "release": 4827,
+          "remeasure": 1280
+        },
+        "input_bytes": 441338,
+        "output_bytes": 2769886,
+        "saved_ns": {
+          "ideal": {
+            "2": 34309263,
+            "4": 39412364,
+            "8": 40181711
+          },
+          "busy": {
+            "2": 29411904,
+            "4": 33074347,
+            "8": 33080267
+          },
+          "busy_batch8": {
+            "2": 16463235,
+            "4": 16560374,
+            "8": 16560374
+          },
+          "idle_batch8": {
+            "2": -165766252,
+            "4": -165766252,
+            "8": -165766252
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "mixed-bidi": {
+      "inputs_sha256": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+      "oracle_sha256": "9b5a4a1c2c184d8583c07802c6db460290e6cb7a5a212bd10822586d1b337b34",
+      "pages": 18,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5706434324383736,
+            "cpu_s": 0.5701999999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2146945046260953,
+            "cpu_s": 0.21411499999999997
+          }
+        ],
+        "total_s": 0.7853379370644689,
+        "xdv": [
+          "e29a94612f38dbb1ebdbd94b509d206526bde16d417a473aa73dfad6178f022d"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5843916069716215,
+            "cpu_s": 0.583986
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22230576910078526,
+            "cpu_s": 0.221855
+          }
+        ],
+        "total_s": 0.8066973760724068,
+        "xdv": [
+          "e29a94612f38dbb1ebdbd94b509d206526bde16d417a473aa73dfad6178f022d"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "b2048b507c0a0c13c1cd0c4dcc8e1baf74c708dab4074221f102f8e6e21904d5"
+      ],
+      "engine": [
+        {
+          "wall_ns": 559746275,
+          "self_cpu_ns": 559721328,
+          "off_cpu_ns": 24947,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155545327,
+          "first_gzread_ns": 8377042,
+          "read_span_ns": 241732882,
+          "read_overlap_cap_ns": 86006444
+        }
+      ],
+      "nodes": {
+        "count": 9496,
+        "work_ns": 36420567,
+        "duration_ns": {
+          "p50": 4360.0,
+          "p95": 5930,
+          "maximum": 61071
+        },
+        "gap_ns": {
+          "p50": 180.0,
+          "p95": 7960,
+          "maximum": 104341
+        },
+        "peak_outstanding": 8,
+        "first_use": {
+          "dimensions": 9105,
+          "remeasure": 391
+        },
+        "input_bytes": 167392,
+        "output_bytes": 950912,
+        "saved_ns": {
+          "ideal": {
+            "2": 13654980,
+            "4": 15584113,
+            "8": 16801684
+          },
+          "busy": {
+            "2": 12319057,
+            "4": 14181807,
+            "8": 15203451
+          },
+          "busy_batch8": {
+            "2": 1314573,
+            "4": 1314573,
+            "8": 1314573
+          },
+          "idle_batch8": {
+            "2": -60728175,
+            "4": -60728175,
+            "8": -60728175
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "cjk-paragraphs": {
+      "inputs_sha256": "021a40f9c3e213bf993ef4cde5b90ac82d41767e4c3be1f568c5532a1dc51a90",
+      "oracle_sha256": "db3fab19a7e43d065d0e2c8e7123b555b87a27dc73e7c45004318d4fcb680298",
+      "pages": 12,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.7520609637722373,
+            "cpu_s": 0.7515449999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23071516025811434,
+            "cpu_s": 0.230261
+          }
+        ],
+        "total_s": 0.9827761240303516,
+        "xdv": [
+          "45b8639850d0d0ddcd53c5a6d04efde15a2c322f4bf853b0804c0c5504893e52"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.7866935590282083,
+            "cpu_s": 0.7861659999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22140491846948862,
+            "cpu_s": 0.22097999999999998
+          }
+        ],
+        "total_s": 1.0080984774976969,
+        "xdv": [
+          "45b8639850d0d0ddcd53c5a6d04efde15a2c322f4bf853b0804c0c5504893e52"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "60c9a04384867d324041a2a2927576de2406316c2311a3bbdf12bb323c1f3e58"
+      ],
+      "engine": [
+        {
+          "wall_ns": 757850248,
+          "self_cpu_ns": 757746569,
+          "off_cpu_ns": 103679,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156011326,
+          "first_gzread_ns": 8470253,
+          "read_span_ns": 245608466,
+          "read_overlap_cap_ns": 89420149
+        }
+      ],
+      "nodes": {
+        "count": 17664,
+        "work_ns": 17918118,
+        "duration_ns": {
+          "p50": 780.0,
+          "p95": 1650,
+          "maximum": 67440
+        },
+        "gap_ns": {
+          "p50": 332755.0,
+          "p95": 504008,
+          "maximum": 4667189
+        },
+        "peak_outstanding": 96,
+        "first_use": {
+          "dimensions": 17304,
+          "release": 360
+        },
+        "input_bytes": 40578,
+        "output_bytes": 414858,
+        "saved_ns": {
+          "ideal": {
+            "2": 17736595,
+            "4": 17736595,
+            "8": 17736595
+          },
+          "busy": {
+            "2": 14204486,
+            "4": 14204486,
+            "8": 14204486
+          },
+          "busy_batch8": {
+            "2": 14392483,
+            "4": 14392483,
+            "8": 14392483
+          },
+          "idle_batch8": {
+            "2": -14121082,
+            "4": -14121082,
+            "8": -14121082
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "graphite-shaping": {
+      "inputs_sha256": "6ec68f084844d0354ba5b555b99b1646db5cc690d83f50b5a9e8bf36e2f9ed31",
+      "oracle_sha256": "db9bf7ff955c9fc9c3ce4f8f0f03bbd68973f83470195438c86be93412214144",
+      "pages": 9,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5474051041528583,
+            "cpu_s": 0.546997
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21638477500528097,
+            "cpu_s": 0.21598499999999998
+          }
+        ],
+        "total_s": 0.7637898791581392,
+        "xdv": [
+          "54eb64360ca7271151818c3fac30da189b4ada9c99c298d7fab5ac3bca72e954"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.596722905524075,
+            "cpu_s": 0.557202
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2305339314043522,
+            "cpu_s": 0.230115
+          }
+        ],
+        "total_s": 0.8272568369284272,
+        "xdv": [
+          "54eb64360ca7271151818c3fac30da189b4ada9c99c298d7fab5ac3bca72e954"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "cb40aee7ad598aa33b6a3d7abf9b0dca921910d7268c0d575932779e9d99e804"
+      ],
+      "engine": [
+        {
+          "wall_ns": 570552329,
+          "self_cpu_ns": 531416897,
+          "off_cpu_ns": 39135432,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 195922239,
+          "first_gzread_ns": 8435943,
+          "read_span_ns": 284950397,
+          "read_overlap_cap_ns": 88842407
+        }
+      ],
+      "nodes": {
+        "count": 2581,
+        "work_ns": 20585511,
+        "duration_ns": {
+          "p50": 6180,
+          "p95": 8900,
+          "maximum": 1425279
+        },
+        "gap_ns": {
+          "p50": 5810,
+          "p95": 9790,
+          "maximum": 24831
+        },
+        "peak_outstanding": 8,
+        "first_use": {
+          "dimensions": 2581
+        },
+        "input_bytes": 43440,
+        "output_bytes": 232172,
+        "saved_ns": {
+          "ideal": {
+            "2": 10259461,
+            "4": 13761440,
+            "8": 15217732
+          },
+          "busy": {
+            "2": 10170776,
+            "4": 13662230,
+            "8": 14919677
+          },
+          "busy_batch8": {
+            "2": 1235759,
+            "4": 1235759,
+            "8": 1235759
+          },
+          "idle_batch8": {
+            "2": -2831185,
+            "4": -2831185,
+            "8": -2831185
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "math-layout": {
+      "inputs_sha256": "69d61222f6920aacdea0a9669f08629b9980bfdc1f1d44e8eedffa6c8ed3e8a9",
+      "oracle_sha256": "1be61614ee5f7ac1b088e6b6f3ed25a94b32ae322f8aefbe6a06daee439db55e",
+      "pages": 13,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.8816807540133595,
+            "cpu_s": 0.881226
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22544262371957302,
+            "cpu_s": 0.22503299999999998
+          }
+        ],
+        "total_s": 1.1071233777329326,
+        "xdv": [
+          "af0cd01e8d4668c73f09fd48245516ee92849c0f2e35b0ad56e266ea4d899829"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.8913680417463183,
+            "cpu_s": 0.889064
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2643272429704666,
+            "cpu_s": 0.26183999999999996
+          }
+        ],
+        "total_s": 1.155695284716785,
+        "xdv": [
+          "af0cd01e8d4668c73f09fd48245516ee92849c0f2e35b0ad56e266ea4d899829"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "65023d1ac21610b04163b50ef8b56e79f1dea99d648fef0f78be707328819419"
+      ],
+      "engine": [
+        {
+          "wall_ns": 865030572,
+          "self_cpu_ns": 864410432,
+          "off_cpu_ns": 620140,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154771138,
+          "first_gzread_ns": 8375043,
+          "read_span_ns": 238961872,
+          "read_overlap_cap_ns": 84002842
+        }
+      ],
+      "nodes": {
+        "count": 6835,
+        "work_ns": 6522470,
+        "duration_ns": {
+          "p50": 740,
+          "p95": 1540,
+          "maximum": 88031
+        },
+        "gap_ns": {
+          "p50": 40,
+          "p95": 140,
+          "maximum": 30520
+        },
+        "peak_outstanding": 4,
+        "first_use": {
+          "dimensions": 434,
+          "glyphs": 6401
+        },
+        "input_bytes": 20336,
+        "output_bytes": 160700,
+        "saved_ns": {
+          "ideal": {
+            "2": 1064548,
+            "4": 1064548,
+            "8": 1064548
+          },
+          "busy": {
+            "2": -302464,
+            "4": -302464,
+            "8": -302464
+          },
+          "busy_batch8": {
+            "2": -1346942,
+            "4": -1346942,
+            "8": -1346942
+          },
+          "idle_batch8": {
+            "2": -82806862,
+            "4": -82806862,
+            "8": -82806862
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "xdv-images": {
+      "inputs_sha256": "a13fc2cccfb5ad5e2f9057a727b2ec74d1922f9c09229f6a27240072768c793f",
+      "oracle_sha256": "a282d337e881516172ae0e1beb2ca58d283a926f22047892d98a32c84e1eb272",
+      "pages": 7,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5289433943107724,
+            "cpu_s": 0.528162
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2312487382441759,
+            "cpu_s": 0.230848
+          }
+        ],
+        "total_s": 0.7601921325549483,
+        "xdv": [
+          "a17a9306030996b3d444dc1d79b486ee0b989f957ce77ccdd290af63a3d3eb61"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5410203328356147,
+            "cpu_s": 0.5406869999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23425323609262705,
+            "cpu_s": 0.23392599999999997
+          }
+        ],
+        "total_s": 0.7752735689282417,
+        "xdv": [
+          "a17a9306030996b3d444dc1d79b486ee0b989f957ce77ccdd290af63a3d3eb61"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "d8c138fac8e09119cb6b42a823fcf6abefe618380303b1d5918eb256966887f3"
+      ],
+      "engine": [
+        {
+          "wall_ns": 519563934,
+          "self_cpu_ns": 519551931,
+          "off_cpu_ns": 12003,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156500796,
+          "first_gzread_ns": 8353894,
+          "read_span_ns": 244393365,
+          "read_overlap_cap_ns": 87704449
+        }
+      ],
+      "nodes": {
+        "count": 159,
+        "work_ns": 769393,
+        "duration_ns": {
+          "p50": 4420,
+          "p95": 11760,
+          "maximum": 58561
+        },
+        "gap_ns": {
+          "p50": 1632371,
+          "p95": 1694880,
+          "maximum": 2181425
+        },
+        "peak_outstanding": 4,
+        "first_use": {
+          "dimensions": 159
+        },
+        "input_bytes": 1230,
+        "output_bytes": 8058,
+        "saved_ns": {
+          "ideal": {
+            "2": 656441,
+            "4": 656441,
+            "8": 656441
+          },
+          "busy": {
+            "2": 624926,
+            "4": 624926,
+            "8": 624926
+          },
+          "busy_batch8": {
+            "2": -16877,
+            "4": -16877,
+            "8": -16877
+          },
+          "idle_batch8": {
+            "2": -1009405,
+            "4": -1009405,
+            "8": -1009405
+          }
+        }
+      },
+      "images": {
+        "count": 75,
+        "work_ns": 8413602,
+        "duration_ns": {
+          "p50": 113321,
+          "p95": 123271,
+          "maximum": 169331
+        },
+        "gap_ns": {
+          "p50": 60,
+          "p95": 80,
+          "maximum": 510
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "picture": 75
+        },
+        "input_bytes": 2100,
+        "output_bytes": 6000,
+        "saved_ns": {
+          "ideal": {
+            "2": 5050,
+            "4": 5050,
+            "8": 5050
+          },
+          "busy": {
+            "2": -10175,
+            "4": -10175,
+            "8": -10175
+          },
+          "busy_batch8": {
+            "2": -15225,
+            "4": -15225,
+            "8": -15225
+          },
+          "idle_batch8": {
+            "2": -923025,
+            "4": -923025,
+            "8": -923025
+          }
+        }
+      }
+    },
+    "font-metrics": {
+      "inputs_sha256": "4e901e71a3932823a03b9bad12df860f0b808c89cfdbbc19061656b67185b9e1",
+      "oracle_sha256": "a75f347010fa6bb42734af30e525e5a09b6e1678a2898265d6cfafe4612a9cca",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.9526499016210437,
+            "cpu_s": 0.952288
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21077187918126583,
+            "cpu_s": 0.210378
+          }
+        ],
+        "total_s": 1.1634217808023095,
+        "xdv": [
+          "2398a08976b633a7881c1bcb656bb219a1ccdb97ff40e2a598fb2a58a5bd31b8"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.0150154894217849,
+            "cpu_s": 1.0146600000000001
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.20856457948684692,
+            "cpu_s": 0.208124
+          }
+        ],
+        "total_s": 1.2235800689086318,
+        "xdv": [
+          "2398a08976b633a7881c1bcb656bb219a1ccdb97ff40e2a598fb2a58a5bd31b8"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "e32eebde7e382dbbf93ee35aa742c168a93467ff83deed23292e241cb9ba78b0"
+      ],
+      "engine": [
+        {
+          "wall_ns": 956491624,
+          "self_cpu_ns": 956485690,
+          "off_cpu_ns": 5934,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154914287,
+          "first_gzread_ns": 8419015,
+          "read_span_ns": 241436139,
+          "read_overlap_cap_ns": 86339392
+        }
+      ],
+      "nodes": {
+        "count": 144017,
+        "work_ns": 139742830,
+        "duration_ns": {
+          "p50": 869,
+          "p95": 1480,
+          "maximum": 55050
+        },
+        "gap_ns": {
+          "p50": 790,
+          "p95": 1047,
+          "maximum": 751295
+        },
+        "peak_outstanding": 4,
+        "first_use": {
+          "dimensions": 144017
+        },
+        "input_bytes": 1035694,
+        "output_bytes": 6906674,
+        "saved_ns": {
+          "ideal": {
+            "2": 95880708,
+            "4": 113371153,
+            "8": 113371153
+          },
+          "busy": {
+            "2": 88374545,
+            "4": 95364005,
+            "8": 95364005
+          },
+          "busy_batch8": {
+            "2": -7958451,
+            "4": -7958451,
+            "8": -7958451
+          },
+          "idle_batch8": {
+            "2": -443847699,
+            "4": -443847699,
+            "8": -443847699
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "ams-guide": {
+      "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+      "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f",
+      "pages": 39,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.7015233403071761,
+            "cpu_s": 0.701108
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3056009719148278,
+            "cpu_s": 0.305106
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.7181454440578818,
+            "cpu_s": 0.71559
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3538325233384967,
+            "cpu_s": 0.35341799999999995
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.7300606295466423,
+            "cpu_s": 0.7226859999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.32712591625750065,
+            "cpu_s": 0.32651399999999997
+          }
+        ],
+        "total_s": 3.1362888254225254,
+        "xdv": [
+          "b865e7b6470e4dd8cc33b1e6dca11574b6f0fc4ea0bce0ae3c7dc9fe5daeaaf1",
+          "6b25f9a4126d4444ecc238ab5a2c28a7d56b2773c64ed3d68aeb0def7515bde1",
+          "2ebd613e49efc93817009737ff2501291aa3399a9336e31aa4c6404699b137de"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.7348460182547569,
+            "cpu_s": 0.734472
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3117149667814374,
+            "cpu_s": 0.311314
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.7311164680868387,
+            "cpu_s": 0.730683
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3164230892434716,
+            "cpu_s": 0.316032
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.7405823757871985,
+            "cpu_s": 0.740182
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.31476991064846516,
+            "cpu_s": 0.31429799999999997
+          }
+        ],
+        "total_s": 3.1494528288021684,
+        "xdv": [
+          "b865e7b6470e4dd8cc33b1e6dca11574b6f0fc4ea0bce0ae3c7dc9fe5daeaaf1",
+          "6b25f9a4126d4444ecc238ab5a2c28a7d56b2773c64ed3d68aeb0def7515bde1",
+          "2ebd613e49efc93817009737ff2501291aa3399a9336e31aa4c6404699b137de"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "276a0ccb3373c00033be12618db99af253ce7356b5b5d35f9e6fb8334b277ca7",
+        "03b28c0ab4138d1b3483edb691aa89d605c374f854544270a6e8901f2c46421a",
+        "720a484e4237cd396f88ee8d081051742d52a27a3006a921b08c96b53de95881"
+      ],
+      "engine": [
+        {
+          "wall_ns": 707636845,
+          "self_cpu_ns": 707600048,
+          "off_cpu_ns": 36797,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156451085,
+          "first_gzread_ns": 8497577,
+          "read_span_ns": 246327222,
+          "read_overlap_cap_ns": 89695295
+        },
+        {
+          "wall_ns": 704393826,
+          "self_cpu_ns": 704336167,
+          "off_cpu_ns": 57659,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154869378,
+          "first_gzread_ns": 8386537,
+          "read_span_ns": 239948547,
+          "read_overlap_cap_ns": 84903889
+        },
+        {
+          "wall_ns": 709530005,
+          "self_cpu_ns": 709474779,
+          "off_cpu_ns": 55226,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157400304,
+          "first_gzread_ns": 8429288,
+          "read_span_ns": 248558134,
+          "read_overlap_cap_ns": 90969526
+        }
+      ],
+      "nodes": {
+        "count": 55893,
+        "work_ns": 95116319,
+        "duration_ns": {
+          "p50": 1300,
+          "p95": 2940,
+          "maximum": 66390
+        },
+        "gap_ns": {
+          "p50": 8920,
+          "p95": 395476,
+          "maximum": 1260758
+        },
+        "peak_outstanding": 212,
+        "first_use": {
+          "dimensions": 50663,
+          "glyphs": 2881,
+          "release": 1851,
+          "remeasure": 498
+        },
+        "input_bytes": 490512,
+        "output_bytes": 3118446,
+        "saved_ns": {
+          "ideal": {
+            "2": 71021169,
+            "4": 74269227,
+            "8": 74690206
+          },
+          "busy": {
+            "2": 61919075,
+            "4": 64579394,
+            "8": 64674941
+          },
+          "busy_batch8": {
+            "2": 37044055,
+            "4": 37159982,
+            "8": 37159982
+          },
+          "idle_batch8": {
+            "2": -178984872,
+            "4": -178952545,
+            "8": -178952545
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "ieee-paper": {
+      "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+      "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.43354525603353977,
+            "cpu_s": 0.433116
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23235508892685175,
+            "cpu_s": 0.23191299999999998
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.4269296769052744,
+            "cpu_s": 0.42650199999999994
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22653210256248713,
+            "cpu_s": 0.225932
+          }
+        ],
+        "total_s": 1.319362124428153,
+        "xdv": [
+          "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d",
+          "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.4408330172300339,
+            "cpu_s": 0.44041699999999995
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2300529796630144,
+            "cpu_s": 0.22966
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.4785943701863289,
+            "cpu_s": 0.478189
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2361275302246213,
+            "cpu_s": 0.23573499999999997
+          }
+        ],
+        "total_s": 1.3856078973039985,
+        "xdv": [
+          "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d",
+          "6aa5ca49571fef42bdfc33938291ef3b71e60ce7eb6e5a5f4d9923180db2507d"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "55cd1c9e38031d9fe251041ef56a87b905319a5480988903956e12e891936085",
+        "3cc0ac13e54380325197167fd17aedf917f597f78796b9e7424e36b54bd4d68b"
+      ],
+      "engine": [
+        {
+          "wall_ns": 420072564,
+          "self_cpu_ns": 420051181,
+          "off_cpu_ns": 21383,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156300301,
+          "first_gzread_ns": 8489608,
+          "read_span_ns": 251131056,
+          "read_overlap_cap_ns": 94648375
+        },
+        {
+          "wall_ns": 455953543,
+          "self_cpu_ns": 455911696,
+          "off_cpu_ns": 41847,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 158132068,
+          "first_gzread_ns": 8661199,
+          "read_span_ns": 252348042,
+          "read_overlap_cap_ns": 94030758
+        }
+      ],
+      "nodes": {
+        "count": 596,
+        "work_ns": 3750914,
+        "duration_ns": {
+          "p50": 2470.0,
+          "p95": 25500,
+          "maximum": 84110
+        },
+        "gap_ns": {
+          "p50": 6981.0,
+          "p95": 381470,
+          "maximum": 1246045
+        },
+        "peak_outstanding": 33,
+        "first_use": {
+          "dimensions": 590,
+          "glyphs": 4,
+          "release": 2
+        },
+        "input_bytes": 6984,
+        "output_bytes": 41912,
+        "saved_ns": {
+          "ideal": {
+            "2": 2112529,
+            "4": 2302849,
+            "8": 2328269
+          },
+          "busy": {
+            "2": 2016902,
+            "4": 2198577,
+            "8": 2222126
+          },
+          "busy_batch8": {
+            "2": 79916,
+            "4": 93233,
+            "8": 93233
+          },
+          "idle_batch8": {
+            "2": -2611110,
+            "4": -2611110,
+            "8": -2611110
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "chess-lecture": {
+      "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+      "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c",
+      "pages": 34,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 7.561605321243405,
+            "cpu_s": 7.558537
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2644810862839222,
+            "cpu_s": 0.264073
+          },
+          {
+            "role": "engine",
+            "wall_s": 7.3243981609120965,
+            "cpu_s": 7.312374
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2647825591266155,
+            "cpu_s": 0.26438
+          }
+        ],
+        "total_s": 15.41526712756604,
+        "xdv": [
+          "fef584e6c97e477249ca17360fded8acb7438041e25e1425765d52bfed7ee4cb",
+          "918871cc1ad0591a9de912d021fbc795aad0213b0b3ed7d0cf55a2dc0f171b56"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 7.6092098243534565,
+            "cpu_s": 7.608056
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2650724444538355,
+            "cpu_s": 0.264404
+          },
+          {
+            "role": "engine",
+            "wall_s": 7.467423442751169,
+            "cpu_s": 7.4658500000000005
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2630398776382208,
+            "cpu_s": 0.26256199999999996
+          }
+        ],
+        "total_s": 15.604745589196682,
+        "xdv": [
+          "fef584e6c97e477249ca17360fded8acb7438041e25e1425765d52bfed7ee4cb",
+          "918871cc1ad0591a9de912d021fbc795aad0213b0b3ed7d0cf55a2dc0f171b56"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "410f58c0898771b4eb0e848600ba76fc029840e8b27cff6dc6f0b0c4806d4c6d",
+        "a761544a12d45f97ab8bcbc248774bef28bc760dd221e387f5bf5ae2cd2b064a"
+      ],
+      "engine": [
+        {
+          "wall_ns": 7581734143,
+          "self_cpu_ns": 7580957349,
+          "off_cpu_ns": 776794,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 158265255,
+          "first_gzread_ns": 8569664,
+          "read_span_ns": 255458767,
+          "read_overlap_cap_ns": 97007720
+        },
+        {
+          "wall_ns": 7441437887,
+          "self_cpu_ns": 7440365996,
+          "off_cpu_ns": 1071891,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155801167,
+          "first_gzread_ns": 8666837,
+          "read_span_ns": 247610161,
+          "read_overlap_cap_ns": 91621971
+        }
+      ],
+      "nodes": {
+        "count": 4,
+        "work_ns": 151291,
+        "duration_ns": {
+          "p50": 39605.5,
+          "p95": 53380,
+          "maximum": 53380
+        },
+        "gap_ns": {
+          "p50": 1655.0,
+          "p95": 3780,
+          "maximum": 3780
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "dimensions": 4
+        },
+        "input_bytes": 8,
+        "output_bytes": 88,
+        "saved_ns": {
+          "ideal": {
+            "2": 7141,
+            "4": 7141,
+            "8": 7141
+          },
+          "busy": {
+            "2": 6341,
+            "4": 6341,
+            "8": 6341
+          },
+          "busy_batch8": {
+            "2": -800,
+            "4": -800,
+            "8": -800
+          },
+          "idle_batch8": {
+            "2": -49216,
+            "4": -49216,
+            "8": -49216
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "paragraph-feedback": {
+      "inputs_sha256": "21a9437c183e81ed3b7bcf8a77b472834b820d959f32299e338e87417e672c72",
+      "oracle_sha256": "82648dcba3c476651b281b1c1d58da6f6953e3b47f145262fa69f5b69eb7f0ac",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.4058006629347801,
+            "cpu_s": 0.40521599999999997
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.20847086049616337,
+            "cpu_s": 0.208055
+          }
+        ],
+        "total_s": 0.6142715234309435,
+        "xdv": [
+          "4cd58432b3f6417c8d7ee6510c5b7c6fa0ddac46fe93d55425ff998f06fc2630"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.3969630617648363,
+            "cpu_s": 0.39656499999999995
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.20827700570225716,
+            "cpu_s": 0.207874
+          }
+        ],
+        "total_s": 0.6052400674670935,
+        "xdv": [
+          "4cd58432b3f6417c8d7ee6510c5b7c6fa0ddac46fe93d55425ff998f06fc2630"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "195767b76eedf887753e85835919c8431482a6c235b192b9300ce51cd3d20a76"
+      ],
+      "engine": [
+        {
+          "wall_ns": 376738311,
+          "self_cpu_ns": 376649653,
+          "off_cpu_ns": 88658,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155491128,
+          "first_gzread_ns": 8631019,
+          "read_span_ns": 242144026,
+          "read_overlap_cap_ns": 86466086
+        }
+      ],
+      "nodes": {
+        "count": 7,
+        "work_ns": 206984,
+        "duration_ns": {
+          "p50": 27281,
+          "p95": 53961,
+          "maximum": 53961
+        },
+        "gap_ns": {
+          "p50": 9230,
+          "p95": 27829,
+          "maximum": 27829
+        },
+        "peak_outstanding": 3,
+        "first_use": {
+          "dimensions": 7
+        },
+        "input_bytes": 64,
+        "output_bytes": 404,
+        "saved_ns": {
+          "ideal": {
+            "2": 107740,
+            "4": 107740,
+            "8": 107740
+          },
+          "busy": {
+            "2": 106634,
+            "4": 106634,
+            "8": 106634
+          },
+          "busy_batch8": {
+            "2": -824,
+            "4": -824,
+            "8": -824
+          },
+          "idle_batch8": {
+            "2": -49240,
+            "4": -49240,
+            "8": -49240
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "box-feedback": {
+      "inputs_sha256": "f7b4d16ae074c56aa2288ca3d1a695f9c6141ee6608735df1db2e7a1b710aa73",
+      "oracle_sha256": "0420c794b7e8d8e6017ad1b1c87709d07b3c64ecdc9d1db4e8f171e685381c19",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.3968588234856725,
+            "cpu_s": 0.396497
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21053853910416365,
+            "cpu_s": 0.209772
+          }
+        ],
+        "total_s": 0.6073973625898361,
+        "xdv": [
+          "d2bbb27ad8529482d626467c1aec9989ca20d5deec10fd0d92c6f3b09da22ba3"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.4065250940620899,
+            "cpu_s": 0.4060349999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2065226286649704,
+            "cpu_s": 0.20594099999999999
+          }
+        ],
+        "total_s": 0.6130477227270603,
+        "xdv": [
+          "d2bbb27ad8529482d626467c1aec9989ca20d5deec10fd0d92c6f3b09da22ba3"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "cf1d655590f06210b41c9e3f77c02d70347496d433ddfe84c6d5e55ddd0c2768"
+      ],
+      "engine": [
+        {
+          "wall_ns": 384572118,
+          "self_cpu_ns": 384484645,
+          "off_cpu_ns": 87473,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156562989,
+          "first_gzread_ns": 8506169,
+          "read_span_ns": 250330210,
+          "read_overlap_cap_ns": 93582261
+        }
+      ],
+      "nodes": {
+        "count": 3,
+        "work_ns": 115801,
+        "duration_ns": {
+          "p50": 51920,
+          "p95": 55801,
+          "maximum": 55801
+        },
+        "gap_ns": {
+          "p50": 3420,
+          "p95": 6360,
+          "maximum": 6360
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "dimensions": 3
+        },
+        "input_bytes": 16,
+        "output_bytes": 116,
+        "saved_ns": {
+          "ideal": {
+            "2": 10310,
+            "4": 10310,
+            "8": 10310
+          },
+          "busy": {
+            "2": 9707,
+            "4": 9707,
+            "8": 9707
+          },
+          "busy_batch8": {
+            "2": -603,
+            "4": -603,
+            "8": -603
+          },
+          "idle_batch8": {
+            "2": -36915,
+            "4": -36915,
+            "8": -36915
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "thu-dissertation": {
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881",
+      "pages": 34,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.8875019242987037,
+            "cpu_s": 1.8869449999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.28030894603580236,
+            "cpu_s": 0.27982599999999996
+          },
+          {
+            "role": "bibtex",
+            "wall_s": 0.09495636075735092,
+            "cpu_s": 0.094429
+          },
+          {
+            "role": "bibtex",
+            "wall_s": 0.08879966102540493,
+            "cpu_s": 0.08845299999999999
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.9069386012852192,
+            "cpu_s": 1.906061
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.29540627636015415,
+            "cpu_s": 0.294933
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.9945477414876223,
+            "cpu_s": 1.993971
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.30288111697882414,
+            "cpu_s": 0.30246799999999996
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.8981557600200176,
+            "cpu_s": 1.8974870000000001
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.29197146091610193,
+            "cpu_s": 0.291412
+          }
+        ],
+        "total_s": 9.041467849165201,
+        "xdv": [
+          "20626a4247dd7b2d683a63ae56e354bf1080760f608208a2d01bfbf5e6e1858b",
+          "a0e3d0adb60671b145db5639b885c4e2414f80ebec2ff0d6ab7006353d20b9ea",
+          "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+          "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.8398062251508236,
+            "cpu_s": 1.838916
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2858764808624983,
+            "cpu_s": 0.28529899999999997
+          },
+          {
+            "role": "bibtex",
+            "wall_s": 0.09613145980983973,
+            "cpu_s": 0.095669
+          },
+          {
+            "role": "bibtex",
+            "wall_s": 0.09173355251550674,
+            "cpu_s": 0.09138
+          },
+          {
+            "role": "engine",
+            "wall_s": 2.0272902408614755,
+            "cpu_s": 2.0167070000000002
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2941938452422619,
+            "cpu_s": 0.29361099999999996
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.9161836225539446,
+            "cpu_s": 1.9072600000000002
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3008411694318056,
+            "cpu_s": 0.296626
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.931519321165979,
+            "cpu_s": 1.9310640000000001
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3032707693055272,
+            "cpu_s": 0.30282200000000004
+          }
+        ],
+        "total_s": 9.086846686899662,
+        "xdv": [
+          "20626a4247dd7b2d683a63ae56e354bf1080760f608208a2d01bfbf5e6e1858b",
+          "a0e3d0adb60671b145db5639b885c4e2414f80ebec2ff0d6ab7006353d20b9ea",
+          "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+          "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "65d79b2038c83815bc63a24e4ceaeee61e970e4ab3c9edc7b35e78df033f7c41",
+        "a533efd457b762d31d229ef6b6810589c9b5874230827a1cc9596485f53d94de",
+        "5878a709f0f92ed471efb62c5aa671a205b21274bdfd105ac9028ea5b39a9c37",
+        "2bf348a19376fe478e66184d57b746520ae51ddb80eb16b1503ff422373747aa"
+      ],
+      "engine": [
+        {
+          "wall_ns": 1808867076,
+          "self_cpu_ns": 1808626147,
+          "off_cpu_ns": 240929,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154935183,
+          "first_gzread_ns": 8453741,
+          "read_span_ns": 242064874,
+          "read_overlap_cap_ns": 86941679
+        },
+        {
+          "wall_ns": 1990647080,
+          "self_cpu_ns": 1980393115,
+          "off_cpu_ns": 10253965,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 163676060,
+          "first_gzread_ns": 8707913,
+          "read_span_ns": 258560378,
+          "read_overlap_cap_ns": 94702224
+        },
+        {
+          "wall_ns": 1886989902,
+          "self_cpu_ns": 1878428023,
+          "off_cpu_ns": 8561879,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154876928,
+          "first_gzread_ns": 8363070,
+          "read_span_ns": 239944985,
+          "read_overlap_cap_ns": 84884804
+        },
+        {
+          "wall_ns": 1902824415,
+          "self_cpu_ns": 1902756216,
+          "off_cpu_ns": 68199,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155207101,
+          "first_gzread_ns": 8372902,
+          "read_span_ns": 242122662,
+          "read_overlap_cap_ns": 86733301
+        }
+      ],
+      "nodes": {
+        "count": 34711,
+        "work_ns": 137158173,
+        "duration_ns": {
+          "p50": 1320,
+          "p95": 15460,
+          "maximum": 98511
+        },
+        "gap_ns": {
+          "p50": 96781,
+          "p95": 1576534,
+          "maximum": 7822390
+        },
+        "peak_outstanding": 184,
+        "first_use": {
+          "dimensions": 32013,
+          "glyphs": 2381,
+          "release": 274,
+          "remeasure": 43
+        },
+        "input_bytes": 120400,
+        "output_bytes": 1012172,
+        "saved_ns": {
+          "ideal": {
+            "2": 116247887,
+            "4": 118856846,
+            "8": 119261090
+          },
+          "busy": {
+            "2": 109745462,
+            "4": 112188921,
+            "8": 112514650
+          },
+          "busy_batch8": {
+            "2": 70480898,
+            "4": 70632648,
+            "8": 70632648
+          },
+          "idle_batch8": {
+            "2": -36907444,
+            "4": -36865300,
+            "8": -36865300
+          }
+        }
+      },
+      "images": {
+        "count": 24,
+        "work_ns": 3359082,
+        "duration_ns": {
+          "p50": 128011.0,
+          "p95": 233742,
+          "maximum": 250553
+        },
+        "gap_ns": {
+          "p50": 60.0,
+          "p95": 80,
+          "maximum": 80
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "picture": 24
+        },
+        "input_bytes": 672,
+        "output_bytes": 912,
+        "saved_ns": {
+          "ideal": {
+            "2": 1407,
+            "4": 1407,
+            "8": 1407
+          },
+          "busy": {
+            "2": -3393,
+            "4": -3393,
+            "8": -3393
+          },
+          "busy_batch8": {
+            "2": -4800,
+            "4": -4800,
+            "8": -4800
+          },
+          "idle_batch8": {
+            "2": -295296,
+            "4": -295296,
+            "8": -295296
+          }
+        }
+      }
+    },
+    "section-bibliographies": {
+      "inputs_sha256": "0a3e19781465f2676144e88bc3e79fa738e905056ee77ec403fb078fa0074c33",
+      "oracle_sha256": "d3a9bfc9334eb33f25667446b9227cbc39bab57f39e853109ac83dcabb05794c",
+      "pages": 3,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.101916148327291,
+            "cpu_s": 1.095535
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21460745949298143,
+            "cpu_s": 0.214179
+          },
+          {
+            "role": "biber",
+            "wall_s": 1.0297550540417433,
+            "cpu_s": 1.026275
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.1555309109389782,
+            "cpu_s": 1.1551
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22539464198052883,
+            "cpu_s": 0.22494599999999998
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.153754404745996,
+            "cpu_s": 1.153179
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.25257862731814384,
+            "cpu_s": 0.24316899999999997
+          }
+        ],
+        "total_s": 5.133537246845663,
+        "xdv": [
+          "e14a78addb6ef26e2a8eefcb5a94c9e020bcc777041a988f1346544fa55e9c49",
+          "137a68b728ac14ed30201e55d6ce616fa02bbf47c0c6dcb549a5aaaeb0167d01",
+          "137a68b728ac14ed30201e55d6ce616fa02bbf47c0c6dcb549a5aaaeb0167d01"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.0996331991627812,
+            "cpu_s": 1.099072
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21500685717910528,
+            "cpu_s": 0.214384
+          },
+          {
+            "role": "biber",
+            "wall_s": 1.0463703703135252,
+            "cpu_s": 1.042797
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.1767410729080439,
+            "cpu_s": 1.1702759999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.21982866432517767,
+            "cpu_s": 0.219281
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.175592478364706,
+            "cpu_s": 1.17509
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2266043620184064,
+            "cpu_s": 0.21970199999999998
+          }
+        ],
+        "total_s": 5.159777004271746,
+        "xdv": [
+          "e14a78addb6ef26e2a8eefcb5a94c9e020bcc777041a988f1346544fa55e9c49",
+          "137a68b728ac14ed30201e55d6ce616fa02bbf47c0c6dcb549a5aaaeb0167d01",
+          "137a68b728ac14ed30201e55d6ce616fa02bbf47c0c6dcb549a5aaaeb0167d01"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "4ed6e7c8b3dc38a76d704b4ec4ac67a2077d1ff1986a1e1511e5ec1070a2aacd",
+        "e3af3bd615aed5d0ca4e23435febc37834d1fa4aad0870f191f9b0468920544d",
+        "af1c14d2ac8f34dc7ab295513ce3591a2477c1a65cb27cdd5cb74f646fa46c97"
+      ],
+      "engine": [
+        {
+          "wall_ns": 1078392142,
+          "self_cpu_ns": 1078242919,
+          "off_cpu_ns": 149223,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154303631,
+          "first_gzread_ns": 8470065,
+          "read_span_ns": 240198783,
+          "read_overlap_cap_ns": 85694753
+        },
+        {
+          "wall_ns": 1152193574,
+          "self_cpu_ns": 1146157675,
+          "off_cpu_ns": 6035899,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 154570457,
+          "first_gzread_ns": 8484746,
+          "read_span_ns": 241710443,
+          "read_overlap_cap_ns": 86952424
+        },
+        {
+          "wall_ns": 1150381803,
+          "self_cpu_ns": 1150331449,
+          "off_cpu_ns": 50354,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157082689,
+          "first_gzread_ns": 8348424,
+          "read_span_ns": 244269303,
+          "read_overlap_cap_ns": 87007333
+        }
+      ],
+      "nodes": {
+        "count": 3,
+        "work_ns": 154550,
+        "duration_ns": {
+          "p50": 49960,
+          "p95": 58020,
+          "maximum": 58020
+        },
+        "gap_ns": {
+          "p50": 3560,
+          "p95": 3640,
+          "maximum": 3640
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "dimensions": 3
+        },
+        "input_bytes": 6,
+        "output_bytes": 66,
+        "saved_ns": {
+          "ideal": {
+            "2": 10230,
+            "4": 10230,
+            "8": 10230
+          },
+          "busy": {
+            "2": 9630,
+            "4": 9630,
+            "8": 9630
+          },
+          "busy_batch8": {
+            "2": -600,
+            "4": -600,
+            "8": -600
+          },
+          "idle_batch8": {
+            "2": -36912,
+            "4": -36912,
+            "8": -36912
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "beamer-conference": {
+      "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+      "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a",
+      "pages": 31,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 2.5103363348171115,
+            "cpu_s": 2.509852
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.26599945686757565,
+            "cpu_s": 0.265449
+          },
+          {
+            "role": "engine",
+            "wall_s": 3.9937192127108574,
+            "cpu_s": 3.992948
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.28060586377978325,
+            "cpu_s": 0.280177
+          },
+          {
+            "role": "engine",
+            "wall_s": 4.013666936196387,
+            "cpu_s": 4.011915
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.3166130445897579,
+            "cpu_s": 0.307027
+          }
+        ],
+        "total_s": 11.380940848961473,
+        "xdv": [
+          "6b86d0bd0402824eb155ccd8b29ebc08bac508ce5d5528c5c1c13f65ec0ca80b",
+          "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6",
+          "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 2.6165092308074236,
+            "cpu_s": 2.615958
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.289778389967978,
+            "cpu_s": 0.284227
+          },
+          {
+            "role": "engine",
+            "wall_s": 4.178666224703193,
+            "cpu_s": 4.175257
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2938387794420123,
+            "cpu_s": 0.293411
+          },
+          {
+            "role": "engine",
+            "wall_s": 4.174551850184798,
+            "cpu_s": 4.165577
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2808534484356642,
+            "cpu_s": 0.280428
+          }
+        ],
+        "total_s": 11.834197923541069,
+        "xdv": [
+          "6b86d0bd0402824eb155ccd8b29ebc08bac508ce5d5528c5c1c13f65ec0ca80b",
+          "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6",
+          "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "720b29ab885fc2ff6ee23f5f27637a859e3528bf1e154b3eaba28bdd258a18fc",
+        "0e2a65f16e63f72f5b7ef66eb4d7fdebba939bf387f12925a24d66e92de9717d",
+        "25f9bebab2f544f9df09be5570af7572c115679ffeba2aad1b07c126f17a46ff"
+      ],
+      "engine": [
+        {
+          "wall_ns": 2593172133,
+          "self_cpu_ns": 2592996257,
+          "off_cpu_ns": 175876,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155206976,
+          "first_gzread_ns": 8280306,
+          "read_span_ns": 241324443,
+          "read_overlap_cap_ns": 85934668
+        },
+        {
+          "wall_ns": 4149317427,
+          "self_cpu_ns": 4146339185,
+          "off_cpu_ns": 2978242,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156690327,
+          "first_gzread_ns": 8527119,
+          "read_span_ns": 250611138,
+          "read_overlap_cap_ns": 93739855
+        },
+        {
+          "wall_ns": 4145469211,
+          "self_cpu_ns": 4136890739,
+          "off_cpu_ns": 8578472,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 160474001,
+          "first_gzread_ns": 8684983,
+          "read_span_ns": 254054972,
+          "read_overlap_cap_ns": 93392850
+        }
+      ],
+      "nodes": {
+        "count": 6,
+        "work_ns": 244982,
+        "duration_ns": {
+          "p50": 38270.5,
+          "p95": 58350,
+          "maximum": 58350
+        },
+        "gap_ns": {
+          "p50": 1635.0,
+          "p95": 3710,
+          "maximum": 3710
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "dimensions": 6
+        },
+        "input_bytes": 12,
+        "output_bytes": 132,
+        "saved_ns": {
+          "ideal": {
+            "2": 10800,
+            "4": 10800,
+            "8": 10800
+          },
+          "busy": {
+            "2": 9600,
+            "4": 9600,
+            "8": 9600
+          },
+          "busy_batch8": {
+            "2": -1200,
+            "4": -1200,
+            "8": -1200
+          },
+          "idle_batch8": {
+            "2": -73824,
+            "4": -73824,
+            "8": -73824
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "bilingual-thesis": {
+      "inputs_sha256": "1eb9227ec58482fd9ac5e2b0f1fe563585f97d63632b5e86379021c0d23b30aa",
+      "oracle_sha256": "b5d87a231f6c39427a1dc22ef82ac9de846581b2efbe1193d966946eade839a0",
+      "pages": 8,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.8182148328050971,
+            "cpu_s": 0.814788
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.25056587997823954,
+            "cpu_s": 0.250106
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.8260480128228664,
+            "cpu_s": 0.825603
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2255199644714594,
+            "cpu_s": 0.21906899999999999
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.8627785434946418,
+            "cpu_s": 0.8563729999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.258688623085618,
+            "cpu_s": 0.258219
+          }
+        ],
+        "total_s": 3.2418158566579223,
+        "xdv": [
+          "57e618ef7b33496b074c21fd82a455e1213492b48db1c3c955f25bee574557ef",
+          "2e8c5527d7d3593a21fc09d28223177f38e43eedd08568585a8e03a73b4bdc96",
+          "2e8c5527d7d3593a21fc09d28223177f38e43eedd08568585a8e03a73b4bdc96"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.853075198829174,
+            "cpu_s": 0.85263
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22167382948100567,
+            "cpu_s": 0.22124299999999997
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.8359664473682642,
+            "cpu_s": 0.8355459999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2198004573583603,
+            "cpu_s": 0.219298
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.8140360377728939,
+            "cpu_s": 0.8131419999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2516227150335908,
+            "cpu_s": 0.251137
+          }
+        ],
+        "total_s": 3.196174685843289,
+        "xdv": [
+          "57e618ef7b33496b074c21fd82a455e1213492b48db1c3c955f25bee574557ef",
+          "2e8c5527d7d3593a21fc09d28223177f38e43eedd08568585a8e03a73b4bdc96",
+          "2e8c5527d7d3593a21fc09d28223177f38e43eedd08568585a8e03a73b4bdc96"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "b63932f2383c81f27fb8c4759ff06b2926005146392467981f083dd36618816e",
+        "11d694d4450add59569172548f4997dd12016349b57e8be38f475197ad757747",
+        "9d0d25d082199738567c0e39d3dc23ef0809500fbfa51d1584e38b87c7614396"
+      ],
+      "engine": [
+        {
+          "wall_ns": 829325898,
+          "self_cpu_ns": 829225418,
+          "off_cpu_ns": 100480,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157784946,
+          "first_gzread_ns": 8812845,
+          "read_span_ns": 250456113,
+          "read_overlap_cap_ns": 92492438
+        },
+        {
+          "wall_ns": 813065794,
+          "self_cpu_ns": 813015130,
+          "off_cpu_ns": 50664,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156865500,
+          "first_gzread_ns": 8570754,
+          "read_span_ns": 248474952,
+          "read_overlap_cap_ns": 91427511
+        },
+        {
+          "wall_ns": 791977961,
+          "self_cpu_ns": 791531772,
+          "off_cpu_ns": 446189,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155023353,
+          "first_gzread_ns": 8507253,
+          "read_span_ns": 244330019,
+          "read_overlap_cap_ns": 89115744
+        }
+      ],
+      "nodes": {
+        "count": 402,
+        "work_ns": 5099587,
+        "duration_ns": {
+          "p50": 11930.0,
+          "p95": 32680,
+          "maximum": 72181
+        },
+        "gap_ns": {
+          "p50": 19659.5,
+          "p95": 1252982,
+          "maximum": 1963460
+        },
+        "peak_outstanding": 13,
+        "first_use": {
+          "dimensions": 402
+        },
+        "input_bytes": 1256,
+        "output_bytes": 11104,
+        "saved_ns": {
+          "ideal": {
+            "2": 3713253,
+            "4": 3728243,
+            "8": 3728243
+          },
+          "busy": {
+            "2": 3640508,
+            "4": 3655198,
+            "8": 3655198
+          },
+          "busy_batch8": {
+            "2": 805652,
+            "4": 805652,
+            "8": 805652
+          },
+          "idle_batch8": {
+            "2": -1214952,
+            "4": -1214952,
+            "8": -1214952
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "indexed-handbook": {
+      "inputs_sha256": "1fb91c74f845bc1340e06d256715376ae6d6a0b7fc479fc8d147b3c306af7005",
+      "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42",
+      "pages": 20,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5883592274039984,
+            "cpu_s": 0.587866
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.27323548402637243,
+            "cpu_s": 0.271488
+          },
+          {
+            "role": "makeindex",
+            "wall_s": 0.0869390545412898,
+            "cpu_s": 0.086487
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.5943856714293361,
+            "cpu_s": 0.593812
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2680533304810524,
+            "cpu_s": 0.267591
+          },
+          {
+            "role": "makeindex",
+            "wall_s": 0.1032863175496459,
+            "cpu_s": 0.10291399999999999
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.5971324341371655,
+            "cpu_s": 0.5907469999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.25524946209043264,
+            "cpu_s": 0.25256
+          },
+          {
+            "role": "makeindex",
+            "wall_s": 0.095817556604743,
+            "cpu_s": 0.09545399999999998
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.6024956228211522,
+            "cpu_s": 0.6017809999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22978930734097958,
+            "cpu_s": 0.229323
+          }
+        ],
+        "total_s": 3.694743468426168,
+        "xdv": [
+          "4e68002e0fee64cdb92384a8f744b90fc91f669b7be0a711c4b14d50720c26c3",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.598358329385519,
+            "cpu_s": 0.597943
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2607011692598462,
+            "cpu_s": 0.260245
+          },
+          {
+            "role": "makeindex",
+            "wall_s": 0.10122021567076445,
+            "cpu_s": 0.100812
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.63120989035815,
+            "cpu_s": 0.62131
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23182688932865858,
+            "cpu_s": 0.23133199999999998
+          },
+          {
+            "role": "makeindex",
+            "wall_s": 0.11621772684156895,
+            "cpu_s": 0.11576199999999999
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.6306272121146321,
+            "cpu_s": 0.621064
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2309595663100481,
+            "cpu_s": 0.23057199999999997
+          },
+          {
+            "role": "makeindex",
+            "wall_s": 0.08595093805342913,
+            "cpu_s": 0.085571
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.6044629057869315,
+            "cpu_s": 0.604011
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23785195127129555,
+            "cpu_s": 0.237436
+          }
+        ],
+        "total_s": 3.7293867943808436,
+        "xdv": [
+          "4e68002e0fee64cdb92384a8f744b90fc91f669b7be0a711c4b14d50720c26c3",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473",
+          "0742a6798bc6c28a0ae1548b55ec69fd33098a740682731b29cc76a3454fc473"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "1400578a1943cfd1359feb809f82babef124e4003d96a00a87b7eb86b07fdd46",
+        "805bf665e1be389a9142e894a8d926d518a530d72dd7ae7b4944eb41e6099099",
+        "6cba117efd825c309de0b7fa545414997879f967ede7347ceae9e4a0189b4af6",
+        "cacd592b342370a39da49b177f24cbd94dd8b81c5e7b79cf85334ee14b7fd3f3"
+      ],
+      "engine": [
+        {
+          "wall_ns": 575029788,
+          "self_cpu_ns": 574999025,
+          "off_cpu_ns": 30763,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155566755,
+          "first_gzread_ns": 8535635,
+          "read_span_ns": 248116203,
+          "read_overlap_cap_ns": 92363760
+        },
+        {
+          "wall_ns": 608377535,
+          "self_cpu_ns": 598885943,
+          "off_cpu_ns": 9491592,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 161072008,
+          "first_gzread_ns": 8646516,
+          "read_span_ns": 253350682,
+          "read_overlap_cap_ns": 92090123
+        },
+        {
+          "wall_ns": 603728884,
+          "self_cpu_ns": 594575093,
+          "off_cpu_ns": 9153791,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155666907,
+          "first_gzread_ns": 8466765,
+          "read_span_ns": 243927584,
+          "read_overlap_cap_ns": 88078726
+        },
+        {
+          "wall_ns": 580980491,
+          "self_cpu_ns": 580947545,
+          "off_cpu_ns": 32946,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155074355,
+          "first_gzread_ns": 8615496,
+          "read_span_ns": 245027749,
+          "read_overlap_cap_ns": 89767964
+        }
+      ],
+      "nodes": {
+        "count": 25656,
+        "work_ns": 41952861,
+        "duration_ns": {
+          "p50": 1250.0,
+          "p95": 2670,
+          "maximum": 70581
+        },
+        "gap_ns": {
+          "p50": 650.0,
+          "p95": 212035,
+          "maximum": 1936960
+        },
+        "peak_outstanding": 23,
+        "first_use": {
+          "dimensions": 24108,
+          "glyphs": 12,
+          "release": 1344,
+          "remeasure": 192
+        },
+        "input_bytes": 230794,
+        "output_bytes": 1459892,
+        "saved_ns": {
+          "ideal": {
+            "2": 25257597,
+            "4": 28095198,
+            "8": 28475096
+          },
+          "busy": {
+            "2": 22195138,
+            "4": 24455857,
+            "8": 24495368
+          },
+          "busy_batch8": {
+            "2": 4190467,
+            "4": 4190467,
+            "8": 4190467
+          },
+          "idle_batch8": {
+            "2": -114852373,
+            "4": -114852373,
+            "8": -114852373
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "two-column-paper": {
+      "inputs_sha256": "b9d1e56440ebabd569e651ab35fd06c17d9fb0bcfc069db12fa2f72f4872d35f",
+      "oracle_sha256": "f6d4968ea4d29ba1f754467ec1438c16270f988a7040eecefe9e398bc8e75b1e",
+      "pages": 3,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5780323594808578,
+            "cpu_s": 0.5760129999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23905139975249767,
+            "cpu_s": 0.23857299999999998
+          },
+          {
+            "role": "bibtex",
+            "wall_s": 0.11238379962742329,
+            "cpu_s": 0.11193599999999998
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.5490741115063429,
+            "cpu_s": 0.548677
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2661672495305538,
+            "cpu_s": 0.265673
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.5486858272925019,
+            "cpu_s": 0.5482739999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.28635068982839584,
+            "cpu_s": 0.285858
+          }
+        ],
+        "total_s": 2.5797454370185733,
+        "xdv": [
+          "cf8be3f3e1eb827f312a92eed13ae93d46761ee378fb534283a97658a4334e2e",
+          "1312ac1b347c7f9b897b1dfd684f6a8f52dbf373755e8278e47b610496655905",
+          "2cc60f7793be12565c086b3f29e1107057e99b8ea06f4166a78ef717d5e89bf3"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5984300132840872,
+            "cpu_s": 0.589846
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.27003730181604624,
+            "cpu_s": 0.26963
+          },
+          {
+            "role": "bibtex",
+            "wall_s": 0.11119914520531893,
+            "cpu_s": 0.11082299999999999
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.5919303623959422,
+            "cpu_s": 0.591573
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2811444029211998,
+            "cpu_s": 0.280697
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.5979262981563807,
+            "cpu_s": 0.5818559999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2525883885100484,
+            "cpu_s": 0.24269000000000002
+          }
+        ],
+        "total_s": 2.7032559122890234,
+        "xdv": [
+          "cf8be3f3e1eb827f312a92eed13ae93d46761ee378fb534283a97658a4334e2e",
+          "1312ac1b347c7f9b897b1dfd684f6a8f52dbf373755e8278e47b610496655905",
+          "2cc60f7793be12565c086b3f29e1107057e99b8ea06f4166a78ef717d5e89bf3"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "15bc193b06c898197f9b54cc65736e06c1e729f1215e192dfd1686e91130709f",
+        "115c9953e28803e15e9b3a49cc0206cf4a94a5683c125eb629526ee12f7ece92",
+        "babb3254dd640dd556b84495f4ee7651c3a639e1b828423fbf8eb04d3a773e5f"
+      ],
+      "engine": [
+        {
+          "wall_ns": 571657833,
+          "self_cpu_ns": 563433478,
+          "off_cpu_ns": 8224355,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157322340,
+          "first_gzread_ns": 8736718,
+          "read_span_ns": 251061794,
+          "read_overlap_cap_ns": 93552361
+        },
+        {
+          "wall_ns": 568544776,
+          "self_cpu_ns": 568528952,
+          "off_cpu_ns": 15824,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157760142,
+          "first_gzread_ns": 8535076,
+          "read_span_ns": 253600326,
+          "read_overlap_cap_ns": 95644081
+        },
+        {
+          "wall_ns": 575901664,
+          "self_cpu_ns": 560199610,
+          "off_cpu_ns": 15702054,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 167969040,
+          "first_gzread_ns": 8798939,
+          "read_span_ns": 259387521,
+          "read_overlap_cap_ns": 91232427
+        }
+      ],
+      "nodes": {
+        "count": 2361,
+        "work_ns": 8255267,
+        "duration_ns": {
+          "p50": 1480,
+          "p95": 12140,
+          "maximum": 74611
+        },
+        "gap_ns": {
+          "p50": 6030,
+          "p95": 229642,
+          "maximum": 6643563
+        },
+        "peak_outstanding": 13,
+        "first_use": {
+          "dimensions": 1776,
+          "release": 294,
+          "glyphs": 291
+        },
+        "input_bytes": 15374,
+        "output_bytes": 105202,
+        "saved_ns": {
+          "ideal": {
+            "2": 5162703,
+            "4": 5223627,
+            "8": 5223627
+          },
+          "busy": {
+            "2": 4703566,
+            "4": 4762063,
+            "8": 4762063
+          },
+          "busy_batch8": {
+            "2": 2193036,
+            "4": 2193036,
+            "8": 2193036
+          },
+          "idle_batch8": {
+            "2": -13338678,
+            "4": -13338678,
+            "8": -13338678
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "polyglot-math": {
+      "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+      "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b",
+      "pages": 6,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.897938784211874,
+            "cpu_s": 0.897442
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.27834868896752596,
+            "cpu_s": 0.27536499999999997
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.8958580102771521,
+            "cpu_s": 0.8954359999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23695591650903225,
+            "cpu_s": 0.236502
+          }
+        ],
+        "total_s": 2.3091013999655843,
+        "xdv": [
+          "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+          "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.8957495531067252,
+            "cpu_s": 0.895141
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2485402850434184,
+            "cpu_s": 0.248146
+          },
+          {
+            "role": "engine",
+            "wall_s": 0.8921772111207247,
+            "cpu_s": 0.88974
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.24218101799488068,
+            "cpu_s": 0.241745
+          }
+        ],
+        "total_s": 2.278648067265749,
+        "xdv": [
+          "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3",
+          "7093e95f64b61e547f226deb1463d27bdef6a20bb7a3aded6abf6ce3d06e95b3"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "67b210e15b1692e90af15f3f76087262676cdf0e909c1ccab4688ca7041b62aa",
+        "b195f2c28dfd8a9bf6ed4ff08d968f0ff29669085dc2536c2c3a86f414452acf"
+      ],
+      "engine": [
+        {
+          "wall_ns": 870196880,
+          "self_cpu_ns": 869967124,
+          "off_cpu_ns": 229756,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156425443,
+          "first_gzread_ns": 8419726,
+          "read_span_ns": 244062535,
+          "read_overlap_cap_ns": 87448759
+        },
+        {
+          "wall_ns": 865292096,
+          "self_cpu_ns": 863193980,
+          "off_cpu_ns": 2098116,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157042126,
+          "first_gzread_ns": 8338117,
+          "read_span_ns": 245145197,
+          "read_overlap_cap_ns": 87920120
+        }
+      ],
+      "nodes": {
+        "count": 6046,
+        "work_ns": 10022784,
+        "duration_ns": {
+          "p50": 810.0,
+          "p95": 4460,
+          "maximum": 121601
+        },
+        "gap_ns": {
+          "p50": 40.0,
+          "p95": 130784,
+          "maximum": 4107833
+        },
+        "peak_outstanding": 8,
+        "first_use": {
+          "dimensions": 1472,
+          "glyphs": 4484,
+          "remeasure": 90
+        },
+        "input_bytes": 26076,
+        "output_bytes": 179532,
+        "saved_ns": {
+          "ideal": {
+            "2": 3552385,
+            "4": 3554705,
+            "8": 3554705
+          },
+          "busy": {
+            "2": 2354020,
+            "4": 2355897,
+            "8": 2355897
+          },
+          "busy_batch8": {
+            "2": -683110,
+            "4": -683110,
+            "8": -683110
+          },
+          "idle_batch8": {
+            "2": -64757237,
+            "4": -64757237,
+            "8": -64757237
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "overlay-plots": {
+      "inputs_sha256": "32fc278eb23b57b8cb63acee2425fffc12141d16a73b93acb7227c48d234367f",
+      "oracle_sha256": "638e71d3a886fcea96b1429c71f1d50cd361527648d33c470fc16142d2dfdfbc",
+      "pages": 5,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.3078510472550988,
+            "cpu_s": 1.305655
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2224000534042716,
+            "cpu_s": 0.22194299999999997
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.3002781877294183,
+            "cpu_s": 1.290838
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22645591665059328,
+            "cpu_s": 0.219002
+          }
+        ],
+        "total_s": 3.056985205039382,
+        "xdv": [
+          "7707c9e7d14d44910bb3aa8982f72a0ad85505a2535bd33d76df2421a241eafa",
+          "b80a017820a0fa712780d7ac29b1858996fc1d7eb03967e7cd349925c686d65f"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 1.2958705965429544,
+            "cpu_s": 1.280248
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2298875292763114,
+            "cpu_s": 0.22929999999999998
+          },
+          {
+            "role": "engine",
+            "wall_s": 1.3178461315110326,
+            "cpu_s": 1.317318
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.24558522645384073,
+            "cpu_s": 0.24517599999999998
+          }
+        ],
+        "total_s": 3.089189483784139,
+        "xdv": [
+          "7707c9e7d14d44910bb3aa8982f72a0ad85505a2535bd33d76df2421a241eafa",
+          "b80a017820a0fa712780d7ac29b1858996fc1d7eb03967e7cd349925c686d65f"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "17e22b978c386634e1c6e26028fa4027f17813a69850dbc2d7c2a2f19debc4e5",
+        "df4254e0f2868183b0e639a436cb25f7d6680bdd85838a666eb07a90ae50d44d"
+      ],
+      "engine": [
+        {
+          "wall_ns": 1268732364,
+          "self_cpu_ns": 1253509360,
+          "off_cpu_ns": 15223004,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 167711521,
+          "first_gzread_ns": 8690751,
+          "read_span_ns": 260877836,
+          "read_overlap_cap_ns": 92987086
+        },
+        {
+          "wall_ns": 1296144704,
+          "self_cpu_ns": 1296029818,
+          "off_cpu_ns": 114886,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156513085,
+          "first_gzread_ns": 8723981,
+          "read_span_ns": 245876303,
+          "read_overlap_cap_ns": 89235504
+        }
+      ],
+      "nodes": {
+        "count": 142,
+        "work_ns": 1425596,
+        "duration_ns": {
+          "p50": 3660.0,
+          "p95": 37630,
+          "maximum": 66261
+        },
+        "gap_ns": {
+          "p50": 185.0,
+          "p95": 60051,
+          "maximum": 91320
+        },
+        "peak_outstanding": 2,
+        "first_use": {
+          "dimensions": 54,
+          "glyphs": 88
+        },
+        "input_bytes": 716,
+        "output_bytes": 5284,
+        "saved_ns": {
+          "ideal": {
+            "2": 640813,
+            "4": 640813,
+            "8": 640813
+          },
+          "busy": {
+            "2": 612765,
+            "4": 612765,
+            "8": 612765
+          },
+          "busy_batch8": {
+            "2": -25368,
+            "4": -25368,
+            "8": -25368
+          },
+          "idle_batch8": {
+            "2": -1550472,
+            "4": -1550472,
+            "8": -1550472
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "image-atlas": {
+      "inputs_sha256": "a60d513d5c21f86c85620e78acf7c0098a979f21d89118b8aef9167cfd385c94",
+      "oracle_sha256": "accac553439e82601f7d46871dfcdf552a16f316751ca6ebf3eea7a2aca08a11",
+      "pages": 6,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.48262960463762283,
+            "cpu_s": 0.482174
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.4659570902585983,
+            "cpu_s": 0.465482
+          }
+        ],
+        "total_s": 0.9485866948962212,
+        "xdv": [
+          "eaaca463965743cc7599bcdf62838971991a7eb15e0063dcb468a479dee39e70"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.47035302221775055,
+            "cpu_s": 0.46995699999999996
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.4624272109940648,
+            "cpu_s": 0.46193999999999996
+          }
+        ],
+        "total_s": 0.9327802332118154,
+        "xdv": [
+          "eaaca463965743cc7599bcdf62838971991a7eb15e0063dcb468a479dee39e70"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "bd14c5f60c5b8ea35b9a9e9bbc630cb2fb5b893437a483da802667fe714197e5"
+      ],
+      "engine": [
+        {
+          "wall_ns": 448930325,
+          "self_cpu_ns": 448925923,
+          "off_cpu_ns": 4402,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 156557872,
+          "first_gzread_ns": 8913655,
+          "read_span_ns": 247137378,
+          "read_overlap_cap_ns": 90387497
+        }
+      ],
+      "nodes": {
+        "count": 19,
+        "work_ns": 294380,
+        "duration_ns": {
+          "p50": 4930,
+          "p95": 82810,
+          "maximum": 82810
+        },
+        "gap_ns": {
+          "p50": 6060,
+          "p95": 9790,
+          "maximum": 9790
+        },
+        "peak_outstanding": 2,
+        "first_use": {
+          "dimensions": 19
+        },
+        "input_bytes": 98,
+        "output_bytes": 718,
+        "saved_ns": {
+          "ideal": {
+            "2": 81761,
+            "4": 81761,
+            "8": 81761
+          },
+          "busy": {
+            "2": 78561,
+            "4": 78561,
+            "8": 78561
+          },
+          "busy_batch8": {
+            "2": -2636,
+            "4": -2636,
+            "8": -2636
+          },
+          "idle_batch8": {
+            "2": -159988,
+            "4": -159988,
+            "8": -159988
+          }
+        }
+      },
+      "images": {
+        "count": 19,
+        "work_ns": 3820763,
+        "duration_ns": {
+          "p50": 203423,
+          "p95": 296303,
+          "maximum": 296303
+        },
+        "gap_ns": {
+          "p50": 50,
+          "p95": 60,
+          "maximum": 60
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "picture": 19
+        },
+        "input_bytes": 702,
+        "output_bytes": 892,
+        "saved_ns": {
+          "ideal": {
+            "2": 900,
+            "4": 900,
+            "8": 900
+          },
+          "busy": {
+            "2": -2900,
+            "4": -2900,
+            "8": -2900
+          },
+          "busy_batch8": {
+            "2": -3800,
+            "4": -3800,
+            "8": -3800
+          },
+          "idle_batch8": {
+            "2": -233776,
+            "4": -233776,
+            "8": -233776
+          }
+        }
+      }
+    },
+    "long-paragraphs": {
+      "inputs_sha256": "e259b8ff04255f74ee278114ca7097e7a0015f1308f7c55f6160908651bf7e32",
+      "oracle_sha256": "9521f8d8ed5401693812a45bd258332eea64adf50dce8667f45cb12714271fc5",
+      "pages": 58,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.6944629484787583,
+            "cpu_s": 0.6939519999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2654054583981633,
+            "cpu_s": 0.26489399999999996
+          }
+        ],
+        "total_s": 0.9598684068769217,
+        "xdv": [
+          "f30270a4832b03e3a3d24dffa02b917d48896a0df7eb328e431f6d6eaa0ca18a"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.7223480409011245,
+            "cpu_s": 0.721915
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.25459425803273916,
+            "cpu_s": 0.254164
+          }
+        ],
+        "total_s": 0.9769422989338636,
+        "xdv": [
+          "f30270a4832b03e3a3d24dffa02b917d48896a0df7eb328e431f6d6eaa0ca18a"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "ddd8f972816adf1d788dec48389a41df275817116151c0fe4dc29a4dcb888067"
+      ],
+      "engine": [
+        {
+          "wall_ns": 673204160,
+          "self_cpu_ns": 673176864,
+          "off_cpu_ns": 27296,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155530848,
+          "first_gzread_ns": 8613752,
+          "read_span_ns": 243839226,
+          "read_overlap_cap_ns": 88117615
+        }
+      ],
+      "nodes": {
+        "count": 101955,
+        "work_ns": 120988353,
+        "duration_ns": {
+          "p50": 1009,
+          "p95": 2190,
+          "maximum": 89521
+        },
+        "gap_ns": {
+          "p50": 820,
+          "p95": 2741583,
+          "maximum": 3426109
+        },
+        "peak_outstanding": 1171,
+        "first_use": {
+          "dimensions": 92247,
+          "release": 9708
+        },
+        "input_bytes": 969724,
+        "output_bytes": 5720460,
+        "saved_ns": {
+          "ideal": {
+            "2": 79639187,
+            "4": 85769784,
+            "8": 87082751
+          },
+          "busy": {
+            "2": 66722897,
+            "4": 70988999,
+            "8": 71003704
+          },
+          "busy_batch8": {
+            "2": 40141813,
+            "4": 40141813,
+            "8": 40141813
+          },
+          "idle_batch8": {
+            "2": -320174471,
+            "4": -320174471,
+            "8": -320174471
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "font-switches": {
+      "inputs_sha256": "9cebed366729d8b981a48b6989f0f465d47bc7a74ea1fcd413b86774ed1f55b4",
+      "oracle_sha256": "1cd958407f19f0684b1c35d23589c6e9871ac014aca83d346a8387bf63667fa7",
+      "pages": 2,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.4618935836479068,
+            "cpu_s": 0.46143900000000004
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.25927162263542414,
+            "cpu_s": 0.250679
+          }
+        ],
+        "total_s": 0.7211652062833309,
+        "xdv": [
+          "9e972e5ff0d875ea2c7e4bc8d6e3fd6fc428a689ac69957696691a0c966b3646"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.4670247370377183,
+            "cpu_s": 0.466647
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2663076464086771,
+            "cpu_s": 0.26583399999999996
+          }
+        ],
+        "total_s": 0.7333323834463954,
+        "xdv": [
+          "9e972e5ff0d875ea2c7e4bc8d6e3fd6fc428a689ac69957696691a0c966b3646"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "e646ffbb255ff5a761edf0d73cd6208c7d71cd6b4531461857ee63781d459d81"
+      ],
+      "engine": [
+        {
+          "wall_ns": 444942297,
+          "self_cpu_ns": 444891261,
+          "off_cpu_ns": 51036,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 159576760,
+          "first_gzread_ns": 8809036,
+          "read_span_ns": 260022877,
+          "read_overlap_cap_ns": 100260396
+        }
+      ],
+      "nodes": {
+        "count": 1209,
+        "work_ns": 2273917,
+        "duration_ns": {
+          "p50": 1500,
+          "p95": 1830,
+          "maximum": 78161
+        },
+        "gap_ns": {
+          "p50": 70,
+          "p95": 3200683,
+          "maximum": 3560526
+        },
+        "peak_outstanding": 401,
+        "first_use": {
+          "dimensions": 1209
+        },
+        "input_bytes": 9554,
+        "output_bytes": 54258,
+        "saved_ns": {
+          "ideal": {
+            "2": 987771,
+            "4": 1013610,
+            "8": 1013610
+          },
+          "busy": {
+            "2": 746247,
+            "4": 770836,
+            "8": 770836
+          },
+          "busy_batch8": {
+            "2": -165080,
+            "4": -165080,
+            "8": -165080
+          },
+          "idle_batch8": {
+            "2": -9945112,
+            "4": -9945112,
+            "8": -9945112
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "many-inputs": {
+      "inputs_sha256": "c3a80eb192e732815bc78c1785d4033c8189686238c75305aba08b6437aaf6af",
+      "oracle_sha256": "348c1c21a20c4d8382d84cb82be0f231ee723ff82cfc47f23599d57704ca7760",
+      "pages": 1,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5091231679543853,
+            "cpu_s": 0.508779
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.22393449023365974,
+            "cpu_s": 0.223441
+          }
+        ],
+        "total_s": 0.733057658188045,
+        "xdv": [
+          "d549cd0a68292c5e214b07073fd7289cdd00179d28af4938f900cbbd89fa0600"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5372867695987225,
+            "cpu_s": 0.5368949999999999
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2238502213731408,
+            "cpu_s": 0.21525799999999998
+          }
+        ],
+        "total_s": 0.7611369909718633,
+        "xdv": [
+          "d549cd0a68292c5e214b07073fd7289cdd00179d28af4938f900cbbd89fa0600"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "68bce42bb69a71daf852fc9524e03d4f1e5ba8e063c6eef60280b2284350e3fb"
+      ],
+      "engine": [
+        {
+          "wall_ns": 510186262,
+          "self_cpu_ns": 510154358,
+          "off_cpu_ns": 31904,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 157146885,
+          "first_gzread_ns": 8479533,
+          "read_span_ns": 250252970,
+          "read_overlap_cap_ns": 92928520
+        }
+      ],
+      "nodes": {
+        "count": 308,
+        "work_ns": 1431631,
+        "duration_ns": {
+          "p50": 3615.5,
+          "p95": 7290,
+          "maximum": 70261
+        },
+        "gap_ns": {
+          "p50": 44043002.5,
+          "p95": 84482671,
+          "maximum": 89065620
+        },
+        "peak_outstanding": 300,
+        "first_use": {
+          "dimensions": 308
+        },
+        "input_bytes": 3568,
+        "output_bytes": 21516,
+        "saved_ns": {
+          "ideal": {
+            "2": 1263288,
+            "4": 1263288,
+            "8": 1263288
+          },
+          "busy": {
+            "2": 1200996,
+            "4": 1200996,
+            "8": 1200996
+          },
+          "busy_batch8": {
+            "2": 1172375,
+            "4": 1172375,
+            "8": 1172375
+          },
+          "idle_batch8": {
+            "2": 627695,
+            "4": 627695,
+            "8": 627695
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "many-pages": {
+      "inputs_sha256": "22f5db22d7aad5c421750b49a44196c3bf5b4a465f96f85af1a3e63262ca76fa",
+      "oracle_sha256": "f47224106d5abe147cd3e9848f3d53790f31f2fefa3e43d9395ecae3a29ee65d",
+      "pages": 201,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.46682682633399963,
+            "cpu_s": 0.466483
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2735664714127779,
+            "cpu_s": 0.273102
+          }
+        ],
+        "total_s": 0.7403932977467775,
+        "xdv": [
+          "823a45ae6417d4aa18429d362df43475bfc4edb90e113fe765a5a8c09121fda1"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 0.5238247606903315,
+            "cpu_s": 0.523434
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2309341114014387,
+            "cpu_s": 0.230519
+          }
+        ],
+        "total_s": 0.7547588720917702,
+        "xdv": [
+          "823a45ae6417d4aa18429d362df43475bfc4edb90e113fe765a5a8c09121fda1"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "1194dd287eb25029c13d3d0d60a1826d137610585ae0c0e588bab7259b83ddf1"
+      ],
+      "engine": [
+        {
+          "wall_ns": 498721254,
+          "self_cpu_ns": 498668943,
+          "off_cpu_ns": 52311,
+          "tfm_calls": 0,
+          "tfm_wall_ns": 0,
+          "tfm_self_cpu_ns": 0,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 158696018,
+          "first_gzread_ns": 8730186,
+          "read_span_ns": 255540641,
+          "read_overlap_cap_ns": 96647462
+        }
+      ],
+      "nodes": {
+        "count": 808,
+        "work_ns": 1818471,
+        "duration_ns": {
+          "p50": 1710.0,
+          "p95": 2600,
+          "maximum": 71781
+        },
+        "gap_ns": {
+          "p50": 420.0,
+          "p95": 12290,
+          "maximum": 33280
+        },
+        "peak_outstanding": 3,
+        "first_use": {
+          "dimensions": 808
+        },
+        "input_bytes": 7318,
+        "output_bytes": 46266,
+        "saved_ns": {
+          "ideal": {
+            "2": 1047529,
+            "4": 1054630,
+            "8": 1054630
+          },
+          "busy": {
+            "2": 905875,
+            "4": 912414,
+            "8": 912414
+          },
+          "busy_batch8": {
+            "2": -84856,
+            "4": -84856,
+            "8": -84856
+          },
+          "idle_batch8": {
+            "2": -5011184,
+            "4": -5011184,
+            "8": -5011184
+          }
+        }
+      },
+      "images": {
+        "count": 0
+      }
+    },
+    "homework-cn": {
+      "inputs_sha256": "68ffc0bc429565f758bfd8ef88b13950d0158b817e0ff0abc0f2ffd7ea84f12b",
+      "oracle_sha256": "98794750a371e5c2b7b6489c331fdac4bd337cf53d78066131d93e5b35020ee6",
+      "pages": 3,
+      "control": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 31.454984973184764,
+            "cpu_s": 31.445154
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.23990337550640106,
+            "cpu_s": 0.239441
+          },
+          {
+            "role": "engine",
+            "wall_s": 29.725072160363197,
+            "cpu_s": 29.777705
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.24491988122463226,
+            "cpu_s": 0.24446299999999999
+          }
+        ],
+        "total_s": 61.664880390278995,
+        "xdv": [
+          "d255640db15e462d29292912d8f3b509406dcfd0e96e7978d09d237cb975bdbc",
+          "573c2ef787859a70e4a2113d6d7caa8094872146f31e4d42302019d0cbdcc0d2"
+        ]
+      },
+      "probe": {
+        "steps": [
+          {
+            "role": "engine",
+            "wall_s": 32.13167186360806,
+            "cpu_s": 32.126782
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.2801405880600214,
+            "cpu_s": 0.27965199999999996
+          },
+          {
+            "role": "engine",
+            "wall_s": 32.63606932293624,
+            "cpu_s": 32.595946999999995
+          },
+          {
+            "role": "xdvipdfmx",
+            "wall_s": 0.26562116201967,
+            "cpu_s": 0.265072
+          }
+        ],
+        "total_s": 65.31350293662399,
+        "xdv": [
+          "d255640db15e462d29292912d8f3b509406dcfd0e96e7978d09d237cb975bdbc",
+          "573c2ef787859a70e4a2113d6d7caa8094872146f31e4d42302019d0cbdcc0d2"
+        ]
+      },
+      "oracle_matched": true,
+      "trace_sha256": [
+        "e903f09ad4f9feb55117b6f04c84ddc9435f0f3ce29181c1ad05a328778d7ebc",
+        "5bfc18e759814eeb23ad0cac0856c3f6badcd1b0a1d111c5c606078fbfa1cd50"
+      ],
+      "engine": [
+        {
+          "wall_ns": 32095504749,
+          "self_cpu_ns": 5629671402,
+          "off_cpu_ns": 26465833347,
+          "tfm_calls": 12,
+          "tfm_wall_ns": 26567353450,
+          "tfm_self_cpu_ns": 116886697,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 161824103,
+          "first_gzread_ns": 8817450,
+          "read_span_ns": 277460894,
+          "read_overlap_cap_ns": 115458349
+        },
+        {
+          "wall_ns": 32604148213,
+          "self_cpu_ns": 5573666086,
+          "off_cpu_ns": 27030482127,
+          "tfm_calls": 12,
+          "tfm_wall_ns": 27094929165,
+          "tfm_self_cpu_ns": 83467136,
+          "gzread_calls": 31483,
+          "fmt_bytes": 39764916,
+          "gzread_ns": 155255403,
+          "first_gzread_ns": 8498842,
+          "read_span_ns": 243555255,
+          "read_overlap_cap_ns": 88099311
+        }
+      ],
+      "nodes": {
+        "count": 1436,
+        "work_ns": 10327719,
+        "duration_ns": {
+          "p50": 2215.0,
+          "p95": 21720,
+          "maximum": 137831
+        },
+        "gap_ns": {
+          "p50": 74980.0,
+          "p95": 1428151,
+          "maximum": 51486044
+        },
+        "peak_outstanding": 27,
+        "first_use": {
+          "dimensions": 1380,
+          "glyphs": 24,
+          "release": 32
+        },
+        "input_bytes": 3292,
+        "output_bytes": 33692,
+        "saved_ns": {
+          "ideal": {
+            "2": 6654175,
+            "4": 6760039,
+            "8": 6761769
+          },
+          "busy": {
+            "2": 6372439,
+            "4": 6475303,
+            "8": 6476833
+          },
+          "busy_batch8": {
+            "2": 3301549,
+            "4": 3301549,
+            "8": 3301549
+          },
+          "idle_batch8": {
+            "2": -3296430,
+            "4": -3296430,
+            "8": -3296430
+          }
+        }
+      },
+      "images": {
+        "count": 4,
+        "work_ns": 895360,
+        "duration_ns": {
+          "p50": 221317.5,
+          "p95": 333704,
+          "maximum": 333704
+        },
+        "gap_ns": {
+          "p50": 60.0,
+          "p95": 80,
+          "maximum": 80
+        },
+        "peak_outstanding": 1,
+        "first_use": {
+          "picture": 4
+        },
+        "input_bytes": 104,
+        "output_bytes": 312,
+        "saved_ns": {
+          "ideal": {
+            "2": 251,
+            "4": 251,
+            "8": 251
+          },
+          "busy": {
+            "2": -561,
+            "4": -561,
+            "8": -561
+          },
+          "busy_batch8": {
+            "2": -812,
+            "4": -812,
+            "8": -812
+          },
+          "idle_batch8": {
+            "2": -49228,
+            "4": -49228,
+            "8": -49228
+          }
+        }
+      }
+    }
+  },
+  "probe_sha256": "0659f21a188a292e11342d63a8918712d152648c98c079b4a6889751795c07e6",
+  "calibration": [
+    {
+      "window64_ns": 149.188,
+      "window1_ns": 12280.538,
+      "copy64_ns": 2.965
+    },
+    {
+      "window64_ns": 194.389,
+      "window1_ns": 13385.737,
+      "copy64_ns": 3.326
+    },
+    {
+      "window64_ns": 193.046,
+      "window1_ns": 12480.118,
+      "copy64_ns": 2.984
+    },
+    {
+      "window64_ns": 189.897,
+      "window1_ns": 12298.213,
+      "copy64_ns": 2.967
+    },
+    {
+      "window64_ns": 208.097,
+      "window1_ns": 12158.728,
+      "copy64_ns": 3.035
+    },
+    {
+      "window64_ns": 195.846,
+      "window1_ns": 11976.609,
+      "copy64_ns": 2.983
+    },
+    {
+      "window64_ns": 213.756,
+      "window1_ns": 12482.115,
+      "copy64_ns": 3.026
+    }
+  ],
+  "median_costs_ns": {
+    "copy64_ns": 3,
+    "window1_ns": 12298,
+    "window64_ns": 194
+  },
+  "workers": [
+    2,
+    4,
+    8
+  ]
+}

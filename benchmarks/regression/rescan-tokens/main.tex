@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\def\original{!}\begingroup\catcode33=13 \def!{active}
+\endlinechar=-1 \scantokens{\xdef\rescanned{!}}\endgroup
+Rescan \rescanned, original \original.
+\end{document}

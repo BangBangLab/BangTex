@@ -1,0 +1,11 @@
+\documentclass{article}
+\begin{document}
+\newwrite\positions\immediate\openout\positions=positions.probe
+\baselineskip=18pt
+\noindent\pdfsavepos\write\positions{\the\pdflastypos}Line A\par
+\noindent\pdfsavepos\write\positions{\the\pdflastypos}Line B\par
+\clearpage\immediate\closeout\positions
+\newread\inputpos\openin\inputpos=positions.probe
+\read\inputpos to \firstpos\read\inputpos to \secondpos\closein\inputpos
+\ifnum\numexpr\firstpos-\secondpos\relax=1179648\else\errmessage{Baseline drift}\fi
+\end{document}

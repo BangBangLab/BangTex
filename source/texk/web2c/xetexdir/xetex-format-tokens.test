@@ -1,0 +1,16 @@
+#! /bin/sh
+set -eu
+LC_ALL=C; export LC_ALL
+TEXMFCNF=$srcdir/../kpathsea; export TEXMFCNF
+TEXINPUTS=.; export TEXINPUTS
+TEXFORMATS=.; export TEXFORMATS
+rm -f format-tokens.tex
+$LN_S "$srcdir/xetexdir/tests/format-tokens.tex" .
+for plain in 0 1; do
+    BANGTEX_PLAIN_FMT=$plain ./xetex -ini -etex -no-pdf -halt-on-error format-tokens
+    for prefetch in 0 1; do
+        BANGTEX_FMT_PREFETCH=$prefetch ./xetex -no-pdf -halt-on-error -fmt=format-tokens format-tokens
+        sed 1d format-tokens.log >format-tokens.out
+        diff "$srcdir/xetexdir/tests/format-tokens.log" format-tokens.out
+    done
+done

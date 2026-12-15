@@ -1,0 +1,10 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\setbox0=\hbox{\primary ffi}\setbox2=\hbox{\secondary ffi}
+\setbox4=\hbox{\primary ffi}
+\ifdim\wd0=\wd2\errmessage{Feature lost}\fi
+\ifdim\wd0=\wd4\else\errmessage{Feature leaked}\fi
+\copy0\quad\copy2\quad\copy4
+\end{document}

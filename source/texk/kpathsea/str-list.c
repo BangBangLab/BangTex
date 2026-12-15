@@ -144,5 +144,6 @@ str_list_uniqify (str_list_type *l)
   }
 
   /* Replace the passed list with what we constructed.  */
+  str_list_free (l);
   *l = ret;
 }

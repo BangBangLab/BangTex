@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\setbox0=\vbox{\hbox{First}\mark{A}\penalty-10000\hbox{Second}\mark{B}}
+\setbox2=\vsplit0 to 15pt
+\edef\a{\splitfirstmark/\splitbotmark}\noindent Split \a.\par\box2\box0
+\end{document}

@@ -40,3 +40,11 @@ def prepare(case, dest):
         target = dest / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+
+    # Adapt only the private job copy after checking pristine upstream bytes.
+    main = dest / case["main"]
+    if case.get("latin1"):
+        text = main.read_bytes().decode("latin1")
+        main.write_text(text.replace(r"\usepackage[latin1]{inputenc}", ""), encoding="utf-8")
+    if case.get("preamble"):
+        main.write_bytes(case["preamble"].encode() + b"\n" + main.read_bytes())

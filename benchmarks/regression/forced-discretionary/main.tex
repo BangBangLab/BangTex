@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\hyphenpenalty=-10000 \exhyphenpenalty=-10000
+\noindent Start\discretionary{LEFT}{RIGHT}{UNUSED}end.\par
+\ifnum\prevgraf=2\else\errmessage{Break ignored}\fi
+\end{document}

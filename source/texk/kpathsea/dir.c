@@ -105,6 +105,7 @@ kpathsea_dir_links (kpathsea kpse, const_string fn, long nlinks)
 #else
       nlinks = (long) *hash_ret;
 #endif
+      free (hash_ret);
   } else {
 #ifdef WIN32
       /* Insert it only if we have some informations about it. */

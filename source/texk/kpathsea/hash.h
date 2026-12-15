@@ -67,6 +67,11 @@ extern void hash_insert_normalized (hash_table_type *table,
                                                const_string key,
                                                const_string value);
 
+/* Only for a fresh filename database. TAILS starts zeroed and is private
+   to a single uninterrupted series of inserts. */
+extern void hash_insert_db (hash_table_type *table, hash_element_type **tails,
+                            const_string key, size_t length, const_string value);
+
 #endif /* MAKE_KPSE_DLL */
 
 /* Remove the (KEY,VALUE) association from TABLE.  */

@@ -294,6 +294,11 @@ typedef struct kpathsea_instance {
     struct passwd the_passwd;
     int __system_allow_multiple_cmds;
 #endif /* WIN32 && !__MINGW32__ */
+#define KPSE_HAS_FAST_LSR 1
+    /* Set before the first lookup. Other clients keep the original builder. */
+    boolean fast_lsr;
+    /* Optional extra dependencies for the private preamble recorder. */
+    p_record_input record_preload_input;
 } kpathsea_instance;
 
 /* these come from kpathsea.c */

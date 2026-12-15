@@ -1,3 +1,4 @@
+import gzip
 import io
 from contextlib import redirect_stderr
 from pathlib import Path
@@ -46,8 +47,163 @@ class Multipass(unittest.TestCase):
                 self.invoke(doc, ["--passes", "2"], fail)
             self.assertEqual(cm.exception.code, 7)
 
+    def test_ordered_bibtex_jobs_and_pdf_every_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "thesis.tex"
+            doc.touch()
+            calls = []
+
+            def record(argv, cwd, check):
+                self.assertEqual(cwd, doc.parent)
+                self.assertTrue(check)
+                if argv[0] == "bibtex":
+                    calls.append(argv[1])
+                else:
+                    self.assertNotIn("-no-pdf", argv)
+                    self.assertIn("-no-shell-escape", argv)
+                    calls.append("pdf")
+
+            self.invoke(doc, ["--passes", "4", "--pdf-every-pass", "--bibtex-after", "2:appendix",
+                              "--bibtex-after", "1", "--bibtex-after", "1:appendix"], record)
+            self.assertEqual(calls, ["pdf", "thesis", "appendix", "pdf", "appendix", "pdf", "pdf"])
+
+    def test_bad_or_duplicate_jobs_do_not_start_tex(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "main.tex"
+            doc.touch()
+            for spec in ("1", "1:main", "1:", "1:../other", "1:/etc", "1:-help", "1:a.aux",
+                         "1:x:y", "0:a", "3:a", "bad"):
+                with self.subTest(spec=spec), redirect_stderr(io.StringIO()), \
+                        self.assertRaises(SystemExit) as error:
+                    self.invoke(doc, ["--passes", "3", "--bibtex-after", "1", "--bibtex-after", spec],
+                                lambda *a, **kw: self.fail("unexpected process"))
+                self.assertEqual(error.exception.code, 2)
+
+    def test_failed_second_bibliography_stops_job(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "main.tex"
+            doc.touch()
+            calls = []
+
+            def fail(argv, **kwargs):
+                calls.append(argv[-1])
+                if argv == ["bibtex", "appendix"]:
+                    raise subprocess.CalledProcessError(5, argv)
+
+            with self.assertRaises(SystemExit) as error:
+                self.invoke(doc, ["--passes", "4", "--bibtex-after", "1",
+                                  "--bibtex-after", "1:appendix"], fail)
+            self.assertEqual(error.exception.code, 5)
+            self.assertEqual(calls, ["main.tex", "main", "appendix"])
+
     def test_invalid_recipe(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
             self.invoke(Path("test.tex"), ["--passes", "2", "--bibtex-after", "2"],
                         lambda *args, **kwargs: self.fail("should not execute an engine"))
         self.assertEqual(cm.exception.code, 2)
+
+    def test_cache_requires_explicit_format(self):
+        with redirect_stderr(io.StringIO()) as errors, self.assertRaises(SystemExit) as cm:
+            self.invoke(Path("test.tex"), ["--passes", "2", "--format-cache", "cache"],
+                        lambda *args, **kwargs: self.fail("unexpected engine invocation"))
+        self.assertEqual(cm.exception.code, 2)
+        self.assertIn("requires an explicit trusted --format", errors.getvalue())
+
+    def test_preamble_options_require_a_private_format_and_a_config(self):
+        for args in (["--preamble-cache", "cache"], ["--preamble-config", "pre.json"],
+                     ["--preamble-cache", "cache", "--preamble-config", "pre.json"]):
+            with self.subTest(args=args), redirect_stderr(io.StringIO()), \
+                    self.assertRaises(SystemExit) as error:
+                self.invoke(Path("main.tex"), ["--passes", "1", *args],
+                            lambda *args, **kwargs: self.fail("unexpected engine invocation"))
+            self.assertEqual(error.exception.code, 2)
+
+    def test_preamble_fallback_keeps_format_cache_and_bibtex_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc = root / "main.tex"
+            doc.write_text("unreviewed document")
+            fmt = root / "source.fmt"
+            fmt.write_bytes(gzip.compress(b"base"))
+            calls = []
+
+            def record(argv, **kwargs):
+                if argv[0] == "bibtex":
+                    calls.append("bibtex")
+                else:
+                    cached = Path(next(o[5:] for o in argv if o.startswith("-fmt=")))
+                    self.assertEqual(cached.read_bytes(), b"base")
+                    self.assertEqual(argv[-1], doc.name)
+                    calls.append("xdv" if "-no-pdf" in argv else "pdf")
+
+            with redirect_stderr(io.StringIO()) as errors:
+                self.invoke(doc, ["--passes", "2", "--bibtex-after", "1", "--format", str(fmt),
+                                  "--format-cache", str(root / "plain"), "--preamble-cache",
+                                  str(root / "cache"), "--preamble-config", str(root / "absent")], record)
+            self.assertEqual(errors.getvalue().count("warning:"), 1)
+            self.assertEqual(calls, ["xdv", "bibtex", "pdf"])
+
+    def test_prepares_once_and_rechecks_on_next_invocation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc, fmt, cache = root / "doc.tex", root / "test.fmt", root / "formats"
+            doc.touch()
+            fmt.write_bytes(gzip.compress(b"first"))
+            args = ["--passes", "3", "--format", str(fmt), "--format-cache", str(cache)]
+            seen = []
+
+            def record(argv, **kwargs):
+                path = Path(next(x[5:] for x in argv if x.startswith("-fmt=")))
+                self.assertIn(cache, path.parents)
+                seen.append(path.read_bytes())
+                if len(seen) == 1:
+                    fmt.write_bytes(gzip.compress(b"second"))
+
+            self.invoke(doc, args, record)
+            self.invoke(doc, args, record)
+            self.assertEqual(seen, [b"first"] * 3 + [b"second"] * 3)
+
+    def test_cache_warning_before_first_pass_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            doc, fmt, cache = root / "doc.tex", root / "test.fmt", root / "formats"
+            doc.touch()
+            for blocked in (False, True):
+                with self.subTest(blocked=blocked), redirect_stderr(io.StringIO()) as errors:
+                    if blocked:
+                        cache.mkdir(exist_ok=True)
+                        blocked_path = cache / "file"
+                        blocked_path.touch()
+                        directory = blocked_path
+                        fmt.write_bytes(gzip.compress(b"test"))
+                    else:
+                        directory = cache
+                        fmt.write_bytes(gzip.compress(b"test")[:-2])
+                    calls = []
+
+                    def record(argv, **kwargs):
+                        self.assertEqual(errors.getvalue().count("warning:"), 1)
+                        self.assertIn(f"-fmt={fmt}", argv)
+                        calls.append(argv)
+
+                    self.invoke(doc, ["--passes", "2", "--format", str(fmt),
+                                      "--format-cache", str(directory)], record)
+                    self.assertEqual(len(calls), 2)
+
+    def test_failed_cached_pass_is_not_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc, fmt = Path(tmp) / "main.tex", Path(tmp) / "test.fmt"
+            doc.touch()
+            fmt.write_bytes(gzip.compress(b"test"))
+            calls = []
+
+            def fail(argv, **kwargs):
+                self.assertNotIn(f"-fmt={fmt}", argv)
+                calls.append(argv)
+                raise subprocess.CalledProcessError(9, argv)
+
+            with self.assertRaises(SystemExit) as cm:
+                self.invoke(doc, ["--passes", "3", "--format", str(fmt),
+                                  "--format-cache", tmp, "--bibtex-after", "1"], fail)
+            self.assertEqual(cm.exception.code, 9)
+            self.assertEqual(len(calls), 1)

@@ -79,7 +79,7 @@ do_line (kpathsea kpse, string line)
 
   /* The variable name is everything up to the next space or = or `.'.  */
   start = line;
-  while (!ISSPACE (*line) && *line != '=' && *line != '.')
+  while (*line && !ISSPACE (*line) && *line != '=' && *line != '.')
     line++;
 
   /* `line' is now one character past the end of the variable name.  */
@@ -97,7 +97,7 @@ do_line (kpathsea kpse, string line)
     while (ISSPACE (*line))
       line++;
     start = line;
-    while (!ISSPACE (*line) && *line != '=')
+    while (*line && !ISSPACE (*line) && *line != '=')
       line++;
 
     /* It's annoying to repeat all this, but making a tokenizing
@@ -193,9 +193,11 @@ read_all_cnf (kpathsea kpse)
           line[len - 1] = 0;
           if (!next_line) {
             WARNING1 ("kpathsea: %s: Last line of file ends with \\", *cnf);
+            break;
           } else {
             string new_line;
             new_line = concat (line, next_line);
+            free (next_line);
             free (line);
             line = new_line;
             len = strlen (line);
@@ -209,7 +211,6 @@ read_all_cnf (kpathsea kpse)
       xfclose (cnf_file, *cnf);
       free (*cnf);
     }
-    free (cnf_files);
   } else {
     string warn = getenv ("KPATHSEA_WARNING");
     if (!(warn && STREQ (warn, "0"))) {
@@ -218,6 +219,7 @@ read_all_cnf (kpathsea kpse)
         cnf_path);
     }
   }
+  free (cnf_files);
 }
 
 /* Read the cnf files on the first call.  Return the first value in the

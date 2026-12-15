@@ -257,14 +257,14 @@ extern void topenin (void);
 #define bopenout(f)	open_output (&(f), FOPEN_WBIN_MODE)
 #define bclose		aclose
 #ifdef XeTeX
-/* f is declared as gzFile, but open_input/open_output supply a FILE *.
-   BangTex uses 1 MiB zlib buffers and supports BANGTEX_PLAIN_FMT=1 for
-   transparent uncompressed format dumping. */
-extern boolean bangtex_w_open_in (void *f);
-extern boolean bangtex_w_open_out (void *f);
+#include "xetexdir/bangtex-format.h"
+extern boolean bangtex_w_open_in (bangtexformat *);
+extern boolean bangtex_w_open_out (bangtexformat *);
+extern void bangtex_w_close (bangtexformat *);
 #define wopenin(f)	bangtex_w_open_in (&(f))
 #define wopenout(f)	bangtex_w_open_out (&(f))
-#define wclose(f)	gzclose(f)
+#define wclose(f)	bangtex_w_close (&(f))
+#define wdiscard(f)	((void) bangtex_format_close (&(f)))
 #else
 #define wopenin(f)	open_input (&(f), DUMP_FORMAT, FOPEN_RBIN_MODE)
 #define wopenout	bopenout
@@ -352,9 +352,8 @@ extern void paintrow (/*screenrow, pixelcolor, transspec, screencol*/);
 
 /* We define the routines to do the actual work in texmfmp.c.  */
 #ifdef XeTeX
-#include <zlib.h>
-extern void do_dump (char *, int, int, gzFile);
-extern void do_undump (char *, int, int, gzFile);
+extern void do_dump (char *, int, int, bangtexformat);
+extern void do_undump (char *, int, int, bangtexformat);
 #else
 extern void do_dump (char *, int, int, FILE *);
 extern void do_undump (char *, int, int, FILE *);

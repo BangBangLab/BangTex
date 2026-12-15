@@ -2,9 +2,13 @@
 
 import os
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
+
+try:
+    from . import test_support
+except ImportError:
+    import test_support
 
 
 @unittest.skipUnless(os.environ.get("BANGTEX_TEST_ENGINE"), "set BANGTEX_TEST_ENGINE")
@@ -13,7 +17,7 @@ class OutputDirectoryPrimitivesTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
-        self.engine = Path(os.environ["BANGTEX_TEST_ENGINE"]).resolve(strict=True)
+        self.engine = test_support.resolve_engine(required=True)
         self.cnf_dir = self.work / "cnf"
         self.cnf_dir.mkdir()
         (self.cnf_dir / "texmf.cnf").write_text(
@@ -22,29 +26,9 @@ class OutputDirectoryPrimitivesTest(unittest.TestCase):
         )
 
     def _run_ini(self, tex_source: str, outdir: Path):
-        (self.work / "probe.tex").write_text(tex_source, encoding="ascii")
-        env = {
-            **os.environ,
-            "TEXMFCNF": str(self.cnf_dir),
-            "LC_ALL": "C",
-        }
-        return subprocess.run(
-            [
-                str(self.engine),
-                "-ini",
-                "-etex",
-                "-no-pdf",
-                "-no-shell-escape",
-                "-interaction=nonstopmode",
-                "-halt-on-error",
-                f"-output-directory={outdir}",
-                "probe.tex",
-            ],
-            cwd=self.work,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=30,
+        return test_support.run_ini_probe(
+            self.engine, self.work, tex_source, self.cnf_dir,
+            extra_flags=(f"-output-directory={outdir}",),
         )
 
     def test_filesize_moddate_dump_and_md5_find_files_in_output_directory(self):

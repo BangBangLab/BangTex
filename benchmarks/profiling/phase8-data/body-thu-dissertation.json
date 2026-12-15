@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "command": "phase8-body",
+  "host": "epyc-lab",
+  "environment": {
+    "engine_path": "/home/wangab/BangTex/build/bangtex",
+    "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+    "format_path": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+    "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+    "tools": {
+      "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.2.8; using 1.2.8\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+    },
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "build": {
+    "bangtex_cv_fmt_prefetch": "yes",
+    "CC": "gcc",
+    "CFLAGS": "-O2 -g -fcommon -Wdeclaration-after-statement -Wno-parentheses-equality",
+    "CXX": "g++",
+    "CXXFLAGS": "-O2 -g -std=gnu++11",
+    "LDFLAGS": "",
+    "CC_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "CXX_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "config_sha256": "a53ba8e342330a77acf1dd4a49775b7b1f2c0c81a75c662791967498a2aa139a"
+  },
+  "driver_sha256": "55ef9c7adf59c937b7ec2837a8e31a20a75e08877401d62c31bd71456da1ff29",
+  "cpu_affinity": [
+    12,
+    13
+  ],
+  "complete": true,
+  "baseline_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c",
+  "cases": {
+    "thu-dissertation": {
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "target": "data/chap04.tex",
+      "line": 1,
+      "upstream": true,
+      "history_sha256": "dfb9ff12270584738c38318396c4a859f82ffc7d6ac2ee12f1177e022e62d502",
+      "xdv": [
+        "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2",
+        "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2",
+        "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2",
+        "eebd559c656abf47e7dae6f93b82183611f4f17ce1ba1978f5ae49a7896741d2"
+      ],
+      "passes": [
+        {
+          "action": "full",
+          "reasons": [
+            "aux-changed",
+            "xdv-prefix-changed"
+          ]
+        },
+        {
+          "action": "checked",
+          "expected_sha256": "a83357d96106f8ee95148bf30b9c68dfb997c82c2e9d2e952205df5506c427ac",
+          "offset": 0,
+          "descriptors": 13,
+          "old_child_private_dirty_kib": 9684,
+          "old_child_rss_kib": 237724,
+          "external_inputs": 155,
+          "prefix_events": {
+            "1": 128,
+            "6": 865,
+            "15": 15,
+            "16": 1,
+            "2": 126,
+            "4": 68,
+            "10": 40,
+            "20": 952,
+            "7": 5,
+            "3": 367,
+            "13": 23,
+            "5": 23
+          },
+          "journal_bytes": 448176,
+          "journal_sha256": "2837e6fc98604fe2eb4eca278696e75419649bc54dda828816b04751f462ab2d",
+          "output_sha256": "a83357d96106f8ee95148bf30b9c68dfb997c82c2e9d2e952205df5506c427ac",
+          "verified": {
+            "log": "bfde278855c8ca92f4f925e177867c6f5ebf9edc10eac2aa8f8382f9b13c2b90",
+            "recorder": "97acc0bddae7babbf6bb39d3ae057cea781eb4603ff366a69a9bacce9b864f1c",
+            "terminal": "346d37813211b5ee4c4f8fe3e49deefe2fb3966f0c08fd7a858f231bb019a32c",
+            "events": "5bd419788e9d22a361bae1c8bc67d7643c3931397ae4825d12c008b3920f68ab"
+          },
+          "costs_ns": {
+            "flush": 109534,
+            "capture": 51976481,
+            "hash": 48900486,
+            "fork": 8232188,
+            "recheck": 49048562,
+            "replay": 12741231,
+            "seek": 71584
+          }
+        },
+        {
+          "action": "checked",
+          "expected_sha256": "a83357d96106f8ee95148bf30b9c68dfb997c82c2e9d2e952205df5506c427ac",
+          "offset": 0,
+          "descriptors": 13,
+          "old_child_private_dirty_kib": 9736,
+          "old_child_rss_kib": 237376,
+          "external_inputs": 155,
+          "prefix_events": {
+            "1": 128,
+            "6": 865,
+            "15": 15,
+            "16": 1,
+            "2": 126,
+            "4": 68,
+            "10": 40,
+            "20": 952,
+            "7": 5,
+            "3": 367,
+            "13": 23,
+            "5": 23
+          },
+          "journal_bytes": 448176,
+          "journal_sha256": "2837e6fc98604fe2eb4eca278696e75419649bc54dda828816b04751f462ab2d",
+          "output_sha256": "a83357d96106f8ee95148bf30b9c68dfb997c82c2e9d2e952205df5506c427ac",
+          "verified": {
+            "log": "bfde278855c8ca92f4f925e177867c6f5ebf9edc10eac2aa8f8382f9b13c2b90",
+            "recorder": "97acc0bddae7babbf6bb39d3ae057cea781eb4603ff366a69a9bacce9b864f1c",
+            "terminal": "346d37813211b5ee4c4f8fe3e49deefe2fb3966f0c08fd7a858f231bb019a32c",
+            "events": "5bd419788e9d22a361bae1c8bc67d7643c3931397ae4825d12c008b3920f68ab"
+          },
+          "costs_ns": {
+            "flush": 115675,
+            "capture": 51845071,
+            "hash": 48075784,
+            "fork": 8355793,
+            "recheck": 48109325,
+            "replay": 12796042,
+            "seek": 73023
+          }
+        },
+        {
+          "action": "checked",
+          "expected_sha256": "a83357d96106f8ee95148bf30b9c68dfb997c82c2e9d2e952205df5506c427ac",
+          "offset": 0,
+          "descriptors": 13,
+          "old_child_private_dirty_kib": 9808,
+          "old_child_rss_kib": 237588,
+          "external_inputs": 155,
+          "prefix_events": {
+            "1": 128,
+            "6": 865,
+            "15": 15,
+            "16": 1,
+            "2": 126,
+            "4": 68,
+            "10": 40,
+            "20": 952,
+            "7": 5,
+            "3": 367,
+            "13": 23,
+            "5": 23
+          },
+          "journal_bytes": 448176,
+          "journal_sha256": "2837e6fc98604fe2eb4eca278696e75419649bc54dda828816b04751f462ab2d",
+          "output_sha256": "a83357d96106f8ee95148bf30b9c68dfb997c82c2e9d2e952205df5506c427ac",
+          "verified": {
+            "log": "bfde278855c8ca92f4f925e177867c6f5ebf9edc10eac2aa8f8382f9b13c2b90",
+            "recorder": "97acc0bddae7babbf6bb39d3ae057cea781eb4603ff366a69a9bacce9b864f1c",
+            "terminal": "346d37813211b5ee4c4f8fe3e49deefe2fb3966f0c08fd7a858f231bb019a32c",
+            "events": "5bd419788e9d22a361bae1c8bc67d7643c3931397ae4825d12c008b3920f68ab"
+          },
+          "costs_ns": {
+            "flush": 103025,
+            "capture": 51785474,
+            "hash": 48210257,
+            "fork": 8324042,
+            "recheck": 48504360,
+            "replay": 14052971,
+            "seek": 68713
+          }
+        }
+      ],
+      "estimate": {
+        "credited_s": 0.935872792,
+        "overhead_s": 0.511499621,
+        "estimated_s": 0.424373171,
+        "estimated_pct": 4.750256367335046,
+        "reference_s": 8.93368985131383,
+        "stdev_s": 0.0737009812725472,
+        "clears_cost_gate": false
+      }
+    }
+  },
+  "probe_sha256": "cee52b6f2cfb01358cf7653890f69d58b38158ee00135dc5be31a5e85e69de2f",
+  "histories": {
+    "thu-dissertation": "08efd2f75c27ca2c3187e627d51986c5960b84a0011fd2d7a087fa00cec73112"
+  }
+}

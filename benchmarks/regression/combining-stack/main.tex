@@ -1,0 +1,9 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\setbox0=\hbox{\primary é}\setbox2=\hbox{\primary é}\setbox4=\hbox{\primary ẹ́}
+\ifdim\wd0=\wd2\else\errmessage{NFD mismatch}\fi
+\ifdim\wd0=\wd4\else\errmessage{Stacked marks changed width}\fi
+\copy0\quad\copy2\quad\copy4
+\end{document}

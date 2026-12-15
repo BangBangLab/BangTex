@@ -1,0 +1,5 @@
+\documentclass{article}
+\begin{document}
+\input{outer}\newwrite\late\immediate\openout\late=late.probe
+\immediate\write\late{success}\immediate\closeout\late
+\end{document}

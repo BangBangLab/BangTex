@@ -2,9 +2,13 @@
 
 import os
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
+
+try:
+    from . import test_support
+except ImportError:
+    import test_support
 
 
 def _minimal_pdf() -> bytes:
@@ -39,7 +43,7 @@ class CasefoldSearchTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name)
-        self.engine = Path(os.environ["BANGTEX_TEST_ENGINE"]).resolve(strict=True)
+        self.engine = test_support.resolve_engine(required=True)
         self.cnf_dir = self.work / "cnf"
         self.cnf_dir.mkdir()
         (self.cnf_dir / "texmf.cnf").write_text(
@@ -49,33 +53,10 @@ class CasefoldSearchTest(unittest.TestCase):
             encoding="ascii",
         )
 
-    def _run_ini(self, tex_source: str, env_overrides=None, cnf_dir=None):
-        tex_path = self.work / "probe.tex"
-        tex_path.write_text(tex_source, encoding="ascii")
-        env = {
-            **os.environ,
-            "TEXMFCNF": str(cnf_dir or self.cnf_dir),
-            "LC_ALL": "C",
-        }
-        env.pop("texmf_casefold_search", None)
-        if env_overrides:
-            env.update(env_overrides)
-        return subprocess.run(
-            [
-                str(self.engine),
-                "-ini",
-                "-etex",
-                "-no-pdf",
-                "-no-shell-escape",
-                "-interaction=nonstopmode",
-                "-halt-on-error",
-                "probe.tex",
-            ],
-            cwd=self.work,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=30,
+    def _run_ini(self, tex_source: str, env_overrides=None, cnf_dir=None, **kwargs):
+        return test_support.run_ini_probe(
+            self.engine, self.work, tex_source, cnf_dir or self.cnf_dir,
+            env_overrides=env_overrides, clear_env=("texmf_casefold_search",), **kwargs
         )
 
     def test_relative_pdf_graphic_casefold(self):
@@ -102,34 +83,13 @@ class CasefoldSearchTest(unittest.TestCase):
         vi.mkdir(parents=True)
         (vi / "xjtu.pdf").write_bytes(_minimal_pdf())
 
-        tex_path = self.work / "embed.tex"
-        tex_path.write_text(
+        proc = self._run_ini(
             "\\catcode123=1 \\catcode125=2\n"
             "\\shipout\\hbox{\\XeTeXpdffile \"Materials/VI/XJTU.pdf\" }\n"
             "\\end\n",
-            encoding="ascii",
-        )
-        env = {
-            **os.environ,
-            "TEXMFCNF": f"{self.cnf_dir}:{os.environ.get('TEXMFCNF', '')}".rstrip(":"),
-            "LC_ALL": "C",
-        }
-        env.pop("texmf_casefold_search", None)
-        proc = subprocess.run(
-            [
-                str(self.engine),
-                "-ini",
-                "-etex",
-                "-no-shell-escape",
-                "-interaction=nonstopmode",
-                "-halt-on-error",
-                "embed.tex",
-            ],
-            cwd=self.work,
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=30,
+            cnf_dir=f"{self.cnf_dir}:{os.environ.get('TEXMFCNF', '')}".rstrip(":"),
+            filename="embed.tex",
+            no_pdf=False,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         pdf = self.work / "embed.pdf"

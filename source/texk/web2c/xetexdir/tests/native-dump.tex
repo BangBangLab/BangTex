@@ -1,0 +1,9 @@
+\catcode123=1 \catcode125=2
+\ifx\loaded\undefined
+  \font\native="[native.otf]/OT:+liga" at 10pt
+  \def\loaded{yes}
+  \expandafter\dump
+\fi
+\setbox0=\hbox{\native Example}
+\ifdim\wd0>0pt \message{NATIVE-RELOADED}\else\errmessage{empty box}\fi
+\end

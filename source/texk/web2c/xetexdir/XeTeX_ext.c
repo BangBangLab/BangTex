@@ -614,6 +614,10 @@ load_mapping_file(const char* s, const char* e, char byteMapping)
 
     if (mapPath) {
         FILE* mapFile = fopen(mapPath, FOPEN_RBIN_MODE);
+#ifdef KPSE_HAS_FAST_LSR
+        if (mapFile && kpse_def->record_preload_input)
+            kpse_def->record_preload_input(mapPath);
+#endif
         free(mapPath);
         if (mapFile) {
             uint32_t mappingSize;
@@ -921,25 +925,7 @@ loadOTfont(PlatformFontRef fontRef, XeTeXFont font, Fixed scaled_size, char* cp1
 
     if (reqEngine == 'O' || reqEngine == 'G') {
         shapers = (char**) xrealloc(shapers, (nShapers + 1) * sizeof(char *));
-        if (reqEngine == 'O') {
-            static char ot_const[] = "ot";
-            shapers[nShapers] = ot_const;
-        } else if (reqEngine == 'G') {
-            static char graphite2_const[] = "graphite2";
-            shapers[nShapers] = graphite2_const;
-        }
-        nShapers++;
-    }
-
-    if (reqEngine == 'G') {
-        char* tmpShapers[] = {shapers[0]};
-        /* create a default engine so we can query the font for Graphite features;
-         * because of font caching, it's cheap to discard this and create the real one later */
-        engine = createLayoutEngine(fontRef, font, script, language,
-                features, nFeatures, tmpShapers, rgbValue, extend, slant, embolden);
-
-        if (engine == NULL)
-            return NULL;
+        shapers[nShapers++] = xstrdup(reqEngine == 'O' ? "ot" : "graphite2");
     }
 
     /* scan the feature string (if any) */
@@ -970,6 +956,7 @@ loadOTfont(PlatformFontRef fontRef, XeTeXFont font, Fixed scaled_size, char* cp1
                 if (*cp3 != '=')
                     goto bad_option;
                 ++cp3;
+                free(language);
                 language = (char*)xmalloc(cp2 - cp3 + 1);
                 language[cp2 - cp3] = '\0';
                 memcpy(language, cp3, cp2 - cp3);
@@ -998,7 +985,7 @@ loadOTfont(PlatformFontRef fontRef, XeTeXFont font, Fixed scaled_size, char* cp1
             if (reqEngine == 'G') {
                 int value = 0;
                 if (readFeatureNumber(cp1, cp2, &tag, &value)
-                 || findGraphiteFeature(engine, cp1, cp2, &tag, &value)) {
+                 || findGraphiteFeature(font, cp1, cp2, &tag, &value)) {
                     features = (hb_feature_t*) xrealloc(features, (nFeatures + 1) * sizeof(hb_feature_t));
                     features[nFeatures].tag = tag;
                     features[nFeatures].value = value;
@@ -1082,6 +1069,8 @@ loadOTfont(PlatformFontRef fontRef, XeTeXFont font, Fixed scaled_size, char* cp1
     if (engine == 0) {
         // only free these if creation failed, otherwise the engine now owns them
         free(features);
+        for (i = 0; i < nShapers; ++i)
+            free(shapers[i]);
         free(shapers);
     } else {
         nativefonttypeflag = OTGR_FONT_FLAG;
@@ -1222,6 +1211,7 @@ findnativefont(unsigned char* uname, integer scaled_size)
                     zenddiagnostic(0);
                 }
             }
+            free(path);
         }
     } else {
         fontRef = findFontByName(nameString, varString, Fix2D(scaled_size));
@@ -1323,10 +1313,10 @@ bangtex_copy_font_name_bytes(strnumber s)
     poolpointer start, len, i;
     unsigned char* buf;
 
-    if (s < 65536L)
+    if (s < XETEX_TOO_BIG_CHAR)
         return NULL;
-    start = strstart[s - 65536L];
-    len = strstart[s + 1 - 65536L] - start;
+    start = strstart[s - XETEX_TOO_BIG_CHAR];
+    len = strstart[s + 1 - XETEX_TOO_BIG_CHAR] - start;
     buf = (unsigned char*) xmalloc(len + 1);
     for (i = 0; i < len; ++i)
         buf[i] = (unsigned char) strpool[start + i];
@@ -1644,6 +1634,16 @@ makeXDVGlyphArrayData(void* pNode)
     return ((char*)cp - xdvbuffer);
 }
 
+/* The face index and optional fields follow a variable-length filename.
+   Their offsets in an XDV font definition need not be word-aligned. */
+static char*
+put_xdv_word(char* dst, uint32_t value)
+{
+    uint32_t word = SWAP32(value);
+    memcpy(dst, &word, sizeof(word));
+    return dst + sizeof(word);
+}
+
 int
 makefontdef(integer f)
 {
@@ -1760,8 +1760,7 @@ makefontdef(integer f)
     }
     cp = xdvbuffer;
 
-    *(Fixed*)cp = SWAP32(size);
-    cp += 4;
+    cp = put_xdv_word(cp, size);
 
     *(uint16_t*)cp = SWAP16(flags);
     cp += 2;
@@ -1771,29 +1770,16 @@ makefontdef(integer f)
     memcpy(cp, filename, filenameLen);
     cp += filenameLen;
 
-    *(uint32_t*)cp = SWAP32(index);
-    cp += 4;
-
-    if ((fontflags[f] & FONT_FLAGS_COLORED) != 0) {
-        *(uint32_t*)cp = SWAP32(rgba);
-        cp += 4;
-    }
-
-    if (flags & XDV_FLAG_EXTEND) {
-        Fixed f = D2Fix(extend);
-        *(uint32_t*)(cp) = SWAP32(f);
-        cp += 4;
-    }
-    if (flags & XDV_FLAG_SLANT) {
-        Fixed f = D2Fix(slant);
-        *(uint32_t*)(cp) = SWAP32(f);
-        cp += 4;
-    }
-    if (flags & XDV_FLAG_EMBOLDEN) {
-        Fixed f = D2Fix(embolden);
-        *(uint32_t*)(cp) = SWAP32(f);
-        cp += 4;
-    }
+    cp = put_xdv_word(cp, index);
+    if (flags & XDV_FLAG_COLORED)
+        cp = put_xdv_word(cp, rgba);
+    if (flags & XDV_FLAG_EXTEND)
+        cp = put_xdv_word(cp, D2Fix(extend));
+    if (flags & XDV_FLAG_SLANT)
+        cp = put_xdv_word(cp, D2Fix(slant));
+    if (flags & XDV_FLAG_EMBOLDEN)
+        cp = put_xdv_word(cp, D2Fix(embolden));
+    assert(cp == xdvbuffer + fontDefLength);
 
     free((char*) filename);
 
@@ -2050,6 +2036,75 @@ store_justified_native_glyphs(void* pNode)
     }
 }
 
+struct native_visual_run {
+    int count;
+    uint32_t* glyphs;
+    FloatPoint* positions;
+    float* advances;
+};
+
+static int
+shape_visual_run(XeTeXLayoutEngine engine, uint16_t* txtPtr,
+                 int32_t logicalStart, int32_t length, int32_t txtLen,
+                 int rtl, struct native_visual_run* run)
+{
+    run->count = layoutChars(engine, txtPtr, logicalStart, length, txtLen, rtl);
+    if (run->count == 0) {
+        run->glyphs = NULL;
+        run->positions = NULL;
+        run->advances = NULL;
+        return 0;
+    }
+    run->glyphs = (uint32_t*) xcalloc(run->count, sizeof(*run->glyphs));
+    run->positions = (FloatPoint*) xcalloc(run->count + 1, sizeof(*run->positions));
+    run->advances = (float*) xcalloc(run->count, sizeof(*run->advances));
+    getGlyphs(engine, run->glyphs);
+    getGlyphPositions(engine, run->positions);
+    getGlyphAdvances(engine, run->advances);
+    return run->count;
+}
+
+static double
+pack_visual_runs(struct native_visual_run* runs, int nRuns, int totalGlyphCount,
+                 void** glyph_info_out, Fixed** glyphAdvances_out)
+{
+    void* glyph_info = NULL;
+    Fixed* glyphAdvances = NULL;
+    FixedPoint* locations;
+    uint16_t* glyphIDs;
+    double x = 0.0, y = 0.0;
+    int runIndex, i, packed = 0;
+
+    if (totalGlyphCount > 0) {
+        glyph_info = xcalloc(totalGlyphCount, native_glyph_info_size);
+        locations = (FixedPoint*) glyph_info;
+        glyphIDs = (uint16_t*) (locations + totalGlyphCount);
+        glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
+
+        for (runIndex = 0; runIndex < nRuns; ++runIndex) {
+            struct native_visual_run* run = &runs[runIndex];
+            if (run->count == 0)
+                continue;
+            for (i = 0; i < run->count; ++i) {
+                glyphIDs[packed] = run->glyphs[i];
+                locations[packed].x = D2Fix(run->positions[i].x + x);
+                locations[packed].y = D2Fix(run->positions[i].y + y);
+                glyphAdvances[packed] = D2Fix(run->advances[i]);
+                ++packed;
+            }
+            x += run->positions[run->count].x;
+            y += run->positions[run->count].y;
+            free(run->glyphs);
+            free(run->positions);
+            free(run->advances);
+        }
+    }
+
+    *glyph_info_out = glyph_info;
+    *glyphAdvances_out = glyphAdvances;
+    return x;
+}
+
 void
 measure_native_node(void* pNode, int use_glyph_metrics)
 {
@@ -2071,9 +2126,9 @@ measure_native_node(void* pNode, int use_glyph_metrics)
         XeTeXLayoutEngine engine = (XeTeXLayoutEngine)(fontlayoutengine[f]);
 
         FixedPoint* locations = NULL;
-        uint16_t* glyphIDs;
         Fixed* glyphAdvances = NULL;
         int totalGlyphCount = 0;
+        double width = 0.0;
 
         /* need to find direction runs within the text, and call layoutChars separately for each */
 
@@ -2096,105 +2151,29 @@ measure_native_node(void* pNode, int use_glyph_metrics)
             dir = ubidi_getDirection(pBiDi);
         }
         if (dir == UBIDI_MIXED) {
-            struct visual_run {
-                int count;
-                uint32_t* glyphs;
-                FloatPoint* positions;
-                float* advances;
-            };
             int nRuns = ubidi_countRuns(pBiDi, &errorCode);
-            struct visual_run* runs = xcalloc(nRuns, sizeof(*runs));
-            double width = 0;
-            int i, runIndex;
+            struct native_visual_run* runs = (struct native_visual_run*) xcalloc(nRuns, sizeof(*runs));
+            int runIndex;
             int32_t logicalStart, length;
             /* The node packs all positions before all glyph IDs. Keep each
                visual run until the total size of that layout is known. */
             for (runIndex = 0; runIndex < nRuns; ++runIndex) {
-                struct visual_run* run = &runs[runIndex];
                 dir = ubidi_getVisualRun(pBiDi, runIndex, &logicalStart, &length);
-                run->count = layoutChars(engine, txtPtr, logicalStart, length, txtLen, (dir == UBIDI_RTL));
-                if (run->count == 0)
-                    continue;
-                run->glyphs = xcalloc(run->count, sizeof(*run->glyphs));
-                run->positions = xcalloc(run->count + 1, sizeof(*run->positions));
-                run->advances = xcalloc(run->count, sizeof(*run->advances));
-                getGlyphs(engine, run->glyphs);
-                getGlyphPositions(engine, run->positions);
-                getGlyphAdvances(engine, run->advances);
-                totalGlyphCount += run->count;
+                totalGlyphCount += shape_visual_run(engine, txtPtr, logicalStart, length,
+                                                    txtLen, (dir == UBIDI_RTL), &runs[runIndex]);
             }
-
-            if (totalGlyphCount > 0) {
-                double x, y;
-                glyph_info = xcalloc(totalGlyphCount, native_glyph_info_size);
-                locations = (FixedPoint*)glyph_info;
-                glyphIDs = (uint16_t*)(locations + totalGlyphCount);
-                glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
-                totalGlyphCount = 0;
-
-                x = y = 0.0;
-                for (runIndex = 0; runIndex < nRuns; ++runIndex) {
-                    struct visual_run* run = &runs[runIndex];
-                    if (run->count == 0)
-                        continue;
-                    for (i = 0; i < run->count; ++i) {
-                        glyphIDs[totalGlyphCount] = run->glyphs[i];
-                        locations[totalGlyphCount].x = D2Fix(run->positions[i].x + x);
-                        locations[totalGlyphCount].y = D2Fix(run->positions[i].y + y);
-                        glyphAdvances[totalGlyphCount] = D2Fix(run->advances[i]);
-                        ++totalGlyphCount;
-                    }
-                    x += run->positions[run->count].x;
-                    y += run->positions[run->count].y;
-                    free(run->glyphs);
-                    free(run->positions);
-                    free(run->advances);
-                }
-                width = x;
-            }
+            width = pack_visual_runs(runs, nRuns, totalGlyphCount, &glyph_info, &glyphAdvances);
             free(runs);
-
-            node_width(node) = D2Fix(width);
-            native_glyph_count(node) = totalGlyphCount;
-            native_glyph_info_ptr(node) = glyph_info;
         } else {
-            FloatPoint* positions;
-            float* advances;
-            uint32_t* glyphs;
-            double width = 0;
-            totalGlyphCount = layoutChars(engine, txtPtr, 0, txtLen, txtLen, (dir == UBIDI_RTL));
-
-            glyphs = (uint32_t*) xcalloc(totalGlyphCount, sizeof(uint32_t));
-            positions = (FloatPoint*) xcalloc(totalGlyphCount + 1, sizeof(FloatPoint));
-            advances = (float*) xcalloc(totalGlyphCount, sizeof(float));
-
-            getGlyphs(engine, glyphs);
-            getGlyphAdvances(engine, advances);
-            getGlyphPositions(engine, positions);
-
-            if (totalGlyphCount > 0) {
-                int i;
-                glyph_info = xcalloc(totalGlyphCount, native_glyph_info_size);
-                locations = (FixedPoint*)glyph_info;
-                glyphIDs = (uint16_t*)(locations + totalGlyphCount);
-                glyphAdvances = (Fixed*) xcalloc(totalGlyphCount, sizeof(Fixed));
-                for (i = 0; i < totalGlyphCount; ++i) {
-                    glyphIDs[i] = glyphs[i];
-                    glyphAdvances[i] = D2Fix(advances[i]);
-                    locations[i].x = D2Fix(positions[i].x);
-                    locations[i].y = D2Fix(positions[i].y);
-                }
-                width = positions[totalGlyphCount].x;
-            }
-
-            node_width(node) = D2Fix(width);
-            native_glyph_count(node) = totalGlyphCount;
-            native_glyph_info_ptr(node) = glyph_info;
-
-            free(glyphs);
-            free(positions);
-            free(advances);
+            struct native_visual_run single;
+            totalGlyphCount = shape_visual_run(engine, txtPtr, 0, txtLen, txtLen,
+                                               (dir == UBIDI_RTL), &single);
+            width = pack_visual_runs(&single, 1, totalGlyphCount, &glyph_info, &glyphAdvances);
         }
+        locations = (FixedPoint*) glyph_info;
+        node_width(node) = D2Fix(width);
+        native_glyph_count(node) = totalGlyphCount;
+        native_glyph_info_ptr(node) = glyph_info;
 
         if (pBiDi)
             ubidi_close(pBiDi);

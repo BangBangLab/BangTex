@@ -56,8 +56,9 @@ def check(engine, job):
     source = (r"\catcode123=1 \catcode125=2 \suppressfontnotfounderror=1 "
               r'\font\probe="Probe Family" \immediate\write16{FONTRESULT:\fontname\probe}\end')
     run = subprocess.run(["strace", "-yy", "-e", "trace=mmap,munmap", "-o", "trace", str(engine),
-                          "-ini", "-etex", "-no-pdf", "-no-mktex=tfm", "-interaction=nonstopmode",
-                          source], cwd=job, env=env, capture_output=True, text=True, timeout=30,
+                          "-ini", "-etex", "-no-pdf", "-no-mktex=tfm", "-no-shell-escape",
+                          "-interaction=nonstopmode", source], cwd=job, env=env,
+                         stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30,
                          check=True)
     if "FONTRESULT:nullfont" not in run.stdout:
         raise ValueError("fixture did not exercise a rejected font")
@@ -83,4 +84,4 @@ if __name__ == "__main__":
     parser.add_argument("--engine", type=Path, required=True)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as directory:
-        raise SystemExit(0 if check(args.engine.resolve(strict=True), Path(directory)) else 1)
+        raise SystemExit(0 if check(Path(os.path.abspath(args.engine)), Path(directory)) else 1)

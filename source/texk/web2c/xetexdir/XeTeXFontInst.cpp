@@ -80,7 +80,7 @@ XeTeXFontInst::~XeTeXFontInst()
         m_ftFace = 0;
     }
     hb_font_destroy(m_hbFont);
-    delete[] m_filename;
+    free(m_filename);
 }
 
 /* HarfBuzz font functions */
@@ -354,6 +354,10 @@ XeTeXFontInst::initialize(const char* pathname, int index, int &status)
         }
     }
 
+#ifdef KPSE_HAS_FAST_LSR
+    if (kpse_def->record_preload_input)
+        kpse_def->record_preload_input(pathname);
+#endif
     m_filename = xstrdup(pathname);
     m_index = index;
     m_unitsPerEM = m_ftFace->units_per_EM;

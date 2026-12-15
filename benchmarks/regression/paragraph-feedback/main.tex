@@ -1,0 +1,7 @@
+\documentclass{article}
+\begin{document}
+\noindent First\hfil\break Second\hfil\break Third\par
+\edef\linecount{\the\prevgraf}
+\ifnum\prevgraf=3 \hsize=120pt \else\errmessage{Stale line count}\fi
+\typeout{BT:lines=\linecount}\noindent Next paragraph.
+\end{document}

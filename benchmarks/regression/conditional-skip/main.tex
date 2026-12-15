@@ -1,0 +1,7 @@
+\documentclass{article}
+\begin{document}
+\newcount\hits \hits=12
+\iffalse\input{not-here}\iftrue\global\hits=99\fi
+\else\begingroup\global\advance\hits by 1\endgroup\fi
+Chosen \the\hits.
+\end{document}

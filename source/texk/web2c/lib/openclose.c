@@ -142,6 +142,17 @@ recorder_record_output (const_string name)
     recorder_record_name ("OUTPUT", name);
 }
 
+/* Build a candidate path inside -output-directory when NAME is relative,
+   or return NULL when no output directory applies.  Caller owns result.  */
+
+string
+openclose_output_dir_path (const_string name)
+{
+    if (output_directory && !kpse_absolute_p (name, false))
+        return concat3 (output_directory, DIR_SEP_STRING, name);
+    return NULL;
+}
+
 /* Open an input file F, using the kpathsea format FILEFMT and passing
    FOPEN_MODE to fopen.  The filename is in `nameoffile+1'.  We return
    whether or not the open succeeded.  If it did, `nameoffile' is set to
@@ -172,8 +183,8 @@ open_input_internal (FILE **f_ptr, int filefmt, const_string fopen_mode,
        absolute.  This is because .aux and other such files will get
        written to the output directory, and we have to be able to read
        them from there.  We only look for the name as-is.  */
-    if (output_directory && !kpse_absolute_p (nameoffile+1, false)) {
-        fname = concat3 (output_directory, DIR_SEP_STRING, nameoffile + 1);
+    fname = openclose_output_dir_path (nameoffile + 1);
+    if (fname) {
         *f_ptr = fopen (fname, fopen_mode);
         if (*f_ptr) {
             free (nameoffile);
@@ -296,9 +307,8 @@ open_output (FILE **f_ptr, const_string fopen_mode)
     boolean absolute = kpse_absolute_p(nameoffile+1, false);
 
     /* If we have an explicit output directory, use it. */
-    if (output_directory && !absolute) {
-        fname = concat3(output_directory, DIR_SEP_STRING, nameoffile + 1);
-    } else {
+    fname = openclose_output_dir_path (nameoffile + 1);
+    if (!fname) {
         fname = nameoffile + 1;
     }
 

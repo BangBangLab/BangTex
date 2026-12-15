@@ -19,6 +19,7 @@
 # Build the BangTex fork using the upstream XeTeX build target.
 # ----------
 # Options:
+#      --full      : build all Web2C programs separately in build/full-obj
 #      --make      : only make, no make distclean; configure
 #      --parallel  : make -j 2 -l 3.0
 #      --nostrip   : do not strip binary
@@ -56,6 +57,7 @@ else
 fi
 
 ONLY_MAKE=FALSE
+FULL=FALSE
 STRIP_XETEX=TRUE
 SYSTEM_LIBS=FALSE
 WARNINGS=yes
@@ -66,13 +68,15 @@ MACCROSS=FALSE
 JOBS_IF_PARALLEL=${JOBS_IF_PARALLEL:-3}
 MAX_LOAD_IF_PARALLEL=${MAX_LOAD_IF_PARALLEL:-2}
 
-CFLAGS="$CFLAGS -Wdeclaration-after-statement -Wno-parentheses-equality"
+CFLAGS="${CFLAGS:--O2 -g -fcommon} -Wdeclaration-after-statement -Wno-parentheses-equality"
+export CXXFLAGS="${CXXFLAGS:--O2 -g -std=gnu++11}"
 
 until [ -z "$1" ]; do
   case "$1" in
+    --full      ) FULL=TRUE          ;;
     --make      ) ONLY_MAKE=TRUE     ;;
     --nostrip   ) STRIP_XETEX=FALSE  ;;
-    --debug     ) STRIP_XETEX=FALSE; WARNINGS=max; CFLAGS="-g -O0 $CFLAGS"; CXXFLAGS="-g -O0 $CXXFLAGS"; OBJCXXFLAGS="-g -O0 $OBJCXXFLAGS";;
+    --debug     ) STRIP_XETEX=FALSE; WARNINGS=max; CFLAGS="$CFLAGS -g -O0"; CXXFLAGS="$CXXFLAGS -g -O0"; OBJCXXFLAGS="$OBJCXXFLAGS -g -O0";;
     --profile   ) STRIP_XETEX=FALSE; CFLAGS="-pg $CFLAGS"; CXXFLAGS="-pg $CXXFLAGS"; OBJCXXFLAGS="-pg $OBJCXXFLAGS";;
     --syslibs   ) SYSTEM_LIBS=TRUE   ;;
     --warnings=*) WARNINGS=`echo $1 | sed 's/--warnings=\(.*\)/\1/' `        ;;
@@ -128,6 +132,9 @@ fi
 
 export CFLAGS
 B="$OUT/bangtex-obj"
+if [ "$FULL" = TRUE ]; then
+  B="$OUT/full-obj"
+fi
 SOURCE_CONFIGURE="$PWD/source/configure"
 
 # xdvipdfmx has been merged into dvipdfmx and is now maintained
@@ -143,7 +150,7 @@ then
     ONLY_MAKE=FALSE
 fi
 
-if [ ! -r ./source/configure ]
+if [ ! -r ./source/configure ] || [ ! -r ./source/libs/luajit/configure ]
 then
     ./source/autogen.sh || exit 1
     ONLY_MAKE=FALSE
@@ -160,13 +167,22 @@ fi
     CONF_OPTIONS="\
         --disable-all-pkgs \
         --disable-shared    \
-        --disable-ptex \
         --enable-largefile \
         --enable-silent-rules \
         --enable-xetex  \
         --without-system-ptexenc \
         --without-system-kpathsea \
         --without-mf-x-toolkit --without-x "
+
+    if [ "$FULL" = TRUE ]; then
+      CONF_OPTIONS="$CONF_OPTIONS --enable-web2c --enable-etex --enable-web-progs \
+        --enable-synctex --enable-ptex --enable-eptex --enable-uptex --enable-euptex \
+        --enable-aleph --enable-pdftex --enable-luatex --enable-luajittex \
+        --enable-mp --enable-pmp --enable-upmp --enable-mf --enable-mf-nowin \
+        --enable-mflua --enable-mfluajit --enable-tex"
+    else
+      CONF_OPTIONS="$CONF_OPTIONS --disable-ptex"
+    fi
 
     if [ "$SYSTEM_LIBS" = "TRUE" ]
     then
@@ -197,8 +213,19 @@ fi
     fi
 
     $MAKE || exit 1
+    if [ "$FULL" = FALSE ]; then
+      # The minimal configuration builds these on demand. Refresh each
+      # nested Makefile once before parallel stamp targets can race.
+      $MAKE -C texk/kpathsea libkpathsea.la || exit 1
+      $MAKE -C texk/web2c/web2c || exit 1
+    fi
     $MAKE -C texk/web2c $XETEXEXE || exit 1
 ) || exit $?
+
+if [ "$FULL" = TRUE ]; then
+  echo "Web2C programs built in $B/texk/web2c"
+  exit 0
+fi
 
 if [ "$STRIP_XETEX" = "TRUE" ]
 then

@@ -1,0 +1,6 @@
+\documentclass{article}
+\begin{document}
+\begingroup\catcode63=13 \input{levelone}\endgroup
+\ifnum\catcode63=12\else\errmessage{catcode leaked}\fi
+Value \frozen.
+\end{document}

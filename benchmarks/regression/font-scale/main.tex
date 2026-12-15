@@ -1,0 +1,9 @@
+\documentclass{article}
+\font\primary="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\secondary="[DejaVuSans.ttf]/OT:-liga" at 10pt
+\begin{document}
+\font\largeface="[DejaVuSans.ttf]/OT" at 20pt
+\setbox0=\hbox{\primary A}\setbox2=\hbox{\largeface A}
+\ifdim\wd2=2\wd0\else\errmessage{Scale mismatch}\fi
+\typeout{BT:scale=\number\wd0,\number\wd2}\copy0\quad\copy2
+\end{document}

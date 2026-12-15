@@ -1,0 +1,9 @@
+\documentclass{article}
+\begin{document}
+\newwrite\w\immediate\openout\w=dump.probe
+\immediate\write\w{\filedump length 256 {binary.dat}}
+\immediate\write\w{\filedump offset 127 length 3 {binary.dat}}
+\immediate\write\w{tail[\filedump offset 254 length 8 {binary.dat}]}
+\immediate\write\w{end[\filedump offset 256 length 1 {binary.dat}]}
+\immediate\closeout\w Dump complete.
+\end{document}

@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "host": "epyc-lab",
+  "engine_sha256": "d0ff14a970e2547366a72374ceff4726e3403488114a7b2d231e0fac5e7cd1b4",
+  "format_sha256": "e2d9cfbafa941232c58451e1c1c4001334ecdd97fbad1add7cf23c682cd34cf6",
+  "report_sha256": "b931ea26afcb04e3985c0791c1c9d907dfc8debd0d837e58252e3a32ee95fe9d",
+  "archive_sha256": "ca280f38c8712d539f7a61beb99e4a43fe4be2593b00572f35f94c1848aecdbf",
+  "seed": 20261213,
+  "profiles": {
+    "quick": {
+      "matched": 14,
+      "repeats": 1,
+      "sha256": "0c70f4eeaf7bbae97f065c1b1d6900bdb660fe0a657253c1c401dc9d002741f6",
+      "pages": 19,
+      "reference_sha256": "afe8449496d6bb79a2f9fee1557919064e0a2d9162a4e0fe6934a26ba0844b05"
+    },
+    "full": {
+      "matched": 77,
+      "repeats": 1,
+      "sha256": "abade5582582c4cb65818bc6d44a184cf6c7c20e546505a55eef75e4d234d2d1",
+      "pages": 482,
+      "reference_sha256": "6a2904fb424795a27b508957b4e262ce638d64bdce0e274a3d4bdbc3d74c287c"
+    },
+    "stress": {
+      "matched": 4,
+      "repeats": 2,
+      "sha256": "9dc70f184e302701d40f209ab644ebde5a424b08b4379eaf082abca5f73e4e21",
+      "pages": 262,
+      "reference_sha256": "f17649244c14da228073e124cc50d12e5262c23d6ec05f3d0f0da54658d1be23"
+    },
+    "san-quick": {
+      "matched": 14,
+      "repeats": 1,
+      "sha256": "97d1c831271436157c852892bf27f001f83e7febc16c78597905c158328649e0",
+      "pages": 19,
+      "reference_sha256": "afe8449496d6bb79a2f9fee1557919064e0a2d9162a4e0fe6934a26ba0844b05"
+    }
+  },
+  "web2c": {
+    "passed": 111,
+    "skipped": 0,
+    "failed": 0,
+    "tests": {
+      "web2c": [
+        "tangle.test",
+        "bibtex.test",
+        "dvicopy.test",
+        "dvitype.test",
+        "gftodvi.test",
+        "gftopk.test",
+        "gftype.test",
+        "mft.test",
+        "patgen.test",
+        "pktogf.test",
+        "pktype.test",
+        "pltotf.test",
+        "pooltype.test",
+        "tftopl.test",
+        "vftovp.test",
+        "vptovf.test",
+        "weave.test",
+        "tests/bibtex-openout-test.pl",
+        "tests/bibtex-longline-test.pl",
+        "tests/bibtex-mem.test",
+        "ctiedir/ctie.test",
+        "cwebdir/cweave.test",
+        "tiedir/tie.test",
+        "triptest.test",
+        "tests/write18-quote-test.pl",
+        "mftraptest.test",
+        "mfluadir/mfluatraptest.test",
+        "mfluajitdir/mfluajittraptest.test",
+        "mplibdir/dvitomp.test",
+        "mplibdir/mptraptest.test",
+        "pmpostdir/pmpost.test",
+        "pmpostdir/pmpsamp.test",
+        "pmpostdir/upmpost.test",
+        "pmpostdir/upmpsamp.test",
+        "ptexdir/pbibtex.test",
+        "ptexdir/pdvitype.test",
+        "ptexdir/ppltotf.test",
+        "ptexdir/ptftopl.test",
+        "ptexdir/pbibtex-openout-test.pl",
+        "ptexdir/pbibtex-longline-test.pl",
+        "ptexdir/pbibtex-mem.test",
+        "ptexdir/nissya.test",
+        "ptexdir/sample.test",
+        "ptexdir/yokotate.test",
+        "eptexdir/eptriptest.test",
+        "eptexdir/pdfprimitive.test",
+        "uptexdir/uptriptest.test",
+        "uptexdir/upbibtex.test",
+        "uptexdir/updvitype.test",
+        "uptexdir/uppltotf.test",
+        "uptexdir/uptftopl.test",
+        "uptexdir/yokotate.test",
+        "euptexdir/euptriptest.test",
+        "euptexdir/pdfprimitive.test",
+        "pdftexdir/wprob.test",
+        "pdftexdir/pdftex.test",
+        "pdftexdir/pdfimage.test",
+        "pdftexdir/ttf2afm.test",
+        "pdftexdir/pdftosrc.test",
+        "luatexdir/luatex.test",
+        "luatexdir/luaimage.test",
+        "luatexdir/luajittex.test",
+        "luatexdir/luajitimage.test",
+        "xetexdir/xetex-xdv-font.test",
+        "xetexdir/xetex-native-dump.test",
+        "xetexdir/xetex-format-tokens.test",
+        "xetexdir/xetex-write-order.test",
+        "xetexdir/xetex-filedump.test",
+        "xetexdir/xetex-bug73.test",
+        "xetexdir/xetex.test",
+        "omegaware/odvicopy.test",
+        "omegaware/odvitype.test",
+        "omegaware/otangle.test",
+        "omegaware/bad.test",
+        "omegaware/charwd.test",
+        "omegaware/check.test",
+        "omegaware/help.test",
+        "omegaware/level1.test",
+        "omegaware/ligkern.test",
+        "omegaware/ofonts.test",
+        "omegaware/omfonts.test",
+        "omegaware/overbmp.test",
+        "omegaware/realnum.test",
+        "omegaware/repeat.test",
+        "omegaware/selectfont.test",
+        "omegaware/shorten.test",
+        "omegaware/specialhex.test",
+        "omegaware/version.test",
+        "omegaware/vrepeat.test",
+        "omegaware/yannis.test",
+        "alephdir/aleph.test",
+        "synctexdir/synctex.test",
+        "libmd5/md5.test"
+      ],
+      "omegafonts": [
+        "bad.test",
+        "charwd.test",
+        "check.test",
+        "help.test",
+        "level1.test",
+        "ligkern.test",
+        "ofonts.test",
+        "omfonts.test",
+        "overbmp.test",
+        "realnum.test",
+        "repeat.test",
+        "selectfont.test",
+        "shorten.test",
+        "specialhex.test",
+        "version.test",
+        "yannis.test"
+      ],
+      "otps": [
+        "otp2ocp.test",
+        "outocp.test"
+      ]
+    }
+  },
+  "python": {
+    "prefetch_off": 118,
+    "prefetch_on": 118,
+    "skipped": 0,
+    "failed": 0,
+    "modules": {
+      "test_bangtex": 3,
+      "test_bench": 6,
+      "test_casefold": 9,
+      "test_engine": 4,
+      "test_fmt_cache": 6,
+      "test_format_leaks": 2,
+      "test_format_stream": 1,
+      "test_glyph_cache": 1,
+      "test_multipass": 12,
+      "test_native_fmt": 6,
+      "test_oracle": 3,
+      "test_output_dir": 2,
+      "test_phase0": 9,
+      "test_phase1": 6,
+      "test_phase2": 3,
+      "test_phase3": 5,
+      "test_phase4": 9,
+      "test_phase5": 6,
+      "test_phase6": 7,
+      "test_phase7": 11,
+      "test_tfm_cache": 7
+    }
+  },
+  "phase6_probe": {
+    "sha256": "6f66d71f27873789fd480c1761e0d8673b00cc2a70307cff0752aa290b198793",
+    "tests": [
+      "test_phase6.Accounting.test_charge_all_transfers_but_only_eligible_savings",
+      "test_phase6.Accounting.test_gate_requires_real_project_and_resolved_state",
+      "test_phase6.Accounting.test_missing_landmark_never_becomes_a_cache_hit",
+      "test_phase6.Accounting.test_shadow_labels_and_page_breaks",
+      "test_phase6.LiveTrace.test_catcodes_dynamic_input_and_deferred_writes",
+      "test_phase6.LiveTrace.test_failure_stops_before_late_write_and_repair_matches_clean",
+      "test_phase6.LiveTrace.test_same_path_assets_invalidate_even_with_preserved_stat_time"
+    ]
+  },
+  "phase7_probe": {
+    "sha256": "65e2cf9f786bd8869dd579d2bb334130b2220edb1fe6a1b546a3b28943098780",
+    "asan_ubsan_sha256": "df9c95a7c9bb1c0c2a8c0d18b9849989b30538d619a925c5580291337f7e6da8",
+    "sanitized_survey": {
+      "thu-dissertation": {
+        "initial": 4,
+        "unchanged": 4
+      },
+      "exam-table": {
+        "initial": 3,
+        "unchanged": 3
+      }
+    },
+    "specialized_tests": [
+      "test_phase7.Accounting.test_hit_gate_and_negative_controls",
+      "test_phase7.Accounting.test_nested_costs_and_dynamic_sites",
+      "test_phase7.Accounting.test_replay_saved_measurements",
+      "test_phase7.Live.test_executed_operations_and_deferred_hook",
+      "test_phase7.Live.test_profile_fallback_and_body_error_do_not_retry",
+      "test_phase7.Live.test_shadow_and_profile_damage",
+      "test_phase7.Live.test_snapshot_across_dates_and_dynamic_hooks",
+      "test_phase7.Profile.test_new_absolute_input_invalidates_hit",
+      "test_phase7.Profile.test_pinned_search_misses_and_replaced_packages",
+      "test_phase7.Profile.test_profile_is_an_exact_sequence",
+      "test_phase7.Profile.test_unknown_profile_and_no_implicit_expansion"
+    ]
+  },
+  "legacy": {
+    "edit-chapters": [
+      {
+        "edit": "initial",
+        "hit": false,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "4ea23e438f0570cfae531e1063e1c6cf01732a0e95b6d86714cd48bcabccac78",
+        "final_sha256": "5555ab0deef9ee521260eea92befd8256d742e0c5d565d994bc42737d0fa7d9f"
+      },
+      {
+        "edit": "unchanged",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "b2ef22d1c9b602b37975a5044e06130fb57d7d1c8f2f01a0849e7540d824ee72",
+        "final_sha256": "5555ab0deef9ee521260eea92befd8256d742e0c5d565d994bc42737d0fa7d9f"
+      },
+      {
+        "edit": "first",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "ee9feaab63e136f58fbb2c13be146eee5b7535b0ac4f14ae85ab7934e78d456f",
+        "final_sha256": "dae81914d70d332e61d266d18c5f38822d7eb5638e4a693283e6e21fcd6269d9"
+      },
+      {
+        "edit": "last",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "368430666c1d3ad386face903c79a152e416ec53ba7bd9376f0bf5a4896e089a",
+        "final_sha256": "e3ab616a2c402083d4c7845f02a99dbae4d1b0446793c4893825cd749fde3d4d"
+      },
+      {
+        "edit": "dependency",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "facb27c807980b50c15ef2a1d17674770c5feb67ec5642223af5012c68bf46e2",
+        "final_sha256": "743d532fed50e73bd1193655816b516c9a64b42d0ffaba428341d6ed2c9af868"
+      },
+      {
+        "edit": "undo",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "b2ef22d1c9b602b37975a5044e06130fb57d7d1c8f2f01a0849e7540d824ee72",
+        "final_sha256": "5555ab0deef9ee521260eea92befd8256d742e0c5d565d994bc42737d0fa7d9f"
+      }
+    ],
+    "edit-font": [
+      {
+        "edit": "initial",
+        "hit": false,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "362c033ba91e6390f4f285145169d79c54e4b41fb9aec6a5b339b705d4d546d2",
+        "final_sha256": "45769c508ab973e14509cb61d88375cd7c0991defcaf4b788f67ed39245f99f2"
+      },
+      {
+        "edit": "unchanged",
+        "hit": true,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "362c033ba91e6390f4f285145169d79c54e4b41fb9aec6a5b339b705d4d546d2",
+        "final_sha256": "45769c508ab973e14509cb61d88375cd7c0991defcaf4b788f67ed39245f99f2"
+      },
+      {
+        "edit": "replace",
+        "hit": true,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "c3c345ec91beeaa4ed2ecf536d4561257cc6ceb9f7156b904af47980906b0d19",
+        "final_sha256": "23dca7d032a60ad3fa383f70a43cb51cf88da7a753826f101a6c915611495212"
+      },
+      {
+        "edit": "undo",
+        "hit": true,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "362c033ba91e6390f4f285145169d79c54e4b41fb9aec6a5b339b705d4d546d2",
+        "final_sha256": "45769c508ab973e14509cb61d88375cd7c0991defcaf4b788f67ed39245f99f2"
+      }
+    ],
+    "edit-image": [
+      {
+        "edit": "initial",
+        "hit": false,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "374fc7a5b218a2e93ea2ccee27e08d694ee357749fbe1e467a8b4aa0595d32b5",
+        "final_sha256": "a4967fe504ad9cf9ef03191de6b47b031b66bea42633e9e286afb72deae9f222"
+      },
+      {
+        "edit": "unchanged",
+        "hit": true,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "374fc7a5b218a2e93ea2ccee27e08d694ee357749fbe1e467a8b4aa0595d32b5",
+        "final_sha256": "a4967fe504ad9cf9ef03191de6b47b031b66bea42633e9e286afb72deae9f222"
+      },
+      {
+        "edit": "replace",
+        "hit": true,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "1a0144e71120e9a1cd9f3b61ed1f62871978813c66f9f47623cb049efe78b111",
+        "final_sha256": "afaa699580e02734a590f5d36f45db375e3baaeceefab6b2db2dded4a5f85208"
+      },
+      {
+        "edit": "undo",
+        "hit": true,
+        "passes": 1,
+        "converged_at": null,
+        "history_sha256": "374fc7a5b218a2e93ea2ccee27e08d694ee357749fbe1e467a8b4aa0595d32b5",
+        "final_sha256": "a4967fe504ad9cf9ef03191de6b47b031b66bea42633e9e286afb72deae9f222"
+      }
+    ],
+    "polyglot-math": [
+      {
+        "edit": "initial",
+        "hit": false,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "29d89f7235c1c68f088089bc518536bba31e5e68b25e43a3b5eec6e3abc66c21",
+        "final_sha256": "4d56edc126305fca04a23023463b2c716a35ddca9ec13e11eb67b54269263ad9"
+      },
+      {
+        "edit": "unchanged",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "29d89f7235c1c68f088089bc518536bba31e5e68b25e43a3b5eec6e3abc66c21",
+        "final_sha256": "4d56edc126305fca04a23023463b2c716a35ddca9ec13e11eb67b54269263ad9"
+      },
+      {
+        "edit": "body",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "39dc487d025724848c89fcf25fb10e706eee74f5e51487c5195f04785ec95716",
+        "final_sha256": "48f39257a8c96713cdb6cfd175caec357ded859c7b9382c87b440056ecf594e1"
+      },
+      {
+        "edit": "preamble",
+        "hit": false,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "469690d0a74bfb9b404ac523e105ec148b60c36b17c41bfb637096573241a98b",
+        "final_sha256": "91a136c09e4bb5fdd2d95fc380f69b5750c794965e7451ac5c0661c3a5496b07"
+      },
+      {
+        "edit": "preamble-only",
+        "hit": false,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "c30601b39a7cda4d1b81bc8b29fadbee914eec27ce3474b22b8b2de46b828c09",
+        "final_sha256": "c960ab57a8f2d5ea096066ebd0930431af692e9676869a4a75fa114820f3740c"
+      },
+      {
+        "edit": "undo",
+        "hit": true,
+        "passes": 2,
+        "converged_at": 2,
+        "history_sha256": "29d89f7235c1c68f088089bc518536bba31e5e68b25e43a3b5eec6e3abc66c21",
+        "final_sha256": "4d56edc126305fca04a23023463b2c716a35ddca9ec13e11eb67b54269263ad9"
+      }
+    ],
+    "bibtex-citations": [
+      {
+        "edit": "initial",
+        "hit": false,
+        "passes": 3,
+        "converged_at": 3,
+        "history_sha256": "e4a953c540c3f805a5119327874f598f6222ad05019444b5da777206b54bc657",
+        "final_sha256": "311bb22efbd2ac0c9caa8846992137dac01f36339969f8ecd6ce6dd9e03f0c15"
+      },
+      {
+        "edit": "unchanged",
+        "hit": true,
+        "passes": 3,
+        "converged_at": 3,
+        "history_sha256": "51382904cf8762726694fb5097926ce1d1c20d439ea0c3811ff45adf46004e78",
+        "final_sha256": "311bb22efbd2ac0c9caa8846992137dac01f36339969f8ecd6ce6dd9e03f0c15"
+      }
+    ]
+  },
+  "examples": {
+    "thu-master-fandol": {
+      "passes": 3,
+      "cache": [
+        "built",
+        "hit"
+      ],
+      "matched_pages": 2,
+      "inputs_sha256": {
+        "main.tex": "bea9abdc2f3101bdd1fda72e2c3b7791e89ee64ad817e797b765b60d13313b38",
+        "pre.json": "da6c8db2cab64b49622648cdba8e85abe0503121a3603afecc18cf2559da6f87",
+        "pre.tex": "02589c67203a6c40d44c6b0b250fbc0b878f1aabf0b09f6ac7c3ae1ff2696e45"
+      }
+    },
+    "scrartcl": {
+      "passes": 3,
+      "cache": [
+        "built",
+        "hit"
+      ],
+      "matched_pages": 1,
+      "inputs_sha256": {
+        "main.tex": "dac2406c171d3a3c155f9b3647e50409a2cb1986fc082efa4a83b5ca3bd57c72",
+        "pre.json": "c876486375690e08891c97f1f67e33963d62b3f56bb316c2bc66412a8787f98d",
+        "pre.tex": "4531e7805c464f625c59917bf6f8aeb296900d11c4e25ac52e15901e2e6de818"
+      }
+    }
+  }
+}
