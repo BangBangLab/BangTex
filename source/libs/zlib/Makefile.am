@@ -1,18 +1,13 @@
-## Proxy Makefile.am to build zlib for TeX Live.
+## Proxy Makefile.am to build zlib-ng (zlib-compat mode) for BangTex / TeX Live.
 ##
 ##   Copyright (C) 2009-2015 Peter Breitenlohner <tex-live@tug.org>
+##   BangTex downstream adaptation for zlib-ng.
 ##
 ##   This file is free software; the copyright holder
 ##   gives unlimited permission to copy and/or distribute it,
 ##   with or without modifications, as long as this notice is preserved.
 ##
-## We want to re-distribute the whole zlib source tree.
-##
 EXTRA_DIST = $(ZLIB_TREE)
-
-## Changes applied to the original source tree
-##
-EXTRA_DIST += $(ZLIB_TREE)-PATCHES
 
 # Files not to be distributed
 include $(srcdir)/../../am/dist_hook.am
@@ -20,62 +15,33 @@ NEVER_NAMES += $(NEVER_NAMES_SUB)
 
 SUBDIRS = . include
 
-AM_CPPFLAGS = -I$(top_srcdir)/$(ZLIB_TREE) $(ZLIB_DEFINES)
-AM_CFLAGS = $(VISIBILITY_CFLAGS) # $(WARNING_CFLAGS)
+all-local: libz.a
 
-noinst_LIBRARIES = libz.a
-
-nodist_libz_a_SOURCES = \
-	@ZLIB_TREE@/adler32.c \
-	@ZLIB_TREE@/compress.c \
-	@ZLIB_TREE@/crc32.c \
-	@ZLIB_TREE@/crc32.h \
-	@ZLIB_TREE@/deflate.c \
-	@ZLIB_TREE@/deflate.h \
-	@ZLIB_TREE@/infback.c \
-	@ZLIB_TREE@/gzclose.c \
-	@ZLIB_TREE@/gzguts.h \
-	@ZLIB_TREE@/gzlib.c \
-	@ZLIB_TREE@/gzread.c \
-	@ZLIB_TREE@/gzwrite.c \
-	@ZLIB_TREE@/inffast.c \
-	@ZLIB_TREE@/inffast.h \
-	@ZLIB_TREE@/inffixed.h \
-	@ZLIB_TREE@/inflate.c \
-	@ZLIB_TREE@/inflate.h \
-	@ZLIB_TREE@/inftrees.c \
-	@ZLIB_TREE@/inftrees.h \
-	@ZLIB_TREE@/trees.c \
-	@ZLIB_TREE@/trees.h \
-	@ZLIB_TREE@/uncompr.c \
-	@ZLIB_TREE@/zutil.h \
-	@ZLIB_TREE@/zutil.c
-
-$(libz_a_OBJECTS): zconf.h
+libz.a: zlib-ng-build/Makefile
+	$(MAKE) -C zlib-ng-build libz.a
+	cp -f zlib-ng-build/libz.a libz.a
 
 ## Tests
 ##
 if build
-check_PROGRAMS = example minigzip
+check_DATA = zlib-ng-build/minigzip zlib-ng-build/example
 dist_check_SCRIPTS = zlib.test
 TESTS = zlib.test
 endif build
-CLEANFILES = foo.gz foo_gz
 
-LDADD = libz.a
+zlib-ng-build/minigzip zlib-ng-build/example: libz.a
+	$(MAKE) -C zlib-ng-build minigzip example
 
-nodist_example_SOURCES = @ZLIB_TREE@/test/example.c
-nodist_minigzip_SOURCES = @ZLIB_TREE@/test/minigzip.c
+CLEANFILES = libz.a foo.gz foo_gz
 
-zconf.h: $(ZLIB_TREE)/zconf.h.in config.status
-	echo '$(SHELL) ./config.status $@'
-	$(SHELL) ./config.status $@
+clean-local:
+	if test -f zlib-ng-build/Makefile; then $(MAKE) -C zlib-ng-build clean; fi
 
-DISTCLEANFILES = zconf.h
+distclean-local:
+	rm -rf zlib-ng-build
 
 # Rebuild
 rebuild_prereq =
 rebuild_target = all
 
 include $(srcdir)/../../am/rebuild.am
-

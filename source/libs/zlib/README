@@ -1,17 +1,12 @@
-	Building zlib-1.2.3 as part of the TL tree
-	==========================================
+	Building zlib-ng-2.3.3 (zlib-compat) as part of the BangTex / TL tree
+	=====================================================================
 
-This directory libs/zlib/ uses a proxy Makefile.am to build the zlib library
-'libz' from the unmodified(*) source tree in libs/zlib/zlib-x.y.z/, bypassing
-the original build system.
+This directory libs/zlib/ uses a proxy configure.ac and Makefile.am to build
+the static zlib-compat library 'libz.a' and generated headers (zlib.h,
+zconf.h, zlib_name_mangling.h) from the unmodified upstream source tree in
+libs/zlib/zlib-ng-2.3.3/ via its own out-of-tree './configure --zlib-compat
+--static' script inside zlib-ng-build/.
 
-As far as applicable, the tests in libs/zlib/zlib-x.y.z/configure have been
-translated into equivalent test in libs/zlib/configure.ac.
-
------------------------------
-
-(*) almost unmodified,  the file zconf.h has been removed!
-
-=============================
-
-2009-01-28	Peter Breitenlohner <peb@mppmu.mpg.de>
+Runtime CPUID SIMD dispatch (SSE2/SSE4.2/PCLMULQDQ/AVX2/AVX-512/VPCLMULQDQ
+on x86-64, and equivalent backends on other architectures) is configured
+automatically by zlib-ng.

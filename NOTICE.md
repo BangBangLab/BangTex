@@ -50,6 +50,8 @@ replace any license or relicense upstream code:
   [LGPL v2.1](source/libs/teckit/TECkit-2.5.4/license/License_LGPLv21.txt)
   are included in the tree.
 - Bundled libraries retain their own terms, including
+  [zlib-ng 2.3.3](source/libs/zlib/zlib-ng-2.3.3/LICENSE.md) (zlib License,
+  replacing the upstream bundled zlib 1.2.8 in zlib-compat mode),
   [FreeType](source/libs/freetype2/freetype-2.5.5/docs/LICENSE.TXT),
   [Graphite2](source/libs/graphite2/graphite2-src/COPYING),
   [ICU](source/libs/icu/icu-55.1/license.html) and

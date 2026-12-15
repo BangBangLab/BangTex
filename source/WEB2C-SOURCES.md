@@ -16,6 +16,7 @@ test names used by this Web2C tree.
 | --- | --- |
 | [r39133 snapshot](https://codeload.github.com/TeX-Live/texlive-source/tar.gz/be5f06b653a856a76208c72655cd8e502954b775) | `78bf50bae0da70f8a04a28fff90dcfb37a47bc8a886bd90729853f65701ead99` |
 | [Earlier manual snapshot](https://codeload.github.com/TeX-Live/texlive-source/tar.gz/4cfa9942d234e95b90667742bac30647ce00ad7b) | `26bcf3c045496e5b585498766a7025b7f39b87a59da1bdf186b6c1352638815a` |
+| [zlib-ng 2.3.3 release](https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz) | `f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1` |
 
 [The manifest](texlive-39133.sha256) contains the original upstream hashes
 and paths of the 4,376 files selected from r39133. To verify a separately
@@ -57,6 +58,7 @@ exceptions, notices for imported code and rules for modified names.
 
 | Component | Terms and notices |
 | --- | --- |
+| zlib-ng 2.3.3 | [zlib License](libs/zlib/zlib-ng-2.3.3/LICENSE.md) (built in `--zlib-compat --static` mode, replacing bundled zlib 1.2.8) |
 | Cairo 1.14.2 | [LGPL 2.1 or MPL 1.1, with component-specific terms](libs/cairo/cairo-1.14.2/COPYING) |
 | Pixman 0.32.8 | [MIT and individual notices](libs/pixman/pixman-0.32.8/COPYING) |
 | GNU MP 6.0.0 | [LGPL 3 or later or GPL 2 or later](libs/gmp/gmp-6.0.0/gmp-h.in) |
