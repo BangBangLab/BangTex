@@ -1,0 +1,12 @@
+\catcode`\{=1 \catcode`\}=2 \catcode`\#=6
+\ifx\btDumped\undefined
+  \edef\btYear{\the\year}
+  \special{color push gray 0}
+  \def\btDumped{1}
+  \dump
+\else
+  \output={\shipout\box255}
+  \hsize=100pt \vsize=100pt
+  \hrule height 1pt width 10pt
+  \end
+\fi

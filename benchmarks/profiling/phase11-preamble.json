@@ -1,0 +1,615 @@
+{
+  "engine": "/home/wangab/BangTex/build/bangtex-pgo/bangtex",
+  "engine_sha256": "381c8a04d4cd5b1b26e17af9f77f68a7cf08e019c2c864350a8dbea20b4f44c7",
+  "format": "/home/wangab/BangTex/build/formats/xelatex.fmt",
+  "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+  "validator": "/home/wangab/BangTex/build/bangtex-pgo/bangtex-preamble-check",
+  "validator_sha256": "eb1e59a212163a03d9f6a49ce9e764ae43448ef5cab4ee2e60e3f78cd14675ec",
+  "warmup": 1,
+  "pairs": 6,
+  "validator_benchmark": {
+    "thu-dissertation": {
+      "fmt_mib": 39.72,
+      "inputs_count": 143,
+      "native_ms": [
+        100.84,
+        102.99,
+        107.58,
+        105.07,
+        107.11,
+        105.8
+      ],
+      "python_ms": [
+        180.36,
+        178.1,
+        174.38,
+        176.01,
+        188.57,
+        190.03
+      ],
+      "native_median_ms": 105.43,
+      "python_median_ms": 179.23,
+      "speedup": 1.7,
+      "saved_ms": 73.8
+    },
+    "exam-table": {
+      "fmt_mib": 38.82,
+      "inputs_count": 103,
+      "native_ms": [
+        83.08,
+        80.66,
+        76.87,
+        78.32,
+        82.77,
+        81.43
+      ],
+      "python_ms": [
+        162.77,
+        144.0,
+        135.54,
+        139.34,
+        139.83,
+        130.51
+      ],
+      "native_median_ms": 81.05,
+      "python_median_ms": 139.58,
+      "speedup": 1.72,
+      "saved_ms": 58.54
+    },
+    "XJTU-thesis-2025": {
+      "fmt_mib": 40.16,
+      "inputs_count": 181,
+      "native_ms": [
+        104.56,
+        108.3,
+        100.56,
+        97.36,
+        95.41,
+        100.23
+      ],
+      "python_ms": [
+        163.36,
+        169.9,
+        159.14,
+        154.59,
+        151.35,
+        148.39
+      ],
+      "native_median_ms": 100.39,
+      "python_median_ms": 156.86,
+      "speedup": 1.56,
+      "saved_ms": 56.47
+    }
+  },
+  "e2e_benchmark": {
+    "thu-dissertation": {
+      "pages": 34,
+      "passes": 4,
+      "pdf_sha256": "5e578968c243aa73a8f3d3107945006b1565765a0e8ce8b88b703a92fc93bce9",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 2.467,
+      "full_cold_s": [
+        9.2018,
+        9.8941,
+        10.3858,
+        10.3388,
+        10.6253,
+        10.44
+      ],
+      "full_cli_s": [
+        4.1914,
+        6.0903,
+        5.4479,
+        4.8563,
+        5.9067,
+        6.0453
+      ],
+      "full_zygote_s": [
+        3.3275,
+        3.4385,
+        3.6991,
+        4.1225,
+        4.5458,
+        3.7831
+      ],
+      "full_cold_median_s": 10.3623,
+      "full_cli_median_s": 5.6773,
+      "full_zygote_median_s": 3.7411,
+      "full_cli_speedup": 1.825,
+      "full_zygote_speedup": 2.77,
+      "body_cold_s": [
+        2.7095,
+        2.7495,
+        2.498,
+        2.7892,
+        2.446,
+        2.6472
+      ],
+      "body_cli_s": [
+        1.5399,
+        1.6536,
+        1.3759,
+        1.7189,
+        1.4466,
+        1.5066
+      ],
+      "body_zygote_s": [
+        1.0535,
+        1.0903,
+        1.0201,
+        1.2007,
+        1.2773,
+        1.0741
+      ],
+      "body_cold_median_s": 2.6784,
+      "body_cli_median_s": 1.5233,
+      "body_zygote_median_s": 1.0822,
+      "body_cli_speedup": 1.758,
+      "body_zygote_speedup": 2.475
+    },
+    "exam-table": {
+      "pages": 1,
+      "passes": 3,
+      "pdf_sha256": "bb62acf8827d9f103b859e579f60abd28e3df1cc412de731a41ff59d40e54d51",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 2.095,
+      "full_cold_s": [
+        4.2367,
+        4.2015,
+        4.1244,
+        4.0802,
+        4.1194,
+        4.1948
+      ],
+      "full_cli_s": [
+        1.8428,
+        1.8722,
+        1.8165,
+        1.8189,
+        1.823,
+        1.8945
+      ],
+      "full_zygote_s": [
+        0.9227,
+        0.8662,
+        0.8599,
+        0.8608,
+        0.8533,
+        0.9006
+      ],
+      "full_cold_median_s": 4.1596,
+      "full_cli_median_s": 1.8329,
+      "full_zygote_median_s": 0.8635,
+      "full_cli_speedup": 2.269,
+      "full_zygote_speedup": 4.817,
+      "body_cold_s": [
+        1.7848,
+        1.7255,
+        1.6777,
+        1.9935,
+        1.8431,
+        1.8623
+      ],
+      "body_cli_s": [
+        0.9742,
+        1.0613,
+        0.9914,
+        1.0549,
+        1.3007,
+        1.0347
+      ],
+      "body_zygote_s": [
+        0.6129,
+        0.6951,
+        0.4926,
+        0.6095,
+        0.6001,
+        0.6642
+      ],
+      "body_cold_median_s": 1.814,
+      "body_cli_median_s": 1.0448,
+      "body_zygote_median_s": 0.6112,
+      "body_cli_speedup": 1.736,
+      "body_zygote_speedup": 2.968
+    },
+    "beamer-conference": {
+      "pages": 31,
+      "passes": 3,
+      "pdf_sha256": "77c03b86f6a2604544d172e7d4a0f142bf49bc6057ca68b5bd463fec6cbd95b1",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 2.021,
+      "full_cold_s": [
+        12.7855,
+        12.326,
+        12.7454,
+        12.653,
+        11.9628,
+        11.3263
+      ],
+      "full_cli_s": [
+        11.0031,
+        10.6682,
+        11.0267,
+        11.1009,
+        9.8497,
+        9.2378
+      ],
+      "full_zygote_s": [
+        9.4467,
+        9.4384,
+        9.5624,
+        9.5151,
+        9.6483,
+        8.7603
+      ],
+      "full_cold_median_s": 12.4895,
+      "full_cli_median_s": 10.8356,
+      "full_zygote_median_s": 9.4809,
+      "full_cli_speedup": 1.153,
+      "full_zygote_speedup": 1.317,
+      "body_cold_s": [
+        4.2712,
+        3.8391,
+        3.7292,
+        3.6158,
+        3.6416,
+        3.5131
+      ],
+      "body_cli_s": [
+        3.6134,
+        3.35,
+        3.3115,
+        3.1987,
+        3.1669,
+        3.1162
+      ],
+      "body_zygote_s": [
+        3.5466,
+        3.0979,
+        2.9638,
+        2.9254,
+        2.8984,
+        2.8486
+      ],
+      "body_cold_median_s": 3.6854,
+      "body_cli_median_s": 3.2551,
+      "body_zygote_median_s": 2.9446,
+      "body_cli_speedup": 1.132,
+      "body_zygote_speedup": 1.252
+    },
+    "chess-lecture": {
+      "pages": 34,
+      "passes": 2,
+      "pdf_sha256": "1ec39d0d6a2dbde34c0910af3a77bd3a3651582842de6cc1c86c0ec6d24d2e0a",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 1.383,
+      "full_cold_s": [
+        13.6146,
+        13.2998,
+        13.3737,
+        13.3213,
+        13.4687,
+        13.3796
+      ],
+      "full_cli_s": [
+        12.5002,
+        12.2272,
+        12.3302,
+        12.2246,
+        12.5056,
+        12.6279
+      ],
+      "full_zygote_s": [
+        12.2427,
+        11.7452,
+        11.7359,
+        11.7391,
+        11.9605,
+        12.2711
+      ],
+      "full_cold_median_s": 13.3766,
+      "full_cli_median_s": 12.4152,
+      "full_zygote_median_s": 11.8528,
+      "full_cli_speedup": 1.077,
+      "full_zygote_speedup": 1.129,
+      "body_cold_s": [
+        8.0399,
+        7.9954,
+        8.8222,
+        8.0343,
+        7.9002,
+        7.86
+      ],
+      "body_cli_s": [
+        6.8501,
+        7.7885,
+        8.1563,
+        7.218,
+        7.7652,
+        7.2212
+      ],
+      "body_zygote_s": [
+        6.9262,
+        7.1187,
+        7.1006,
+        6.7967,
+        7.2876,
+        6.8439
+      ],
+      "body_cold_median_s": 8.0148,
+      "body_cli_median_s": 7.4932,
+      "body_zygote_median_s": 7.0134,
+      "body_cli_speedup": 1.07,
+      "body_zygote_speedup": 1.143
+    },
+    "bilingual-thesis": {
+      "pages": 8,
+      "passes": 3,
+      "pdf_sha256": "d928d039f9a39157cfb4bbbaa96bcac5646f293ecf66826815cb43b31effe9eb",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 1.782,
+      "full_cold_s": [
+        3.1705,
+        3.2739,
+        3.1618,
+        3.2205,
+        3.275,
+        2.9554
+      ],
+      "full_cli_s": [
+        1.7285,
+        1.9074,
+        1.9184,
+        2.0586,
+        1.7185,
+        1.7586
+      ],
+      "full_zygote_s": [
+        0.8509,
+        0.887,
+        0.8252,
+        0.8524,
+        0.828,
+        0.8787
+      ],
+      "full_cold_median_s": 3.1955,
+      "full_cli_median_s": 1.833,
+      "full_zygote_median_s": 0.8516,
+      "full_cli_speedup": 1.743,
+      "full_zygote_speedup": 3.752,
+      "body_cold_s": [
+        1.4189,
+        1.3906,
+        1.3935,
+        1.3885,
+        1.3802,
+        1.3728
+      ],
+      "body_cli_s": [
+        1.0409,
+        0.9378,
+        1.1109,
+        1.0339,
+        0.9279,
+        1.1544
+      ],
+      "body_zygote_s": [
+        0.6202,
+        0.7041,
+        0.6518,
+        0.7283,
+        0.7509,
+        0.7538
+      ],
+      "body_cold_median_s": 1.3896,
+      "body_cli_median_s": 1.0374,
+      "body_zygote_median_s": 0.7162,
+      "body_cli_speedup": 1.339,
+      "body_zygote_speedup": 1.94
+    },
+    "section-bibliographies": {
+      "pages": 3,
+      "passes": 3,
+      "pdf_sha256": "5f186e8db559de777cbc4c58d938e36b00a4094cfca7e37f7af427aa970325b6",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 1.814,
+      "full_cold_s": [
+        4.8578,
+        4.503,
+        4.5243,
+        4.6308,
+        4.6222,
+        4.6269
+      ],
+      "full_cli_s": [
+        3.078,
+        2.8549,
+        2.7941,
+        2.8942,
+        2.7983,
+        2.9204
+      ],
+      "full_zygote_s": [
+        2.1839,
+        2.0743,
+        2.0602,
+        2.1149,
+        2.0283,
+        2.0213
+      ],
+      "full_cold_median_s": 4.6245,
+      "full_cli_median_s": 2.8745,
+      "full_zygote_median_s": 2.0672,
+      "full_cli_speedup": 1.609,
+      "full_zygote_speedup": 2.237,
+      "body_cold_s": [
+        1.28,
+        1.2441,
+        1.2874,
+        1.2606,
+        1.2486,
+        1.2817
+      ],
+      "body_cli_s": [
+        0.764,
+        0.7439,
+        0.7206,
+        0.7082,
+        0.6993,
+        0.7338
+      ],
+      "body_zygote_s": [
+        0.4917,
+        0.4383,
+        0.4326,
+        0.437,
+        0.4213,
+        0.4374
+      ],
+      "body_cold_median_s": 1.2703,
+      "body_cli_median_s": 0.7272,
+      "body_zygote_median_s": 0.4372,
+      "body_cli_speedup": 1.747,
+      "body_zygote_speedup": 2.905
+    },
+    "XJTU-thesis-2025": {
+      "pages": 49,
+      "passes": 3,
+      "pdf_sha256": "e57a51ef8a7fc0b38bc708e74ad28c3a7fc5e2cc5927878f0601ccd4c65916fc",
+      "pdf_byte_exact_all_modes": true,
+      "build_fmt_s": 2.549,
+      "full_cold_s": [
+        10.2033,
+        10.2422,
+        10.179,
+        10.4768,
+        10.1281,
+        10.1521
+      ],
+      "full_cli_s": [
+        5.931,
+        5.9216,
+        5.7368,
+        5.9677,
+        5.7594,
+        5.7804
+      ],
+      "full_zygote_s": [
+        5.3634,
+        5.0752,
+        5.1048,
+        5.3828,
+        5.237,
+        5.0786
+      ],
+      "full_cold_median_s": 10.1911,
+      "full_cli_median_s": 5.851,
+      "full_zygote_median_s": 5.1709,
+      "full_cli_speedup": 1.742,
+      "full_zygote_speedup": 1.971,
+      "body_cold_s": [
+        3.2487,
+        3.238,
+        3.2171,
+        3.2102,
+        3.229,
+        3.2333
+      ],
+      "body_cli_s": [
+        1.8292,
+        1.8294,
+        1.83,
+        1.8267,
+        1.8157,
+        1.8264
+      ],
+      "body_zygote_s": [
+        1.5695,
+        1.5425,
+        1.5392,
+        1.5272,
+        1.5367,
+        1.5401
+      ],
+      "body_cold_median_s": 3.2311,
+      "body_cli_median_s": 1.828,
+      "body_zygote_median_s": 1.5396,
+      "body_cli_speedup": 1.768,
+      "body_zygote_speedup": 2.099
+    }
+  },
+  "validator_benchmark_4core": {
+    "thu-dissertation": {
+      "fmt_mib": 39.72,
+      "inputs_count": 143,
+      "native_ms": [
+        46.28,
+        44.95,
+        44.63,
+        45.41,
+        52.34,
+        44.27
+      ],
+      "python_ms": [
+        116.94,
+        117.53,
+        113.25,
+        118.03,
+        116.54,
+        116.53
+      ],
+      "native_median_ms": 45.18,
+      "python_median_ms": 116.74,
+      "speedup": 2.58,
+      "saved_ms": 71.56
+    },
+    "exam-table": {
+      "fmt_mib": 38.82,
+      "inputs_count": 103,
+      "native_ms": [
+        46.15,
+        44.08,
+        44.82,
+        43.98,
+        46.17,
+        46.61
+      ],
+      "python_ms": [
+        114.47,
+        111.04,
+        108.34,
+        113.12,
+        110.31,
+        115.02
+      ],
+      "native_median_ms": 45.48,
+      "python_median_ms": 112.08,
+      "speedup": 2.46,
+      "saved_ms": 66.6
+    },
+    "XJTU-thesis-2025": {
+      "fmt_mib": 40.16,
+      "inputs_count": 181,
+      "native_ms": [
+        45.48,
+        47.47,
+        45.84,
+        45.32,
+        45.28,
+        47.27
+      ],
+      "python_ms": [
+        108.68,
+        113.53,
+        108.22,
+        111.68,
+        111.54,
+        112.65
+      ],
+      "native_median_ms": 45.66,
+      "python_median_ms": 111.61,
+      "speedup": 2.44,
+      "saved_ms": 65.95
+    }
+  }
+}

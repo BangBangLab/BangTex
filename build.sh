@@ -242,6 +242,18 @@ fi
 # Web2C keeps its internal xetex target; expose only bangtex at the top level.
 cp "$B/texk/web2c/$XETEXEXE" "$OUT/$BANGTEXEXE" || exit 1
 if [ "$MINGWCROSS" = FALSE ] && [ "$MACCROSS" = FALSE ] &&
+   [ -r tools/bangtex-preamble-check.c ] &&
+   pkg-config --exists fontconfig 2>/dev/null; then
+  CHECK_CC="${CC:-cc}"
+  FC_CFLAGS=$(pkg-config --cflags fontconfig)
+  FC_LIBS=$(pkg-config --libs fontconfig)
+  $CHECK_CC -O2 -Wall -Wextra -Werror -pthread $FC_CFLAGS \
+    tools/bangtex-preamble-check.c -o "$OUT/bangtex-preamble-check" $FC_LIBS || exit 1
+  if [ "$STRIP_XETEX" = "TRUE" ]; then
+    $STRIP "$OUT/bangtex-preamble-check" || exit 1
+  fi
+fi
+if [ "$MINGWCROSS" = FALSE ] && [ "$MACCROSS" = FALSE ] &&
    [ ! -e "$OUT/xdvipdfmx" ] && [ ! -L "$OUT/xdvipdfmx" ]; then
   driver=$(type -P xdvipdfmx)
   if [ -n "$driver" ]; then

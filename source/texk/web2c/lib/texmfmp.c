@@ -723,6 +723,7 @@ maininit (int ac, string *av)
     option = getenv ("BANGTEX_PREAMBLE_RECORD");
     kpse_def->record_preload_input = option && STREQ (option, "1")
                                     ? recorder_record_input : NULL;
+    bangtex_preamble_audit_init ();
   }
 #endif
 

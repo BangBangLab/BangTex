@@ -188,12 +188,40 @@ trigger a warning and a full build. Look for "preamble cache built" on
 first use and "preamble cache hit" on reuse. Loading a snapshot omits
 ordinary package loading messages. Use a full build for a complete log.
 
+Engine-audited static preambles ("audit": true)
+-----------------------------------------------
+To cache larger real-world preambles (including local setup files such as
+thusetup.tex or local classes, xcolor/hyperref specials, PGF/TikZ, Beamer,
+ctexbook, or biblatex) without matching a fixed regex or profile, enable
+BangTex's opt-in runtime auditor in pre.json:
+
+  {"static": true, "preamble": "pre.tex", "audit": true}
+
+Keep the same \input{pre.tex} entry line in main.tex and the same
+\BangTexPreambleLoaded guard at the top of pre.tex. During snapshot creation,
+BangTex runs with BANGTEX_PREAMBLE_AUDIT enabled to reject clock reads,
+\creationdate, \filemoddate, \elapsedtime, random primitives, \openout, file
+or shell \write, auxiliary-file reads, non-special page material, and errors.
+Contribution-list \special nodes and deferred non-shell \write nodes are
+preserved natively by the engine across \dump, PGF's default \time*\year
+random seed is re-seeded on reload (while explicit \pgfmathsetseed values are
+kept), benign LaTeX2e and expl3 warnings are replayed to stdout and the log,
+and all local TeX inputs opened during preamble load are automatically hashed
+and watched (including by --zygote inotify).
+
+On native Unix builds with Fontconfig headers, build.sh also builds
+build/bangtex-preamble-check, a standalone C validator using direct
+libfontconfig queries, hardware SHA-NI SHA-256 (with portable C fallback), and
+pthreads to overlap Fontconfig verification with parallel full-byte file and
+directory hashing. Set BANGTEX_PREAMBLE_CHECK=0 to force the pure-Python
+verifier on the same cache entries.
+
 Every invocation checks the engine, source format, project identity,
 environment, declared inputs, recorded packages, fonts, font mappings,
 search paths, filename databases and Fontconfig state. When more than
-one CPU is available via Linux affinity, a single helper thread overlaps
-the font inventory with configuration and engine checks, then the snapshot
-hash with dependency checks. It finishes before TeX starts. With one CPU
+one CPU is available via Linux affinity, the native validator (or a helper
+thread in pure-Python mode) overlaps Fontconfig checks with full-byte file and
+directory checks. It finishes before TeX starts. With one CPU
 or no affinity information, the helper runs these checks serially. Existing
 snapshots remain usable under the same validation rules. A new entry is
 dumped and test-loaded in a private temporary directory. Concurrent jobs
@@ -205,9 +233,8 @@ Preparation failures warn and select a complete compilation. If both
 cache options were supplied, --format-cache is used for that fallback.
 An error in a document pass or BibTeX stops the job without a retry.
 Omit both --preamble-config and --preamble-cache to disable the experiment.
-See benchmarks/profiling/phase4.md and benchmarks/profiling/phase7.md for
-the project examples. benchmarks/profiling/phase8.md covers validation
-costs and the isolated body checkpoint experiment.
+See benchmarks/profiling/phase4.md, phase7.md, phase8.md and phase11.md for
+the project examples, validation costs and audited-preamble measurements.
 
 Persistent fork() CoW Zygote daemon (Linux)
 -------------------------------------------

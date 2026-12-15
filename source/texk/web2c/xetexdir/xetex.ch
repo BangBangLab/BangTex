@@ -261,6 +261,71 @@ last_node_type:=-1;
 @!input_file : ^unicode_file;
 @z
 
+@x [26.413] BangTex: opt-in preamble audit for clock integer reads.
+assign_int: scanned_result(eqtb[m].int)(int_val);
+@y
+assign_int: begin
+  if bangtex_audit_active then
+    begin
+    if m=int_base+time_code then bangtex_audit_event(1, 0, 0)
+    else if m=int_base+day_code then bangtex_audit_event(1, 1, 0)
+    else if m=int_base+month_code then bangtex_audit_event(1, 2, 0)
+    else if m=int_base+year_code then bangtex_audit_event(1, 3, 0);
+    end;
+  scanned_result(eqtb[m].int)(int_val);
+  end;
+@z
+
+@x [26.424] BangTex: opt-in preamble audit for elapsedtime and randomseed.
+  elapsed_time_code: cur_val := get_microinterval;
+  random_seed_code:  cur_val := random_seed;
+@y
+  elapsed_time_code: begin
+    if bangtex_audit_active then bangtex_audit_event(2, 0, 0);
+    cur_val := get_microinterval;
+    end;
+  random_seed_code: begin
+    if bangtex_audit_active then bangtex_audit_event(3, 0, 0);
+    cur_val := random_seed;
+    end;
+@z
+
+@x [27.470] BangTex: opt-in preamble audit for creationdate.
+pdf_creation_date_code:
+  begin
+    b := pool_ptr;
+    getcreationdate;
+@y
+pdf_creation_date_code:
+  begin
+    if bangtex_audit_active then bangtex_audit_event(4, 0, 0);
+    b := pool_ptr;
+    getcreationdate;
+@z
+
+@x [27.470] BangTex: opt-in preamble audit for filemoddate.
+    b := pool_ptr;
+    getfilemoddate(s);
+@y
+    if bangtex_audit_active then bangtex_audit_event(5, 0, 0);
+    b := pool_ptr;
+    getfilemoddate(s);
+@z
+
+@x [27.470] BangTex: opt-in preamble audit for uniform/normal deviate.
+uniform_deviate_code:     scan_int;
+normal_deviate_code:      do_nothing;
+@y
+uniform_deviate_code: begin
+    if bangtex_audit_active then bangtex_audit_event(3, 1, 0);
+    scan_int;
+    end;
+normal_deviate_code: begin
+    if bangtex_audit_active then bangtex_audit_event(3, 2, 0);
+    do_nothing;
+    end;
+@z
+
 @x [29.516] l.9992 - filenames: more_name
 begin if (c=" ") and stop_at_space and (not quoted_filename) then
   more_name:=false
@@ -682,6 +747,27 @@ for k:=0 to biggest_lang do trie_used[k]:=min_trie_op;
   trie_max:=max_hyph_char;
 @z
 
+@x [46.1054] BangTex: preserve safe specials across \dump instead of ejecting a page.
+function its_all_over:boolean; {do this when \.{\\end} or \.{\\dump} occurs}
+label exit;
+begin if privileged then
+  begin if (page_head=page_tail)and(head=tail)and(dead_cycles=0) then
+    begin its_all_over:=true; return;
+    end;
+  back_input; {we will try to end again after ejecting residual material}
+@y
+function its_all_over:boolean; {do this when \.{\\end} or \.{\\dump} occurs}
+label exit;
+var p:pointer;
+@!ok:boolean;
+begin if privileged then
+  begin if (page_head=page_tail)and(head=tail)and(dead_cycles=0) then
+    begin its_all_over:=true; return;
+    end;
+  @<BangTex check specials before dump@>;
+  back_input; {we will try to end again after ejecting residual material}
+@z
+
 @x [49.1222] l.22833 - MLTeX: \charsubdef primitive
 else begin n:=cur_chr; get_r_token; p:=cur_cs; define(p,relax,256);
 @y
@@ -714,13 +800,23 @@ var c:0..1; {1 for \.{\\openin}, 0 for \.{\\closein}}
     end_name;
     name_in_progress:=false;
     read_open[n]:=just_open;
-    end;
+    if bangtex_audit_active then bangtex_audit_event(6, n, 1);
+    end
+  else if bangtex_audit_active then
+    bangtex_audit_event(6, n, 0);
 @z
 
 @x [50.1302] l.23690 - store_fmt_file
 @!format_engine: ^text_char;
 @y
 @!format_engine: ^char;
+@z
+
+@x [50.1302] BangTex: audit preamble state and consolidate safe specials at \dump.
+begin @<If dumping is not allowed, abort@>;
+@y
+begin @<If dumping is not allowed, abort@>;
+@<BangTex audit preamble state and consolidate specials@>;
 @z
 
 @x [50.1303] l.23722 - load_fmt_file
@@ -730,6 +826,13 @@ var c:0..1; {1 for \.{\\openin}, 0 for \.{\\closein}}
 @!dummy_xprn: ASCII_code;
 @y
 @!format_engine: ^char;
+@z
+
+@x [50.1303] BangTex: preserve dumped contrib_head special_nodes on format reload.
+load_fmt_file:=true; return; {it worked!}
+@y
+@<BangTex restore dumped contrib specials@>;
+load_fmt_file:=true; return; {it worked!}
 @z
 
 @x [50,1307] l.23779 - texarray
@@ -914,6 +1017,172 @@ var k:integer; {all-purpose integers}
 var i,@!j,@!k:integer; {all-purpose integers}
 @z
 
+@x [53.1354] BangTex: preamble audit and dump/undump specials modules.
+@<Implement \.{\\setrandomseed}@>=
+begin
+  scan_int;
+  if cur_val<0 then negate(cur_val);
+  random_seed := cur_val;
+  init_randoms(random_seed);
+end
+
+@ @<Implement \.{\\resettimer}@>=
+begin
+  seconds_and_micros(epochseconds,microseconds);
+end
+@y
+@<Implement \.{\\setrandomseed}@>=
+begin
+  if bangtex_audit_active then bangtex_audit_event(3, 3, 0);
+  scan_int;
+  if cur_val<0 then negate(cur_val);
+  random_seed := cur_val;
+  init_randoms(random_seed);
+end
+
+@ @<Implement \.{\\resettimer}@>=
+begin
+  if bangtex_audit_active then bangtex_audit_event(2, 1, 0);
+  seconds_and_micros(epochseconds,microseconds);
+end
+
+@ @<BangTex audit preamble state and consolidate specials@>=
+if bangtex_audit_active then
+  begin
+  if (nest_ptr<>0)or(mode<>vmode) then
+    bangtex_audit_event(10, nest_ptr, mode);
+  if page_contents<>empty then
+    bangtex_audit_event(11, page_contents, 0);
+  for j:=0 to 15 do
+    if write_open[j] then bangtex_audit_event(12, j, 0);
+  for j:=0 to 15 do
+    if read_open[j]<>closed then bangtex_audit_event(15, j, 0);
+  k:=1; q:=null;
+  p:=link(page_head);
+  while p<>null do
+    begin
+    if is_char_node(p) then
+      begin k:=0; bangtex_audit_event(13, -1, 0);
+      end
+    else if (type(p)=whatsit_node)and(subtype(p)=special_node) then
+      begin
+      l:=selector; j:=pool_ptr; selector:=new_string;
+      show_token_list(link(write_tokens(p)), null, pool_size-pool_ptr);
+      bangtex_audit_special(j, pool_ptr);
+      pool_ptr:=j; selector:=l;
+      end
+    else if (type(p)=whatsit_node)and(subtype(p)=write_node)and
+            (write_stream(p)<=17) then
+      begin
+      if link(write_tokens(p))<>null then
+        bangtex_audit_event(16, write_stream(p), 0);
+      end
+    else begin k:=0; bangtex_audit_event(13, type(p), subtype(p));
+      end;
+    q:=p; p:=link(p);
+    end;
+  p:=link(contrib_head);
+  while p<>null do
+    begin
+    if is_char_node(p) then
+      begin k:=0; bangtex_audit_event(14, -1, 0);
+      end
+    else if (type(p)=whatsit_node)and(subtype(p)=special_node) then
+      begin
+      l:=selector; j:=pool_ptr; selector:=new_string;
+      show_token_list(link(write_tokens(p)), null, pool_size-pool_ptr);
+      bangtex_audit_special(j, pool_ptr);
+      pool_ptr:=j; selector:=l;
+      end
+    else if (type(p)=whatsit_node)and(subtype(p)=write_node)and
+            (write_stream(p)<=17) then
+      begin
+      if link(write_tokens(p))<>null then
+        bangtex_audit_event(16, write_stream(p), 0);
+      end
+    else begin k:=0; bangtex_audit_event(14, type(p), subtype(p));
+      end;
+    p:=link(p);
+    end;
+  if (k=1)and(link(page_head)<>null) then
+    begin
+    link(q):=link(contrib_head);
+    link(contrib_head):=link(page_head);
+    link(page_head):=null;
+    page_tail:=page_head;
+    end;
+  end
+
+@ @<BangTex restore dumped contrib specials@>=
+if link(contrib_head)<>null then
+  begin p:=link(contrib_head); q:=contrib_head; j:=1;
+  while (p<>null)and(j=1) do
+    begin
+    if is_char_node(p) then j:=0
+    else if (type(p)=whatsit_node)and
+            ((subtype(p)=special_node)or
+             ((subtype(p)=write_node)and(write_stream(p)<=17))) then
+      begin q:=p; p:=link(p);
+      end
+    else j:=0;
+    end;
+  if j=1 then tail:=q;
+  end
+
+@ @<BangTex check specials before dump@>=
+if bangtex_audit_active and (cur_chr=1) then
+  begin
+  ok:=(page_contents=empty)and(dead_cycles<max_dead_cycles);
+  if not ok then
+    bangtex_audit_event(11, page_contents, dead_cycles);
+  p:=link(page_head);
+  while p<>null do
+    begin
+    if is_char_node(p) then
+      begin ok:=false; bangtex_audit_event(13, -1, 0);
+      end
+    else if (type(p)=whatsit_node)and
+            ((subtype(p)=special_node)or
+             ((subtype(p)=write_node)and(write_stream(p)<=17))) then
+      do_nothing
+    else begin ok:=false; bangtex_audit_event(13, type(p), subtype(p));
+      end;
+    p:=link(p);
+    end;
+  p:=link(contrib_head);
+  while p<>null do
+    begin
+    if is_char_node(p) then
+      begin ok:=false; bangtex_audit_event(14, -1, 0);
+      end
+    else if (type(p)=whatsit_node)and
+            ((subtype(p)=special_node)or
+             ((subtype(p)=write_node)and(write_stream(p)<=17))) then
+      do_nothing
+    else begin ok:=false; bangtex_audit_event(14, type(p), subtype(p));
+      end;
+    p:=link(p);
+    end;
+  if ok then
+    begin its_all_over:=true; return;
+    end;
+  end
+@z
+
+@x [53.1370] BangTex: opt-in preamble audit for file and shell writes.
+if j=18 then selector := new_string
+else if write_open[j] then selector:=j
+@y
+if j=18 then
+  begin if bangtex_audit_active then bangtex_audit_event(8, 18, 0);
+  selector := new_string;
+  end
+else if write_open[j] then
+  begin if bangtex_audit_active then bangtex_audit_event(8, j, 0);
+  selector:=j;
+  end
+@z
+
 @x [53.1370] l.24779 - system: (write_out) \write18{foo} => system(foo).
     print(so(str_pool[str_start[str_ptr]+d])); {N.B.: not |print_char|}
 @y
@@ -944,6 +1213,13 @@ var i,@!j,@!k:integer; {all-purpose integers}
   pool_ptr:=str_start[str_ptr];  {erase the string}
 @y
   pool_ptr:=str_start_macro(str_ptr);  {erase the string}
+@z
+
+@x [53.1374] BangTex: opt-in preamble audit for \openout.
+      write_open[j]:=true;
+@y
+      write_open[j]:=true;
+      if bangtex_audit_active then bangtex_audit_event(7, j, 0);
 @z
 
 @x [53a.1379] l.??? -etex command line switch

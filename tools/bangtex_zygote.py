@@ -65,6 +65,7 @@ IMMUTABLE_ENV_KEYS = (
     "SELFAUTOGRANDPARENT",
     "BANGTEX_FAST_LSR",
     "BANGTEX_PREAMBLE_RECORD",
+    "BANGTEX_PREAMBLE_AUDIT",
     "KPATHSEA_DEBUG",
     "KPATHSEA_DEBUG_OUTPUT",
     "FONTCONFIG_FILE",
@@ -594,6 +595,11 @@ class ZygoteSupervisor:
         if proc.stderr:
             proc.stderr.close()
 
+        # Drain any inotify events queued before this worker loaded its format
+        # (for example, publish() renaming the new fmt into an already-watched
+        # cache slot directory) so the new worker is never evicted by its own birth.
+        self._process_inotify()
+
         fmt_sig = _stat_sig(fmt)
         engine_sig = _stat_sig(engine)
         watched_files = [str(fmt), str(engine)] + _discover_texmf_watch_files(env)
@@ -629,7 +635,8 @@ class ZygoteSupervisor:
         env = req["env"]
         imm = immutable_env_subset(env)
         pkey = hashlib.sha256(json.dumps(
-            [str(engine), str(base_fmt), str(doc), str(config), str(cache_dir), imm],
+            [str(engine), str(base_fmt), str(doc), str(config), str(cache_dir),
+             imm, env.get("TEXINPUTS")],
             sort_keys=True,
         ).encode()).hexdigest()
 
@@ -664,6 +671,10 @@ class ZygoteSupervisor:
         finally:
             os.environ.clear()
             os.environ.update(saved_env)
+
+        # Drain inotify events emitted by materialize()/publish() before
+        # installing watches for this newly materialized preamble entry.
+        self._process_inotify()
 
         owner = f"p:{pkey}"
         self.watcher.watch_file(str(base_fmt), owner)

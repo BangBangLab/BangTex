@@ -47,6 +47,10 @@ extern boolean bangtex_reload_native_fonts(void);
 #define bangtexzygotewarmup() (bangtex_zygote_warmup_p() != 0)
 #define bangtexzygotechild() (bangtex_zygote_child_p() != 0)
 #define bangtexzygotepark(x) (bangtex_zygote_park((int)(x)) != 0)
+#include "bangtex-preamble-audit.h"
+#define bangtexauditactive() (bangtex_preamble_audit_active != 0)
+#define bangtexauditevent(k,a,b) bangtex_preamble_audit_event((int)(k), (int)(a), (int)(b))
+#define bangtexauditspecial(s,e) bangtex_preamble_audit_special((int)(s), (int)(e))
 
 #define native_node_size                        6
 #define native_node_text(p)                     ((unsigned short*)(&(mem[(p) + native_node_size])))

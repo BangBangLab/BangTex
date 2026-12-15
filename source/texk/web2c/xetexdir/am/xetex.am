@@ -146,6 +146,8 @@ libxetex_a_SOURCES = \
 	xetexdir/bangtex-format.c \
 	xetexdir/bangtex-format-web.c \
 	xetexdir/bangtex-format.h \
+	xetexdir/bangtex-preamble-audit.c \
+	xetexdir/bangtex-preamble-audit.h \
 	xetexdir/bangtex-zygote.c \
 	xetexdir/bangtex-zygote.h \
 	xetexdir/XeTeXFontInst.cpp \
@@ -217,12 +219,14 @@ EXTRA_DIST += \
 xetex_tests = \
 	xetexdir/xetex-xdv-font.test \
 	xetexdir/xetex-native-dump.test \
+	xetexdir/xetex-preamble-audit.test \
 	xetexdir/xetex-format-tokens.test \
 	xetexdir/xetex-write-order.test \
 	xetexdir/xetex-filedump.test \
 	xetexdir/xetex-bug73.test \
 	xetexdir/xetex.test
 xetexdir/xetex-native-dump.log: xetex$(EXEEXT)
+xetexdir/xetex-preamble-audit.log: xetex$(EXEEXT)
 xetexdir/xetex-xdv-font.log: xetex$(EXEEXT)
 xetexdir/xetex-filedump.log xetexdir/xetex-bug73.log xetexdir/xetex.log: xetex$(EXEEXT)
 xetexdir/xetex-write-order.log xetexdir/xetex-format-tokens.log: xetex$(EXEEXT)
@@ -245,6 +249,7 @@ EXTRA_DIST += tests/basic.tex xetexdir/tests/bug73.log xetexdir/tests/bug73.tex
 DISTCLEANFILES += bug73.fmt bug73.log bug73.out bug73.tex
 
 EXTRA_DIST += xetexdir/tests/native-dump.log xetexdir/tests/native-dump.tex
+EXTRA_DIST += xetexdir/tests/preamble-audit.tex
 EXTRA_DIST += xetexdir/tests/xdv-font.log xetexdir/tests/xdv-font.tex
 
 ## xetex-filedump.test

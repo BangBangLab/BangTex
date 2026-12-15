@@ -1,0 +1,20 @@
+#! /bin/sh
+# Exercise BANGTEX_PREAMBLE_AUDIT JSONL logging and contrib_head \special preservation across \dump.
+set -eu
+LC_ALL=C; export LC_ALL
+job=preamble-audit-$$
+mkdir "$job"
+trap 'rm -rf "$job"' 0
+cp "$srcdir/xetexdir/tests/preamble-audit.tex" "$job"
+TEXMFCNF=$(cd "$srcdir/../kpathsea" && pwd)
+export TEXMFCNF
+(
+    cd "$job"
+    export TEXINPUTS=. TEXFORMATS=.
+    BANGTEX_PLAIN_FMT=1 BANGTEX_PREAMBLE_AUDIT="$PWD/audit.jsonl" \
+        ../xetex -ini -no-pdf -halt-on-error preamble-audit
+    grep '"event":"clock","a":3' audit.jsonl >/dev/null
+    grep '"event":"contrib_special","text":"color push gray 0"' audit.jsonl >/dev/null
+    ../xetex -no-pdf -halt-on-error -fmt=preamble-audit preamble-audit
+    grep -a 'color push gray 0' preamble-audit.xdv >/dev/null
+)

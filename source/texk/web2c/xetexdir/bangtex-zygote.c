@@ -63,6 +63,7 @@ static const char *const immutable_env_keys[] = {
     "SELFAUTOGRANDPARENT",
     "BANGTEX_FAST_LSR",
     "BANGTEX_PREAMBLE_RECORD",
+    "BANGTEX_PREAMBLE_AUDIT",
     "KPATHSEA_DEBUG",
     "KPATHSEA_DEBUG_OUTPUT",
     "FONTCONFIG_FILE",
