@@ -2,6 +2,7 @@
 """Build a trusted document with fixed TeX passes and ordered BibTeX steps."""
 
 import argparse
+from contextlib import nullcontext
 import os
 from pathlib import Path
 import re
@@ -38,6 +39,8 @@ def main():
                         "STEM defaults to the document job name")
     parser.add_argument("--pdf-every-pass", action="store_true",
                         help="generate PDF on every pass instead of only on the last pass")
+    parser.add_argument("--prestart-pdf", action="store_true",
+                        help="overlap stock xdvipdfmx initialization with TeX on multicore Linux")
     parser.add_argument("--pdf-compression", type=pdf_compression_level, metavar="0-9",
                         help="set xdvipdfmx zlib compression level (0=none, 1=fast preview, "
                              "default omits -z to keep xdvipdfmx's default 9)")
@@ -153,27 +156,40 @@ def main():
                     print(f"{parser.prog}: warning: format cache unavailable ({exc}), "
                           f"using {fmt}", file=sys.stderr)
         argv.append(f"-fmt={fmt}")
+    prestart = None
+    if args.prestart_pdf:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import bangtex_pdf
+        if bangtex_pdf.supported(argv[0], doc):
+            prestart = bangtex_pdf.prestart
     for number in range(1, args.passes + 1):
         # Keep real shipout (including deferred writes and driver specials) on every pass.
         xdv = number < args.passes and not args.pdf_every_pass
         pass_argv = [*argv, *(["-no-pdf"] if xdv else []), doc.name]
-        ran = False
-        if zygote_sock and bz is not None:
-            try:
-                kind, code = bz.run_over_socket(
-                    zygote_sock, pass_argv, cwd=doc.parent, env=os.environ
-                )
-                if kind == bz.RESP_EXITED:
-                    ran = True
-                    if code != 0:
-                        raise subprocess.CalledProcessError(code, pass_argv)
-                elif kind == bz.RESP_SIGNALED:
-                    ran = True
-                    raise subprocess.CalledProcessError(-code, pass_argv)
-            except OSError:
-                pass
-        if not ran:
-            subprocess.run(pass_argv, cwd=doc.parent, check=True)
+        pdf = (prestart(pass_argv, doc, args.pdf_compression)
+               if prestart and not xdv else nullcontext(pass_argv))
+        with pdf as pass_argv:
+            ran = False
+            if zygote_sock and bz is not None:
+                try:
+                    kind, code = bz.run_over_socket(
+                        zygote_sock, pass_argv, cwd=doc.parent, env=os.environ
+                    )
+                    if kind == bz.RESP_EXITED:
+                        ran = True
+                        if code != 0:
+                            raise subprocess.CalledProcessError(code, pass_argv)
+                    elif kind == bz.RESP_SIGNALED:
+                        ran = True
+                        raise subprocess.CalledProcessError(-code, pass_argv)
+                except OSError as exc:
+                    # After dispatch the worker might already own our one-shot
+                    # driver. Only a failed connection is safe to retry cold.
+                    if (prestart and not xdv
+                            and not isinstance(exc, (FileNotFoundError, ConnectionRefusedError))):
+                        raise
+            if not ran:
+                subprocess.run(pass_argv, cwd=doc.parent, check=True)
         for stem in tasks.get(number, []):
             subprocess.run(["bibtex", stem], cwd=doc.parent, check=True)
 

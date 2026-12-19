@@ -89,6 +89,25 @@ documents), add --pdf-compression 1 (fast Flate, modest PDF size) or
 rendering, much larger PDFs). Omitting --pdf-compression leaves
 xdvipdfmx at its default level 9.
 
+On multicore Linux with Python 3.10+, add --prestart-pdf to overlap
+stock xdvipdfmx initialization with TeX before the first page. This is
+an experimental preview option for trusted jobs with stable driver
+configuration, font maps and search paths. It works with --zygote,
+--pdf-every-pass and --pdf-compression. Each PDF pass starts its own
+driver. Intermediate XDV-only passes are unchanged.
+
+  tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+    --passes 2 --prestart-pdf /path/to/paper.tex
+
+Use the standard TeX Live driver that reads XDV before opening the PDF.
+The helper checks for a native executable beside the engine matching
+xdvipdfmx on PATH. Wrappers, ambiguous job names (including spaces),
+single-CPU affinity and unsupported platforms use ordinary shipout.
+Leave the option off if TeX generates driver configuration or font maps
+during the pass, or if the timing of driver messages matters. Driver
+diagnostics are buffered until it exits. The gain can disappear when
+the first page ships early. See benchmarks/profiling/pdf-prestart.md.
+
 Repeat --bibtex-after N[:STEM] to schedule more jobs. N must be at least
 one and less than --passes. STEM is a local job name without a directory
 or .aux extension and defaults to the document stem. Jobs after the same
