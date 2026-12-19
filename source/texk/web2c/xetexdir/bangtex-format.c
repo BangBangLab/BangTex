@@ -55,8 +55,8 @@ bangtex_format_open(FILE *fp, enum bangtex_format_mode mode)
     stream->prefetch = NULL;
     if (stream->reading) {
         const char *option = getenv("BANGTEX_FMT_PREFETCH");
-        if (option && !strcmp(option, "1")) {
-            stream->prefetch = bt_prefetch_start(fd);
+        if (!option || !strcmp(option, "1")) {
+            stream->prefetch = bt_prefetch_start(fd, !option);
             if (stream->prefetch) {
                 stream->file = NULL;
                 stream->fd = fd;

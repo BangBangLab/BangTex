@@ -1,10 +1,14 @@
 /* Standalone differential and cancellation tests. Run under a timeout. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include "format-prefetch.h"
 #include "bangtex-format.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
+#include <sched.h>
 #include <semaphore.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -75,7 +79,7 @@ compare(const char *path, int large)
 {
     static const unsigned sizes[] = {1, 0, 4, MIB - 5, 2 * MIB, MIB + 19, 7, 10 * MIB};
     int fd = open(path, O_RDONLY);
-    bt_prefetch *q = bt_prefetch_start(fd);
+    bt_prefetch *q = bt_prefetch_start(fd, 0);
     gzFile ref = gzopen(path, "rb");
     unsigned pos = 0, i = 0;
     int ok, got, closed;
@@ -113,7 +117,10 @@ check_owner(const char *path, const char *option, int expected)
 {
     bangtexformat stream;
     int prior = attempts;
-    assert(!setenv("BANGTEX_FMT_PREFETCH", option, 1));
+    if (option)
+        assert(!setenv("BANGTEX_FMT_PREFETCH", option, 1));
+    else
+        assert(!unsetenv("BANGTEX_FMT_PREFETCH"));
     stream = bangtex_format_open(fopen(path, "rb"), BANGTEX_FMT_READ);
     assert(stream && attempts == prior + expected);
     assert(bangtex_format_read(stream, actual, 3 * MIB));
@@ -138,25 +145,51 @@ main(void)
         data[i] = (unsigned char)((i * 19 + (i >> 10)) ^ (i >> 15));
     assert(write(fd, "plain", 5) == 5);
     assert(lseek(fd, 0, SEEK_SET) == 0);
-    assert(!bt_prefetch_start(fd) && lseek(fd, 0, SEEK_CUR) == 0);
+    assert(!bt_prefetch_start(fd, 0) && lseek(fd, 0, SEEK_CUR) == 0);
     assert(pipe(pipefd) == 0);
-    assert(!bt_prefetch_start(pipefd[0]));
+    assert(!bt_prefetch_start(pipefd[0], 0));
     close(pipefd[0]);
     close(pipefd[1]);
     write_member(path, 0, sizeof data);
+    /* The patterned member compresses below the automatic threshold.
+       Padding after the gzip member changes only the file size.  */
+    end = lseek(fd, 0, SEEK_END);
+    assert(end > 0 && end < 2 * MIB && !lseek(fd, 0, SEEK_SET));
+    check_owner(path, NULL, 0);
+    assert(!ftruncate(fd, 2 * MIB));
+#ifdef CPU_COUNT
+    {
+        cpu_set_t allowed, one;
+        if (sched_getaffinity(0, sizeof allowed, &allowed) == 0) {
+            check_owner(path, NULL, CPU_COUNT(&allowed) > 1);
+            CPU_ZERO(&one);
+            for (i = 0; i < CPU_SETSIZE; ++i)
+                if (CPU_ISSET(i, &allowed)) {
+                    CPU_SET(i, &one);
+                    break;
+                }
+            if (sched_setaffinity(0, sizeof one, &one) == 0) {
+                check_owner(path, NULL, 0);
+                check_owner(path, "1", 1);
+                assert(!sched_setaffinity(0, sizeof allowed, &allowed));
+            }
+        }
+    }
+#endif
+    assert(!ftruncate(fd, end));
     fail_allocate = 1;
-    assert(!bt_prefetch_start(fd) && lseek(fd, 0, SEEK_CUR) == 0);
+    assert(!bt_prefetch_start(fd, 0) && lseek(fd, 0, SEEK_CUR) == 0);
     check_owner(path, "1", 0);
     fail_allocate = 0;
     check_owner(path, "0", 0);
     check_owner(path, "yes", 0);
     check_owner(path, "1", 1);
     fail_create = 1;
-    assert(!bt_prefetch_start(fd) && lseek(fd, 0, SEEK_CUR) == 0);
+    assert(!bt_prefetch_start(fd, 0) && lseek(fd, 0, SEEK_CUR) == 0);
     check_owner(path, "1", 1);
     fail_create = 0;
     fail_fd = fd;
-    q = bt_prefetch_start(fd);
+    q = bt_prefetch_start(fd, 0);
     assert(q && !bt_prefetch_read(q, actual, 1) && bt_prefetch_finish(q));
     fail_fd = -1;
     for (i = 0; i < 32; i++) {
@@ -165,7 +198,7 @@ main(void)
             ;
         assert(errno == EAGAIN);
         assert(lseek(fd, 0, SEEK_SET) == 0);
-        q = bt_prefetch_start(fd);
+        q = bt_prefetch_start(fd, 0);
         assert(q);
         if (i % 2)
             assert(sem_wait(&full) == 0);

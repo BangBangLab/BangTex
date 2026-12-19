@@ -52,7 +52,9 @@ def measure(case, args, ref, plain):
 
     def one(label, _):
         engine, fmt, on = variants[label]
-        reset_bangtex_env({"BANGTEX_FMT_PREFETCH": "1"} if on else None)
+        # Unset now selects the engine default, which may use a worker.
+        reset_bangtex_env(None if args.action == "default" else
+                          {"BANGTEX_FMT_PREFETCH": "1" if on else "0"})
         return checked(case, args, ref, engine, fmt)
 
     samples = paired_trials(variants, one, warmups=1, pairs=6,
@@ -62,7 +64,7 @@ def measure(case, args, ref, plain):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["timing", "plain", "off", "xdv"])
+    p.add_argument("action", choices=["timing", "plain", "off", "xdv", "default"])
     p.add_argument("--before", required=True)
     p.add_argument("--engine", required=True)
     p.add_argument("--format", required=True, type=Path)

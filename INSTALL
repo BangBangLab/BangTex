@@ -59,16 +59,19 @@ copy. This works with both plain and gzip formats and needs no cache files.
 The engine falls back to ordinary fills if the system lacks support or a
 mapping fails. Set BANGTEX_EQTB_COW=0 to use heap storage throughout.
 
-Optional gzip prefetch on Linux
---------------------------------
+Gzip prefetch on Linux
+----------------------
 On Linux with the bundled zlib-ng (in zlib-compat mode under source/libs/zlib)
 and a successful pthread and pread link check, one worker can decompress a
-regular gzip format while the main thread restores TeX tables. Enable it for an
-individual invocation.
+regular gzip format while the main thread restores TeX tables. By default,
+BangTex tries this for files of at least 2 MiB when the process affinity
+allows two or more CPUs. Affinity does not account for a shared CPU quota.
+Set BANGTEX_FMT_PREFETCH=0 to keep a job synchronous on a busy machine, or
+use 1 to request prefetch regardless of file size and CPU affinity.
 
-  BANGTEX_FMT_PREFETCH=1 ./build/bangtex -fmt="$PWD/build/formats/xelatex.fmt" paper.tex
+  BANGTEX_FMT_PREFETCH=0 ./build/bangtex -fmt="$PWD/build/formats/xelatex.fmt" paper.tex
 
-Unset the variable or use any other value to run synchronously. Plain
+Explicit values other than 1 select synchronous loading. Plain
 formats, non-regular inputs and format writes always use the synchronous
 path. Other platforms, system-zlib builds and startup allocation or thread
 creation failures also use that path. Errors after consumption starts are

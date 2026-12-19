@@ -1,7 +1,11 @@
-/* Opt-in single-producer gzip transport. No TeX state or callbacks. */
+/* Single-producer gzip transport. No TeX state or callbacks. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include "bangtex-format.h"
 #include "format-prefetch.h"
 #include <pthread.h>
+#include <sched.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -239,7 +243,7 @@ bt_prefetch_read(bt_prefetch *q, void *buffer, int bytes)
 }
 
 bt_prefetch *
-bt_prefetch_start(int fd)
+bt_prefetch_start(int fd, int automatic)
 {
     struct stat st;
     unsigned char magic[2];
@@ -248,6 +252,18 @@ bt_prefetch_start(int fd)
     if (fstat(fd, &st) || !S_ISREG(st.st_mode) || lseek(fd, 0, SEEK_CUR) != 0 ||
         pread(fd, magic, 2, 0) != 2 || magic[0] != 31 || magic[1] != 139)
         return NULL;
+    /* Avoid a worker for small inputs or a single allowed CPU.  Explicit
+       opt-in still runs the original path, including on one CPU.  */
+    if (automatic) {
+#if defined(CPU_COUNT)
+        cpu_set_t cpus;
+        if (st.st_size < REFILL || sched_getaffinity(0, sizeof cpus, &cpus)
+            || CPU_COUNT(&cpus) < 2)
+            return NULL;
+#else
+        return NULL;
+#endif
+    }
     q = calloc(1, sizeof *q);
     if (!q)
         return NULL;

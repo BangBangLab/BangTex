@@ -1,0 +1,2215 @@
+{
+ "automatic/ab": {
+  "action": "off",
+  "environment": {
+   "engine_path": "./build/phase12/combined/bangtex",
+   "engine_sha256": "7918ff5723789b2809a3999c846296374289d42f3c5b5b1fc988982567284db2",
+   "format_path": "./build/formats/xelatex.fmt",
+   "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+   "tools": {
+    "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.3.1.zlib-ng; using 1.3.1.zlib-ng\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+    "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+    "renderer": "pdftoppm version 24.02.0",
+    "pdfinfo": "pdfinfo version 24.02.0",
+    "pdftotext": "pdftotext version 24.02.0",
+    "pdftohtml": "pdftohtml version 24.02.0"
+   },
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "logical_cpus": 64,
+   "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+   "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+   "fixed_env": {
+    "SOURCE_DATE_EPOCH": "1609459200",
+    "FORCE_SOURCE_DATE": "1",
+    "TZ": "UTC",
+    "LC_ALL": "C"
+   },
+   "font_probe_options": {
+    "XETEX_CACHE_FAILED_TFM": null,
+    "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+   }
+  },
+  "candidate_sha256": "d7562d6a60abb7006aa68f47b74a646373e85073e9ec17c932d2bd9466df387d",
+  "cpu_affinity": [
+   6,
+   7
+  ],
+  "baseline_sha256": "71ba8d29e3d988bafc3da827e9a955d58b37d6efdbefffba98e50b32c5751b24",
+  "cases": {
+   "startup-page": {
+    "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+    "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.417272106744349,
+         "cpu_s": 0.415957,
+         "peak_kib": 86332
+        }
+       ],
+       "total_s": 0.417272106744349,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.411256386898458,
+         "cpu_s": 0.41058300000000003,
+         "peak_kib": 86224
+        }
+       ],
+       "total_s": 0.411256386898458,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.41224782168865204,
+         "cpu_s": 0.41179699999999997,
+         "peak_kib": 86216
+        }
+       ],
+       "total_s": 0.41224782168865204,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4107542596757412,
+         "cpu_s": 0.410875,
+         "peak_kib": 86260
+        }
+       ],
+       "total_s": 0.4107542596757412,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.41047923918813467,
+         "cpu_s": 0.410622,
+         "peak_kib": 86400
+        }
+       ],
+       "total_s": 0.41047923918813467,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4179800907149911,
+         "cpu_s": 0.418173,
+         "peak_kib": 86240
+        }
+       ],
+       "total_s": 0.4179800907149911,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4153168583288789,
+         "cpu_s": 0.414865,
+         "peak_kib": 86260
+        }
+       ],
+       "total_s": 0.4153168583288789,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4155057845637202,
+         "cpu_s": 0.415058,
+         "peak_kib": 86328
+        }
+       ],
+       "total_s": 0.4155057845637202,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.3935454674065113,
+         "cpu_s": 0.41353,
+         "peak_kib": 85464
+        }
+       ],
+       "total_s": 0.3935454674065113,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.381166934967041,
+         "cpu_s": 0.41521399999999997,
+         "peak_kib": 86352
+        }
+       ],
+       "total_s": 0.381166934967041,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.3799544833600521,
+         "cpu_s": 0.416958,
+         "peak_kib": 86248
+        }
+       ],
+       "total_s": 0.3799544833600521,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.38445764128118753,
+         "cpu_s": 0.41933,
+         "peak_kib": 86604
+        }
+       ],
+       "total_s": 0.38445764128118753,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 5,
+     "delta_ms": -22.7505499497056,
+     "gain_pct": 5.525302654794883
+    }
+   },
+   "ieee-paper": {
+    "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+    "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4485060563310981,
+         "cpu_s": 0.448822,
+         "peak_kib": 88828
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4511871300637722,
+         "cpu_s": 0.451472,
+         "peak_kib": 88784
+        }
+       ],
+       "total_s": 0.8996931863948703,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.44986274372786283,
+         "cpu_s": 0.45019299999999995,
+         "peak_kib": 88816
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.44882615748792887,
+         "cpu_s": 0.449157,
+         "peak_kib": 88296
+        }
+       ],
+       "total_s": 0.8986889012157917,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.45239475183188915,
+         "cpu_s": 0.45274499999999995,
+         "peak_kib": 88356
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.45755234360694885,
+         "cpu_s": 0.45789799999999997,
+         "peak_kib": 88360
+        }
+       ],
+       "total_s": 0.909947095438838,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.45014584343880415,
+         "cpu_s": 0.450479,
+         "peak_kib": 88400
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4515419024974108,
+         "cpu_s": 0.451936,
+         "peak_kib": 88352
+        }
+       ],
+       "total_s": 0.9016877459362149,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4494592109695077,
+         "cpu_s": 0.44971099999999997,
+         "peak_kib": 88428
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4502050755545497,
+         "cpu_s": 0.45059099999999996,
+         "peak_kib": 88320
+        }
+       ],
+       "total_s": 0.8996642865240574,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.45274069532752037,
+         "cpu_s": 0.45303299999999996,
+         "peak_kib": 88800
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4551798105239868,
+         "cpu_s": 0.45546,
+         "peak_kib": 87564
+        }
+       ],
+       "total_s": 0.9079205058515072,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4219180876389146,
+         "cpu_s": 0.458142,
+         "peak_kib": 88152
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.42186801694333553,
+         "cpu_s": 0.456542,
+         "peak_kib": 89132
+        }
+       ],
+       "total_s": 0.8437861045822501,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4213546887040138,
+         "cpu_s": 0.45804100000000003,
+         "peak_kib": 88496
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.41986512672156096,
+         "cpu_s": 0.45514499999999997,
+         "peak_kib": 88956
+        }
+       ],
+       "total_s": 0.8412198154255748,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4197630137205124,
+         "cpu_s": 0.45444199999999996,
+         "peak_kib": 88380
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4211546713486314,
+         "cpu_s": 0.456028,
+         "peak_kib": 88288
+        }
+       ],
+       "total_s": 0.8409176850691438,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4249640442430973,
+         "cpu_s": 0.461329,
+         "peak_kib": 88436
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4213609294965863,
+         "cpu_s": 0.456464,
+         "peak_kib": 88388
+        }
+       ],
+       "total_s": 0.8463249737396836,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4229072732850909,
+         "cpu_s": 0.457608,
+         "peak_kib": 87556
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4216627301648259,
+         "cpu_s": 0.456882,
+         "peak_kib": 88200
+        }
+       ],
+       "total_s": 0.8445700034499168,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.4209858262911439,
+         "cpu_s": 0.457458,
+         "peak_kib": 88244
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.4248604318127036,
+         "cpu_s": 0.45997299999999997,
+         "peak_kib": 88256
+        }
+       ],
+       "total_s": 0.8458462581038475,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 6,
+     "delta_ms": -56.512412149459124,
+     "gain_pct": 6.2743433257427705
+    }
+   },
+   "ams-guide": {
+    "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+    "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7245819242671132,
+         "cpu_s": 0.7994899999999999,
+         "peak_kib": 91404
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7310520801693201,
+         "cpu_s": 0.798886,
+         "peak_kib": 91292
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7338805887848139,
+         "cpu_s": 0.80388,
+         "peak_kib": 91500
+        }
+       ],
+       "total_s": 2.189514593221247,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7285882234573364,
+         "cpu_s": 0.8047939999999999,
+         "peak_kib": 91536
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7404386270791292,
+         "cpu_s": 0.810311,
+         "peak_kib": 91008
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7507902290672064,
+         "cpu_s": 0.8201719999999999,
+         "peak_kib": 91396
+        }
+       ],
+       "total_s": 2.219817079603672,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7358483476564288,
+         "cpu_s": 0.809437,
+         "peak_kib": 91552
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7447698581963778,
+         "cpu_s": 0.814209,
+         "peak_kib": 91520
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7503473339602351,
+         "cpu_s": 0.8177539999999999,
+         "peak_kib": 91440
+        }
+       ],
+       "total_s": 2.2309655398130417,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7246710369363427,
+         "cpu_s": 0.798361,
+         "peak_kib": 91592
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7382183996960521,
+         "cpu_s": 0.8064529999999999,
+         "peak_kib": 90696
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7384094065055251,
+         "cpu_s": 0.806049,
+         "peak_kib": 90920
+        }
+       ],
+       "total_s": 2.20129884313792,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7257774863392115,
+         "cpu_s": 0.8016179999999999,
+         "peak_kib": 91556
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7524811681360006,
+         "cpu_s": 0.8206579999999999,
+         "peak_kib": 91376
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7433828813955188,
+         "cpu_s": 0.812349,
+         "peak_kib": 91412
+        }
+       ],
+       "total_s": 2.221641535870731,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.717062821611762,
+         "cpu_s": 0.7899319999999999,
+         "peak_kib": 91528
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7275832295417786,
+         "cpu_s": 0.7930609999999999,
+         "peak_kib": 91124
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7366956667974591,
+         "cpu_s": 0.8051429999999999,
+         "peak_kib": 91520
+        }
+       ],
+       "total_s": 2.1813417179509997,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.6891720788553357,
+         "cpu_s": 0.796588,
+         "peak_kib": 91544
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.716376687400043,
+         "cpu_s": 0.819399,
+         "peak_kib": 91172
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7148847756907344,
+         "cpu_s": 0.8180249999999999,
+         "peak_kib": 91384
+        }
+       ],
+       "total_s": 2.120433541946113,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7052715597674251,
+         "cpu_s": 0.813002,
+         "peak_kib": 91616
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7175935693085194,
+         "cpu_s": 0.8231529999999999,
+         "peak_kib": 91380
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.712024555541575,
+         "cpu_s": 0.814214,
+         "peak_kib": 90980
+        }
+       ],
+       "total_s": 2.1348896846175194,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7068900158628821,
+         "cpu_s": 0.815434,
+         "peak_kib": 91640
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7148941159248352,
+         "cpu_s": 0.8183079999999999,
+         "peak_kib": 91352
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7150495015084743,
+         "cpu_s": 0.818023,
+         "peak_kib": 91484
+        }
+       ],
+       "total_s": 2.1368336332961917,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.7084571504965425,
+         "cpu_s": 0.8190129999999999,
+         "peak_kib": 91864
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7076231017708778,
+         "cpu_s": 0.8115279999999999,
+         "peak_kib": 91400
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7161331195384264,
+         "cpu_s": 0.819925,
+         "peak_kib": 90280
+        }
+       ],
+       "total_s": 2.1322133718058467,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.6953106513246894,
+         "cpu_s": 0.806703,
+         "peak_kib": 91456
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7183566959574819,
+         "cpu_s": 0.8223159999999999,
+         "peak_kib": 91480
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7130103595554829,
+         "cpu_s": 0.81624,
+         "peak_kib": 91568
+        }
+       ],
+       "total_s": 2.126677706837654,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 0.6972071975469589,
+         "cpu_s": 0.810451,
+         "peak_kib": 91364
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7287171576172113,
+         "cpu_s": 0.833931,
+         "peak_kib": 91324
+        },
+        {
+         "role": "engine",
+         "wall_s": 0.7086914693936706,
+         "cpu_s": 0.810271,
+         "peak_kib": 91568
+        }
+       ],
+       "total_s": 2.134615824557841,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 6,
+     "delta_ms": -77.14336318895221,
+     "gain_pct": 3.489768851892694
+    }
+   },
+   "exam-table": {
+    "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+    "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.071287026628852,
+         "cpu_s": 1.072212,
+         "peak_kib": 87204
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0870483173057437,
+         "cpu_s": 1.087844,
+         "peak_kib": 87208
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0642303712666035,
+         "cpu_s": 1.063933,
+         "peak_kib": 87008
+        }
+       ],
+       "total_s": 3.222565715201199,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0592091251164675,
+         "cpu_s": 1.059983,
+         "peak_kib": 87172
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0576767716556787,
+         "cpu_s": 1.0583989999999999,
+         "peak_kib": 87164
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0612553972750902,
+         "cpu_s": 1.062065,
+         "peak_kib": 87124
+        }
+       ],
+       "total_s": 3.1781412940472364,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0549193555489182,
+         "cpu_s": 1.0557429999999999,
+         "peak_kib": 87064
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.058572662062943,
+         "cpu_s": 1.059388,
+         "peak_kib": 87300
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.059609609656036,
+         "cpu_s": 1.059997,
+         "peak_kib": 87132
+        }
+       ],
+       "total_s": 3.173101627267897,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0552699575200677,
+         "cpu_s": 1.0560209999999999,
+         "peak_kib": 87240
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0604961887001991,
+         "cpu_s": 1.061296,
+         "peak_kib": 87180
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0665422407910228,
+         "cpu_s": 1.067215,
+         "peak_kib": 87308
+        }
+       ],
+       "total_s": 3.1823083870112896,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0624098470434546,
+         "cpu_s": 1.063297,
+         "peak_kib": 87268
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.063038159161806,
+         "cpu_s": 1.06375,
+         "peak_kib": 87304
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.054620984941721,
+         "cpu_s": 1.055423,
+         "peak_kib": 87220
+        }
+       ],
+       "total_s": 3.1800689911469817,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0569074945524335,
+         "cpu_s": 1.05766,
+         "peak_kib": 87480
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0620462335646152,
+         "cpu_s": 1.062794,
+         "peak_kib": 87316
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0690021365880966,
+         "cpu_s": 1.069859,
+         "peak_kib": 87440
+        }
+       ],
+       "total_s": 3.1879558647051454,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0290415417402983,
+         "cpu_s": 1.06637,
+         "peak_kib": 87156
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0333239519968629,
+         "cpu_s": 1.0686,
+         "peak_kib": 87436
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0302556045353413,
+         "cpu_s": 1.065551,
+         "peak_kib": 87184
+        }
+       ],
+       "total_s": 3.0926210982725024,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0326666673645377,
+         "cpu_s": 1.067753,
+         "peak_kib": 87220
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.03068529907614,
+         "cpu_s": 1.066053,
+         "peak_kib": 87204
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0262099048122764,
+         "cpu_s": 1.061643,
+         "peak_kib": 87152
+        }
+       ],
+       "total_s": 3.089561871252954,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0320046348497272,
+         "cpu_s": 1.069153,
+         "peak_kib": 87336
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.027673433534801,
+         "cpu_s": 1.063477,
+         "peak_kib": 87160
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0301437294110656,
+         "cpu_s": 1.0657699999999999,
+         "peak_kib": 87328
+        }
+       ],
+       "total_s": 3.0898217977955937,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0322629055008292,
+         "cpu_s": 1.06911,
+         "peak_kib": 87256
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.032294875010848,
+         "cpu_s": 1.0680889999999998,
+         "peak_kib": 87392
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0290433513000607,
+         "cpu_s": 1.064971,
+         "peak_kib": 87624
+        }
+       ],
+       "total_s": 3.093601131811738,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0311672259122133,
+         "cpu_s": 1.065938,
+         "peak_kib": 87168
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0267314817756414,
+         "cpu_s": 1.062297,
+         "peak_kib": 87252
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0345455845817924,
+         "cpu_s": 1.070795,
+         "peak_kib": 87332
+        }
+       ],
+       "total_s": 3.092444292269647,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.0358352391049266,
+         "cpu_s": 1.0714489999999999,
+         "peak_kib": 87112
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0268743569031358,
+         "cpu_s": 1.063731,
+         "peak_kib": 87256
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.0542405424639583,
+         "cpu_s": 1.089888,
+         "peak_kib": 87652
+        }
+       ],
+       "total_s": 3.1169501384720206,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 6,
+     "delta_ms": -88.65599380806088,
+     "gain_pct": 2.786882592422524
+    }
+   }
+  }
+ },
+ "automatic/thu-dissertation": {
+  "action": "off",
+  "environment": {
+   "engine_path": "./build/phase12/combined/bangtex",
+   "engine_sha256": "7918ff5723789b2809a3999c846296374289d42f3c5b5b1fc988982567284db2",
+   "format_path": "./build/formats/xelatex.fmt",
+   "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+   "tools": {
+    "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.3.1.zlib-ng; using 1.3.1.zlib-ng\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+    "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+    "renderer": "pdftoppm version 24.02.0",
+    "pdfinfo": "pdfinfo version 24.02.0",
+    "pdftotext": "pdftotext version 24.02.0",
+    "pdftohtml": "pdftohtml version 24.02.0",
+    "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+   },
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "logical_cpus": 64,
+   "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+   "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+   "fixed_env": {
+    "SOURCE_DATE_EPOCH": "1609459200",
+    "FORCE_SOURCE_DATE": "1",
+    "TZ": "UTC",
+    "LC_ALL": "C"
+   },
+   "font_probe_options": {
+    "XETEX_CACHE_FAILED_TFM": null,
+    "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+   }
+  },
+  "candidate_sha256": "d7562d6a60abb7006aa68f47b74a646373e85073e9ec17c932d2bd9466df387d",
+  "cpu_affinity": [
+   42,
+   43
+  ],
+  "baseline_sha256": "71ba8d29e3d988bafc3da827e9a955d58b37d6efdbefffba98e50b32c5751b24",
+  "cases": {
+   "thu-dissertation": {
+    "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+    "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5439263172447681,
+         "cpu_s": 1.710479,
+         "peak_kib": 163528
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.0947914682328701,
+         "cpu_s": 0.094485,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08900050725787878,
+         "cpu_s": 0.088574,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6552042616531253,
+         "cpu_s": 1.772497,
+         "peak_kib": 165140
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.665864902548492,
+         "cpu_s": 1.783131,
+         "peak_kib": 165372
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6595314918085933,
+         "cpu_s": 1.7767929999999998,
+         "peak_kib": 165568
+        }
+       ],
+       "total_s": 6.7083189487457275,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5544408624991775,
+         "cpu_s": 1.721744,
+         "peak_kib": 163428
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09588552732020617,
+         "cpu_s": 0.095565,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08956546615809202,
+         "cpu_s": 0.08918,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6804873533546925,
+         "cpu_s": 1.7975189999999999,
+         "peak_kib": 165440
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6718270713463426,
+         "cpu_s": 1.7867289999999998,
+         "peak_kib": 165204
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6693742359057069,
+         "cpu_s": 1.7868270000000002,
+         "peak_kib": 165288
+        }
+       ],
+       "total_s": 6.7615805165842175,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5492237517610192,
+         "cpu_s": 1.7168009999999998,
+         "peak_kib": 163388
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09666645340621471,
+         "cpu_s": 0.096316,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08869747631251812,
+         "cpu_s": 0.08830299999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6712366407737136,
+         "cpu_s": 1.7878699999999998,
+         "peak_kib": 165272
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6725951582193375,
+         "cpu_s": 1.7900589999999998,
+         "peak_kib": 165332
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.658473053947091,
+         "cpu_s": 1.7759179999999999,
+         "peak_kib": 165296
+        }
+       ],
+       "total_s": 6.736892534419894,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5428227474913,
+         "cpu_s": 1.709659,
+         "peak_kib": 163496
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.10140872001647949,
+         "cpu_s": 0.10109499999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08855754043906927,
+         "cpu_s": 0.08818599999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6544734044000506,
+         "cpu_s": 1.770627,
+         "peak_kib": 165332
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6666418183594942,
+         "cpu_s": 1.7831210000000002,
+         "peak_kib": 165164
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6619041338562965,
+         "cpu_s": 1.779038,
+         "peak_kib": 165312
+        }
+       ],
+       "total_s": 6.71580836456269,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.545109768398106,
+         "cpu_s": 1.7110180000000001,
+         "peak_kib": 163884
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09492781292647123,
+         "cpu_s": 0.09462699999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08904845826327801,
+         "cpu_s": 0.088729,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6664652936160564,
+         "cpu_s": 1.7823509999999998,
+         "peak_kib": 165548
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6726579992100596,
+         "cpu_s": 1.790134,
+         "peak_kib": 165300
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6762779345735908,
+         "cpu_s": 1.7933409999999999,
+         "peak_kib": 165344
+        }
+       ],
+       "total_s": 6.744487266987562,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5496008945629,
+         "cpu_s": 1.71685,
+         "peak_kib": 163544
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.0975371552631259,
+         "cpu_s": 0.097232,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08906999882310629,
+         "cpu_s": 0.088683,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.655619964003563,
+         "cpu_s": 1.7718669999999999,
+         "peak_kib": 165308
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.7095884177833796,
+         "cpu_s": 1.829979,
+         "peak_kib": 165412
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6694350372999907,
+         "cpu_s": 1.788229,
+         "peak_kib": 165344
+        }
+       ],
+       "total_s": 6.770851467736065,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.51825697068125,
+         "cpu_s": 1.72034,
+         "peak_kib": 163996
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09422046970576048,
+         "cpu_s": 0.093911,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09013867564499378,
+         "cpu_s": 0.08978599999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6494869207963347,
+         "cpu_s": 1.8042189999999998,
+         "peak_kib": 165568
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.646793618798256,
+         "cpu_s": 1.798306,
+         "peak_kib": 165312
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6418166235089302,
+         "cpu_s": 1.7939669999999999,
+         "peak_kib": 165236
+        }
+       ],
+       "total_s": 6.640713279135525,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5189857864752412,
+         "cpu_s": 1.720521,
+         "peak_kib": 163548
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09866338409483433,
+         "cpu_s": 0.098339,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08903341740369797,
+         "cpu_s": 0.08869099999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6405254090204835,
+         "cpu_s": 1.793311,
+         "peak_kib": 165408
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6296318778768182,
+         "cpu_s": 1.781371,
+         "peak_kib": 165296
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6421770257875323,
+         "cpu_s": 1.794255,
+         "peak_kib": 165436
+        }
+       ],
+       "total_s": 6.6190169006586075,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5240701930597425,
+         "cpu_s": 1.72843,
+         "peak_kib": 163776
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09552770480513573,
+         "cpu_s": 0.095131,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08857551123946905,
+         "cpu_s": 0.08824,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6510496344417334,
+         "cpu_s": 1.804525,
+         "peak_kib": 165228
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6494539296254516,
+         "cpu_s": 1.804384,
+         "peak_kib": 165364
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6536457063630223,
+         "cpu_s": 1.805428,
+         "peak_kib": 165040
+        }
+       ],
+       "total_s": 6.6623226795345545,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.52312882989645,
+         "cpu_s": 1.7263840000000001,
+         "peak_kib": 163364
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.1036467095836997,
+         "cpu_s": 0.103327,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09050547890365124,
+         "cpu_s": 0.090111,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6455027619376779,
+         "cpu_s": 1.794981,
+         "peak_kib": 165212
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6438569342717528,
+         "cpu_s": 1.796868,
+         "peak_kib": 165092
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6449461821466684,
+         "cpu_s": 1.7974949999999998,
+         "peak_kib": 165320
+        }
+       ],
+       "total_s": 6.6515868967399,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5248891413211823,
+         "cpu_s": 1.7308759999999999,
+         "peak_kib": 163828
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09443546645343304,
+         "cpu_s": 0.09412799999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.08847017865628004,
+         "cpu_s": 0.088086,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6431727604940534,
+         "cpu_s": 1.7953299999999999,
+         "peak_kib": 165260
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6411453485488892,
+         "cpu_s": 1.793635,
+         "peak_kib": 165444
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6442513475194573,
+         "cpu_s": 1.795687,
+         "peak_kib": 165104
+        }
+       ],
+       "total_s": 6.636364242993295,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 1.5240635424852371,
+         "cpu_s": 1.72695,
+         "peak_kib": 163344
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.09525719657540321,
+         "cpu_s": 0.094948,
+         "peak_kib": 26216
+        },
+        {
+         "role": "bibtex",
+         "wall_s": 0.0889383452013135,
+         "cpu_s": 0.08855199999999999,
+         "peak_kib": 26216
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.663426736369729,
+         "cpu_s": 1.8154180000000002,
+         "peak_kib": 165248
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6560351196676493,
+         "cpu_s": 1.804037,
+         "peak_kib": 165156
+        },
+        {
+         "role": "engine",
+         "wall_s": 1.6271279286593199,
+         "cpu_s": 1.779264,
+         "peak_kib": 165084
+        }
+       ],
+       "total_s": 6.654848868958652,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 6,
+     "delta_ms": -94.53981276601553,
+     "gain_pct": 1.4025242839927343
+    }
+   }
+  }
+ },
+ "automatic/chess-lecture": {
+  "action": "off",
+  "environment": {
+   "engine_path": "./build/phase12/combined/bangtex",
+   "engine_sha256": "7918ff5723789b2809a3999c846296374289d42f3c5b5b1fc988982567284db2",
+   "format_path": "./build/formats/xelatex.fmt",
+   "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+   "tools": {
+    "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.3.1.zlib-ng; using 1.3.1.zlib-ng\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+    "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+    "renderer": "pdftoppm version 24.02.0",
+    "pdfinfo": "pdfinfo version 24.02.0",
+    "pdftotext": "pdftotext version 24.02.0",
+    "pdftohtml": "pdftohtml version 24.02.0"
+   },
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "logical_cpus": 64,
+   "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+   "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+   "fixed_env": {
+    "SOURCE_DATE_EPOCH": "1609459200",
+    "FORCE_SOURCE_DATE": "1",
+    "TZ": "UTC",
+    "LC_ALL": "C"
+   },
+   "font_probe_options": {
+    "XETEX_CACHE_FAILED_TFM": null,
+    "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+   }
+  },
+  "candidate_sha256": "d7562d6a60abb7006aa68f47b74a646373e85073e9ec17c932d2bd9466df387d",
+  "cpu_affinity": [
+   30,
+   31
+  ],
+  "baseline_sha256": "71ba8d29e3d988bafc3da827e9a955d58b37d6efdbefffba98e50b32c5751b24",
+  "cases": {
+   "chess-lecture": {
+    "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+    "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.486920409835875,
+         "cpu_s": 6.7437119999999995,
+         "peak_kib": 88280
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.502307045273483,
+         "cpu_s": 6.754639999999999,
+         "peak_kib": 87652
+        }
+       ],
+       "total_s": 12.989227455109358,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.495204825885594,
+         "cpu_s": 6.752889,
+         "peak_kib": 88520
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.451284322887659,
+         "cpu_s": 6.7018699999999995,
+         "peak_kib": 88140
+        }
+       ],
+       "total_s": 12.946489148773253,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.507527615875006,
+         "cpu_s": 6.758591999999999,
+         "peak_kib": 88260
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.5197006510570645,
+         "cpu_s": 6.771445,
+         "peak_kib": 88376
+        }
+       ],
+       "total_s": 13.02722826693207,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.501928678713739,
+         "cpu_s": 6.752439,
+         "peak_kib": 88296
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.52629893925041,
+         "cpu_s": 6.785175000000001,
+         "peak_kib": 88204
+        }
+       ],
+       "total_s": 13.028227617964149,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.496046443469822,
+         "cpu_s": 6.746257,
+         "peak_kib": 88228
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.607080519199371,
+         "cpu_s": 6.8677399999999995,
+         "peak_kib": 88104
+        }
+       ],
+       "total_s": 13.103126962669194,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.487645958550274,
+         "cpu_s": 6.744082,
+         "peak_kib": 88108
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.491513854824007,
+         "cpu_s": 6.744649,
+         "peak_kib": 88376
+        }
+       ],
+       "total_s": 12.979159813374281,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.44606118183583,
+         "cpu_s": 6.733867,
+         "peak_kib": 88140
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.436074882745743,
+         "cpu_s": 6.727469,
+         "peak_kib": 88436
+        }
+       ],
+       "total_s": 12.882136064581573,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.479714865796268,
+         "cpu_s": 6.769089999999999,
+         "peak_kib": 88216
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.4280945640057325,
+         "cpu_s": 6.718171,
+         "peak_kib": 88460
+        }
+       ],
+       "total_s": 12.907809429802,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.439843052998185,
+         "cpu_s": 6.7271469999999995,
+         "peak_kib": 88076
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.462959039956331,
+         "cpu_s": 6.7499009999999995,
+         "peak_kib": 88240
+        }
+       ],
+       "total_s": 12.902802092954516,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.461697996594012,
+         "cpu_s": 6.744291,
+         "peak_kib": 88404
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.507734131999314,
+         "cpu_s": 6.810735,
+         "peak_kib": 88140
+        }
+       ],
+       "total_s": 12.969432128593326,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.519773029722273,
+         "cpu_s": 6.822197999999999,
+         "peak_kib": 88212
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.490023893304169,
+         "cpu_s": 6.774127,
+         "peak_kib": 88376
+        }
+       ],
+       "total_s": 13.009796923026443,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 6.457824847660959,
+         "cpu_s": 6.739974999999999,
+         "peak_kib": 88052
+        },
+        {
+         "role": "engine",
+         "wall_s": 6.496016810648143,
+         "cpu_s": 6.782231,
+         "peak_kib": 88244
+        }
+       ],
+       "total_s": 12.953841658309102,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 6,
+     "delta_ms": -77.40231696516275,
+     "gain_pct": 0.5950258389699647
+    }
+   }
+  }
+ },
+ "automatic/beamer-conference": {
+  "action": "off",
+  "environment": {
+   "engine_path": "./build/phase12/combined/bangtex",
+   "engine_sha256": "7918ff5723789b2809a3999c846296374289d42f3c5b5b1fc988982567284db2",
+   "format_path": "./build/formats/xelatex.fmt",
+   "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+   "tools": {
+    "engine": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)\nkpathsea version 6.2.1\nAn independent derivative; not an official XeTeX release.\nOriginal XeTeX primary author: Jonathan Kew.\nUpstream copyright holders include SIL International, Jonathan Kew and Khaled Hosny.\nThere is NO warranty. For licenses and attribution, see COPYING, NOTICE.md and the component sources.\nCompiled with ICU version 55.1; using 55.1\nCompiled with zlib version 1.3.1.zlib-ng; using 1.3.1.zlib-ng\nCompiled with FreeType2 version 2.5.5; using 2.5.5\nCompiled with Graphite2 version 1.3.5; using 1.3.5\nCompiled with HarfBuzz version 1.1.3; using 1.1.3\nCompiled with libpng version 1.6.16; using 1.6.16\nCompiled with poppler version 0.32.0\nCompiled with fontconfig version 2.15.0; using 2.15.0",
+    "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+    "renderer": "pdftoppm version 24.02.0",
+    "pdfinfo": "pdfinfo version 24.02.0",
+    "pdftotext": "pdftotext version 24.02.0",
+    "pdftohtml": "pdftohtml version 24.02.0"
+   },
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "logical_cpus": 64,
+   "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+   "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+   "fixed_env": {
+    "SOURCE_DATE_EPOCH": "1609459200",
+    "FORCE_SOURCE_DATE": "1",
+    "TZ": "UTC",
+    "LC_ALL": "C"
+   },
+   "font_probe_options": {
+    "XETEX_CACHE_FAILED_TFM": null,
+    "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+   }
+  },
+  "candidate_sha256": "d7562d6a60abb7006aa68f47b74a646373e85073e9ec17c932d2bd9466df387d",
+  "cpu_affinity": [
+   26,
+   27
+  ],
+  "baseline_sha256": "71ba8d29e3d988bafc3da827e9a955d58b37d6efdbefffba98e50b32c5751b24",
+  "cases": {
+   "beamer-conference": {
+    "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+    "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a",
+    "samples": {
+     "before": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1724544279277325,
+         "cpu_s": 2.4162480000000004,
+         "peak_kib": 88268
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5329069681465626,
+         "cpu_s": 3.789996,
+         "peak_kib": 88200
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.526451174169779,
+         "cpu_s": 3.787236,
+         "peak_kib": 88708
+        }
+       ],
+       "total_s": 9.231812570244074,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1612166948616505,
+         "cpu_s": 2.401696,
+         "peak_kib": 88164
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.536284505389631,
+         "cpu_s": 3.799156,
+         "peak_kib": 88688
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5352640114724636,
+         "cpu_s": 3.79215,
+         "peak_kib": 88048
+        }
+       ],
+       "total_s": 9.232765211723745,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1561367586255074,
+         "cpu_s": 2.395708,
+         "peak_kib": 88320
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5211423970758915,
+         "cpu_s": 3.783459,
+         "peak_kib": 88340
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5107454350218177,
+         "cpu_s": 3.770407,
+         "peak_kib": 88820
+        }
+       ],
+       "total_s": 9.188024590723217,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.173761901445687,
+         "cpu_s": 2.415089,
+         "peak_kib": 88340
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.56146480422467,
+         "cpu_s": 3.8241709999999998,
+         "peak_kib": 88772
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5385121321305633,
+         "cpu_s": 3.7980029999999996,
+         "peak_kib": 88920
+        }
+       ],
+       "total_s": 9.27373883780092,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1447126986458898,
+         "cpu_s": 2.383753,
+         "peak_kib": 88188
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5455295080319047,
+         "cpu_s": 3.806622,
+         "peak_kib": 88692
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5279179429635406,
+         "cpu_s": 3.78812,
+         "peak_kib": 88736
+        }
+       ],
+       "total_s": 9.218160149641335,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1622139485552907,
+         "cpu_s": 2.40365,
+         "peak_kib": 88172
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5427517602220178,
+         "cpu_s": 3.818088,
+         "peak_kib": 88028
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.543617120012641,
+         "cpu_s": 3.805355,
+         "peak_kib": 88616
+        }
+       ],
+       "total_s": 9.24858282878995,
+       "xdv": []
+      }
+     ],
+     "candidate": [
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1194823291152716,
+         "cpu_s": 2.3928849999999997,
+         "peak_kib": 88288
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.52233324944973,
+         "cpu_s": 3.816379,
+         "peak_kib": 88500
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.4950820188969374,
+         "cpu_s": 3.7907659999999996,
+         "peak_kib": 88304
+        }
+       ],
+       "total_s": 9.136897597461939,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.133131954818964,
+         "cpu_s": 2.402074,
+         "peak_kib": 88052
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.4790794607251883,
+         "cpu_s": 3.7750749999999997,
+         "peak_kib": 88824
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5248571382835507,
+         "cpu_s": 3.828446,
+         "peak_kib": 88760
+        }
+       ],
+       "total_s": 9.137068553827703,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.122968419454992,
+         "cpu_s": 2.399338,
+         "peak_kib": 88432
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5061206528916955,
+         "cpu_s": 3.801168,
+         "peak_kib": 88340
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.480963164009154,
+         "cpu_s": 3.7755,
+         "peak_kib": 89072
+        }
+       ],
+       "total_s": 9.110052236355841,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1213207812979817,
+         "cpu_s": 2.396689,
+         "peak_kib": 88160
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.522249606437981,
+         "cpu_s": 3.822817,
+         "peak_kib": 88876
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5153097230941057,
+         "cpu_s": 3.803078,
+         "peak_kib": 88828
+        }
+       ],
+       "total_s": 9.158880110830069,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1209410075098276,
+         "cpu_s": 2.3985969999999996,
+         "peak_kib": 88216
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5089690927416086,
+         "cpu_s": 3.7996119999999998,
+         "peak_kib": 88872
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5446318555623293,
+         "cpu_s": 3.842708,
+         "peak_kib": 88620
+        }
+       ],
+       "total_s": 9.174541955813766,
+       "xdv": []
+      },
+      {
+       "steps": [
+        {
+         "role": "engine",
+         "wall_s": 2.1325064916163683,
+         "cpu_s": 2.40702,
+         "peak_kib": 88348
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.514601167291403,
+         "cpu_s": 3.811896,
+         "peak_kib": 88392
+        },
+        {
+         "role": "engine",
+         "wall_s": 3.5105032734572887,
+         "cpu_s": 3.806088,
+         "peak_kib": 88288
+        }
+       ],
+       "total_s": 9.15761093236506,
+       "xdv": []
+      }
+     ]
+    },
+    "comparison": {
+     "pairs": 6,
+     "wins": 6,
+     "delta_ms": -84.94914788752794,
+     "gain_pct": 0.92013095442115
+    }
+   }
+  }
+ }
+}
