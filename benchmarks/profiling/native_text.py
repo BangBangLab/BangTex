@@ -23,7 +23,8 @@ def prepare(key, directory):
     fixtures = {"glyph-transforms": "native_positions.tex",
                 "native-scratch": "native_scratch.tex",
                 "locale-reuse": "locale_reuse.tex",
-                "ot-tags": "ot_tags.tex"}
+                "ot-tags": "ot_tags.tex",
+                "input-streams": "input_streams.tex"}
     if key == "short-words" or key in fixtures:
         source = directory / "main.tex"
         if key == "short-words":

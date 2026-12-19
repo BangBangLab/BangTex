@@ -1,0 +1,22 @@
+\documentclass{article}
+\newcount\iteration
+\newread\probe
+\newwrite\sample
+\begin{document}
+\immediate\openout\sample=sample.dat
+\immediate\write\sample{712}
+\immediate\closeout\sample
+\XeTeXdefaultencoding "ISO-8859-1"
+\loop
+  \openin\probe=./missing.dat
+  \ifeof\probe\else\errmessage{Unexpected file}\fi
+  \openin\probe=./sample.dat
+  \ifeof\probe\errmessage{Missing file}\fi
+  \read\probe to \result
+  \ifnum\result=712 \else\errmessage{Unexpected input}\fi
+  \closein\probe
+  \advance\iteration by 1
+\ifnum\iteration<20000 \repeat
+\XeTeXdefaultencoding "auto"
+\noindent\the\iteration\space reads.\par
+\end{document}

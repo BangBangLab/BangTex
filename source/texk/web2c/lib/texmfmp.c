@@ -2154,42 +2154,20 @@ open_in_or_pipe (FILE **f_ptr, int filefmt, const_string fopen_mode)
 boolean
 u_open_in_or_pipe(unicodefile* f, integer filefmt, const_string fopen_mode, integer mode, integer encodingData)
 {
-    string fname = NULL;
-    int i; /* iterator */
-
-    /* opening a read pipe is straightforward, only have to
-       skip past the pipe symbol in the file name. filename
-       quoting is assumed to happen elsewhere (it does :-)) */
-
     if (shellenabledp && *(nameoffile+1) == '|') {
-      /* the user requested a pipe */
-      *f = malloc(sizeof(UFILE));
+      FILE *pipe_file;
+
+      *f = NULL;
+      if (!open_in_or_pipe (&pipe_file, filefmt, fopen_mode))
+        return false;
+
+      *f = xmalloc (sizeof (UFILE));
       (*f)->encodingMode = (mode == AUTO) ? UTF8 : mode;
       (*f)->conversionData = 0;
       (*f)->savedChar = -1;
       (*f)->skipNextLF = 0;
-      (*f)->f = NULL;
-      fname = xmalloc(strlen((const_string)(nameoffile+1))+1);
-      strcpy(fname,(const_string)(nameoffile+1));
-      if (fullnameoffile)
-        free(fullnameoffile);
-      fullnameoffile = xstrdup(fname);
-      recorder_record_input (fname + 1);
-      (*f)->f = runpopen(fname+1,"r");
-      free(fname);
-      for (i=0; i<NUM_PIPES; i++) {
-        if (pipes[i]==NULL) {
-          pipes[i] = (*f)->f;
-          break;
-        }
-      }
-      if ((*f)->f)
-        setvbuf ((*f)->f,NULL,_IONBF,0);
-#ifdef WIN32
-      Poptr = (*f)->f;
-#endif
-
-      return (*f)->f != NULL;
+      (*f)->f = pipe_file;
+      return true;
     }
 
     return u_open_in(f, filefmt, fopen_mode, mode, encodingData);
@@ -2273,25 +2251,14 @@ close_file_or_pipe (FILE *f)
 void
 u_close_file_or_pipe (unicodefile* f)
 {
-  int i; /* iterator */
+  if (!f || !*f)
+    return;
 
-  if (shellenabledp) {
-    /* if this file was a pipe, pclose() it and return */
-    for (i=0; i<NUM_PIPES; i++) {
-      if (pipes[i] == (*f)->f) {
-        if ((*f)->f) {
-          pclose ((*f)->f);
-          kpse_dir_cache_clear ();
-          if (((*f)->encodingMode == ICUMAPPING) && ((*f)->conversionData != NULL))
-              ucnv_close((*f)->conversionData);
-          free(*f);
-        }
-        pipes[i] = NULL;
-        return;
-      }
-    }
-  }
-  close_file((*f)->f);
+  close_file_or_pipe ((*f)->f);
+  if ((*f)->encodingMode == ICUMAPPING && (*f)->conversionData != NULL)
+    ucnv_close ((*f)->conversionData);
+  free (*f);
+  *f = NULL;
 }
 
 #endif

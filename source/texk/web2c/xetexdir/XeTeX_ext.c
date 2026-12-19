@@ -2653,53 +2653,57 @@ printglyphname(integer font, integer gid)
 int
 u_open_in(unicodefile* f, integer filefmt, const_string fopen_mode, integer mode, integer encodingData)
 {
-    boolean rval;
+    FILE* input;
+    int B1, B2;
+
+    *f = NULL;
+    if (!open_input(&input, filefmt, fopen_mode))
+        return false;
+
     *f = (unicodefile) xmalloc(sizeof(UFILE));
+    (*f)->f = input;
     (*f)->encodingMode = 0;
     (*f)->conversionData = 0;
     (*f)->savedChar = -1;
     (*f)->skipNextLF = 0;
-    rval = open_input (&((*f)->f), filefmt, fopen_mode);
-    if (rval) {
-        int B1, B2;
-        if (mode == AUTO) {
-            /* sniff encoding form */
-            B1 = GETC((*f)->f);
-            B2 = GETC((*f)->f);
-            if (B1 == 0xfe && B2 == 0xff)
-                mode = UTF16BE;
-            else if (B2 == 0xfe && B1 == 0xff)
-                mode = UTF16LE;
-            else if (B1 == 0 && B2 != 0) {
-                mode = UTF16BE;
-                rewind((*f)->f);
-            } else if (B2 == 0 && B1 != 0) {
-                mode = UTF16LE;
-                rewind((*f)->f);
-            } else if (B1 == 0xef && B2 == 0xbb) {
-                int B3 = GETC((*f)->f);
-                if (B3 == 0xbf)
-                    mode = UTF8;
-            }
-            if (mode == AUTO) {
-                rewind((*f)->f);
+    if (mode == AUTO) {
+        /* sniff encoding form */
+        B1 = GETC((*f)->f);
+        B2 = GETC((*f)->f);
+        if (B1 == 0xfe && B2 == 0xff)
+            mode = UTF16BE;
+        else if (B2 == 0xfe && B1 == 0xff)
+            mode = UTF16LE;
+        else if (B1 == 0 && B2 != 0) {
+            mode = UTF16BE;
+            rewind((*f)->f);
+        } else if (B2 == 0 && B1 != 0) {
+            mode = UTF16LE;
+            rewind((*f)->f);
+        } else if (B1 == 0xef && B2 == 0xbb) {
+            int B3 = GETC((*f)->f);
+            if (B3 == 0xbf)
                 mode = UTF8;
-            }
         }
-
-        setinputfileencoding(*f, mode, encodingData);
+        if (mode == AUTO) {
+            rewind((*f)->f);
+            mode = UTF8;
+        }
     }
-    return rval;
+
+    setinputfileencoding(*f, mode, encodingData);
+    return true;
 }
 
 void
 u_close_inout(unicodefile* f)
 {
-    if (f != 0) {
+    if (f != NULL && *f != NULL) {
         fclose((*f)->f);
         if (((*f)->encodingMode == ICUMAPPING) && ((*f)->conversionData != NULL))
             ucnv_close((*f)->conversionData);
         free(*f);
+        *f = NULL;
     }
 }
 

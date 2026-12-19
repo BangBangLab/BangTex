@@ -1,0 +1,18 @@
+#! /bin/sh
+# Reopen one Unicode input stream across misses and encoding changes.
+set -eu
+LC_ALL=C; export LC_ALL
+job=input-lifetime-$$
+mkdir "$job"
+trap 'rm -rf "$job"' 0
+cp "$srcdir/xetexdir/tests/input-lifetime.tex" "$job"
+cp "$srcdir/xetexdir/tests/input-lifetime.log" "$job/expected.log"
+TEXMFCNF=$(cd "$srcdir/../kpathsea" && pwd)
+export TEXMFCNF
+(
+    cd "$job"
+    export TEXINPUTS=. TEXFORMATS=.
+    ../xetex -ini -etex -no-shell-escape -no-pdf -halt-on-error input-lifetime
+    sed 1d input-lifetime.log >actual.log
+    diff expected.log actual.log
+)

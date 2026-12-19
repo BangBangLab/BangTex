@@ -1,0 +1,20 @@
+\catcode123=1 \catcode125=2
+\immediate\openout0=sample.dat
+\immediate\write0{712}
+\immediate\closeout0
+\def\check{%
+  \openin1=missing.dat
+  \ifeof1\else\errmessage{Unexpected file}\fi
+  \openin1=sample.dat
+  \ifeof1\errmessage{Missing file}\fi
+  \read1 to \value
+  \ifnum\value=712 \else\errmessage{Wrong input}\fi
+  \openin1=missing.dat
+  \ifeof1\else\errmessage{Stale stream}\fi
+  \closein1}
+\check
+\XeTeXdefaultencoding "ISO-8859-1"
+\check\check
+\XeTeXdefaultencoding "auto"
+\check
+\end
