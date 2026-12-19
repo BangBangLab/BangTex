@@ -1,0 +1,511 @@
+{
+  "environment": {
+    "engine_sha256": "455bcd68164f357146d206f49caf644d49e7bf285d95dab3a649d684f31829e9",
+    "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "engines": {
+    "before": "455bcd68164f357146d206f49caf644d49e7bf285d95dab3a649d684f31829e9",
+    "macro": "d9e441d76ed2001b12dbebc3a4ac4e0596cd49b72d94a92748e74cfde8a10cf7"
+  },
+  "baseline_sha256": "08473421bd6adb7a44013d9cf8db9c42f26150907d19fc93986f15efd38d0a1c",
+  "protocol": "wall clock in milliseconds, 1 warmup pair then 6 alternating AB/BA pairs. Unrounded inputs for the gate.",
+  "gate": {
+    "improved": [
+      "beamer-conference",
+      "chess-lecture",
+      "thu-dissertation"
+    ],
+    "investigate_regressions": [],
+    "timing_passed": true
+  },
+  "pdf": {
+    "beamer-conference": {
+      "wall_ms": {
+        "before": [
+          11412.032,
+          11486.554,
+          11514.958,
+          11570.066,
+          11459.586,
+          11697.254
+        ],
+        "macro": [
+          11352.248,
+          11313.718,
+          11183.064,
+          11287.815,
+          11044.865,
+          11095.202
+        ]
+      },
+      "medians_ms": [
+        11500.756,
+        11235.44
+      ],
+      "gain_pct": 2.307,
+      "wins": 6,
+      "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+      "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a"
+    },
+    "macro-expansion": {
+      "wall_ms": {
+        "before": [
+          2077.257,
+          2080.264,
+          2151.532,
+          2056.338,
+          2057.172,
+          2117.985
+        ],
+        "macro": [
+          2035.112,
+          2050.943,
+          2023.323,
+          2043.805,
+          2061.108,
+          2025.496
+        ]
+      },
+      "medians_ms": [
+        2078.761,
+        2039.459
+      ],
+      "gain_pct": 1.891,
+      "wins": 5,
+      "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+      "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+    },
+    "chess-lecture": {
+      "wall_ms": {
+        "before": [
+          15588.004,
+          15734.955,
+          15718.518,
+          15566.289,
+          15443.801,
+          15276.474
+        ],
+        "macro": [
+          14935.418,
+          14908.955,
+          14818.763,
+          14909.955,
+          14719.7,
+          14781.398
+        ]
+      },
+      "medians_ms": [
+        15577.147,
+        14863.859
+      ],
+      "gain_pct": 4.579,
+      "wins": 6,
+      "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+      "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c"
+    },
+    "startup-page": {
+      "wall_ms": {
+        "before": [
+          510.231,
+          520.641,
+          515.968,
+          514.18,
+          521.968,
+          523.973
+        ],
+        "macro": [
+          516.541,
+          523.828,
+          515.695,
+          516.198,
+          555.42,
+          532.725
+        ]
+      },
+      "medians_ms": [
+        518.304,
+        520.185
+      ],
+      "gain_pct": -0.363,
+      "wins": 1,
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+    },
+    "indexed-handbook": {
+      "wall_ms": {
+        "before": [
+          3228.374,
+          3270.231,
+          3449.862,
+          3449.724,
+          3523.932,
+          3428.06
+        ],
+        "macro": [
+          3192.536,
+          3257.577,
+          3384.902,
+          3432.451,
+          3435.378,
+          3469.577
+        ]
+      },
+      "medians_ms": [
+        3438.892,
+        3408.677
+      ],
+      "gain_pct": 0.879,
+      "wins": 5,
+      "inputs_sha256": "1fb91c74f845bc1340e06d256715376ae6d6a0b7fc479fc8d147b3c306af7005",
+      "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42"
+    },
+    "polyglot-math": {
+      "wall_ms": {
+        "before": [
+          2135.94,
+          2132.575,
+          2161.418,
+          2184.412,
+          2109.32,
+          2110.581
+        ],
+        "macro": [
+          2069.679,
+          2043.99,
+          2078.964,
+          2072.678,
+          2022.337,
+          2032.542
+        ]
+      },
+      "medians_ms": [
+        2134.257,
+        2056.834
+      ],
+      "gain_pct": 3.628,
+      "wins": 6,
+      "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+      "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b"
+    },
+    "ieee-paper": {
+      "wall_ms": {
+        "before": [
+          1260.835,
+          1184.133,
+          1164.568,
+          1167.097,
+          1157.445,
+          1148.313
+        ],
+        "macro": [
+          1243.564,
+          1220.919,
+          1189.015,
+          1179.493,
+          1164.85,
+          1161.865
+        ]
+      },
+      "medians_ms": [
+        1165.832,
+        1184.254
+      ],
+      "gain_pct": -1.58,
+      "wins": 1,
+      "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+      "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83"
+    },
+    "ams-guide": {
+      "wall_ms": {
+        "before": [
+          2922.939,
+          2914.657,
+          2952.219,
+          2926.36,
+          3021.643,
+          2943.837
+        ],
+        "macro": [
+          2878.293,
+          2889.501,
+          2901.421,
+          2983.524,
+          2931.221,
+          2967.335
+        ]
+      },
+      "medians_ms": [
+        2935.099,
+        2916.321
+      ],
+      "gain_pct": 0.64,
+      "wins": 4,
+      "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+      "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f"
+    },
+    "thu-dissertation": {
+      "wall_ms": {
+        "before": [
+          8704.178,
+          9171.335,
+          8955.185,
+          8956.991,
+          9127.382,
+          8894.618
+        ],
+        "macro": [
+          8615.91,
+          8734.686,
+          8639.924,
+          8697.401,
+          8582.679,
+          8516.838
+        ]
+      },
+      "medians_ms": [
+        8956.088,
+        8627.917
+      ],
+      "gain_pct": 3.664,
+      "wins": 6,
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881"
+    },
+    "exam-table": {
+      "wall_ms": {
+        "before": [
+          4320.894,
+          4249.451,
+          4328.256,
+          4275.301,
+          4276.73,
+          4244.096
+        ],
+        "macro": [
+          4011.531,
+          3979.278,
+          3933.522,
+          3926.332,
+          3909.599,
+          3918.92
+        ]
+      },
+      "medians_ms": [
+        4276.015,
+        3929.927
+      ],
+      "gain_pct": 8.094,
+      "wins": 6,
+      "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+      "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797"
+    }
+  },
+  "zygote": {
+    "chess-lecture": {
+      "wall_ms": {
+        "before": [
+          6883.669,
+          6842.245,
+          6857.327,
+          6868.779,
+          6867.854,
+          6874.799
+        ],
+        "macro": [
+          6591.316,
+          6648.891,
+          6728.952,
+          6538.989,
+          6700.284,
+          6570.66
+        ]
+      },
+      "medians_ms": [
+        6868.317,
+        6620.103
+      ],
+      "gain_pct": 3.614,
+      "wins": 6,
+      "pdf": "1ec39d0d6a2dbde34c0910af3a77bd3a3651582842de6cc1c86c0ec6d24d2e0a",
+      "aux": {
+        "xskak_and_beamer.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xskak_and_beamer.nav": "e9e84a6b8b1a51119297f7b2fa7ed622e51dbf96fdf82ed454c585c4806508db",
+        "xskak_and_beamer.snm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xskak_and_beamer.toc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xskak_and_beamer.aux": "f8e10468129b50851aa7fd6a8bd17fda240099193d286e17e144f80abb39d3c8"
+      }
+    },
+    "exam-table": {
+      "wall_ms": {
+        "before": [
+          368.216,
+          383.284,
+          388.03,
+          395.561,
+          377.902,
+          381.596
+        ],
+        "macro": [
+          371.532,
+          400.158,
+          369.962,
+          389.564,
+          400.671,
+          353.402
+        ]
+      },
+      "medians_ms": [
+        382.44,
+        380.548
+      ],
+      "gain_pct": 0.495,
+      "wins": 3,
+      "pdf": "bb62acf8827d9f103b859e579f60abd28e3df1cc412de731a41ff59d40e54d51",
+      "aux": {
+        "grading-table.aux": "952153beb928c1db93e9a1eada0bf19d8b76e07b4b5a11414922d7ddada36eec"
+      }
+    },
+    "thu-dissertation": {
+      "wall_ms": {
+        "before": [
+          854.914,
+          870.736,
+          834.768,
+          866.235,
+          882.983,
+          895.28
+        ],
+        "macro": [
+          858.86,
+          820.741,
+          801.572,
+          846.163,
+          835.503,
+          812.261
+        ]
+      },
+      "medians_ms": [
+        868.486,
+        828.122
+      ],
+      "gain_pct": 4.648,
+      "wins": 5,
+      "pdf": "5e578968c243aa73a8f3d3107945006b1565765a0e8ce8b88b703a92fc93bce9",
+      "aux": {
+        "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365",
+        "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+        "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+        "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+        "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+        "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+        "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3"
+      }
+    },
+    "beamer-conference": {
+      "wall_ms": {
+        "before": [
+          3518.512,
+          3544.012,
+          3576.265,
+          3538.437,
+          3534.726,
+          3529.099
+        ],
+        "macro": [
+          3432.228,
+          3407.964,
+          3441.76,
+          3430.697,
+          3419.385,
+          3462.841
+        ]
+      },
+      "medians_ms": [
+        3536.582,
+        3431.463
+      ],
+      "gain_pct": 2.972,
+      "wins": 6,
+      "pdf": "77c03b86f6a2604544d172e7d4a0f142bf49bc6057ca68b5bd463fec6cbd95b1",
+      "aux": {
+        "beamerexample-conference-talk.snm": "804afed5094679d08e50e1aaa1cdcb490d0cc066a93feb0ecf1c403a0edfb4d7",
+        "beamerexample-conference-talk.out": "36df3eecda1e693a3ff696af6a42e6fc14329ca7d2ae2ec107b62879e7671b90",
+        "beamerexample-conference-talk.nav": "3b0a03fb631bdc62135e3c6a1a3e3197c177ee21215c79b10aa9832ebd91cfea",
+        "beamerexample-conference-talk.toc": "4626b823c573f59750d704545c577ba9378514cf6d3f5e87b960504d78510ca2",
+        "beamerexample-conference-talk.aux": "78cb8ce26827c62e8284b56f0c3bec63b9e3c98b20cf93d17e8560afd67a14e9"
+      }
+    }
+  },
+  "retest": {
+    "ieee-paper": {
+      "wall_ms": {
+        "before": [
+          1119.167,
+          1139.652,
+          1128.559,
+          1120.073,
+          1114.515,
+          1121.666
+        ],
+        "macro": [
+          1131.437,
+          1150.415,
+          1110.569,
+          1117.857,
+          1116.03,
+          1113.956
+        ]
+      },
+      "medians_ms": [
+        1120.87,
+        1116.943
+      ],
+      "gain_pct": 0.35,
+      "wins": 3,
+      "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+      "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83"
+    },
+    "startup-page": {
+      "wall_ms": {
+        "before": [
+          515.869,
+          519.181,
+          515.775,
+          514.319,
+          518.588,
+          516.591
+        ],
+        "macro": [
+          516.17,
+          518.266,
+          513.671,
+          513.037,
+          514.355,
+          515.468
+        ]
+      },
+      "medians_ms": [
+        516.23,
+        514.911
+      ],
+      "gain_pct": 0.255,
+      "wins": 5,
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+    }
+  }
+}

@@ -261,6 +261,93 @@ last_node_type:=-1;
 @!input_file : ^unicode_file;
 @z
 
+@x [22.308] BangTex: save each macro argument's tail and node count.
+@!param_stack: ^pointer;
+  {token list pointers for parameters}
+@y
+@!param_stack: ^pointer;
+  {token list pointers for parameters}
+@!param_ends: ^two_halves;
+  {|lh| is the tail of a nonempty argument, |rh| its actual node count}
+@z
+
+@x [23] BangTex: splice the argument back into |avail| in the original order.
+        flush_list(param_stack[param_ptr]);
+@y
+        if param_stack[param_ptr]<>null then
+          begin link(param_ends[param_ptr].lh):=avail;
+          avail:=param_stack[param_ptr];
+          @!stat dyn_used:=dyn_used-param_ends[param_ptr].rh;@+tats@;
+          end;
+@z
+
+@x [25] BangTex: keep the metadata local until all arguments have matched.
+@!match_chr:ASCII_code; {character used in parameter}
+begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
+@y
+@!match_chr:ASCII_code; {character used in parameter}
+@!arg_ends:array[0..8] of two_halves;
+@!arg_nodes:halfword; {unlike |m|, count all tokens inside groups}
+begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
+arg_nodes:=0;
+@z
+
+@x [25] BangTex: |param_ptr| can decrease during scanning.
+  for m:=0 to n-1 do param_stack[param_ptr+m]:=pstack[m];
+@y
+  for m:=0 to n-1 do
+    begin param_stack[param_ptr+m]:=pstack[m];
+    param_ends[param_ptr+m]:=arg_ends[m];
+    end;
+@z
+
+@x [25] BangTex: start a new argument.
+  p:=temp_head; m:=0;
+@y
+  p:=temp_head; m:=0; arg_nodes:=0;
+@z
+
+@x [25] BangTex: count ordinary argument tokens.
+store_new_token(cur_tok);
+end
+@y
+store_new_token(cur_tok); incr(arg_nodes);
+end
+@z
+
+@x [25] BangTex: count replayed tokens from a partial delimiter match.
+    repeat store_new_token(info(t)); incr(m); u:=link(t); v:=s;
+@y
+    repeat store_new_token(info(t)); incr(arg_nodes); incr(m); u:=link(t); v:=s;
+@z
+
+@x [25] BangTex: count a group's opening brace and contents.
+loop@+  begin fast_store_new_token(cur_tok); get_token;
+@y
+loop@+  begin fast_store_new_token(cur_tok); incr(arg_nodes); get_token;
+@z
+
+@x [25] BangTex: include the closing brace until the outer pair is stripped.
+done1: rbrace_ptr:=p; store_new_token(cur_tok);
+@y
+done1: rbrace_ptr:=p; store_new_token(cur_tok); incr(arg_nodes);
+@z
+
+@x [25] BangTex: remember the surviving tail for nonempty arguments.
+  begin link(rbrace_ptr):=null; free_avail(p);
+  p:=link(temp_head); pstack[n]:=link(p); free_avail(p);
+  end
+else pstack[n]:=link(temp_head);
+@y
+  begin link(rbrace_ptr):=null; free_avail(p);
+  p:=link(temp_head); pstack[n]:=link(p); free_avail(p);
+  arg_ends[n].lh:=rbrace_ptr; arg_ends[n].rh:=arg_nodes-2;
+  end
+else begin pstack[n]:=link(temp_head);
+  arg_ends[n].lh:=p; arg_ends[n].rh:=arg_nodes;
+  end;
+@z
+
 @x [26.413] BangTex: opt-in preamble audit for clock integer reads.
 assign_int: scanned_result(eqtb[m].int)(int_val);
 @y
@@ -1002,6 +1089,13 @@ end
   eof_seen:=xmalloc_array (boolean, max_in_open);
   grp_stack:=xmalloc_array (save_pointer, max_in_open);
   if_stack:=xmalloc_array (pointer, max_in_open);
+@z
+
+@x [51.1332] BangTex: the parameter metadata lives only on the input stack.
+  param_stack:=xmalloc_array (halfword, param_size);
+@y
+  param_stack:=xmalloc_array (halfword, param_size);
+  param_ends:=xmalloc_array (two_halves, param_size);
 @z
 
 @x [51.1332] BangTex: initialize the same sparse table in INITEX.

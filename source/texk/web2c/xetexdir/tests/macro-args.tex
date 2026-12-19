@@ -1,0 +1,20 @@
+\catcode123=1 \catcode125=2 \catcode35=6
+\def\args#1#2#3{[#1/#2/#3]}
+\def\delim#1abab#2!{(#1:#2)}
+\def\before#1#{<#1>}
+\def\nine#1#2#3#4#5#6#7#8#9{\args{#9}{#4}{#1}}
+\def\again#1{\args{#1}{#1}{#1}}
+\def\forward#1{\again{#1}}
+\def\gobble#1{}
+\def\run{\gobble{}\gobble{{nested}{group}}\gobble X%
+  \edef\result{\forward{a{b}c}\delim abaabab{z}!\delim abab!}%
+  \advance\count0 by 1
+  \ifnum\count0<1000 \expandafter\run\fi}
+\message{EMPTY \args{}{{}}x \delim abab!}
+\message{MATCH \delim abaabab{X}!\delim abxababY!}
+\message{GROUP \before word{more} \delim {a}{b}abab!}
+\message{NINE \nine{one}{two}{}{four}{five}{}{seven}{}{nine}}
+\tracingstats=1
+\run
+\message{REUSED \result}
+\end

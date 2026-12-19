@@ -223,10 +223,12 @@ xetex_tests = \
 	xetexdir/xetex-preamble-audit.test \
 	xetexdir/xetex-format-hash.test \
 	xetexdir/xetex-format-tokens.test \
+	xetexdir/xetex-macro-args.test \
 	xetexdir/xetex-write-order.test \
 	xetexdir/xetex-filedump.test \
 	xetexdir/xetex-bug73.test \
 	xetexdir/xetex.test
+xetexdir/xetex-macro-args.log: xetex$(EXEEXT)
 xetexdir/xetex-native-dump.log: xetex$(EXEEXT)
 xetexdir/xetex-native-tail.log: xetex$(EXEEXT)
 xetexdir/xetex-preamble-audit.log: xetex$(EXEEXT)
@@ -268,3 +270,7 @@ DISTCLEANFILES += write-order.events write-order.log write-order.xdv
 
 EXTRA_DIST += xetexdir/tests/format-tokens.log xetexdir/tests/format-tokens.tex
 DISTCLEANFILES += format-tokens.fmt format-tokens.log format-tokens.out format-tokens.tex
+
+EXTRA_DIST += xetexdir/tests/macro-args.log xetexdir/tests/macro-args.tex
+DISTCLEANFILES += macro-args.log macro-args.out macro-args.tex \
+	macro-args-000.mem macro-args-999.mem

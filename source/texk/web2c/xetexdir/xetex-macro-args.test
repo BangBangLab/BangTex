@@ -1,0 +1,20 @@
+#! /bin/sh
+set -eu
+LC_ALL=C; export LC_ALL
+TEXMFCNF=$srcdir/../kpathsea; export TEXMFCNF
+TEXINPUTS=.; export TEXINPUTS
+TEXFORMATS=.; export TEXFORMATS
+
+rm -f macro-args.tex
+$LN_S "$srcdir/xetexdir/tests/macro-args.tex" .
+# Both runs leave the same definitions and counter value. Compare the memory
+# totals as well as the expansion, without assuming a particular pool size.
+for start in 999 000; do
+    ./xetex -ini -etex -no-pdf -halt-on-error -jobname=macro-args \
+        "\count0=$start \input macro-args.tex"
+    sed -n '/^(.*macro-args\.tex/,/^REUSED /p' macro-args.log |
+        sed 's/ *$//' >macro-args.out
+    diff "$srcdir/xetexdir/tests/macro-args.log" macro-args.out
+    grep ' words of memory out of ' macro-args.log >"macro-args-$start.mem"
+done
+diff macro-args-999.mem macro-args-000.mem
