@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\newcount\iteration
+\begin{document}
+\XeTeXinterwordspaceshaping=1
+\loop
+  \setbox0=\hbox{one two three four five six seven eight nine ten
+    $\hat{x}_1^2+\hat{y}_i^j+z_k$}%
+  \advance\iteration by 1
+\ifnum\iteration<16000 \repeat
+\noindent\copy0\par
+\XeTeXinterwordspaceshaping=2
+\noindent\box0\par
+\end{document}

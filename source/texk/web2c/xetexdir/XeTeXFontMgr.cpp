@@ -446,45 +446,27 @@ XeTeXFontMgr::bestMatchFromFamily(const Family* fam, int wt, int wd, int slant) 
     return bestMatch;
 }
 
-const XeTeXFontMgr::OpSizeRec*
-XeTeXFontMgr::getOpSize(XeTeXFont font)
+bool
+XeTeXFontMgr::getOpSize(XeTeXFont font, OpSizeRec& size)
 {
     hb_font_t* hbFont = ((XeTeXFontInst*)font)->getHbFont();
-    if (hbFont != NULL) {
-        hb_face_t* face = hb_font_get_face(hbFont);
-        OpSizeRec* pSizeRec = (OpSizeRec*) xmalloc(sizeof(OpSizeRec));
+    unsigned int designSize, minSize, maxSize;
+    if (!hbFont || !hb_ot_layout_get_size_params(hb_font_get_face(hbFont),
+            &designSize, &size.subFamilyID, &size.nameCode, &minSize, &maxSize))
+        return false;
 
-        unsigned int designSize, minSize, maxSize;
-        bool ok = hb_ot_layout_get_size_params(face,
-                &designSize,
-                &pSizeRec->subFamilyID,
-                &pSizeRec->nameCode,
-                &minSize,
-                &maxSize);
-
-        if (ok) {
-            // Convert sizes from PostScript deci-points to TeX points
-            pSizeRec->designSize = designSize * 72.27 / 72.0 / 10.0;
-            pSizeRec->minSize = minSize * 72.27 / 72.0 / 10.0;
-            pSizeRec->maxSize = maxSize * 72.27 / 72.0 / 10.0;
-            return pSizeRec;
-        }
-
-        free(pSizeRec);
-        return NULL;
-    }
-
-    return NULL;
+    // Convert sizes from PostScript deci-points to TeX points
+    size.designSize = designSize * 72.27 / 72.0 / 10.0;
+    size.minSize = minSize * 72.27 / 72.0 / 10.0;
+    size.maxSize = maxSize * 72.27 / 72.0 / 10.0;
+    return true;
 }
 
 double
 XeTeXFontMgr::getDesignSize(XeTeXFont font)
 {
-    const OpSizeRec* pSizeRec = getOpSize(font);
-    if (pSizeRec != NULL)
-        return pSizeRec->designSize;
-    else
-        return 10.0;
+    OpSizeRec size;
+    return getOpSize(font, size) ? size.designSize : 10.0;
 }
 
 void
@@ -493,20 +475,9 @@ XeTeXFontMgr::getOpSizeRecAndStyleFlags(Font* theFont)
     XeTeXFont font = createFont(theFont->fontRef, 655360);
     XeTeXFontInst* fontInst = (XeTeXFontInst*) font;
     if (font != 0) {
-        const OpSizeRec* pSizeRec = getOpSize(font);
-        if (pSizeRec != NULL) {
-            theFont->opSizeInfo.designSize = pSizeRec->designSize;
-            if (pSizeRec->subFamilyID == 0
-                && pSizeRec->nameCode == 0
-                && pSizeRec->minSize == 0.0
-                && pSizeRec->maxSize == 0.0)
-                goto done_size; // feature is valid, but no 'size' range
-            theFont->opSizeInfo.subFamilyID = pSizeRec->subFamilyID;
-            theFont->opSizeInfo.nameCode = pSizeRec->nameCode;
-            theFont->opSizeInfo.minSize = pSizeRec->minSize;
-            theFont->opSizeInfo.maxSize = pSizeRec->maxSize;
-        }
-    done_size:
+        OpSizeRec size;
+        if (getOpSize(font, size))
+            theFont->opSizeInfo = size;
 
         const TT_OS2* os2Table = (TT_OS2*) fontInst->getFontTable(ft_sfnt_os2);
         if (os2Table != NULL) {

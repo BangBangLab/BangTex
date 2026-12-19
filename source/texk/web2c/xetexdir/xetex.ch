@@ -887,6 +887,57 @@ if list_ptr(p)=null then begin
   kern_base[font_ptr]:=0; exten_base[font_ptr]:=0;
 @z
 
+@x BangTex: release the temporary space glyphs after font setup.
+  free_node(p, native_size(p));
+@y
+  free_native_glyph_info(p);
+  free_node(p, native_size(p));
+@z
+
+@x BangTex: discard the character used to look up a math accent.
+    s:=get_ot_math_accent_pos(cur_f, g);
+@y
+    s:=get_ot_math_accent_pos(cur_f, g);
+    flush_node_list(q);
+@z
+
+@x BangTex: release the replaced accent character.
+    free_node(list_ptr(y), native_size(list_ptr(y)));
+@y
+    free_native_glyph_info(list_ptr(y));
+    free_node(list_ptr(y), native_size(list_ptr(y)));
+@z
+
+@x BangTex: release the glyph data of a math nucleus.
+  free_node(z, native_size(z));
+@y
+  free_native_glyph_info(z);
+  free_node(z, native_size(z));
+@z
+
+@x BangTex: discard the temporary math subscript.
+    script_g:=get_native_glyph(script_c, 0);
+@y
+    script_g:=get_native_glyph(script_c, 0);
+    flush_node_list(script_c);
+@z
+
+@x BangTex: discard the temporary math superscript.
+    script_g:=get_native_glyph(script_c, 0);
+@y
+    script_g:=get_native_glyph(script_c, 0);
+    flush_node_list(script_c);
+@z
+
+@x BangTex: discard the old layout before reshaping the truncated node.
+  native_length(ha):=l;
+  set_native_metrics(ha, XeTeX_use_glyph_metrics);
+@y
+  native_length(ha):=l;
+  free_native_glyph_info(ha);
+  set_native_metrics(ha, XeTeX_use_glyph_metrics);
+@z
+
 @x [43.943] l.18348 - bigtrie: Larger hyphenation tries.
 @!trie_used:array[ASCII_code] of trie_opcode;
 @y
@@ -952,6 +1003,13 @@ for k:=0 to biggest_lang do trie_used[k]:=min_trie_op;
     end;
 @y
     find_native_predecessor;
+@z
+
+@x BangTex: release the glyphs used for contextual space measurement.
+            free_node(temp_ptr, native_size(temp_ptr));
+@y
+            free_native_glyph_info(temp_ptr);
+            free_node(temp_ptr, native_size(temp_ptr));
 @z
 
 @x [46.1054] BangTex: preserve safe specials across \dump instead of ejecting a page.
