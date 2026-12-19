@@ -1,0 +1,21 @@
+#! /bin/sh
+# Native words can merge only within a font and outside discretionary text.
+set -eu
+LC_ALL=C; export LC_ALL
+font=$(kpsewhich lmroman10-regular.otf) || exit 77
+test -f "$font" || exit 77
+job=native-tail-$$
+mkdir "$job"
+trap 'rm -rf "$job"' 0
+cp "$font" "$job/native.otf"
+cp "$srcdir/xetexdir/tests/native-tail.tex" "$job"
+cp "$srcdir/xetexdir/tests/native-tail.log" "$job/expected.log"
+TEXMFCNF=$(cd "$srcdir/../kpathsea" && pwd)
+export TEXMFCNF
+(
+    cd "$job"
+    export TEXINPUTS=. TEXFORMATS=. OPENTYPEFONTS=.
+    ../xetex -ini -etex -no-pdf -halt-on-error native-tail
+    sed 1d native-tail.log >actual.log
+    diff expected.log actual.log
+)

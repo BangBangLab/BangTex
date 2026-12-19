@@ -747,6 +747,53 @@ for k:=0 to biggest_lang do trie_used[k]:=min_trie_op;
   trie_max:=max_hyph_char;
 @z
 
+@x BangTex: search for a predecessor only if the tail could merge.
+@d check_for_post_char_toks(#)==
+@y
+@d find_native_predecessor==
+  main_ppp:=head;
+  if is_native_word_node(main_pp) and (native_font(main_pp)=main_f) then
+    while (main_ppp<>main_pp) and (link(main_ppp)<>main_pp) do begin
+      if (not is_char_node(main_ppp)) and (type(main_ppp)=disc_node) then begin
+        temp_ptr:=main_ppp;
+        for main_p:=1 to replace_count(temp_ptr) do main_ppp:=link(main_ppp);
+      end;
+      if main_ppp<>main_pp then main_ppp:=link(main_ppp);
+    end
+
+@d check_for_post_char_toks(#)==
+@z
+
+@x BangTex: skip the redundant scan in horizontal mode.
+    main_ppp:=head;
+
+    { find node preceding tail, skipping discretionaries }
+    while (main_ppp<>main_pp) and (link(main_ppp)<>main_pp) do begin
+      if (not is_char_node(main_ppp)) and (type(main_ppp)=disc_node) then begin
+        temp_ptr:=main_ppp;
+        for main_p:=1 to replace_count(temp_ptr) do main_ppp:=link(main_ppp);
+      end;
+      if main_ppp<>main_pp then main_ppp:=link(main_ppp);
+    end;
+@y
+    find_native_predecessor;
+@z
+
+@x BangTex: skip the redundant scan in restricted horizontal mode.
+    main_ppp:=head;
+
+    { find node preceding tail, skipping discretionaries }
+    while (main_ppp<>main_pp) and (link(main_ppp)<>main_pp) do begin
+      if (not is_char_node(main_ppp)) and (type(main_ppp)=disc_node) then begin
+        temp_ptr:=main_ppp;
+        for main_p:=1 to replace_count(temp_ptr) do main_ppp:=link(main_ppp);
+      end;
+      if main_ppp<>main_pp then main_ppp:=link(main_ppp);
+    end;
+@y
+    find_native_predecessor;
+@z
+
 @x [46.1054] BangTex: preserve safe specials across \dump instead of ejecting a page.
 function its_all_over:boolean; {do this when \.{\\end} or \.{\\dump} occurs}
 label exit;

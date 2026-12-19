@@ -1,0 +1,25 @@
+\catcode123=1 \catcode125=2
+\font\native="[native.otf]/OT:+liga" at 10pt
+\font\second="[native.otf]/OT:+liga" at 14pt
+\native
+\setbox0=\hbox{ffi}
+\setbox1=\hbox{f{}fi}
+\ifdim\wd0=\wd1\else\errmessage{Lost ligature across group}\fi
+\setbox1=\hbox{f\kern0pt fi}
+\ifdim\wd0=\wd1\errmessage{Lost kern boundary}\fi
+\setbox0=\hbox{f\second fi}
+\setbox1=\hbox{f\kern0pt\second fi}
+\ifdim\wd0=\wd1\else\errmessage{Merged across fonts}\fi
+\setbox0=\hbox{f\discretionary{a}{b}{f}i}
+\setbox1=\hbox{ffi}
+\ifdim\wd0=\wd1\else\errmessage{Lost no-break text}\fi
+\linepenalty=10 \hsize=150pt \parfillskip=0pt plus 1fil
+\def\words{f{}fi f\discretionary{a}{b}{f}i f{\second fi} f\kern0pt fi}
+\def\checkpar{\noindent\words\par
+  \ifnum\prevgraf=2\else\errmessage{Wrong discretionary break}\fi}
+\shipout\vbox{\hyphenpenalty=-10000 \exhyphenpenalty=-10000
+  \rightskip=0pt plus 1fil
+  \checkpar
+  \XeTeXinterwordspaceshaping=1 \checkpar
+  \XeTeXinterwordspaceshaping=2 \checkpar}
+\end
