@@ -1,0 +1,10 @@
+\documentclass{article}
+\newcount\iteration
+\begin{document}
+\XeTeXlinebreaklocale "en_US"
+\loop
+  \setbox0=\vbox{\noindent one two three four five six seven eight nine ten\par}%
+  \advance\iteration by 1
+\ifnum\iteration<40000 \repeat
+\noindent\box0\par
+\end{document}

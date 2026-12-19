@@ -475,26 +475,33 @@ static void die(const_string s, int i)
 
 static UBreakIterator* brkIter = NULL;
 static int brkLocaleStrNum = 0;
+static boolean brkLocaleIsGraphite = false;
 
 void
 linebreakstart(int f, integer localeStrNum, uint16_t* text, integer textLength)
 {
     UErrorCode status = U_ZERO_ERROR;
-    char* locale = (char*)gettexstring(localeStrNum);
+    char* locale = NULL;
+    boolean graphite = brkLocaleIsGraphite;
 
-    if (fontarea[f] == OTGR_FONT_FLAG && strcmp(locale, "G") == 0) {
+    /* The string pool entry is immutable. Reuse the locale with the ICU
+       iterator, but retry Graphite on every run since the font can change. */
+    if (brkIter == NULL || localeStrNum != brkLocaleStrNum) {
+        locale = (char*)gettexstring(localeStrNum);
+        graphite = strcmp(locale, "G") == 0;
+    }
+
+    if (graphite && fontarea[f] == OTGR_FONT_FLAG) {
         XeTeXLayoutEngine engine = (XeTeXLayoutEngine) fontlayoutengine[f];
-        if (initGraphiteBreaking(engine, text, textLength))
-            /* user asked for Graphite line breaking and the font supports it */
+        if (initGraphiteBreaking(engine, text, textLength)) {
+            free(locale);
             return;
+        }
     }
 
-    if ((localeStrNum != brkLocaleStrNum) && (brkIter != NULL)) {
-        ubrk_close(brkIter);
-        brkIter = NULL;
-    }
-
-    if (brkIter == NULL) {
+    if (locale != NULL) {
+        if (brkIter != NULL)
+            ubrk_close(brkIter);
         brkIter = ubrk_open(UBRK_LINE, locale, NULL, 0, &status);
         if (U_FAILURE(status)) {
             begindiagnostic();
@@ -512,6 +519,7 @@ linebreakstart(int f, integer localeStrNum, uint16_t* text, integer textLength)
         }
         free(locale);
         brkLocaleStrNum = localeStrNum;
+        brkLocaleIsGraphite = graphite;
     }
 
     if (brkIter == NULL) {

@@ -20,13 +20,15 @@ def prepare(key, directory):
                           + ("\\noindent " + words + "\\par\n") * (8192 // size)
                           + "\\end{document}\n")
         return source.name, bench.digest(source), 1
-    if key in ("short-words", "glyph-transforms", "native-scratch"):
+    if key in ("short-words", "glyph-transforms", "native-scratch", "locale-reuse"):
         source = directory / "main.tex"
         if key == "short-words":
             tex = Path(__file__).with_name("shaper_memory.tex").read_text()
             source.write_text("\\def\\StressCount{40000}\n" + tex)
         else:
-            fixture = "native_positions.tex" if key == "glyph-transforms" else "native_scratch.tex"
+            fixture = {"glyph-transforms": "native_positions.tex",
+                       "native-scratch": "native_scratch.tex",
+                       "locale-reuse": "locale_reuse.tex"}[key]
             shutil.copyfile(Path(__file__).with_name(fixture), source)
         return source.name, bench.digest(source), 1
     cases = {**bench.catalog("full"), **bench.catalog("stress", seed=20261213)}

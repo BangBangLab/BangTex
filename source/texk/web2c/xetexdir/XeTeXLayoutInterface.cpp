@@ -473,6 +473,7 @@ getGraphiteFeatureDefaultSetting(XeTeXLayoutEngine engine, uint32_t featureID)
         gr_feature_val *featureValues = gr_face_featureval_for_lang (grFace, tag_from_lang(engine->language));
 
         rval = gr_fref_feature_value(feature, featureValues);
+        gr_featureval_destroy(featureValues);
     }
 
     return rval;
@@ -1079,6 +1080,7 @@ initGraphiteBreaking(XeTeXLayoutEngine engine, const uint16_t* txtPtr, int txtLe
         }
 
         grSegment = gr_make_seg(grFont, grFace, engine->script, grFeatureValues, gr_utf16, txtPtr, txtLen, 0);
+        gr_featureval_destroy(grFeatureValues);
         grPrevSlot = gr_seg_first_slot(grSegment);
         grTextLen = txtLen;
 
