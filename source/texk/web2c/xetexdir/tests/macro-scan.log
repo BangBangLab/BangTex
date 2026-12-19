@@ -1,5 +1,6 @@
 (./macro-scan.tex TOKENS ([A{B}]/B{\relax A{B}}) (X/) ESCAPE macro:->[\guard ]
-LEFT [\leftbrace ]  RIGHT [\rightbrace ] PAR kept )
+LEFT [\leftbrace ]  RIGHT [\rightbrace ] PAR kept
+RUN [0123456789abcdefBQ{uv}\relax xyz][0123456789abcdefBR{uv}\relax xyz] )
 No pages of output.
 ! Paragraph ended before \readone was complete.
 ! Too many }'s.

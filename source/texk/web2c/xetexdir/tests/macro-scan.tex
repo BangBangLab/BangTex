@@ -17,4 +17,8 @@
 \long\def\keep#1{kept}
 \long\def\para{\message{PAR \keep{one\par two}}}
 \para
+\def\chunk#1{\plain{0123456789abcdef~#1{uv}\relax xyz}}
+\edef\first{\chunk{Q}}
+\edef\second{\chunk{R}}
+\message{RUN \first \second}
 \end

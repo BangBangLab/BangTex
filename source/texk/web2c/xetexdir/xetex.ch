@@ -313,7 +313,7 @@ label exit, continue, done, done1, found;
   end
 @<Declare the procedure called |macro_call|@>=
 procedure macro_call; {invokes a user-defined control sequence}
-label exit, continue, done, done1, done2, done3, found;
+label exit, continue, done, done1, done2, done3, done4, found;
 @z
 
 @x [25] BangTex: keep the metadata local until all arguments have matched.
@@ -324,6 +324,7 @@ begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
 @!arg_ends:array[0..8] of two_halves;
 @!arg_nodes:halfword; {unlike |m|, count all tokens inside groups}
 @!arg_cmd:eight_bits;
+@!arg_first:halfword;
 begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
 arg_nodes:=0;
 @z
@@ -363,10 +364,40 @@ end
     repeat store_new_token(info(t)); incr(arg_nodes); incr(m); u:=link(t); v:=s;
 @z
 
-@x [25] BangTex: count a group's opening brace and contents.
+[25] BangTex: copy ordinary token runs inside grouped arguments.
+There can be no delimiter match inside a group. Use only existing avail
+nodes, so there is no allocation, error handler or input switch within
+the run. Stop before any special token. Terminate the chain and restore
+the last token's global state before calling the ordinary reader again.
+@x
 loop@+  begin fast_store_new_token(cur_tok); get_token;
 @y
-loop@+  begin fast_store_new_token(cur_tok); incr(arg_nodes); read_arg_token(done2);
+loop@+  begin fast_store_new_token(cur_tok); incr(arg_nodes);
+  if state=token_list then
+    begin arg_first:=arg_nodes;
+    while (loc<>null)and(avail<>null) do
+      begin t:=info(loc);
+      if t>=cs_token_flag then
+        begin if t=par_token then goto done4;
+        arg_cmd:=eq_type(t-cs_token_flag);
+        if (arg_cmd>=outer_call)or((arg_cmd>=tab_mark)and(arg_cmd<=car_ret)) then goto done4;
+        end
+      else if t<mac_param*max_char_val then goto done4;
+      q:=avail; avail:=link(q); link(p):=q; info(q):=t;
+      p:=q; incr(arg_nodes); loc:=link(loc);
+      end;
+    done4:if arg_nodes>arg_first then
+      begin link(p):=null;
+      @!stat dyn_used:=dyn_used+(arg_nodes-arg_first);@+tats@;
+      cur_tok:=info(p);
+      if cur_tok>=cs_token_flag then
+        begin cur_cs:=cur_tok-cs_token_flag; cur_cmd:=eq_type(cur_cs); cur_chr:=equiv(cur_cs);
+        end
+      else begin cur_cs:=0; cur_cmd:=cur_tok div max_char_val; cur_chr:=cur_tok mod max_char_val;
+        end;
+      end;
+    end;
+  read_arg_token(done2);
 @z
 
 @x [25] BangTex: include the closing brace until the outer pair is stripped.

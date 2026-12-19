@@ -1,7 +1,7 @@
 \catcode123=1 \catcode125=2 \catcode35=6
 \def\readone#1{}
-\long\def\withpar{\readone{a\par}}
-\def\withouter{\readone{\outside}}
+\long\def\withpar{\readone{0123456789abcdef\par}}
+\def\withouter{\readone{0123456789abcdef\outside}}
 \outer\def\outside{}
 \withpar
 \withouter
