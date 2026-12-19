@@ -37,6 +37,8 @@ def main():
     parser.add_argument("--bibtex-after", action="append", type=bibtex_step, default=[],
                         metavar="N[:STEM]", help="run BibTeX after pass N (repeatable, in order); "
                         "STEM defaults to the document job name")
+    parser.add_argument("--preload-bibtex-index", action="store_true",
+                        help="overlap TeX Live style lookup initialization with the preceding pass")
     parser.add_argument("--pdf-every-pass", action="store_true",
                         help="generate PDF on every pass instead of only on the last pass")
     parser.add_argument("--prestart-pdf", action="store_true",
@@ -162,13 +164,19 @@ def main():
         import bangtex_pdf
         if bangtex_pdf.supported(argv[0], doc):
             prestart = bangtex_pdf.prestart
+    if args.preload_bibtex_index:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import bangtex_bibtex
     for number in range(1, args.passes + 1):
         # Keep real shipout (including deferred writes and driver specials) on every pass.
         xdv = number < args.passes and not args.pdf_every_pass
         pass_argv = [*argv, *(["-no-pdf"] if xdv else []), doc.name]
         pdf = (prestart(pass_argv, doc, args.pdf_compression)
                if prestart and not xdv else nullcontext(pass_argv))
-        with pdf as pass_argv:
+        stems = tasks.get(number, [])
+        index = (bangtex_bibtex.preload(doc.parent, stems)
+                 if args.preload_bibtex_index and stems else nullcontext({}))
+        with index as bib_overrides, pdf as pass_argv:
             ran = False
             if zygote_sock and bz is not None:
                 try:
@@ -190,8 +198,9 @@ def main():
                         raise
             if not ran:
                 subprocess.run(pass_argv, cwd=doc.parent, check=True)
-        for stem in tasks.get(number, []):
-            subprocess.run(["bibtex", stem], cwd=doc.parent, check=True)
+        bib_options = {"env": {**os.environ, **bib_overrides}} if bib_overrides else {}
+        for stem in stems:
+            subprocess.run(["bibtex", stem], cwd=doc.parent, check=True, **bib_options)
 
 
 if __name__ == "__main__":

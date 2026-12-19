@@ -124,6 +124,22 @@ before TeX starts. A failed pass or BibTeX job stops the sequence. Use a
 separate build recipe for convergence detection, Biber or other tools.
 The helper leaves the working directory intact and disables shell escape.
 
+On multicore Linux, --preload-bibtex-index can overlap TeX Live filename
+indexing with the TeX pass before a scheduled BibTeX job. The original
+BibTeX executable still runs every time, in the specified order.
+
+  tools/bangtex-multipass --engine ./build/bangtex --format build/formats/xelatex.fmt \
+    --passes 3 --bibtex-after 1 --preload-bibtex-index /path/to/paper.tex
+
+Use this experimental option with stock bibtex and kpsewhich from the
+same installation, standard search settings, one literal style per pass
+and exact local .bib files. Keep the TeX installation, configuration
+and filename databases stable during each pass. The helper queries the
+style only after TeX closes the .aux tree, then limits that BibTeX job
+to the selected style directory and the local database search. It keeps
+ordinary lookup for ambiguous inputs, custom paths and failed lookups.
+See benchmarks/profiling/bibtex-index.md for limitations and timings.
+
 For a trusted gzip format built by the matching engine, add
 --format-cache build/format-cache to the command above. Use a private,
 trusted directory. The helper verifies or prepares one plain copy before
