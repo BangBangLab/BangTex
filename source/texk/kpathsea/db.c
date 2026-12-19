@@ -30,6 +30,13 @@
 #include <kpathsea/tex-file.h>
 #include <kpathsea/variable.h>
 
+#if defined(__x86_64__) && !defined(WIN32) && !defined(__INTEL_COMPILER) \
+    && ((defined(__clang__) && __clang_major__ >= 6) \
+        || (!defined(__clang__) && defined(__GNUC__) && __GNUC__ >= 5))
+#define DB_AVX2 1
+#include <immintrin.h>
+#endif
+
 #ifndef DB_NAME
 #define DB_NAME "ls-R"
 #endif
@@ -80,21 +87,72 @@ ignore_dir_p (const_string dirname)
 /* Only the fast ls-R builder borrows lines from this buffer.  Each filename
    and directory is copied before the next call.  Keep read_line for the
    fallback path and for Windows, where it uses win32_getc.  */
+#define DB_BUFFER_SIZE 32768
 struct db_reader {
   string data;
   size_t capacity, start, end;
+#ifdef DB_AVX2
+  unsigned *masks;
+  size_t next, blocks;
+#endif
 };
 
+#ifdef DB_AVX2
+/* Mark CR and LF in complete 32-byte blocks. On a NUL the visible
+   length can differ from the physical line length, so let the ordinary
+   reader handle the whole buffer. Never read across the end of fread. */
+static void __attribute__ ((target ("avx2")))
+db_mark_lines (struct db_reader *r)
+{
+  size_t i;
+  __m256i zero = _mm256_setzero_si256 ();
+  __m256i nul = zero;
+  r->next = r->blocks = 0;
+  for (i = 0; i + 32 <= r->end; i += 32) {
+    __m256i v = _mm256_loadu_si256 ((const __m256i *) (r->data + i));
+    __m256i lf = _mm256_cmpeq_epi8 (v, _mm256_set1_epi8 ('\n'));
+    __m256i cr = _mm256_cmpeq_epi8 (v, _mm256_set1_epi8 ('\r'));
+    nul = _mm256_or_si256 (nul, _mm256_cmpeq_epi8 (v, zero));
+    r->masks[i / 32] = _mm256_movemask_epi8 (_mm256_or_si256 (lf, cr));
+  }
+  if (!_mm256_movemask_epi8 (nul))
+    r->blocks = i / 32;
+}
+#endif
+
 static string
-db_read_line (FILE *f, struct db_reader *r)
+db_read_line (FILE *f, struct db_reader *r, size_t *length)
 {
   size_t pos = r->start;
 
-  if (!r->data)
-    return read_line (f);
+  if (!r->data) {
+    string line = read_line (f);
+    if (line)
+      *length = strlen (line);
+    return line;
+  }
 
   for (;;) {
     size_t got, keep;
+#ifdef DB_AVX2
+    if (r->blocks) {
+      while (r->next < r->blocks) {
+        unsigned mask = r->masks[r->next];
+        if (mask) {
+          string line = r->data + r->start;
+          pos = r->next * 32 + __builtin_ctz (mask);
+          r->masks[r->next] = mask & (mask - 1);
+          *length = pos - r->start;
+          r->data[pos] = 0;
+          r->start = pos + 1;
+          return line;
+        }
+        r->next++;
+      }
+      pos = r->blocks * 32;
+      r->blocks = 0;
+    }
+#endif
     while (pos < r->end) {
       pos += strcspn (r->data + pos, "\r\n");
       if (pos == r->end)
@@ -103,6 +161,7 @@ db_read_line (FILE *f, struct db_reader *r)
         string line = r->data + r->start;
         r->data[pos] = 0;
         r->start = pos + 1;
+        *length = strlen (line);
         /* Any LF after CR produces a harmless empty line.  */
         return line;
       }
@@ -128,8 +187,14 @@ db_read_line (FILE *f, struct db_reader *r)
     r->data[r->end] = 0;
     if (!got) {
       r->start = keep;
+      *length = strlen (r->data);
       return keep ? r->data : NULL;
     }
+#ifdef DB_AVX2
+    /* Oversize lines can grow the buffer beyond the fixed mask array. */
+    if (r->masks && r->end <= DB_BUFFER_SIZE)
+      db_mark_lines (r);
+#endif
   }
 }
 
@@ -141,7 +206,7 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
           hash_element_type **tails)
 {
   string line;
-  struct db_reader reader = { NULL, 32768, 0, 0 };
+  struct db_reader reader = { 0 };
   unsigned dir_count = 0, file_count = 0, ignore_dir_count = 0;
   size_t len = strlen (db_filename) - sizeof (DB_NAME) + 1; /* Keep the /. */
   string top_dir = (string)xmalloc (len + 1);
@@ -159,11 +224,16 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
     if (kpse->record_preload_input)
       kpse->record_preload_input (db_filename);
 #if !defined(WIN32)
-    if (tails)
+    if (tails) {
+      reader.capacity = DB_BUFFER_SIZE;
       reader.data = xmalloc (reader.capacity + 1);
+#ifdef DB_AVX2
+      if (__builtin_cpu_supports ("avx2"))
+        reader.masks = malloc (DB_BUFFER_SIZE / 32 * sizeof (*reader.masks));
 #endif
-    while ((line = db_read_line (db_file, &reader)) != NULL) {
-      len = strlen (line);
+    }
+#endif
+    while ((line = db_read_line (db_file, &reader, &len)) != NULL) {
 
 #if defined(WIN32)
       for (pp = line; *pp; pp++) {
@@ -224,6 +294,9 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
         free (line);
     }
     free (reader.data);
+#ifdef DB_AVX2
+    free (reader.masks);
+#endif
 
     if (!dir_used)
       free (cur_dir);

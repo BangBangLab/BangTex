@@ -84,13 +84,15 @@ public:
         // return the full name of the font, suitable for use in XeTeX source
         // without requiring style qualifiers
 
-    double                          getDesignSize(XeTeXFont font);
+    // File-backed fonts already have a face. Neither the optical size nor
+    // the requested renderer requires enumerating installed fonts.
+    static double                   getDesignSize(XeTeXFont font);
 
-    char                            getReqEngine() const { return sReqEngine; };
+    static char                     getReqEngine() { return sReqEngine; }
         // return the requested rendering technology for the most recent findFont
         // or 0 if no specific technology was requested
 
-    void                            setReqEngine(char reqEngine) const { sReqEngine = reqEngine; };
+    static void                     setReqEngine(char reqEngine) { sReqEngine = reqEngine; }
 
 protected:
     static XeTeXFontMgr*            sFontManager;
@@ -188,7 +190,7 @@ protected:
     void            prependToList(std::list<std::string>* list, const char* str);
     void            addToMaps(PlatformFontRef platformFont, const NameCollection* names);
 
-    bool            getOpSize(XeTeXFont font, OpSizeRec& size);
+    static bool     getOpSize(XeTeXFont font, OpSizeRec& size);
 
     virtual void    getOpSizeRecAndStyleFlags(Font* theFont);
     virtual void    searchForHostPlatformFonts(const std::string& name) = 0;

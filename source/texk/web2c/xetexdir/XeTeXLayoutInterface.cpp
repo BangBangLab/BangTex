@@ -177,13 +177,13 @@ findFontByName(const char* name, char* var, double size)
 char
 getReqEngine()
 {
-    return XeTeXFontMgr::GetFontManager()->getReqEngine();
+    return XeTeXFontMgr::getReqEngine();
 }
 
 void
 setReqEngine(char reqEngine)
 {
-    XeTeXFontMgr::GetFontManager()->setReqEngine(reqEngine);
+    XeTeXFontMgr::setReqEngine(reqEngine);
 }
 
 const char*
@@ -195,7 +195,11 @@ getFullName(PlatformFontRef fontRef)
 double
 getDesignSize(XeTeXFont font)
 {
-    return XeTeXFontMgr::GetFontManager()->getDesignSize(font);
+#ifdef XETEX_MAC
+    // The Cocoa manager also establishes the autorelease pool.
+    (void)XeTeXFontMgr::GetFontManager();
+#endif
+    return XeTeXFontMgr::getDesignSize(font);
 }
 
 char*

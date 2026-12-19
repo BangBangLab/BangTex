@@ -4,34 +4,36 @@
 
 BangTex is an independent fork of [XeTeX 0.999992](https://github.com/TeX-Live/xetex/commit/bc89c789954895be24c4ca0a042a5d5a184db566) that shortens the wait between editing a `.tex` file and seeing the PDF. It retains XeTeX’s Unicode, OpenType, Graphite and macro interfaces and runs alongside your system XeLaTeX. You can try `bangtex` on an existing document without splitting out the preamble.
 
-[Build and installation](INSTALL) · [Benchmarks and regression tests](benchmarks/README.md) · [Optimization notes](benchmarks/profiling/phase12.md) · [Origins and licensing](NOTICE.md)
+[Build and installation](INSTALL) · [Benchmarks and regression tests](benchmarks/README.md) · [Optimization notes](benchmarks/profiling/phase13.md) · [Origins and licensing](NOTICE.md)
 
 ## What changed from XeTeX
 
 | Stage | What BangTex does | Why it helps |
 |---|---|---|
 | Startup | Allocates physical pages for the control sequence hash table on demand. On Linux, repeated Unicode table entries can share pages until a write triggers a private copy. | Loading a format writes less data and uses less peak memory. |
-| Format loading | Bundles zlib-ng with runtime SIMD selection. On multicore Linux, a worker can decompress large gzip formats in the background. | The main thread can restore TeX tables at the same time. Macro expansion and typesetting keep their original execution order. |
-| File lookup | Kpathsea reads the `ls-R` filename database in blocks and allocates index entries in batches, preserving lookup order for duplicate names. | Indexing large TeX Live installations at startup takes fewer allocations and calculations. |
-| Macro expansion | Tracks the tail and length of each [macro argument](benchmarks/profiling/macro-args.md) and copies ordinary tokens inside groups in batches. | Returning from a macro can recycle the entire argument list without traversing it again. |
-| Fonts and text | Caches glyph advances, [reuses eligible short shaping runs](benchmarks/profiling/native-text-cache.md) within a font instance and avoids temporary glyph allocations. | Repeated text and long paragraphs require fewer font queries, shaping calls and copies. |
+| Format loading | Bundles zlib-ng with runtime SIMD selection. On multicore Linux, an explicit absolute `-fmt` path allows decompression to start during the first file lookup. | A worker can overlap decompression with indexing and restoring TeX tables. Macro expansion and typesetting keep their original order. |
+| File lookup | Kpathsea reads `ls-R` in blocks. On supported x86-64 CPUs it uses AVX2 to find line endings 32 bytes at a time. | Reduces repeated scans while retaining lookup order for duplicate names. |
+| Macro expansion | Copies ordinary tokens in batches and tracks the tail and length of [macro arguments](benchmarks/profiling/macro-args.md) and longer definitions. | The engine can recycle a cached list in one step when its last reference goes away. |
+| Fonts and text | Skips Fontconfig enumeration for file-based fonts and caches glyph advances and [eligible short shaping runs](benchmarks/profiling/native-text-cache.md) per font instance. | Reduces startup work and repeated font queries. |
 
 ## Measured against the original XeTeX
 
-Across these six projects, **build time fell by 12.99% to 37.85% and peak memory use dropped by about 131 MiB**. For example, the four-pass Tsinghua thesis build took 6.62 seconds, down from 8.52 seconds.
+Across these six projects, **build time fell by 18.69% to 48.89% and peak memory use dropped by about 141 MiB**. For example, the four-pass Tsinghua thesis build took 5.94 seconds, down from 8.62 seconds.
 
 We compared [the original XeTeX build](benchmarks/BUILD-ORIGINAL.md) and the regular BangTex build on Linux x86-64 with an AMD EPYC 7763. Both used GCC `-O2`, their own matching gzip formats, and the same packages, fonts and `xdvipdfmx`. Both produced a PDF on every pass. Preamble caching, persistent processes and optional font lookup policies were off.
 
 | Project | TeX passes | XeTeX | BangTex | Time saved |
 |---|---:|---:|---:|---:|
-| One-page startup | 1 | 607.7 ms | 377.7 ms | 37.85% |
-| Macro expansion stress test | 1 | 2096.4 ms | 1824.0 ms | 12.99% |
-| IEEE paper | 2 | 1303.4 ms | 821.1 ms | 37.00% |
-| Multilingual math | 2 | 2202.4 ms | 1563.9 ms | 28.99% |
-| AMS guide | 3 | 3066.2 ms | 2090.9 ms | 31.81% |
-| Tsinghua thesis | 4 | 8523.1 ms | 6617.7 ms | 22.36% |
+| One-page startup | 1 | 616.4 ms | 315.0 ms | 48.89% |
+| Macro expansion stress test | 1 | 2116.9 ms | 1721.2 ms | 18.69% |
+| IEEE paper | 2 | 1354.3 ms | 717.1 ms | 47.05% |
+| Multilingual math | 2 | 2231.1 ms | 1287.6 ms | 42.29% |
+| AMS guide | 3 | 3111.6 ms | 1918.7 ms | 38.34% |
+| Tsinghua thesis | 4 | 8621.2 ms | 5939.5 ms | 31.11% |
 
-Each project ran on two logical CPUs. After a warmup, we alternated the order of the two engines for six pairs and checked inputs and outputs on every run. The table shows median wall time for the full build, excluding format generation. For memory, we compared the median of the highest per-step RSS in each build. Different projects ran concurrently. Results depend on the document, hardware and system load. See the [individual measurements](benchmarks/profiling/xetex-vs-bangtex.json) and [test methodology](benchmarks/README.md).
+Each project ran on two logical CPUs. After a warmup, we alternated the order of the two engines for six pairs and checked inputs and outputs on every run. The table shows median wall time for the full build, excluding format generation. We compared median peak RSS per project using the highest per-step RSS in each build, then took the median saving across the six projects. Different projects ran concurrently. Results depend on the document, hardware and system load. See the [individual measurements](benchmarks/profiling/phase13-data.json) and [test methodology](benchmarks/README.md).
+
+In a separate [comparison with the previous BangTex build](benchmarks/profiling/phase13.md), the median reduction in build time across ten projects was 10.32% for the LLVM release build and 8.71% for the regular GCC build.
 
 ## Build your first PDF on Linux
 
@@ -80,7 +82,7 @@ done
 
 ## Verification and development
 
-- The [full regression run](benchmarks/profiling/phase12-results.md) covered 77 projects and 482 pages, checking page dimensions, text, rendered pixels and auxiliary files. [Edit and undo tests](benchmarks/profiling/phase12-edits.md) also compared final PDFs, links and auxiliary files across 22 states. See the reports for test coverage and [known Graphite line-breaking issues](benchmarks/profiling/native-text-locale.md).
+- The [full regression run](benchmarks/profiling/phase13.md) covered 77 projects and 482 pages, checking page dimensions, text, rendered pixels and auxiliary files. [Edit and undo tests](benchmarks/profiling/phase12-edits.md) also compared final PDFs, links and auxiliary files across 22 states. See the reports for test coverage and [known Graphite line-breaking issues](benchmarks/profiling/native-text-locale.md).
 - After editing the source, rebuild with `./build.sh --make --parallel` and run the native tests with `make -C build/bangtex-obj/texk/web2c check`. [INSTALL](INSTALL) also covers the optional Clang, ThinLTO, PGO and BOLT build.
 - The upstream [`xetex.web`](source/texk/web2c/xetexdir/xetex.web) stays intact. Engine changes live in [`.ch` change files and C/C++ sources](source/texk/web2c/xetexdir/). The [development notes](TODO.md) cover additional experiments and approaches we ruled out.
 

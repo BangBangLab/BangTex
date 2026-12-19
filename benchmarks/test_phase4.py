@@ -43,7 +43,17 @@ class Database(unittest.TestCase):
             # three blocks and finish both databases without a newline.
             first += b"\n" * (32767 - len(first) - len(lines)) + lines
             first += b"\r\n" + b"x" * 70000 + b"\nlast.tex"
-            (job / "a/ls-R").write_bytes(first)
+            # Keep two whole NUL-free refills before the fallback cases.
+            # End a filename in every lane, including CRLF split across
+            # vectors, then split a filename across the 32 KiB refill.
+            prefix = b"./lines:\n"
+            for lane in range(32):
+                key = f"lane-{lane}.tex".encode()
+                prefix += b"\n" * ((lane - len(prefix) - len(key)) % 32)
+                prefix += key + (b"\r\n" if lane % 2 else b"\n")
+            prefix += b"\n" * (32765 - len(prefix)) + b"split.tex\r"
+            prefix += b"\n" * (65536 - len(prefix))
+            (job / "a/ls-R").write_bytes(prefix + first)
             (job / "b/ls-R").write_bytes(b"./.hidden:\rignored.tex\r./last:\rac.tex")
             env = dict(os.environ, TEXMFCNF=tmp, TEXMFDBS="a:b", BANGTEX_FAST_LSR="1")
             for mode in ("off", "on", "fail"):

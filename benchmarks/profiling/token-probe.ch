@@ -13,14 +13,14 @@ while (state=token_list)and(loc=null)and(token_type<>v_template) do
 
 @x
 begin restart: cur_cs:=0;
-if state<>token_list then
+if state=token_list then
 @y
 @!stamp:btstamp;
 @!path:integer;
 begin bt_count(0); path:=-1; stamp:=0;
 restart: if path>=0 then bt_finish(stamp,path);
 stamp:=bt_begin; path:=0; cur_cs:=0;
-if state<>token_list then
+if state=token_list then
 @z
 
 @x
@@ -74,6 +74,14 @@ end;
     if (cur_cmd>car_ret)and(cur_cmd<=max_command) then bt_count(7);
     if cur_cmd>=outer_call then path:=6;
     if cur_cmd>=outer_call then
+@z
+
+@x
+    begin cur_cmd:=t div max_char_val; cur_chr:=t mod max_char_val; return;
+@y
+    begin cur_cmd:=t div max_char_val; cur_chr:=t mod max_char_val;
+    if (cur_cmd>=spacer)and(cur_cmd<=other_char) then path:=2 else path:=4;
+    goto exit;
 @z
 
 @x

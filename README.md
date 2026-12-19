@@ -4,34 +4,36 @@
 
 BangTex 是基于 [XeTeX 0.999992](https://github.com/TeX-Live/xetex/commit/bc89c789954895be24c4ca0a042a5d5a184db566) 的独立排版引擎，目标是缩短从修改 `.tex` 到看到 PDF 的等待时间。它沿用 XeTeX 的 Unicode、OpenType、Graphite 和宏接口，可以与系统 XeLaTeX 并存。已有文档可以先用 `bangtex` 直接编译，无需拆分导言区。
 
-[构建与安装](INSTALL) · [性能与回归测试](benchmarks/README.md) · [优化记录](benchmarks/profiling/phase12.md) · [项目来源与许可](NOTICE.md)
+[构建与安装](INSTALL) · [性能与回归测试](benchmarks/README.md) · [优化记录](benchmarks/profiling/phase13.md) · [项目来源与许可](NOTICE.md)
 
 ## 在 XeTeX 基础上改进了什么
 
 | 环节 | BangTex 的改动 | 对文档编译的影响 |
 |---|---|---|
 | 进程启动 | 控制序列哈希表按需分配物理页。Linux 上，Unicode 表内重复的内容可共享内存页，写入时再复制。 | 加载格式时少写入大块内存，降低峰值内存占用。 |
-| 格式加载 | 内置 zlib-ng，按 CPU 能力选择 SIMD 实现。多核 Linux 上可用后台线程解压大型 gzip 格式文件。 | 主线程可同时恢复 TeX 内部表。宏展开和排版仍按原有顺序执行。 |
-| 文件查找 | Kpathsea 分块读取 `ls-R` 文件名数据库，批量分配索引节点，保留同名文件的查找顺序。 | 每次启动扫描大型 TeX Live 安装时，减少小块内存分配和重复计算。 |
-| 宏展开 | [读取和回收宏实参](benchmarks/profiling/macro-args.md)时记录链尾和长度，批量复制组内普通 token。 | 宏退出时可以直接回收整条实参链，省去逐项遍历。 |
-| 字体和文字 | 缓存字形的前进宽度，在同一字体实例内[复用符合条件的短词塑形结果](benchmarks/profiling/native-text-cache.md)，减少临时字形分配。 | 重复文字和长段落需要的字体查询、塑形和内存复制更少。 |
+| 格式加载 | 内置 zlib-ng，按 CPU 能力选择 SIMD 实现。多核 Linux 上显式指定绝对 `-fmt` 路径时，可在首次查找文件时就开始后台解压。 | 解压可与建立文件索引、恢复 TeX 内部表重叠。宏展开和排版仍按原有顺序执行。 |
+| 文件查找 | Kpathsea 分块读取 `ls-R`。支持 AVX2 的 x86-64 处理器可一次检查 32 字节的换行位置。 | 减少重复扫描，保留同名文件的查找顺序。 |
+| 宏展开 | 批量复制普通 token，为[宏实参](benchmarks/profiling/macro-args.md)和较长的宏定义记录链尾和长度。 | 最后一个引用释放时，命中的链表可以整条回收。 |
+| 字体和文字 | 直接指定字体文件可省去 Fontconfig 枚举。按字体实例缓存字形前进宽度和[短词塑形结果](benchmarks/profiling/native-text-cache.md)。 | 减少启动开销和重复排版时的字体查询。 |
 
 ## 与原版 XeTeX 的实测对比
 
-在下面 6 个项目中，**编译耗时下降 12.99% 至 37.85%，峰值内存占用减少约 131 MiB**。例如，清华学位论文完成四轮编译所需的时间从 8.52 秒降至 6.62 秒。
+在下面 6 个项目中，**编译耗时下降 18.69% 至 48.89%，峰值内存占用减少约 141 MiB**。例如，清华学位论文完成四轮编译所需的时间从 8.62 秒降至 5.94 秒。
 
 测试在 Linux x86-64、AMD EPYC 7763 上进行。[原版 XeTeX](benchmarks/BUILD-ORIGINAL.md) 和常规版 BangTex 均用 GCC `-O2` 构建，分别加载匹配的私有 gzip 格式，使用相同的宏包、字体和 `xdvipdfmx`。每轮均输出 PDF，未启用导言区缓存、常驻进程或可选字体策略。
 
 | 项目 | TeX 轮次 | XeTeX | BangTex | 耗时下降 |
 |---|---:|---:|---:|---:|
-| 单页启动 | 1 | 607.7 ms | 377.7 ms | 37.85% |
-| 宏展开压力测试 | 1 | 2096.4 ms | 1824.0 ms | 12.99% |
-| IEEE 论文 | 2 | 1303.4 ms | 821.1 ms | 37.00% |
-| 多语数学文档 | 2 | 2202.4 ms | 1563.9 ms | 28.99% |
-| AMS 手册 | 3 | 3066.2 ms | 2090.9 ms | 31.81% |
-| 清华学位论文 | 4 | 8523.1 ms | 6617.7 ms | 22.36% |
+| 单页启动 | 1 | 616.4 ms | 315.0 ms | 48.89% |
+| 宏展开压力测试 | 1 | 2116.9 ms | 1721.2 ms | 18.69% |
+| IEEE 论文 | 2 | 1354.3 ms | 717.1 ms | 47.05% |
+| 多语数学文档 | 2 | 2231.1 ms | 1287.6 ms | 42.29% |
+| AMS 手册 | 3 | 3111.6 ms | 1918.7 ms | 38.34% |
+| 清华学位论文 | 4 | 8621.2 ms | 5939.5 ms | 31.11% |
 
-每个项目固定两个逻辑 CPU，预热后交替运行 6 对，逐次核对输入和输出。表中为完整编译流程的耗时中位数，不计格式生成。内存取每次构建各步骤中最高的 RSS，再比较中位数。不同项目并行测试，实际收益取决于文档、硬件与系统负载。详见[逐次数据](benchmarks/profiling/xetex-vs-bangtex.json)和[测试方法](benchmarks/README.md)。
+每个项目固定两个逻辑 CPU，预热后交替运行 6 对，逐次核对输入和输出。表中为完整编译流程的耗时中位数，不计格式生成。内存取每次构建各步骤中最高的 RSS，先在各项目内比较中位数，再取 6 个项目差值的中位数。不同项目并行测试，实际收益取决于文档、硬件与系统负载。详见[逐次数据](benchmarks/profiling/phase13-data.json)和[测试方法](benchmarks/README.md)。
+
+另有[与上一版 BangTex 的配对测试](benchmarks/profiling/phase13.md)。10 个项目的编译耗时降幅中位数为 LLVM 发布版 10.32%、GCC 日常版 8.71%。
 
 ## 在 Linux 上编译第一份 PDF
 
@@ -80,7 +82,7 @@ done
 
 ## 验证与开发
 
-- [完整回归](benchmarks/profiling/phase12-results.md)覆盖 77 个项目、482 页，检查页面尺寸、文字、渲染像素和辅助文件。[连续编辑与撤销](benchmarks/profiling/phase12-edits.md)另对比了 22 个状态下的最终 PDF、链接和辅助文件。覆盖范围及[已知的 Graphite 换行问题](benchmarks/profiling/native-text-locale.md)见各项记录。
+- [完整回归](benchmarks/profiling/phase13.md)覆盖 77 个项目、482 页，检查页面尺寸、文字、渲染像素和辅助文件。[连续编辑与撤销](benchmarks/profiling/phase12-edits.md)另对比了 22 个状态下的最终 PDF、链接和辅助文件。覆盖范围及[已知的 Graphite 换行问题](benchmarks/profiling/native-text-locale.md)见各项记录。
 - 修改源码后用 `./build.sh --make --parallel` 增量构建，用 `make -C build/bangtex-obj/texk/web2c check` 运行原生测试。[INSTALL](INSTALL) 还介绍了可选的 Clang、ThinLTO、PGO 和 BOLT 构建。
 - 上游 [`xetex.web`](source/texk/web2c/xetexdir/xetex.web) 保持原样。引擎行为的修改通过 [`.ch` 变更文件和 C/C++ 源码](source/texk/web2c/xetexdir/) 实现。更多实验和未采用的方案见[开发记录](TODO.md)。
 

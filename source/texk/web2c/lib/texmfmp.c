@@ -827,6 +827,14 @@ maininit (int ac, string *av)
   }
 #endif
   
+#if defined(XeTeX) && defined(BANGTEX_HAVE_PREFETCH)
+  /* The first filename lookup builds the ls-R index. Only speculate on
+     a format explicitly named on this command line, never a %& line. */
+  if (!iniversion && dump_name && argv[optind] && argv[optind][0] != '&'
+      && argv[optind][0] != '\\' && !bangtex_zygote_warmup_p ())
+    bangtex_format_hint (dump_name);
+#endif
+
   /* Were we given a simple filename? */
   main_input_file = get_input_file_name ();
 

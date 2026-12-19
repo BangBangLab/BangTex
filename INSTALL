@@ -51,6 +51,17 @@ Web2C programs keep their existing defaults. Failure to allocate this
 temporary table falls back to the original builder. There is no persistent
 filename index or change to missing-font generation.
 
+On x86-64 with a suitable GCC or Clang, Kpathsea checks for AVX2 at
+runtime. It can mark line endings in 32-byte blocks with 4 KiB of scratch
+space per active database. Other CPUs, short tails, blocks with embedded
+NULs and oversized buffers use the ordinary reader. No -march flag is
+needed. Rebuild the bundled Kpathsea together with the engine.
+
+On Fontconfig builds, selecting a font by filename (for example,
+[lmroman10-regular.otf]) no longer initializes the system font list.
+The first lookup by name still does. Explicit Zygote font prewarming
+continues to initialize the list.
+
 Unicode tables on Linux
 -----------------------
 When loading a format, BangTex can map repeated Unicode table values from a
@@ -68,6 +79,16 @@ BangTex tries this for files of at least 2 MiB when the process affinity
 allows two or more CPUs. Affinity does not account for a shared CPU quota.
 Set BANGTEX_FMT_PREFETCH=0 to keep a job synchronous on a busy machine, or
 use 1 to request prefetch regardless of file size and CPU affinity.
+
+For an ordinary input filename and an explicit -fmt=/absolute/name.fmt,
+the worker can start during the first filename lookup. This early start
+requires the automatic size and CPU conditions even with explicit opt-in.
+It skips formats whose final path component is a symlink, initialization
+runs and Zygote warmup. Kpathsea still selects and records the actual
+file. The engine discards speculative data if the device, inode, size,
+modification time or change time differs.
+Keep formats stable while compiling and publish updates by atomic rename.
+Relative names and implicit formats can still start a worker at open time.
 
   BANGTEX_FMT_PREFETCH=0 ./build/bangtex -fmt="$PWD/build/formats/xelatex.fmt" paper.tex
 

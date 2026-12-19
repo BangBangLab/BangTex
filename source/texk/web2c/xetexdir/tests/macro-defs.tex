@@ -1,0 +1,35 @@
+\catcode123=1 \catcode125=2 \catcode35=6 \catcode38=4
+\def\letters{abcdefghijklmnopqrstuvwxyz0123456789}
+\def\live#1{before-abcdefghijklmnopqrstuvwxyz-#1-after}
+\let\saved=\live
+{\edef\live{\letters-local}\message{LOCAL \live}}
+\def\live{new}
+\message{ALIAS \saved{old}/\live}
+\let\saved=\relax
+\def\self{\def\self{replaced}\message{ACTIVE abcdefghijklmnopqrstuvwxyz}}
+\self \message{NEW \self}
+\def\braced#1#{abcdefghijklmnopqrstuvwxyz0123456789-#1}
+\message{BRACE \braced prefix{suffix}}
+\let\braced=\relax
+\toks0={\relax abcdefghijklmnopqrstuvwxyz}
+\protected\edef\mixed#1{\the\toks0/\the\font/\the\count0/%
+  \unexpanded{A{B}\par C}/\detokenize{𐀀 D}/#1}
+\message{MIXED \meaning\mixed}
+\let\mixed=\relax
+\def\pack#1{\unexpanded{abcdefghijklmnopqrstuvwxyz#1{xy}\par\relax}}
+\def\cycle{\edef\result{\pack{Q}\the\toks0\detokenize{𐀀}}\advance\count0 by 1
+  \ifnum\count0<1200 \expandafter\cycle\fi}
+\cycle
+\message{REUSED \number\count0/\meaning\result}
+\let\result=\relax
+\everyeof{\message{EOF}}
+\scantokens{\message{PSEUDO abcdefghijklmnopqrstuvwxyz0123456789}}
+\everyeof{}
+\def\row{\detokenize{abc{d}}&\unexpanded{xyz}\cr}
+\setbox0=\vbox{\halign{\message{LEFT #}&\message{RIGHT #}\cr\row}}
+\immediate\openout1=macro-defs.dat
+\immediate\write1{abcdefghijklmnopqrstuvwxyz0123456789}
+\immediate\closeout1
+\openin1=macro-defs.dat \read1 to \line \closein1
+\message{READ \line}
+\end

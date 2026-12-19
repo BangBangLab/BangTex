@@ -53,6 +53,33 @@ def generated():
     return "".join(output) + r"\end"
 
 
+def generated_definitions():
+    # Keep more live definitions than cache slots. An alias delays the last
+    # release while the same name receives a list of a different length.
+    rng = random.Random(126203)
+    commands = [r"\expandafter\edef", r"\protected\expandafter\edef",
+                r"\long\expandafter\edef", r"\expandafter\xdef",
+                r"\protected\long\expandafter\xdef"]
+    parts = [r"\the\toks0 ", r"\the\toks1 ", r"\the\font ", r"\the\count0 ",
+             r"\unexpanded{A{😀}\relax\par 甲}", r"\detokenize{abc\foo 𐀀}",
+             r"\unexpanded{}", r"\detokenize{}", r"\macro{B}", r"\the\dimen0 ",
+             r"\number\count0 ", r"\romannumeral\count0 ", "{abc}七", r"\relax ",
+             r"\string\y ", r"\the\skip0 ", r"\unexpanded{#1}"]
+    output = [PREFIX, r"\count0=23 \toks0={test \relax \par {a}😀} \toks1={}",
+              r"\def\macro#1{C#1D}"]
+    for i in range(10000):
+        name = r"\csname m" + str(rng.randint(1, 1470)) + r"\endcsname"
+        command = rng.choice(commands)
+        body = "".join(rng.choices(parts, k=rng.randint(2, 22))) + "X" * rng.randint(0, 65)
+        output.append(r"\expandafter\let\expandafter\old" + name)
+        output.append(command + name + "#1{" + body + "}")
+        if i % 13 == 0:
+            output.append(r"\message{A\meaning\old}\let\old=\relax")
+        if i % 211 == 0:
+            output.append(r"\advance\count0 by 1")
+    return "\n".join(output) + "\n" + r"\end"
+
+
 def run(engine, source, name):
     env = execution.clean_env({"TEXMFCNF": REPO_ROOT / "source/texk/kpathsea",
                                "TEXINPUTS": ".", "TEXFORMATS": "."}, fixed=True)
@@ -76,8 +103,9 @@ def main():
     args = parser.parse_args()
     tests = REPO_ROOT / "source/texk/web2c/xetexdir/tests"
     cases = {stem: (tests / f"{stem}.tex").read_text(encoding="utf-8")
-             for stem in ("macro-args", "macro-scan")}
+             for stem in ("macro-args", "macro-scan", "macro-defs")}
     cases["random"] = generated()
+    cases["random-definitions"] = generated_definitions()
     cases.update({k: PREFIX + v for k, v in ERRORS.items()})
     for name, source in cases.items():
         reference = run(args.before.resolve(strict=True), source, name)

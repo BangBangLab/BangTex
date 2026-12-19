@@ -1,0 +1,12 @@
+#! /bin/sh
+set -eu
+LC_ALL=C; export LC_ALL
+TEXMFCNF=$srcdir/../kpathsea; export TEXMFCNF
+TEXINPUTS=.; export TEXINPUTS
+TEXFORMATS=.; export TEXFORMATS
+
+rm -f macro-defs.tex macro-defs.dat
+$LN_S "$srcdir/xetexdir/tests/macro-defs.tex" .
+./xetex -ini -etex -no-shell-escape -no-pdf -halt-on-error macro-defs
+sed -n '/^(.*macro-defs\.tex/,$p' macro-defs.log >macro-defs.out
+diff "$srcdir/xetexdir/tests/macro-defs.log" macro-defs.out

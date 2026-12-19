@@ -35,19 +35,22 @@ def variants(good):
     yield "recovery", good, 0
 
 
-def run(job, engine, enabled, status):
+def run(job, engine, enabled, status, absolute=False):
     for ext in ("aux", "xdv", "log", "fls"):
         (job / f"main.{ext}").unlink(missing_ok=True)
     env = execution.clean_env({"TEXFORMATS": ".",
                                "BANGTEX_FMT_PREFETCH": "1" if enabled else "0"}, fixed=True)
-    res = subprocess.run(execution.xelatex_cmd(engine, "main.tex", "current", no_pdf=True,
+    fmt = job / "current.fmt" if absolute else "current"
+    res = subprocess.run(execution.xelatex_cmd(engine, "main.tex", fmt, no_pdf=True,
                                                extra=("-recorder",)),
                          env=env, cwd=job, stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
     files = {ext: bench.digest(job / f"main.{ext}") for ext in ("aux", "xdv", "log")
              if (job / f"main.{ext}").exists()}
     if res.returncode != status or (status and files) or (not status and "xdv" not in files):
         raise ValueError((res, files))
-    return res.stdout, res.stderr.replace(os.fsencode(engine) + b": ", b"bangtex: "), files
+    recorder = job / "main.fls"
+    return (res.stdout, res.stderr.replace(os.fsencode(engine) + b": ", b"bangtex: "), files,
+            recorder.read_bytes() if recorder.exists() else None)
 
 
 def main():
@@ -69,6 +72,11 @@ def main():
             on = run(job, engine, True, status)
             if ref != on:
                 raise ValueError(f"{name}: {ref!r} != {on!r}")
+            # A fully qualified -fmt also exercises speculative startup.
+            # Compare each spelling separately because TeX prints the path.
+            explicit = run(job, before, False, status, absolute=True)
+            if explicit != run(job, engine, True, status, absolute=True):
+                raise ValueError(f"{name}: absolute format lookup changed")
             message = (ref[0] + ref[1]).decode(errors="replace")
             results[name] = dict(status=status, sha256=hashlib.sha256(fmt).hexdigest(),
                                  diagnostic=message.splitlines()[-1] if status else None, files=ref[2])

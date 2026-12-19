@@ -1,0 +1,13 @@
+(./macro-defs.tex LOCAL abcdefghijklmnopqrstuvwxyz0123456789-local
+ALIAS before-abcdefghijklmnopqrstuvwxyz-old-after/new
+ACTIVE abcdefghijklmnopqrstuvwxyz NEW replaced
+BRACE abcdefghijklmnopqrstuvwxyz0123456789-prefix{suffix}
+MIXED \protected macro:#1->\relax abcdefghijklmnopqrstuvwxyz/\nullfont /0/A{B}\
+par C/𐀀 D/#1
+REUSED 1200/macro:->abcdefghijklmnopqrstuvwxyzQ{xy}\par \relax \relax abcdefghi
+jklmnopqrstuvwxyz𐀀 PSEUDO abcdefghijklmnopqrstuvwxyz0123456789 EOF LEFT abc{d}
+RIGHT xyz
+\openout1 = `macro-defs.dat'.
+
+ READ abcdefghijklmnopqrstuvwxyz0123456789  )
+No pages of output.

@@ -220,6 +220,45 @@ has been detected. It has five possible values: |spotless|, |warning_issued|,
 @!word_file = bangtexformat;
 @z
 
+[13] Keep a small direct-mapped cache of completed macro definitions.
+The head is the reference-count node, never a control-sequence number:
+aliases and active expansions can outlive a redefinition. Zero denotes
+an empty slot (one-word nodes are above lo_mem_max). Only definitions
+made by this run are cached. Collisions and undumped lists take the
+ordinary path. The cache is not part of the format.
+@x
+@d info(#) == mem[#].hh.lh {the |info| field of a memory word}
+@y
+@d info(#) == mem[#].hh.lh {the |info| field of a memory word}
+@d def_cache_size=1024
+@d def_slot(#)==((#) mod def_cache_size)
+@z
+
+@x
+@!avail : pointer; {head of the list of available one-word nodes}
+@y
+@!avail : pointer; {head of the list of available one-word nodes}
+@!def_heads:array[0..def_cache_size-1] of pointer;
+@!def_ends:array[0..def_cache_size-1] of two_halves;
+@!list_nodes:integer; {node count returned alongside the tail of a token list}
+@z
+
+@x [14] BangTex: unlink cached definitions only at the last reference.
+begin if token_ref_count(p)=null then flush_list(p)
+else decr(token_ref_count(p));
+@y
+var k:integer;
+begin if token_ref_count(p)<>null then decr(token_ref_count(p))
+else begin k:=def_slot(p);
+  if def_heads[k]=p then
+    begin def_heads[k]:=0;
+    link(def_ends[k].lh):=avail; avail:=p;
+    @!stat dyn_used:=dyn_used-def_ends[k].rh;@+tats@;
+    end
+  else flush_list(p);
+  end;
+@z
+
 @x [15.209] l.4165
 @d shorthand_def=95 {code definition ( \.{\\chardef}, \.{\\countdef}, etc.~)}
 @y
@@ -281,16 +320,111 @@ last_node_type:=-1;
           end;
 @z
 
+[24] BangTex: keep the file scanner and its temporaries off the common
+token-list path. EOF, inserted lists and error recovery may change the
+input stack. Return to get_next for every restart and alignment check.
+The end-of-read sentinel has command zero, so it never starts a template.
+@x
+@p procedure get_next; {sets |cur_cmd|, |cur_chr|, |cur_cs| to next token}
+@y
+@p function read_file_token:boolean; {false asks the caller to restart}
+@z
+
+@x
+@!t:halfword; {a token}
+@!cat:0..max_char_code; {|cat_code(cur_chr)|, usually}
+@y
+@!cat:0..max_char_code; {|cat_code(cur_chr)|, usually}
+@z
+
+@x
+begin restart: cur_cs:=0;
+if state<>token_list then
+@<Input from external file, |goto restart| if no input found@>
+else @<Input from token list, |goto restart| if end of list or
+  if a parameter needs to be expanded@>;
+@<If an alignment entry has just ended, take appropriate action@>;
+exit:end;
+@y
+begin read_file_token:=true;
+@<Input from external file, |goto restart| if no input found@>;
+return;
+restart: read_file_token:=false;
+exit:end;
+
+procedure get_next;
+label restart,exit;
+var t:halfword;
+begin restart: cur_cs:=0;
+if state=token_list then
+  begin @<Input from token list, |goto restart| if end of list or
+    if a parameter needs to be expanded@>;
+  end
+else if not read_file_token then goto restart;
+@<If an alignment entry has just ended, take appropriate action@>;
+exit:end;
+@z
+
+@x [24] Ordinary character tokens above the alignment codes need no switch.
+  else  begin cur_cmd:=t div max_char_val; cur_chr:=t mod max_char_val;
+    case cur_cmd of
+@y
+  else if t>=mac_param*max_char_val then
+    begin cur_cmd:=t div max_char_val; cur_chr:=t mod max_char_val; return;
+    end
+  else  begin cur_cmd:=t div max_char_val; cur_chr:=t mod max_char_val;
+    case cur_cmd of
+@z
+
+@x [24] Push a parameter just as begin_token_list does for type parameter.
+begin begin_token_list(param_stack[param_start+cur_chr-1],parameter);
+goto restart;
+end
+@y
+begin t:=param_stack[param_start+cur_chr-1];
+push_input; state:=token_list; start:=t; token_type:=parameter; loc:=t;
+goto restart;
+end
+@z
+
 [25] BangTex: read simple argument tokens without re-entering get_next.
 A character brace changes align_state. A control sequence with the same
 meaning does not. Leave loc untouched for get_token on template switches,
 parameter substitution, outer commands, suppression markers and list ends.
 The parameter delimiter and illegal par checks remain in the caller.
+The grouped argument scanner and scan_general_text can both copy
+ordinary runs from a token list. Stop before any special token, restore
+the last token state and terminate the new list before calling out.
 @x
 @<Declare the procedure called |macro_call|@>=
 procedure macro_call; {invokes a user-defined control sequence}
 label exit, continue, done, done1, found;
 @y
+@d copy_token_run(#)==
+  if state=token_list then
+    begin arg_first:=arg_nodes;
+    while (loc<>null)and(avail<>null) do
+      begin t:=info(loc);
+      if t>=cs_token_flag then
+        begin if t=par_token then goto #;
+        arg_cmd:=eq_type(t-cs_token_flag);
+        if (arg_cmd>=outer_call)or((arg_cmd>=tab_mark)and(arg_cmd<=car_ret)) then goto #;
+        end
+      else if t<mac_param*max_char_val then goto #;
+      q:=avail; avail:=link(q); link(p):=q; info(q):=t;
+      p:=q; incr(arg_nodes); loc:=link(loc);
+      end;
+    #:if arg_nodes>arg_first then
+      begin link(p):=null;
+      @!stat dyn_used:=dyn_used+(arg_nodes-arg_first);@+tats@;
+      cur_tok:=info(p);
+      if cur_tok>=cs_token_flag then
+        begin cur_cs:=cur_tok-cs_token_flag; cur_cmd:=eq_type(cur_cs); cur_chr:=equiv(cur_cs);
+        end
+      else begin cur_cs:=0; cur_cmd:=cur_tok div max_char_val; cur_chr:=cur_tok mod max_char_val;
+        end;
+      end;
+    end;
 @d read_arg_token(#)==
   begin if state=token_list then if loc<>null then
     begin t:=info(loc);
@@ -367,36 +501,12 @@ end
 [25] BangTex: copy ordinary token runs inside grouped arguments.
 There can be no delimiter match inside a group. Use only existing avail
 nodes, so there is no allocation, error handler or input switch within
-the run. Stop before any special token. Terminate the chain and restore
-the last token's global state before calling the ordinary reader again.
+the run.
 @x
 loop@+  begin fast_store_new_token(cur_tok); get_token;
 @y
 loop@+  begin fast_store_new_token(cur_tok); incr(arg_nodes);
-  if state=token_list then
-    begin arg_first:=arg_nodes;
-    while (loc<>null)and(avail<>null) do
-      begin t:=info(loc);
-      if t>=cs_token_flag then
-        begin if t=par_token then goto done4;
-        arg_cmd:=eq_type(t-cs_token_flag);
-        if (arg_cmd>=outer_call)or((arg_cmd>=tab_mark)and(arg_cmd<=car_ret)) then goto done4;
-        end
-      else if t<mac_param*max_char_val then goto done4;
-      q:=avail; avail:=link(q); link(p):=q; info(q):=t;
-      p:=q; incr(arg_nodes); loc:=link(loc);
-      end;
-    done4:if arg_nodes>arg_first then
-      begin link(p):=null;
-      @!stat dyn_used:=dyn_used+(arg_nodes-arg_first);@+tats@;
-      cur_tok:=info(p);
-      if cur_tok>=cs_token_flag then
-        begin cur_cs:=cur_tok-cs_token_flag; cur_cmd:=eq_type(cur_cs); cur_chr:=equiv(cur_cs);
-        end
-      else begin cur_cs:=0; cur_cmd:=cur_tok div max_char_val; cur_chr:=cur_tok mod max_char_val;
-        end;
-      end;
-    end;
+  copy_token_run(done4);
   read_arg_token(done2);
 @z
 
@@ -450,6 +560,39 @@ assign_int: begin
     end;
 @z
 
+[27] BangTex: the_toks splices a complete list into an expanded
+definition. Return the count with the tail, including the cases for
+strings, a font identifier, a token register and unexpanded text.
+@x
+p:=temp_head; link(p):=null; k:=b;
+@y
+p:=temp_head; link(p):=null; k:=b;
+list_nodes:=pool_ptr-b;
+@z
+
+@x
+      incr(k);
+      t := @"10000 + (t - @"D800) * @"400 + (so(str_pool[k]) - @"DC00);
+@y
+      incr(k); decr(list_nodes); {one token for this surrogate pair}
+      t := @"10000 + (t - @"D800) * @"400 + (so(str_pool[k]) - @"DC00);
+@z
+
+@x
+if cur_val_level=ident_val then store_new_token(cs_token_flag+cur_val)
+@y
+list_nodes:=0;
+if cur_val_level=ident_val then
+  begin store_new_token(cs_token_flag+cur_val); list_nodes:=1;
+  end
+@z
+
+@x
+    begin fast_store_new_token(info(r)); r:=link(r);
+@y
+    begin fast_store_new_token(info(r)); r:=link(r); incr(list_nodes);
+@z
+
 @x [27.470] BangTex: opt-in preamble audit for creationdate.
 pdf_creation_date_code:
   begin
@@ -484,6 +627,62 @@ normal_deviate_code: begin
     if bangtex_audit_active then bangtex_audit_event(3, 2, 0);
     do_nothing;
     end;
+@z
+
+[27] Count the actual nodes while scanning, including the reference,
+parameter text, end_match, and an optional trailing hash_brace.
+Keep the running count local across recursive expansion.
+@x
+@!hash_brace:halfword; {possible `\.{\#\{}' token}
+@y
+@!hash_brace:halfword; {possible `\.{\#\{}' token}
+@!nodes:integer;
+@z
+
+@x
+p:=def_ref; hash_brace:=0; t:=zero_token;
+@y
+p:=def_ref; hash_brace:=0; t:=zero_token; nodes:=1;
+@z
+
+@x
+if hash_brace<>0 then store_new_token(hash_brace);
+scan_toks:=p;
+@y
+if hash_brace<>0 then begin store_new_token(hash_brace); incr(nodes); end;
+list_nodes:=nodes;
+scan_toks:=p;
+@z
+
+@x
+  store_new_token(cur_tok);
+  end;
+done1: store_new_token(end_match_token);
+@y
+  store_new_token(cur_tok); incr(nodes);
+  end;
+done1: store_new_token(end_match_token); incr(nodes);
+@z
+
+@x
+  store_new_token(cur_tok); store_new_token(end_match_token);
+@y
+  store_new_token(cur_tok); store_new_token(end_match_token); nodes:=nodes+2;
+@z
+
+@x
+    if macro_def then @<Look for parameter number or \.{\#\#}@>;
+  store_new_token(cur_tok);
+@y
+    if macro_def then @<Look for parameter number or \.{\#\#}@>;
+  store_new_token(cur_tok); incr(nodes);
+@z
+
+@x
+      begin link(p):=link(temp_head); p:=q;
+@y
+      begin link(p):=link(temp_head); p:=q;
+      nodes:=nodes+list_nodes;
 @z
 
 @x [29.516] l.9992 - filenames: more_name
@@ -1033,6 +1232,22 @@ begin if privileged then
   back_input; {we will try to end again after ejecting residual material}
 @z
 
+[49] Only immutable macro definitions enter the cache. A protected
+definition gains one node at the front without changing its tail.
+@x
+  q:=scan_toks(true,e);
+  if j<>0 then
+@y
+  q:=scan_toks(true,e);
+  if list_nodes>=32 then
+    begin def_heads[def_slot(def_ref)]:=def_ref;
+    def_ends[def_slot(def_ref)].lh:=q;
+    if j<>0 then incr(list_nodes);
+    def_ends[def_slot(def_ref)].rh:=list_nodes;
+    end;
+  if j<>0 then
+@z
+
 @x [49.1222] l.22833 - MLTeX: \charsubdef primitive
 else begin n:=cur_chr; get_r_token; p:=cur_cs; define(p,relax,256);
 @y
@@ -1572,6 +1787,46 @@ else if write_open[j] then
 @!eof_seen : array[1..max_in_open] of boolean; {has eof been seen?}
 @y
 @!eof_seen : ^boolean; {has eof been seen?}
+@z
+
+[53a] BangTex: scan balanced text for unexpanded, detokenize and
+scantokens. The temporary reference count is not in the returned list.
+@x
+procedure scan_general_text;
+label found;
+@y
+procedure scan_general_text;
+label found, done, done1;
+@z
+
+@x
+begin s:=scanner_status; w:=warning_index; d:=def_ref;
+@y
+@!t:halfword;
+@!arg_cmd:eight_bits;
+@!arg_first,@!arg_nodes:halfword;
+begin s:=scanner_status; w:=warning_index; d:=def_ref; arg_nodes:=0;
+@z
+
+@x
+loop@+  begin get_token;
+  if cur_tok<right_brace_limit then
+    if cur_cmd<right_brace then incr(unbalance)
+@y
+loop@+  begin copy_token_run(done1); read_arg_token(done);
+  if cur_tok<right_brace_limit then
+    if cur_cmd<right_brace then incr(unbalance)
+@z
+
+@x
+  store_new_token(cur_tok);
+  end;
+found: q:=link(def_ref); free_avail(def_ref); {discard reference count}
+@y
+  store_new_token(cur_tok); incr(arg_nodes);
+  end;
+found: list_nodes:=arg_nodes;
+q:=link(def_ref); free_avail(def_ref); {discard reference count}
 @z
 
 @x [53a.1506] l.??? texarray

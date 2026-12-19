@@ -1,0 +1,53 @@
+{
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "lld": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+  "bolt": [
+    "Ubuntu LLVM version 18.1.3",
+    "  Optimized build."
+  ],
+  "arch_flags": "",
+  "opt_level": "2",
+  "zlib_dir": null,
+  "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+  "baseline_sha256": "71ba8d29e3d988bafc3da827e9a955d58b37d6efdbefffba98e50b32c5751b24",
+  "training_inputs": {
+    "macro-expansion": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+    "ams-guide": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+    "mixed-bidi": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+    "column-floats": "387504bf261eab5eaf6d1397be9f3eadb0b6582f841342326d571e6c9839b229"
+  },
+  "bolt_training_inputs": {
+    "macro-expansion": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+    "ams-guide": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+    "mixed-bidi": "32503c90a0d32d80ea28a3d268097e154ef3f692c0c7a14427e18a1b5ac65866",
+    "column-floats": "387504bf261eab5eaf6d1397be9f3eadb0b6582f841342326d571e6c9839b229"
+  },
+  "profraw_count": 7,
+  "merged_profdata_bytes": 1739816,
+  "merged_profdata_sha256": "f333b688b91001a8e46ec9e02f2c2c9a53c9ad8d12dae234cdfc545fd368a4e8",
+  "fdata_count": 6,
+  "merged_fdata_bytes": 1318762,
+  "merged_fdata_sha256": "9a59eccb119ad8010d752492cfd534f368e84d5d873fe8c52e6931b06879e7a6",
+  "bolt_hot_symbols": {
+    "getnext": true,
+    "expand": true,
+    "macrocall": true
+  },
+  "binaries": {
+    "clang-thinlto": {
+      "path": "./build/phase13-llvm-pgo-bolt/bins/clang-thinlto/bangtex",
+      "sha256": "f7a457455a3a42b52205bba33b4df7b9b1fe3dc52f3875b79557c484583e198c",
+      "bytes": 22121008
+    },
+    "clang-thinlto-pgo": {
+      "path": "./build/phase13-llvm-pgo-bolt/bins/clang-thinlto-pgo/bangtex",
+      "sha256": "5738022c531dab3d4f1c0f0128e9978106872c4cafeab71ea0e6480def27300d",
+      "bytes": 22010176
+    },
+    "clang-thinlto-pgo-bolt": {
+      "path": "./build/phase13-llvm-pgo-bolt/bins/clang-thinlto-pgo-bolt/bangtex",
+      "sha256": "4fd5dc0f08d45bb91712170152a01523cd7ba0b50310924082410f2f94f4f1ac",
+      "bytes": 25666488
+    }
+  }
+}

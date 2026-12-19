@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -82,6 +83,41 @@ class NativeFontFormatTest(unittest.TestCase):
                         timeout=60, check=True,
                     )
                     self.assertIn("GREETING:world", res.stdout)
+
+    @unittest.skipUnless(sys.platform == "linux" and shutil.which("kpsewhich"),
+                         "needs Fontconfig and a TeX installation")
+    def test_file_font_defers_discovery_until_named_lookup(self):
+        source = subprocess.run(["kpsewhich", "lmroman10-regular.otf"], env=self.env,
+                                capture_output=True, text=True, timeout=30)
+        if source.returncode or not source.stdout.strip():
+            self.skipTest("Latin Modern Roman not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            fonts, cache = work / "fonts", work / "cache"
+            fonts.mkdir()
+            shutil.copyfile(source.stdout.strip(), fonts / "Local.otf")
+            config = work / "fonts.conf"
+            config.write_text(f"<fontconfig><dir>{fonts}</dir><cachedir>{cache}</cachedir>"
+                              "</fontconfig>")
+            env = dict(self.env, FONTCONFIG_FILE=str(config))
+            flags = [self.engine, "-ini", "-etex", "-no-shell-escape", "-no-pdf",
+                     "-interaction=nonstopmode", "-halt-on-error", "probe.tex"]
+            file_font = r"""\catcode123=1 \catcode125=2
+\font\local="[fonts/Local.otf]/OT" scaled 1000
+\setbox0=\hbox{\local office}
+\ifdim\wd0>0pt \else\errmessage{empty local font}\fi
+"""
+            named_font = r"""\font\named="Latin Modern Roman" scaled 1000
+\setbox1=\hbox{\named office}
+\ifdim\wd0=\wd1 \else\errmessage{font metrics changed}\fi
+"""
+            for extra in ("", named_font):
+                (work / "probe.tex").write_text(file_font + extra + "\\end\n")
+                result = subprocess.run(flags, cwd=work, env=env, capture_output=True,
+                                        text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                # This unique directory can only have been indexed by this job.
+                self.assertEqual(any(cache.glob("*")), bool(extra))
 
     def test_native_opentype_cjk_math_dump_and_pixel_parity(self):
         preamble = r"""\documentclass{article}

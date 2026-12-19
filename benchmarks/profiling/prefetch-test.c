@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
 
@@ -129,12 +130,78 @@ check_owner(const char *path, const char *option, int expected)
     assert(!stream && bangtex_format_close(&stream));
 }
 
+/* Exercise speculation separately from opening the selected file. A worker
+   attempt before open and none at open means the early queue was adopted. */
+static void
+check_hint(const char *path, int multicore)
+{
+    char *absolute = realpath(path, NULL);
+    int prior = attempts;
+    bangtexformat stream;
+    FILE *fp;
+    struct timespec times[2] = {{1, 0}, {1, 0}};
+
+    assert(absolute && !unsetenv("BANGTEX_FMT_PREFETCH"));
+    bangtex_format_hint(path);
+    assert(attempts == prior);
+    bangtex_format_hint(absolute);
+    assert(attempts == prior + multicore);
+    check_owner(path, NULL, 0);
+    if (!multicore) {
+        free(absolute);
+        return;
+    }
+    prior = attempts;
+    assert(!setenv("BANGTEX_FMT_PREFETCH", "0", 1));
+    bangtex_format_hint(absolute);
+    assert(attempts == prior);
+    assert(!unsetenv("BANGTEX_FMT_PREFETCH"));
+    fail_allocate = 1;
+    bangtex_format_hint(absolute);
+    fail_allocate = 0;
+    assert(attempts == prior);
+    fail_create = 1;
+    bangtex_format_hint(absolute);
+    fail_create = 0;
+    assert(attempts == prior + 1);
+    check_owner(path, NULL, 1);
+
+    bangtex_format_hint(absolute);
+    assert(!bangtex_format_open(NULL, BANGTEX_FMT_READ));
+    check_owner(path, NULL, 1);
+    bangtex_format_hint(absolute);
+    check_owner(path, "0", 0);
+    assert(!unsetenv("BANGTEX_FMT_PREFETCH"));
+
+    /* Same inode and size, new metadata. */
+    bangtex_format_hint(absolute);
+    assert(!utimensat(AT_FDCWD, path, times, 0));
+    check_owner(path, NULL, 1);
+    /* Same pathname and size, different inode with different contents. */
+    bangtex_format_hint(absolute);
+    fp = fopen("replacement", "wb");
+    assert(fp && !ftruncate(fileno(fp), 2 * MIB));
+    assert(fwrite("changed", 1, 7, fp) == 7 && !fclose(fp));
+    assert(!rename(path, "original") && !rename("replacement", path));
+    stream = bangtex_format_open(fopen(path, "rb"), BANGTEX_FMT_READ);
+    assert(stream && bangtex_format_read(stream, actual, 7));
+    assert(!memcmp(actual, "changed", 7) && bangtex_format_close(&stream));
+    assert(!unlink(path) && !symlink("original", path));
+    prior = attempts;
+    bangtex_format_hint(absolute);
+    assert(!unlink(path) && !mkfifo(path, 0600));
+    bangtex_format_hint(absolute);
+    assert(attempts == prior);
+    assert(!unlink(path) && !rename("original", path));
+    free(absolute);
+}
+
 int
 main(void)
 {
-    char path[] = "prefetch-XXXXXX";
+    char path[] = "prefetch-XXXXXX.fmt";
     unsigned i;
-    int fd = mkstemp(path);
+    int fd = mkstemps(path, 4);
     int pipefd[2];
     bt_prefetch *q;
     off_t end;
@@ -161,6 +228,7 @@ main(void)
     {
         cpu_set_t allowed, one;
         if (sched_getaffinity(0, sizeof allowed, &allowed) == 0) {
+            check_hint(path, CPU_COUNT(&allowed) > 1);
             check_owner(path, NULL, CPU_COUNT(&allowed) > 1);
             CPU_ZERO(&one);
             for (i = 0; i < CPU_SETSIZE; ++i)
@@ -169,6 +237,7 @@ main(void)
                     break;
                 }
             if (sched_setaffinity(0, sizeof one, &one) == 0) {
+                check_hint(path, 0);
                 check_owner(path, NULL, 0);
                 check_owner(path, "1", 1);
                 assert(!sched_setaffinity(0, sizeof allowed, &allowed));

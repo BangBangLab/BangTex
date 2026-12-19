@@ -2,6 +2,8 @@
 
 目标是缩短单篇 LaTeX 文档从源码到可用 PDF 的时间，同时保持 XeLaTeX 的排版结果、执行顺序和错误行为。分别衡量首次完整编译、原样重编译和局部修改后的重编译。
 
+**第 13 阶段已完成。** [性能分析、实测与复跑方法](benchmarks/profiling/phase13.md)覆盖按文件加载字体、并行解压格式与建立索引、AVX2 扫描 `ls-R`、取词和宏定义回收。在 10 个项目上，相对第 12 阶段同工具链构建，默认 PDF 编译耗时降幅的中位数为 **LLVM 发布版 10.32%**、**GCC 日常版 8.71%**。两批共计各 120 对，分别有 119 对和 114 对更快。[逐次记录](benchmarks/profiling/phase13-data.json)也保留了高负载下的退化和单 CPU 结果。两版各通过 188 项 Python 测试、77 个常规项目和 4 个压力项目。
+
 **第 12 阶段已完成。** [组合结果与复跑方法](benchmarks/profiling/phase12-results.md)覆盖 10 个项目。相比第 11 阶段发布版，默认 PDF 编译耗时下降 **7.56% 至 25.48%**，各项目降幅的中位数为 **18.94%**，峰值 RSS 低约 **128 MiB**。GCC 日常版和 LLVM 发布版分别跑了 60 对，全部更快。两版均通过 77 个常规项目、4 个压力项目和 187 项 Python 测试。[连续编辑与撤销](benchmarks/profiling/phase12-edits.md)的 22 个状态也都与干净重建一致。
 
 [分项实验记录](benchmarks/profiling/phase12.md)涵盖控制序列哈希表、Unicode 表写时复制、ls-R 建表、大格式后台预读、宏实参和原生文字布局，保留了 AVX2 等未采用方案及失败数据。可信的多核 Linux 项目还可在 [多轮编译工具](tools/bangtex-multipass) 中显式提前启动 PDF 驱动和加载 BibTeX 索引。适用条件见 [INSTALL](INSTALL)。

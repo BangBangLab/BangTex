@@ -19,6 +19,10 @@ enum bangtex_format_mode {
 #define BANGTEX_FORMAT_BUFFER_SIZE (1U << 20)
 #define BANGTEX_FORMAT_GZIP_LEVEL 1
 
+/* Overlap an explicit absolute format with the first input lookup. Only
+   bangtex_format_open may adopt it, after checking the actual input. */
+void bangtex_format_hint(const char *path);
+
 /* Takes ownership of an unused binary FILE even on failure. Returns NULL on
    failure. Each stream has one owner. No operation calls back into TeX. */
 bangtexformat bangtex_format_open(FILE *, enum bangtex_format_mode);
