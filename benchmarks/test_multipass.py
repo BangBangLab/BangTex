@@ -208,6 +208,45 @@ class Multipass(unittest.TestCase):
             self.assertEqual(cm.exception.code, 9)
             self.assertEqual(len(calls), 1)
 
+    def test_preamble_rejection_uses_warm_base_for_all_passes(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sys, "path", [str(TOOL.parent), *sys.path]):
+            import bangtex_zygote as bz
+
+            root = Path(tmp)
+            doc, fmt = root / "main.tex", root / "base.fmt"
+            doc.touch()
+            fmt.touch()
+            info = {"fmt": str(root / "cached.fmt"), "socket": "worker.sock"}
+            args = ["--passes", "2", "--format", str(fmt), "--zygote", tmp,
+                    "--format-cache", "plain", "--preamble-cache", "cache",
+                    "--preamble-config", "pre.json"]
+            with patch.object(bz, "ensure_zygote", side_effect=[ValueError("unsupported"), info]) as ensure, \
+                    patch.object(bz, "run_over_socket", return_value=(bz.RESP_EXITED, 0)) as run, \
+                    redirect_stderr(io.StringIO()) as errors:
+                self.invoke(doc, args, lambda *a, **kw: self.fail("unexpected cold pass"))
+            self.assertEqual(ensure.call_count, 2)
+            self.assertIn("preamble_cache", ensure.call_args_list[0].kwargs)
+            self.assertEqual(ensure.call_args_list[1].kwargs["format_cache"], Path("plain"))
+            self.assertEqual(errors.getvalue().count("warning:"), 1)
+            self.assertEqual(run.call_count, 2)
+            for call in run.call_args_list:
+                self.assertEqual(call.args[0], info["socket"])
+                self.assertIn(f"-fmt={info['fmt']}", call.args[1])
+
+    def test_warm_exit_and_signal_never_retry_cold(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sys, "path", [str(TOOL.parent), *sys.path]):
+            import bangtex_zygote as bz
+
+            doc = Path(tmp) / "main.tex"
+            doc.touch()
+            for kind, code, expected in ((bz.RESP_EXITED, 7, 7), (bz.RESP_SIGNALED, 15, 143)):
+                with self.subTest(kind=kind), patch.object(bz, "run_over_socket", return_value=(kind, code)) as run, \
+                        self.assertRaises(SystemExit) as error:
+                    self.invoke(doc, ["--passes", "2", "--zygote-socket", "worker.sock"],
+                                lambda *a, **kw: self.fail("unexpected cold pass"))
+                self.assertEqual(error.exception.code, expected)
+                run.assert_called_once()
+
     def test_pdf_compression_option_passes_output_driver(self):
         with tempfile.TemporaryDirectory() as tmp:
             doc = Path(tmp) / "preview.tex"

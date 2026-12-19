@@ -151,6 +151,11 @@ libxetex_a_SOURCES = \
 	xetexdir/bangtex-preamble-audit.h \
 	xetexdir/bangtex-zygote.c \
 	xetexdir/bangtex-zygote.h \
+	xetexdir/bangtex-zygote-client.c \
+	xetexdir/bangtex-zygote-protocol.c \
+	xetexdir/bangtex-zygote-protocol.h \
+	xetexdir/bangtex-zygote-state.c \
+	xetexdir/bangtex-zygote-state.h \
 	xetexdir/XeTeXFontInst.cpp \
 	xetexdir/XeTeXFontInst.h \
 	xetexdir/XeTeXFontMgr.cpp \

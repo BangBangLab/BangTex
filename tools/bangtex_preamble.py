@@ -183,6 +183,12 @@ def checksum(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def cache_environment(env):
+    """Use the same request identity for in-memory and on-disk snapshots."""
+    ignored = {"_", "SHLVL", "OLDPWD", "PWD", "BANGTEX_PREAMBLE_CHECK"}
+    return {k: v for k, v in env.items() if k not in ignored}
+
+
 def statements(path):
     with path.open(encoding="utf-8") as source:
         for line in source:
@@ -246,9 +252,9 @@ def configuration(doc, config):
     return name, files, None
 
 
-def find_validator(engine):
+def find_validator(engine, *, env=None):
     """Locate the native bangtex-preamble-check helper unless disabled via env."""
-    override = os.environ.get("BANGTEX_PREAMBLE_CHECK")
+    override = (os.environ if env is None else env).get("BANGTEX_PREAMBLE_CHECK")
     if override is not None:
         if override in ("", "0", "false", "FALSE"):
             return None
@@ -267,9 +273,9 @@ def find_validator(engine):
     return None
 
 
-def native_font_state(validator, root):
+def native_font_state(validator, root, *, env=None):
     raw = subprocess.check_output(
-        [str(validator), "font-state"], cwd=root, timeout=30, stderr=subprocess.PIPE)
+        [str(validator), "font-state"], cwd=root, env=env, timeout=30, stderr=subprocess.PIPE)
     data = json.loads(raw)
     fonts = data["fonts"]
     files = [(p, h) for p, h in data["configs"]]
@@ -278,19 +284,19 @@ def native_font_state(validator, root):
     return fonts, files
 
 
-def native_hash_files(validator, paths):
+def native_hash_files(validator, paths, *, env=None):
     if not paths:
         return {}
     payload = b"".join(os.fsencode(os.fspath(p)) + b"\0" for p in paths)
     out = subprocess.check_output(
-        [str(validator), "hash-files"], input=payload, timeout=30, stderr=subprocess.PIPE)
+        [str(validator), "hash-files"], input=payload, env=env, timeout=30, stderr=subprocess.PIPE)
     digests = out.split(b"\0")
     if len(digests) != len(paths) + 1 or digests[-1] != b"":
         raise ValueError("unexpected hash-files output")
     return {os.fspath(p): d.decode("ascii") for p, d in zip(paths, digests[:-1])}
 
 
-def native_verify_cache(validator, root, fmt, engine, base, record):
+def native_verify_cache(validator, root, fmt, engine, base, record, *, env=None):
     parts = [
         b"R", os.fsencode(os.fspath(fmt)), record["format"].encode("ascii"),
         b"F", os.fsencode(os.fspath(engine)), record["engine_hash"].encode("ascii"),
@@ -310,32 +316,32 @@ def native_verify_cache(validator, root, fmt, engine, base, record):
     manifest = b"\0".join(parts) + b"\0"
     proc = subprocess.run(
         [str(validator), "verify-cache"],
-        input=manifest, cwd=root, timeout=30, capture_output=True)
+        input=manifest, cwd=root, env=env, timeout=30, capture_output=True)
     return proc.returncode == 0 and proc.stdout == b"OK\n"
 
 
-def start_check(worker, check, path):
+def start_check(worker, check, path, **kwargs):
     """Defer to the caller when a separate reader cannot be started."""
     try:
         if worker is not None and len(os.sched_getaffinity(0)) > 1:
-            return worker.submit(check, path).result
+            return worker.submit(check, path, **kwargs).result
     except (AttributeError, OSError, RuntimeError):
         pass
-    return lambda: check(path)
+    return lambda: check(path, **kwargs)
 
 
-def font_inventory(root):
+def font_inventory(root, *, env=None):
     return subprocess.check_output(
         ["fc-list", "--format=%{file}:%{index}:%{family}:%{style}\n"],
-        cwd=root, timeout=30, stderr=subprocess.PIPE)
+        cwd=root, env=env, timeout=30, stderr=subprocess.PIPE)
 
 
-def font_state(root, inventory=None):
-    configs = subprocess.check_output(["fc-conflist"], cwd=root, timeout=30,
+def font_state(root, inventory=None, *, env=None):
+    configs = subprocess.check_output(["fc-conflist"], cwd=root, env=env, timeout=30,
                                       stderr=subprocess.PIPE).decode().splitlines()
     paths = [line[2:].split(": ", 1)[0] for line in configs if line.startswith("+ ")]
     files = [(p, digest(root / p)) for p in paths]
-    fonts = inventory() if inventory else font_inventory(root)
+    fonts = inventory() if inventory else font_inventory(root, env=env)
     if not fonts or not files:
         raise ValueError("cannot verify Fontconfig state")
     normalized = b"".join(sorted(line + b"\n" for line in fonts.splitlines()))
@@ -393,7 +399,7 @@ def is_disallowed_preamble_input(path, root_norm, job, *, allow_static_pdf=False
     return True
 
 
-def inputs(recorder, root, temp, name, job, *, allow_local_tex=False, validator=None):
+def inputs(recorder, root, temp, name, job, *, allow_local_tex=False, validator=None, env=None):
     paths = []
     seen = set()
     root_norm = Path(os.path.normpath(root))
@@ -428,7 +434,7 @@ def inputs(recorder, root, temp, name, job, *, allow_local_tex=False, validator=
     if str(header_norm) not in seen or not any(Path(f).name.lower() == "ls-r" for f in paths):
         raise ValueError("engine did not record preamble and search dependencies")
     if validator is not None:
-        return native_hash_files(validator, paths)
+        return native_hash_files(validator, paths, env=env)
     return {p: digest(Path(p)) for p in paths}
 
 
@@ -543,7 +549,9 @@ def validate_audit(audit_path, seed_path, log_bytes, root, temp, job, files, std
     return missing
 
 
-def cached(entry, key, worker=None, *, engine=None, base=None, root=None, validator=None):
+def _validated_snapshot(entry, key, worker=None, *, engine=None, base=None, root=None,
+                        validator=None, env=None):
+    """Return the format and the exact record validated for this generation."""
     try:
         data = json.loads((entry / "current.json").read_bytes())
         record = data["record"]
@@ -552,42 +560,40 @@ def cached(entry, key, worker=None, *, engine=None, base=None, root=None, valida
         fmt = entry / (record["format"] + ".fmt")
         if fmt.is_symlink() or not fmt.is_file():
             return None
-        is_v3 = ("engine_hash" in record and "base_hash" in record
-                 and "fonts" in record and "font_configs" in record)
-        if is_v3 and engine is not None and base is not None:
-            if validator is not None:
-                if native_verify_cache(validator, root or entry, fmt, engine, base, record):
-                    return fmt
-                return None
-            # Pure Python full-byte fallback for v3 records.
-            if any(os.path.lexists(f) for f in record.get("missing", [])):
-                return None
+        is_v3 = {"engine_hash", "base_hash", "fonts", "font_configs"} <= record.keys()
+        check_sources = is_v3 and engine is not None and base is not None
+        if check_sources and validator is not None:
+            if native_verify_cache(validator, root or entry, fmt, engine, base, record, env=env):
+                return fmt, record
+            return None
+
+        # The Python verifier shares the input checks with legacy v2 entries.
+        if any(os.path.lexists(f) for f in record.get("missing", [])):
+            return None
+        if check_sources:
             check_root = root or Path(base).parent
-            inventory = start_check(worker, font_inventory, check_root)
+            inventory = start_check(worker, font_inventory, check_root, env=env)
             if (digest(Path(engine)) != record["engine_hash"]
                     or digest(Path(base)) != record["base_hash"]):
                 inventory()
                 return None
-            fonts, cfgs = font_state(check_root, inventory)
-            if fonts != record["fonts"] or [list(c) for c in cfgs] != [list(c) for c in record["font_configs"]]:
+            fonts, cfgs = font_state(check_root, inventory, env=env)
+            if fonts != record["fonts"] or [list(c) for c in cfgs] != record["font_configs"]:
                 return None
-            snapshot = start_check(worker, digest, fmt)
-            if (directory_state(record["roots"]) == record["names"]
-                    and all(digest(Path(f)) == value for f, value in record["inputs"].items())
-                    and snapshot() == record["format"]):
-                return fmt
-            return None
-        # Legacy v2 record verification (also used by unit tests).
-        if any(os.path.lexists(f) for f in record.get("missing", [])):
-            return None
         snapshot = start_check(worker, digest, fmt)
         if (directory_state(record["roots"]) == record["names"]
                 and all(digest(Path(f)) == value for f, value in record["inputs"].items())
                 and snapshot() == record["format"]):
-            return fmt
+            return fmt, record
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
         pass
     return None
+
+
+def cached(entry, key, worker=None, **checks):
+    """Look up a verified format without exposing its private cache record."""
+    result = _validated_snapshot(entry, key, worker, **checks)
+    return result[0] if result else None
 
 
 def publish(entry, key, record, fmt):
@@ -605,7 +611,7 @@ def publish(entry, key, record, fmt):
     return target
 
 
-def verify_load(engine, fmt, doc, temp):
+def verify_load(engine, fmt, doc, temp, *, env=None):
     # A dump can succeed even when restoring a native font fails. Exercise
     # the real loader without reading the body or opening the project's aux.
     probe = temp / "verify.tex"
@@ -616,13 +622,97 @@ def verify_load(engine, fmt, doc, temp):
         [str(engine), "-progname=xelatex", "-no-shell-escape", "-no-pdf",
          "-halt-on-error", "-interaction=nonstopmode", f"-jobname={doc.stem}",
          f"-output-directory={temp}", f"-fmt={fmt}", str(probe)],
-        cwd=doc.parent, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+        cwd=doc.parent, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
     if step.returncode or b"BT-RESTORED" not in step.stdout:
         raise ValueError("cannot restore the precompiled format")
 
 
-def materialize(engine, base, doc, config, cache):
-    """Return a verified private format and whether an existing entry matched."""
+class PreambleSnapshot(NamedTuple):
+    """A verified format and the dependencies needed by a file watcher."""
+
+    fmt: Path
+    header: str
+    files: tuple[Path, ...]
+    roots: tuple[tuple[str, bool], ...]
+    missing: tuple[str, ...]
+
+    def matches(self, doc):
+        """Check unwatched conditions without reading the document body."""
+        try:
+            return (next(statements(doc), None) == r"\input{" + self.header + "}"
+                    and self.fmt.is_file()
+                    and not any(os.path.lexists(path) for path in self.missing))
+        except (OSError, ValueError):
+            return False
+
+
+def _source_state(engine, base, root, validator, env):
+    """Overlap font discovery with reading the engine and base format."""
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        if validator is not None:
+            pending = start_check(worker, native_font_state, validator, root=root, env=env)
+            hashes = native_hash_files(validator, [str(engine), str(base)], env=env)
+            fonts, configs = pending()
+            return hashes[str(engine)], hashes[str(base)], fonts, configs
+        inventory = start_check(worker, font_inventory, root, env=env)
+        base_hash = digest(base)
+        engine_hash = digest(Path(engine))
+        fonts, configs = font_state(root, inventory, env=env)
+        return engine_hash, base_hash, fonts, configs
+
+
+def _record_preamble(engine, doc, source, name, *, profile, is_audit, validator, env):
+    """Dump the staged base format and collect the dependencies observed by TeX."""
+    root = doc.parent
+    temp = source.parent
+    seed = temp / "seed.tex"
+    audit_path = temp / "audit.jsonl"
+    if is_audit:
+        seed.write_text(
+            AUDIT_SEED_PREFIX
+            + "\\input{" + name + "}\n"
+            + AUDIT_SEED_SUFFIX
+        )
+    else:
+        seed.write_text(
+            "\\input{" + name + "}\n"
+            + (profile.restore if profile else "")
+            + "\\let\\BangTexPreambleLoaded\\relax\n\\dump\n"
+        )
+    run_env = dict(env, BANGTEX_PLAIN_FMT="1", BANGTEX_PREAMBLE_RECORD="1")
+    if is_audit:
+        run_env["BANGTEX_PREAMBLE_AUDIT"] = str(audit_path)
+    else:
+        run_env.pop("BANGTEX_PREAMBLE_AUDIT", None)
+    kdebug = "-kpathsea-debug=40" if (profile or is_audit) else "-kpathsea-debug=8"
+    result = subprocess.run(
+        [str(engine), "-ini", "-progname=xelatex", "-no-shell-escape", "-no-pdf",
+         "-halt-on-error", "-interaction=nonstopmode", "-file-line-error",
+         "-recorder", kdebug, f"-jobname={doc.stem}",
+         f"-output-directory={temp}", "&" + str(source.with_suffix("")), str(seed)],
+        env=run_env,
+        cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+    if result.returncode:
+        raise ValueError("preamble dump failed")
+    log = (temp / (doc.stem + ".log")).read_bytes()
+    if not is_audit and DIAGNOSTIC_RE.search(log):
+        raise ValueError("preamble produced diagnostics")
+    files = inputs(
+        temp / (doc.stem + ".fls"), root, temp, name, doc.stem,
+        allow_local_tex=is_audit, validator=validator, env=env,
+    )
+    if is_audit:
+        missing = validate_audit(audit_path, seed, log, root, temp, doc.stem, files, result.stderr)
+    elif profile:
+        missing = check_profile(profile, files, root / name, result.stderr)
+    else:
+        missing = []
+    return files, missing, search_roots(result.stderr, root)
+
+
+def prepare(engine, base, doc, config, cache, *, env=None):
+    """Return (PreambleSnapshot, hit) without modifying the process environment."""
+    env = dict(os.environ if env is None else env)
     doc = doc.absolute()
     root = doc.parent
     name, declared, mode = configuration(doc, config)
@@ -630,17 +720,12 @@ def materialize(engine, base, doc, config, cache):
     profile = PROFILES.get(mode) if not is_audit else None
     cache = cache.resolve()
     cache.mkdir(mode=0o700, parents=True, exist_ok=True)
-    validator = find_validator(engine)
-
-    # Keep the engine's argv[0], job name and cwd in the key. Hash the
-    # environment without writing its values into the private cache.
-    env = {k: v for k, v in os.environ.items()
-           if k not in ("_", "SHLVL", "OLDPWD", "PWD", "BANGTEX_PREAMBLE_CHECK")}
+    validator = find_validator(engine, env=env)
 
     # Split-lookup v3 cache slot: locate the candidate entry before launching
     # Fontconfig or multi-megabyte SHA-256 so bangtex-preamble-check can
     # overlap libfontconfig with parallel SHA-NI hashing in a single process.
-    slot_identity = [3, str(engine), str(base), str(doc), name, declared, env]
+    slot_identity = [3, str(engine), str(base), str(doc), name, declared, cache_environment(env)]
     if is_audit:
         slot_identity.append(["audit", 1])
     elif profile:
@@ -651,86 +736,41 @@ def materialize(engine, base, doc, config, cache):
     if entry.is_symlink():
         raise ValueError("symlinked preamble cache entry")
 
+    def snapshot(fmt, record):
+        files = (engine, base, config, fmt, *(root / dep for dep in declared),
+                 *record["inputs"], *(root / p for p, _ in record.get("font_configs", ())))
+        return PreambleSnapshot(fmt, name, tuple(dict.fromkeys(map(Path, files))),
+                                tuple(map(tuple, record["roots"])),
+                                tuple(record.get("missing", ())))
+
+    checks = dict(engine=engine, base=base, root=root, validator=validator, env=env)
     if validator is not None:
-        hit = cached(entry, slot_key, engine=engine, base=base, root=root, validator=validator)
+        hit = _validated_snapshot(entry, slot_key, **checks)
     else:
         with ThreadPoolExecutor(max_workers=1) as worker:
-            hit = cached(entry, slot_key, worker, engine=engine, base=base, root=root)
+            hit = _validated_snapshot(entry, slot_key, worker, **checks)
     if hit:
-        return hit, True
+        return snapshot(*hit), True
 
-    # Cache miss: collect full-byte engine, base, and Fontconfig state.
-    if validator is not None:
-        with ThreadPoolExecutor(max_workers=1) as worker:
-            fc_future = start_check(worker, lambda r: native_font_state(validator, r), root)
-            hashes = native_hash_files(validator, [str(engine), str(base)])
-            engine_hash = hashes[str(engine)]
-            base_hash = hashes[str(base)]
-            fonts_hash, font_configs = fc_future()
-    else:
-        with ThreadPoolExecutor(max_workers=1) as worker:
-            inventory = start_check(worker, font_inventory, root)
-            base_hash = digest(base)
-            engine_hash = digest(Path(engine))
-            fonts_hash, font_configs = font_state(root, inventory)
-
+    engine_hash, base_hash, fonts_hash, font_configs = _source_state(
+        engine, base, root, validator, env)
     with tempfile.TemporaryDirectory(prefix="bangtex-preamble-") as directory:
         temp = Path(directory).resolve()
-        seed = temp / "seed.tex"
-        audit_path = temp / "audit.jsonl"
-        if is_audit:
-            seed.write_text(
-                AUDIT_SEED_PREFIX
-                + "\\input{" + name + "}\n"
-                + AUDIT_SEED_SUFFIX
-            )
-        else:
-            seed.write_text(
-                "\\input{" + name + "}\n"
-                + (profile.restore if profile else "")
-                + "\\let\\BangTexPreambleLoaded\\relax\n\\dump\n"
-            )
         source = temp / "base.fmt"
         shutil.copyfile(base, source)
         if digest(source) != base_hash:
             raise ValueError("base format changed during preparation")
-        run_env = dict(os.environ, BANGTEX_PLAIN_FMT="1", BANGTEX_PREAMBLE_RECORD="1")
-        if is_audit:
-            run_env["BANGTEX_PREAMBLE_AUDIT"] = str(audit_path)
-        else:
-            run_env.pop("BANGTEX_PREAMBLE_AUDIT", None)
-        kdebug = "-kpathsea-debug=40" if (profile or is_audit) else "-kpathsea-debug=8"
-        result = subprocess.run(
-            [str(engine), "-ini", "-progname=xelatex", "-no-shell-escape", "-no-pdf",
-             "-halt-on-error", "-interaction=nonstopmode", "-file-line-error",
-             "-recorder", kdebug, f"-jobname={doc.stem}",
-             f"-output-directory={temp}", "&" + str(source.with_suffix("")), str(seed)],
-            env=run_env,
-            cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
-        if result.returncode:
-            raise ValueError("preamble dump failed")
-        log = (temp / (doc.stem + ".log")).read_bytes()
-        if not is_audit and DIAGNOSTIC_RE.search(log):
-            raise ValueError("preamble produced diagnostics")
-        files = inputs(
-            temp / (doc.stem + ".fls"), root, temp, name, doc.stem,
-            allow_local_tex=is_audit, validator=validator,
-        )
-        if is_audit:
-            missing = validate_audit(audit_path, seed, log, root, temp, doc.stem, files, result.stderr)
-        elif profile:
-            missing = check_profile(profile, files, root / name, result.stderr)
-        else:
-            missing = []
-        dirs = search_roots(result.stderr, root)
+        files, missing, dirs = _record_preamble(
+            engine, doc, source, name, profile=profile, is_audit=is_audit,
+            validator=validator, env=env)
         fmt = temp / (doc.stem + ".fmt")
         before = directory_state(dirs)
-        verify_load(engine, fmt, doc, temp)
+        verify_load(engine, fmt, doc, temp, env=env)
         if (not fmt.stat().st_size
                 or configuration(doc, config) != (name, declared, mode)
                 or any(os.path.lexists(f) for f in missing)
                 or before != directory_state(dirs)
-                or (native_hash_files(validator, list(files.keys())) != files
+                or (native_hash_files(validator, list(files), env=env) != files
                     if validator is not None
                     else any(digest(Path(f)) != value for f, value in files.items()))):
             raise ValueError("preamble changed during preparation")
@@ -745,4 +785,11 @@ def materialize(engine, base, doc, config, cache):
             names=before,
             missing=missing,
         )
-        return publish(entry, slot_key, record, fmt), False
+        target = publish(entry, slot_key, record, fmt)
+        return snapshot(target, record), False
+
+
+def materialize(engine, base, doc, config, cache):
+    """Return a verified private format and whether an existing entry matched."""
+    snapshot, hit = prepare(engine, base, doc, config, cache)
+    return snapshot.fmt, hit

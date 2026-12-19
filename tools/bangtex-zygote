@@ -18,7 +18,7 @@ def default_state_dir():
     return Path(base) / "bangtex-zygote"
 
 
-def cmd_ensure(args):
+def ensure_worker(args):
     engine = shutil.which(args.engine)
     if not engine:
         sys.exit(f"executable not found: {args.engine}")
@@ -32,6 +32,11 @@ def cmd_ensure(args):
         max_workers=args.max_workers,
         max_jobs=args.max_jobs,
     )
+    return engine, info
+
+
+def cmd_ensure(args):
+    _, info = ensure_worker(args)
     if args.json:
         print(json.dumps(info))
     else:
@@ -53,22 +58,10 @@ def cmd_stop(args):
 
 
 def cmd_run(args):
-    engine = shutil.which(args.engine)
-    if not engine:
-        sys.exit(f"executable not found: {args.engine}")
+    engine, info = ensure_worker(args)
     tex_args = list(args.tex_args)
     if tex_args and tex_args[0] == "--":
         tex_args = tex_args[1:]
-    info = bz.ensure_zygote(
-        args.state_dir,
-        engine=engine,
-        fmt=args.format,
-        progname=args.progname,
-        format_cache=args.format_cache,
-        idle_timeout=args.idle_timeout,
-        max_workers=args.max_workers,
-        max_jobs=args.max_jobs,
-    )
     argv = [str(Path(engine).absolute()), f"-progname={args.progname}", f"-fmt={info['fmt']}", *tex_args]
     kind, code = bz.run_over_socket(info["socket"], argv, cwd=os.getcwd(), env=os.environ)
     if kind == bz.RESP_EXITED:

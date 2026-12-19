@@ -21,6 +21,7 @@ TOOLS_DIR = REPO_ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 import bangtex_zygote as bz
+from bangtex_process import start_zygote
 
 
 BASE_CASES = (
@@ -33,41 +34,6 @@ BASE_CASES = (
     "indexed-handbook",
     "thu-dissertation",
 )
-
-
-def _start_zygote(engine, fmt, sock_path, env):
-    r_fd, w_fd = os.pipe()
-    os.set_inheritable(w_fd, True)
-    proc = subprocess.Popen(
-        [
-            str(engine),
-            "-progname=xelatex",
-            f"-fmt={fmt}",
-            f"-zygote-serve={sock_path}",
-            f"-zygote-ready-fd={w_fd}",
-        ],
-        pass_fds=(w_fd,),
-        env=env,
-        cwd=str(Path(sock_path).parent),
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
-    os.close(w_fd)
-    ready = b""
-    while b"\n" not in ready:
-        chunk = os.read(r_fd, 64)
-        if not chunk:
-            break
-        ready += chunk
-    os.close(r_fd)
-    if not ready.startswith(b"READY "):
-        err = proc.stderr.read().decode(errors="replace") if proc.stderr else ""
-        proc.kill()
-        raise RuntimeError(f"zygote failed to start: {err}")
-    if proc.stderr:
-        proc.stderr.close()
-    return proc
 
 
 def _read_smaps_rollup(pid):
@@ -141,7 +107,7 @@ def bench_base_cases(engine, fmt, base_report, cases, warmups, pairs, timeout):
     results = {}
     with tempfile.TemporaryDirectory(prefix="bt-p10-srv-") as srv_tmp:
         sock = Path(srv_tmp) / "base.sock"
-        srv = _start_zygote(engine, fmt, sock, env)
+        srv = start_zygote(engine, fmt, sock, env)
         parent_smaps = _read_smaps_rollup(srv.pid)
         try:
             for cid in cases:
@@ -262,7 +228,7 @@ def bench_micro(engine, fmt):
         td = Path(td)
         sock = td / "micro.sock"
         (td / "empty.tex").write_text("\\csname @@end\\endcsname\n")
-        srv = _start_zygote(engine, fmt, sock, env)
+        srv = start_zygote(engine, fmt, sock, env)
         try:
             cmd = execution.xelatex_cmd(engine, "empty.tex", fmt, no_pdf=True)
 

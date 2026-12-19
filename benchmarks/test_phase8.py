@@ -36,7 +36,7 @@ class FontChecks(unittest.TestCase):
         config.write_bytes(b"one")
         both = threading.Barrier(2, timeout=10)
 
-        def query(cmd, *, cwd, timeout, stderr):
+        def query(cmd, *, cwd, timeout, stderr, env=None):
             self.assertEqual((cwd, timeout, stderr), (self.job, 30, subprocess.PIPE))
             both.wait()
             if cmd[0] == "fc-list":
@@ -58,7 +58,7 @@ class FontChecks(unittest.TestCase):
         second = b"/a:0:Alpha:Regular\n/b:0:Beta:Regular\n"
         results = []
         for payload in (first, second):
-            def query(cmd, *, cwd, timeout, stderr, payload=payload):
+            def query(cmd, *, cwd, timeout, stderr, env=None, payload=payload):
                 return payload if cmd[0] == "fc-list" else b"+ test.conf: loaded\n"
 
             with patch.object(subprocess, "check_output", side_effect=query):

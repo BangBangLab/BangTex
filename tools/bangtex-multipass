@@ -30,7 +30,7 @@ def pdf_compression_level(value):
     return level
 
 
-def main():
+def parse_job():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", type=Path)
     parser.add_argument("--passes", type=int, required=True, help="fixed number of TeX passes")
@@ -89,83 +89,107 @@ def main():
     path = shutil.which(args.engine)
     if not path:
         parser.error(f"executable not found: {args.engine}")
-    argv = [str(Path(path).absolute()), "-progname=xelatex", "-interaction=nonstopmode",
+    args.engine = str(Path(path).absolute())
+    args.document = doc
+    args.prog = parser.prog
+    return args, tasks
+
+
+def report_preamble(prog, hit):
+    print(f"{prog}: preamble cache {'hit' if hit else 'built'}", file=sys.stderr)
+
+
+def managed_format(args, fmt):
+    """Prefer a warm preamble, then a warm base format, then local execution."""
+    import bangtex_zygote as bz
+
+    options = dict(engine=args.engine, fmt=fmt, idle_timeout=args.zygote_idle_timeout)
+    failures = (OSError, EOFError, ValueError, RuntimeError, subprocess.SubprocessError)
+    if args.preamble_cache:
+        try:
+            info = bz.ensure_zygote(args.zygote, **options, doc=args.document,
+                                    preamble_cache=args.preamble_cache,
+                                    preamble_config=args.preamble_config)
+        except failures as exc:
+            print(f"{args.prog}: warning: preamble zygote unavailable ({exc}), "
+                  "falling back to base format", file=sys.stderr)
+        else:
+            report_preamble(args.prog, info.get("preamble_hit"))
+            return info
+    try:
+        return bz.ensure_zygote(args.zygote, **options, format_cache=args.format_cache)
+    except failures as exc:
+        print(f"{args.prog}: warning: zygote unavailable ({exc}), "
+              "running cold passes", file=sys.stderr)
+        return None
+
+
+def prepare_format(args):
+    """Prepare one matching format and socket before the first TeX pass."""
+    sock = str(args.zygote_socket) if args.zygote_socket else None
+    if not args.format:
+        return None, sock
+    fmt = args.format.resolve(strict=True)
+    if args.zygote:
+        info = managed_format(args, fmt)
+        if info is not None:
+            return Path(info["fmt"]), info["socket"]
+
+    if args.preamble_cache:
+        from bangtex_preamble import materialize as precompile
+        try:
+            snapshot, hit = precompile(args.engine, fmt, args.document,
+                                       args.preamble_config, args.preamble_cache)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"{args.prog}: warning: preamble cache unavailable ({exc}), "
+                  "running the complete document", file=sys.stderr)
+        else:
+            report_preamble(args.prog, hit)
+            return snapshot, sock
+    if args.format_cache:
+        from bangtex_format_cache import materialize
+        try:
+            fmt = materialize(fmt, args.format_cache)
+        except (OSError, EOFError, ValueError, zlib.error) as exc:
+            print(f"{args.prog}: warning: format cache unavailable ({exc}), "
+                  f"using {fmt}", file=sys.stderr)
+    return fmt, sock
+
+
+def run_tex(argv, cwd, sock, *, prestarted):
+    """A completed or signaled job must never be replayed as a cold pass."""
+    if sock:
+        import bangtex_zygote as bz
+        try:
+            kind, code = bz.run_over_socket(sock, argv, cwd=cwd, env=os.environ)
+        except OSError as exc:
+            # After dispatch the worker may already own the one-shot driver.
+            if prestarted and not isinstance(exc, (FileNotFoundError, ConnectionRefusedError)):
+                raise
+        else:
+            if kind == bz.RESP_SIGNALED:
+                raise subprocess.CalledProcessError(-code, argv)
+            if kind == bz.RESP_EXITED:
+                if code:
+                    raise subprocess.CalledProcessError(code, argv)
+                return
+    subprocess.run(argv, cwd=cwd, check=True)
+
+
+def run_passes(args, tasks, fmt, sock):
+    doc = args.document
+    argv = [args.engine, "-progname=xelatex", "-interaction=nonstopmode",
             "-file-line-error", "-halt-on-error", "-no-shell-escape"]
     if args.pdf_compression is not None:
         argv.append(f"-output-driver=xdvipdfmx -q -E -z {args.pdf_compression}")
-    zygote_sock = str(args.zygote_socket) if args.zygote_socket else None
-    bz = None
-    if args.zygote or args.zygote_socket or args.format_cache or args.preamble_cache:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-    if args.zygote or args.zygote_socket:
-        import bangtex_zygote as bz
-    if args.format:
-        fmt = args.format.resolve(strict=True)
-        precompiled = False
-        if args.zygote:
-            if args.preamble_cache:
-                try:
-                    info = bz.ensure_zygote(
-                        args.zygote,
-                        engine=argv[0],
-                        fmt=fmt,
-                        progname="xelatex",
-                        preamble_cache=args.preamble_cache,
-                        preamble_config=args.preamble_config,
-                        doc=doc,
-                        idle_timeout=args.zygote_idle_timeout,
-                    )
-                    fmt = Path(info["fmt"])
-                    zygote_sock = info["socket"]
-                    precompiled = True
-                    p_hit = info.get("preamble_hit")
-                    print(f"{parser.prog}: preamble cache {'hit' if p_hit else 'built'}",
-                          file=sys.stderr)
-                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-                    print(f"{parser.prog}: warning: preamble zygote unavailable ({exc}), "
-                          "falling back to base format", file=sys.stderr)
-            if not zygote_sock:
-                try:
-                    info = bz.ensure_zygote(
-                        args.zygote,
-                        engine=argv[0],
-                        fmt=fmt,
-                        progname="xelatex",
-                        format_cache=args.format_cache,
-                        idle_timeout=args.zygote_idle_timeout,
-                    )
-                    fmt = Path(info["fmt"])
-                    zygote_sock = info["socket"]
-                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-                    print(f"{parser.prog}: warning: zygote unavailable ({exc}), "
-                          "running cold passes", file=sys.stderr)
-        if not args.zygote or (not precompiled and not zygote_sock):
-            if args.preamble_cache and not precompiled:
-                from bangtex_preamble import materialize as precompile
-                try:
-                    fmt, hit = precompile(argv[0], fmt, doc, args.preamble_config, args.preamble_cache)
-                    precompiled = True
-                    print(f"{parser.prog}: preamble cache {'hit' if hit else 'built'}", file=sys.stderr)
-                except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                    print(f"{parser.prog}: warning: preamble cache unavailable ({exc}), "
-                          "running the complete document", file=sys.stderr)
-            if args.format_cache and not precompiled:
-                # Prepare once before starting TeX. Never retry a failed pass.
-                from bangtex_format_cache import materialize
-                try:
-                    fmt = materialize(fmt, args.format_cache)
-                except (OSError, EOFError, ValueError, zlib.error) as exc:
-                    print(f"{parser.prog}: warning: format cache unavailable ({exc}), "
-                          f"using {fmt}", file=sys.stderr)
+    if fmt:
         argv.append(f"-fmt={fmt}")
     prestart = None
     if args.prestart_pdf:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
         import bangtex_pdf
         if bangtex_pdf.supported(argv[0], doc):
             prestart = bangtex_pdf.prestart
     if args.preload_bibtex_index:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
         import bangtex_bibtex
     for number in range(1, args.passes + 1):
         # Keep real shipout (including deferred writes and driver specials) on every pass.
@@ -177,30 +201,20 @@ def main():
         index = (bangtex_bibtex.preload(doc.parent, stems)
                  if args.preload_bibtex_index and stems else nullcontext({}))
         with index as bib_overrides, pdf as pass_argv:
-            ran = False
-            if zygote_sock and bz is not None:
-                try:
-                    kind, code = bz.run_over_socket(
-                        zygote_sock, pass_argv, cwd=doc.parent, env=os.environ
-                    )
-                    if kind == bz.RESP_EXITED:
-                        ran = True
-                        if code != 0:
-                            raise subprocess.CalledProcessError(code, pass_argv)
-                    elif kind == bz.RESP_SIGNALED:
-                        ran = True
-                        raise subprocess.CalledProcessError(-code, pass_argv)
-                except OSError as exc:
-                    # After dispatch the worker might already own our one-shot
-                    # driver. Only a failed connection is safe to retry cold.
-                    if (prestart and not xdv
-                            and not isinstance(exc, (FileNotFoundError, ConnectionRefusedError))):
-                        raise
-            if not ran:
-                subprocess.run(pass_argv, cwd=doc.parent, check=True)
+            run_tex(pass_argv, doc.parent, sock, prestarted=bool(prestart and not xdv))
         bib_options = {"env": {**os.environ, **bib_overrides}} if bib_overrides else {}
         for stem in stems:
             subprocess.run(["bibtex", stem], cwd=doc.parent, check=True, **bib_options)
+
+
+def main():
+    args, tasks = parse_job()
+    # Also support callers that execute the script with runpy.
+    tools = str(Path(__file__).resolve().parent)
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    fmt, sock = prepare_format(args)
+    run_passes(args, tasks, fmt, sock)
 
 
 if __name__ == "__main__":

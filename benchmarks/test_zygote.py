@@ -1,5 +1,6 @@
 """Regression and isolation tests for the BangTex fork() CoW Zygote daemon."""
 
+import array
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
@@ -19,6 +20,7 @@ import test_support as ts
 
 ts.ensure_paths()
 import bangtex_zygote as bz
+from bangtex_process import start_zygote
 
 
 def _default_engine():
@@ -42,44 +44,6 @@ def _base_env():
     return env
 
 
-def _start_raw_zygote(engine, fmt, sock_path, env, extra_args=()):
-    r_fd, w_fd = os.pipe()
-    os.set_inheritable(w_fd, True)
-    proc = subprocess.Popen(
-        [
-            str(engine),
-            "-progname=xelatex",
-            f"-fmt={fmt}",
-            f"-zygote-serve={sock_path}",
-            f"-zygote-ready-fd={w_fd}",
-            *extra_args,
-        ],
-        pass_fds=(w_fd,),
-        env=env,
-        cwd=str(Path(sock_path).parent),
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    os.close(w_fd)
-    ready = b""
-    deadline = time.monotonic() + 30.0
-    while time.monotonic() < deadline and b"\n" not in ready:
-        chunk = os.read(r_fd, 64)
-        if not chunk:
-            break
-        ready += chunk
-    os.close(r_fd)
-    if not ready.startswith(b"READY "):
-        out, err = proc.communicate(timeout=5)
-        raise RuntimeError(f"zygote failed to start: {out!r} {err!r}")
-    if proc.stdout:
-        proc.stdout.close()
-    if proc.stderr:
-        proc.stderr.close()
-    return proc
-
-
 @unittest.skipUnless(sys.platform.startswith("linux"), "BangTex Zygote is Linux-only")
 class BangTexZygoteTests(unittest.TestCase):
     @classmethod
@@ -92,7 +56,7 @@ class BangTexZygoteTests(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory(prefix="bt-zygote-test-")
         cls.root = Path(cls.tmp.name)
         cls.sock = cls.root / "shared.sock"
-        cls.srv = _start_raw_zygote(cls.engine, cls.fmt, cls.sock, cls.env)
+        cls.srv = start_zygote(cls.engine, cls.fmt, cls.sock, cls.env)
 
     @classmethod
     def tearDownClass(cls):
@@ -223,6 +187,27 @@ class BangTexZygoteTests(unittest.TestCase):
         self.assertEqual(c_res.stdout, z_res.stdout)
         self.assertEqual((d_cold / "my paper.xdv").read_bytes(),
                          (d_zyg / "my paper.xdv").read_bytes())
+
+    def test_client_option_values_and_end_of_options(self):
+        job = Path(tempfile.mkdtemp(dir=self.root))
+        (job / "main.tex").write_text("\\documentclass{article}\\begin{document}ok\\end{document}\n")
+        args = [str(self.engine), "-progname", "xelatex", "-fmt", str(self.fmt),
+                "-jobname", "separate", "-no-pdf", "-interaction=batchmode"]
+        missing = str(job / "missing.sock")
+
+        def run(*extra):
+            return subprocess.run([*args, *extra], env=self.env, cwd=job, timeout=10,
+                                  stdin=subprocess.DEVNULL, capture_output=True)
+
+        failed = run("--zygote-socket", missing, "--zygote-require", "main.tex")
+        self.assertIn(b"failed to connect to zygote", failed.stderr)
+        self.assertFalse((job / "separate.log").exists())
+        warm = run("--zygote-socket", str(self.sock), "--zygote-require", "main.tex")
+        self.assertEqual(warm.returncode, 0, warm.stderr)
+        self.assertTrue((job / "separate.xdv").is_file())
+        # Text after the input belongs to TeX, even when it looks like an option.
+        cold = run("main.tex", "--zygote-socket", missing, "--zygote-require")
+        self.assertEqual(cold.returncode, 0, cold.stderr)
 
     def test_isolation_dates_tz_elapsedtime_randomseed(self):
         src = (
@@ -369,6 +354,53 @@ class BangTexZygoteTests(unittest.TestCase):
         self.assertNotEqual(strict.returncode, 0)
         self.assertIn("did not execute job", strict.stderr)
 
+    def test_bad_frames_release_received_descriptors(self):
+        # Send the rights on the second fragment. EOF on the pipe verifies
+        # that the server closed *every* duplicate, including excess rights.
+        prefix = struct.pack("<II", 0o022, 1) + b"/"
+        arg = struct.pack("<II", 1, 3) + b"tex"
+        empty_env = struct.pack("<I", 0)
+        for count, payload in (
+            (2, b""), (3, b"\0"), (3, prefix + struct.pack("<I", 0)),
+            (3, prefix + arg[:-1]), (3, prefix + arg + struct.pack("<I", 16385)),
+            (3, prefix + arg + empty_env + b"x"), (12, b""),
+        ):
+            with self.subTest(count=count, payload=payload):
+                header = struct.pack("<4sIII", b"BTZG", 1, 1, len(payload))
+                rfd, wfd = os.pipe()
+                with os.fdopen(rfd, "rb", buffering=0) as reader:
+                    with os.fdopen(wfd, "wb") as writer, socket.socket(socket.AF_UNIX) as sock:
+                        sock.settimeout(3)
+                        sock.connect(str(self.sock))
+                        sock.sendall(header[:4])
+                        rights = array.array("i", [writer.fileno()] * count)
+                        sock.sendmsg([header[4:]], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, rights)])
+                        sock.sendall(payload)
+                        with sock.makefile("rb") as reply:
+                            response = reply.read()
+                    if count > 3:
+                        self.assertEqual(response, b"")
+                    else:
+                        self.assertEqual(response, struct.pack("<4sII", b"BTZR", 3, 6))
+                    os.set_blocking(rfd, False)
+                    self.assertEqual(reader.read(1), b"")
+        self.assertEqual(bz.ping_socket(self.sock), self.srv.pid)
+
+    def test_worker_key_and_native_environment_agree(self):
+        # An absent cwd distinguishes a rejection before fork from one
+        # during child setup, without opening a TeX input or output file.
+        cwd = self.root / "absent-directory"
+        argv = [str(self.engine)]
+        for key in bz.IMMUTABLE_ENV_KEYS:
+            with self.subTest(key=key):
+                env = {**self.env, key: self.env.get(key, "") + "-different"}
+                kind, code = bz.run_over_socket(self.sock, argv, cwd=cwd, env=env)
+                self.assertEqual((kind, bz.REJECT_REASONS[code]), (bz.RESP_REJECT, "env_mismatch"))
+        dynamic = {**self.env, "TEXINPUTS": "./other:"}
+        self.assertEqual(bz.immutable_env_subset(dynamic), bz.immutable_env_subset(self.env))
+        kind, code = bz.run_over_socket(self.sock, argv, cwd=cwd, env=dynamic)
+        self.assertEqual((kind, bz.REJECT_REASONS[code]), (bz.RESP_REJECT, "cwd_error"))
+
     def test_concurrent_preamble_zygote_with_native_fonts(self):
         example = ts.PROFILING_DIR / "preamble-example"
         if not example.is_dir():
@@ -461,7 +493,7 @@ class BangTexZygoteTests(unittest.TestCase):
         copy_fmt = td / "mutable.fmt"
         shutil.copyfile(self.fmt, copy_fmt)
         mut_sock = td / "mut.sock"
-        mut_srv = _start_raw_zygote(self.engine, copy_fmt, mut_sock, self.env)
+        mut_srv = start_zygote(self.engine, copy_fmt, mut_sock, self.env)
         try:
             ok1 = subprocess.run(
                 [str(self.engine), f"-zygote-socket={mut_sock}", "-zygote-require",
@@ -533,6 +565,35 @@ class BangTexZygoteTests(unittest.TestCase):
         self.assertIsNotNone(bz.ping_socket(self.sock))
         _, rc, _ = compile_worker(99)
         self.assertEqual(rc, 0)
+
+    def test_supervisor_preamble_uses_the_disk_cache_environment(self):
+        import bangtex_preamble as pre
+
+        td = Path(tempfile.mkdtemp(dir=self.root))
+        project = td / "project"
+        project.mkdir()
+        doc = project / "main.tex"
+        doc.write_text("\\input{pre.tex}\n\\begin{document}OK\\end{document}\n")
+        (project / "pre.tex").write_text(pre.GUARD + "\n\\documentclass{article}\n")
+        config = project / "pre.json"
+        config.write_text(json.dumps({"static": True, "preamble": "pre.tex"}))
+        state = td / "state"
+        self.addCleanup(bz.stop_supervisor, state)
+
+        def ensure(**overrides):
+            return bz.ensure_zygote(state, self.engine, self.fmt, doc=doc,
+                                    preamble_cache=td / "cache", preamble_config=config,
+                                    env={**self.env, **overrides})
+
+        first = ensure()
+        self.assertFalse(first["preamble_hit"])
+        self.assertTrue(ensure(PWD=str(td))["preamble_hit"])
+        self.assertEqual(bz.supervisor_status(state)["cached_preambles"], 1)
+        # A program-specific search path affects preamble lookup even though
+        # it does not belong to the engine's immutable startup environment.
+        other = ensure(TEXINPUTS_xelatex=f"{project}:")
+        self.assertFalse(other["preamble_hit"])
+        self.assertNotEqual(first["fmt"], other["fmt"])
 
     def test_supervisor_inotify_invalidation_and_multipass_preamble(self):
         td = Path(tempfile.mkdtemp(dir=self.root))

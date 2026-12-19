@@ -160,6 +160,29 @@ class LiveProject(ProjectFixture):
     def build(self):
         return pre.materialize(self.engine, self.fmt, self.doc, self.config, self.cache)
 
+    def test_snapshot_uses_request_environment_and_validated_dependencies(self):
+        request = {**os.environ, "BANGTEX_PREAMBLE_CHECK": "0"}
+        # The supervisor may have started with a different TeX installation.
+        with patch.dict(os.environ, TEXMFCNF=str(self.root / "absent")):
+            def prepare():
+                return pre.prepare(self.engine, self.fmt, self.doc, self.config,
+                                   self.cache, env=request)
+
+            built, hit = prepare()
+            self.assertFalse(hit)
+            cached, hit = prepare()
+            self.assertTrue(hit)
+            self.assertEqual(built, cached)
+            self.assertEqual(os.environ["TEXMFCNF"], str(self.root / "absent"))
+        self.assertIn(self.local, cached.files)
+        self.assertIn(self.config, cached.files)
+        self.assertIn(self.header, cached.files)
+        self.assertTrue(any(path.name == "article.cls" for path in cached.files))
+        self.doc.write_text("% comment\n\\input{pre.tex}\nEdited body with ^^ escapes\n")
+        self.assertTrue(cached.matches(self.doc))
+        self.doc.write_text("% ^^ escape before input\n\\input{pre.tex}\n")
+        self.assertFalse(cached.matches(self.doc))
+
     def test_hits_dependency_rebuild_damage_and_first_error(self):
         self.tool("built")
         self.doc.write_text(self.doc.read_text().replace("Hello.", "New body."))
