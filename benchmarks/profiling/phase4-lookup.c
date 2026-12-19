@@ -89,12 +89,12 @@ void __wrap_hash_insert_normalized(hash_table_type *t, const_string k, const_str
     if (counters[DATABASE].start) record(INSERT, start);
 }
 extern void __real_hash_insert_db(hash_table_type *, hash_element_type **, const_string,
-                                  size_t, const_string);
+                                  size_t, const_string, union hash_db_block **);
 void __wrap_hash_insert_db(hash_table_type *t, hash_element_type **tails, const_string k,
-                           size_t len, const_string v)
+                           size_t len, const_string v, union hash_db_block **blocks)
 {
     ns start = now();
-    __real_hash_insert_db(t,tails,k,len,v);
+    __real_hash_insert_db(t,tails,k,len,v,blocks);
     if (counters[DATABASE].start) record(INSERT, start);
 }
 BT_WRAP_DECL(read_line);

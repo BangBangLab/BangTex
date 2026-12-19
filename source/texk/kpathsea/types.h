@@ -299,6 +299,8 @@ typedef struct kpathsea_instance {
     boolean fast_lsr;
     /* Optional extra dependencies for the private preamble recorder. */
     p_record_input record_preload_input;
+    /* Private storage for this instance's bulk-loaded ls-R entries. */
+    union hash_db_block *db_blocks;
 } kpathsea_instance;
 
 /* these come from kpathsea.c */

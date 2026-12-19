@@ -128,6 +128,7 @@ kpathsea_finish (kpathsea kpse)
     if (kpse == kpse_def)
         return;
 #endif
+    hash_release_db (kpse->db_blocks);
     free (kpse);
 }
 

@@ -68,9 +68,12 @@ extern void hash_insert_normalized (hash_table_type *table,
                                                const_string value);
 
 /* Only for a fresh filename database. TAILS starts zeroed and is private
-   to a single uninterrupted series of inserts. */
+   to a single uninterrupted series of inserts. BLOCKS owns its nodes. */
+union hash_db_block;
 extern void hash_insert_db (hash_table_type *table, hash_element_type **tails,
-                            const_string key, size_t length, const_string value);
+                            const_string key, size_t length, const_string value,
+                            union hash_db_block **blocks);
+extern void hash_release_db (union hash_db_block *blocks);
 
 #endif /* MAKE_KPSE_DLL */
 

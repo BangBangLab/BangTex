@@ -16,11 +16,11 @@ bt_san_flags = -fsanitize=address,undefined -fno-omit-frame-pointer -O1 -g
 bt_san_link = $(LIBTOOL) --tag=CXX --mode=link $(CXX) -Xcompiler -no-pie -Xcompiler -fsanitize=address,undefined
 
 bt_replace_interp_objs = $(subst xetex-xetex0.o,$(1),$(subst xetex-xetexini.o,$(2),$(xetex_OBJECTS)))
-bt_san_core_objs = $(subst xetexdir/xetex-xetexextra.o,$(OUT)/extra.o,$(call bt_replace_interp_objs,$(OUT)/core.o,$(OUT)/ini.o))
+bt_san_core_objs = $(subst xetexdir/xetex-xetexextra.o,$(OUT)/extra.o,$(call bt_replace_interp_objs,$(OUT)/core.o,$(OUT)/ini.o)) $(OUT)/eqtb.o
 
 # Complete list of BangTex-modified Kpathsea and libxetex C++ sources for sanitizers.
-bt_kpse_san_files = cnf db dir expand hash pathsearch str-list tex-file tex-make
-bt_xetex_cpp_san_files = XeTeXFontInst XeTeXFontMgr_FC XeTeXLayoutInterface
+bt_kpse_san_files = cnf db dir expand hash kpathsea pathsearch str-list tex-file tex-make
+bt_xetex_cpp_san_files = XeTeXFontInst XeTeXFontMgr XeTeXFontMgr_FC XeTeXLayoutInterface
 
 # Compatibility aliases used by existing phase Makefiles.
 phase1_cc = $(bt_cc)
@@ -31,6 +31,7 @@ san_objects = $(bt_san_core_objs)
 
 # Compile BangTex format transport + Web2C bridge with sanitizers into $(OUT).
 bt_compile_san_format_objs = \
+	$(bt_libxetex_cc) $(bt_san_flags) -c $(xe_dir)/bangtex-eqtb.c -o $(OUT)/eqtb.o && \
 	$(bt_libxetex_cc) $(bt_san_flags) -c $(xe_dir)/bangtex-format.c -o $(OUT)/stream.o && \
 	$(bt_libxetex_cc) $(bt_san_flags) -c $(xe_dir)/bangtex-format-web.c -o $(OUT)/adapter.o && \
 	$(bt_libxetex_cc) $(bt_san_flags) -c $(xe_dir)/format-prefetch.c -o $(OUT)/prefetch.o && \

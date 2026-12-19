@@ -211,7 +211,7 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
            been case-smashed to lowercase where appropriate.
         */
         if (tails && len <= (size_t) -1 - sizeof (hash_element_type) - 1)
-          hash_insert_db (table, tails, line, len, cur_dir);
+          hash_insert_db (table, tails, line, len, cur_dir, &kpse->db_blocks);
         else
           hash_insert_normalized (table, xstrdup (line), cur_dir);
         dir_used = true;

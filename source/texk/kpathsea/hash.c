@@ -19,6 +19,7 @@
 #include <kpathsea/config.h>
 #include <kpathsea/c-ctype.h>
 #include <limits.h>
+#include <stddef.h>
 
 #include <kpathsea/hash.h>
 #include <kpathsea/str-list.h>
@@ -161,14 +162,71 @@ hash_db (hash_table_type table, const_string key, size_t length)
   return n;
 }
 
+/* ls-R nodes live as long as the database.  Align both the first node
+   after the block header and each following node, without assuming the
+   alignment or size of a pointer.  */
+union hash_db_block {
+  hash_element_type alignment;
+  struct {
+    union hash_db_block *previous;
+    char *next;
+    size_t left;
+  } pool;
+};
+
+struct db_alignment {
+  char pad;
+  hash_element_type node;
+};
+
+static hash_element_type *
+db_node (union hash_db_block **blocks, size_t bytes)
+{
+  union hash_db_block *b = *blocks;
+  size_t align = offsetof (struct db_alignment, node);
+  size_t padding = (align - bytes % align) % align;
+  hash_element_type *node;
+
+  if (!b || b->pool.left < bytes) {
+    size_t size = bytes > 65536 ? bytes : 65536;
+    if (size > (size_t) -1 - sizeof (*b))
+      FATAL ("ls-R entry too long");
+    b = xmalloc (sizeof (*b) + size);
+    b->pool.previous = *blocks;
+    b->pool.next = (char *) (b + 1);
+    b->pool.left = size;
+    *blocks = b;
+  }
+  node = (hash_element_type *) b->pool.next;
+  b->pool.left -= bytes;
+  if (b->pool.left < padding)
+    b->pool.left = 0;
+  else {
+    b->pool.next += bytes + padding;
+    b->pool.left -= padding;
+  }
+  return node;
+}
+
+void
+hash_release_db (union hash_db_block *blocks)
+{
+  while (blocks) {
+    union hash_db_block *previous = blocks->pool.previous;
+    free (blocks);
+    blocks = previous;
+  }
+}
+
 /* A single owner for the node and its filename. The directory remains
    shared by all its files. The normal hash and lookup order are unchanged.  */
 void
 hash_insert_db (hash_table_type *table, hash_element_type **tails,
-                const_string key, size_t length, const_string value)
+                const_string key, size_t length, const_string value,
+                union hash_db_block **blocks)
 {
   unsigned n = hash_db (*table, key, length);
-  hash_element_type *node = (hash_element_type *) xmalloc (sizeof (*node) + length + 1);
+  hash_element_type *node = db_node (blocks, sizeof (*node) + length + 1);
 
   node->key = memcpy (node + 1, key, length + 1);
   node->value = value;
@@ -197,8 +255,10 @@ hash_remove (hash_table_type *table,  const_string key,
   if (p) {
     /* We found something, remove it from the chain.  */
     if (q) q->next = p->next; else table->buckets[n] = p->next;
-    /* We cannot dispose of the contents.  */
-    free (p);
+    /* Only ls-R nodes have an inline key. Their block can still contain
+       live entries. Dynamically inserted nodes are individually owned. */
+    if (p->key != (const_string) (p + 1))
+      free (p);
   }
 }
 

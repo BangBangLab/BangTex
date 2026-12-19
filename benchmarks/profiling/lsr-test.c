@@ -28,6 +28,7 @@ check_buckets (unsigned size)
 {
   hash_table_type reference = hash_create (size);
   hash_table_type test = hash_create (size);
+  union hash_db_block *blocks = NULL;
   hash_element_type **tails = calloc (size, sizeof (*tails));
   unsigned i, j, seed = 12345;
   char key[1025];
@@ -42,7 +43,7 @@ check_buckets (unsigned size)
       key[i - 1] = (char) (128 + i % 128);
     key[i] = 0;
     hash_insert_normalized (&reference, xstrdup (key), "directory");
-    hash_insert_db (&test, tails, key, i, "directory");
+    hash_insert_db (&test, tails, key, i, "directory", &blocks);
   }
   for (i = 0; i < size; i++) {
     hash_element_type *a = reference.buckets[i], *b = test.buckets[i];
@@ -54,12 +55,11 @@ check_buckets (unsigned size)
       free ((void *) a->key);
       free (a);
       a = next;
-      next = b->next;
-      free (b);
-      b = next;
+      b = b->next;
     }
     assert (!b);
   }
+  hash_release_db (blocks);
   free (reference.buckets);
   free (test.buckets);
   free (tails);
@@ -108,11 +108,21 @@ main (int argc, char **argv)
   long_name[70000] = 0;
   check_line (kpse->db, long_name);
   free (long_name);
+  /* Remove a bulk-loaded node and a dynamically inserted collision.
+     The remaining directory in the same bucket must still be live.  */
+  hash_remove (&kpse->db, "ac.tex", "a/first/");
+  hash_remove (&kpse->db, "ac.tex", "generated/");
+  hits = hash_lookup (kpse->db, "ac.tex");
+  assert (hits && hits[0] && !hits[1] && STREQ (hits[0], "b/last/"));
+  free (hits);
+  check_line (kpse->db, "boundary.tex");
+  assert ((kpse->db_blocks != NULL) == (kpse->fast_lsr && !fail));
   if (kpse->fast_lsr && !fail) {
     check_buckets (1);
     check_buckets (DB_HASH_SIZE);
     check_buckets (65536);
     check_buckets (65537);
   }
+  kpathsea_finish (kpse);
   return 0;
 }
