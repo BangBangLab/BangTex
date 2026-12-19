@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-19",
+  "method": {
+    "build": "GCC -O2, bundled libraries, engine defaults, matching prebuilt private gzip formats",
+    "format_selection": "The original XeTeX rejects the BangTex format with a pool mismatch. Each engine uses its own xelatex.fmt.",
+    "workload": "benchmarks/profiling/phase2.py checked, full catalog, PDF on every pass in a fresh job directory, including external tools",
+    "validation": "Every warmup and timed sample matched the input and oracle digests in phase12-validation.json (full).",
+    "order": "benchmarks/profiling/common.py paired_trials, 1 warmup pair excluded, then 6 alternating AB/BA pairs per project. A is XeTeX.",
+    "scheduling": "Each pair runs serially on two logical CPUs. Projects run concurrently on disjoint CPU sets. Other build work overlapped.",
+    "timing": "Sum of step wall times, excluding format generation, staging and output checks. gain_pct = 100 * (1 - median(B) / median(A)).",
+    "peak_kib": "Maximum wait4 peak RSS among the steps of one build."
+  },
+  "environment": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "logical_cpus": 64,
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    },
+    "tools": {
+      "driver": "This is xdvipdfmx Version 20220710 by the DVIPDFMx project team,",
+      "renderer": "pdftoppm version 24.02.0",
+      "pdfinfo": "pdfinfo version 24.02.0",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftohtml": "pdftohtml version 24.02.0",
+      "bibtex": "BibTeX 0.99d (TeX Live 2023/Debian)"
+    }
+  },
+  "xetex": {
+    "engine_sha256": "cabeca3ad96f4788983c5f1175fdadce1987c100d976e5bd3a67f195c0458901",
+    "format_sha256": "fd087d56fb9ac791171f0944fb1acdd3498442a5fa011d76b2a204b4928a835e",
+    "engine_version": "XeTeX 3.14159265-2.6-0.999992 (TeX Live 2015/dev)",
+    "revision": "bc89c789954895be24c4ca0a042a5d5a184db566"
+  },
+  "bangtex": {
+    "engine_sha256": "3531e85f8b33373234ae0a160ff28c2173a3d4b851a60bc38020b469b13374fe",
+    "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "engine_version": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)",
+    "revision": "b83c621918f286c323ffd70adc452eabd8b81515"
+  },
+  "cases": {
+    "startup-page": {
+      "cpu_affinity": [
+        2,
+        3
+      ],
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8",
+      "pages": 1,
+      "passes": 1,
+      "comparison": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -229.97358161956072,
+        "gain_pct": 37.84585066334628
+      },
+      "xetex": {
+        "wall_s": [
+          0.6081043360754848,
+          0.6212879968807101,
+          0.6084409570321441,
+          0.5993021689355373,
+          0.6070527490228415,
+          0.6072129448875785
+        ],
+        "peak_kib": [
+          218088,
+          217836,
+          218164,
+          218052,
+          218164,
+          217600
+        ]
+      },
+      "bangtex": {
+        "wall_s": [
+          0.3762160427868366,
+          0.3783701974898577,
+          0.37969137355685234,
+          0.37965162191540003,
+          0.37699992023408413,
+          0.3722797343507409
+        ],
+        "peak_kib": [
+          83732,
+          83564,
+          83664,
+          83272,
+          83672,
+          83704
+        ]
+      }
+    },
+    "macro-expansion": {
+      "cpu_affinity": [
+        10,
+        11
+      ],
+      "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+      "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1",
+      "pages": 1,
+      "passes": 1,
+      "comparison": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -272.4268236197531,
+        "gain_pct": 12.994727176756182
+      },
+      "xetex": {
+        "wall_s": [
+          2.0984202548861504,
+          2.073829296976328,
+          2.0944622876122594,
+          2.0784632079303265,
+          2.1690377295017242,
+          2.1168559193611145
+        ],
+        "peak_kib": [
+          218168,
+          217908,
+          217588,
+          217532,
+          218076,
+          218128
+        ]
+      },
+      "bangtex": {
+        "wall_s": [
+          1.8176338849589229,
+          1.8199380552396178,
+          1.842394788749516,
+          1.8280908400192857,
+          1.7981143230572343,
+          1.8600239837542176
+        ],
+        "peak_kib": [
+          83388,
+          83292,
+          83568,
+          83296,
+          83676,
+          83576
+        ]
+      }
+    },
+    "ieee-paper": {
+      "cpu_affinity": [
+        6,
+        7
+      ],
+      "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+      "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83",
+      "pages": 1,
+      "passes": 2,
+      "comparison": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -482.3257396928966,
+        "gain_pct": 37.00399336364152
+      },
+      "xetex": {
+        "wall_s": [
+          1.3054694077000022,
+          1.327948922291398,
+          1.312722229398787,
+          1.2982144951820374,
+          1.2937790378928185,
+          1.3014153949916363
+        ],
+        "peak_kib": [
+          220212,
+          220220,
+          220320,
+          220340,
+          220312,
+          219728
+        ]
+      },
+      "bangtex": {
+        "wall_s": [
+          0.8387844869866967,
+          0.8299853801727295,
+          0.8208503723144531,
+          0.8213829509913921,
+          0.8205754421651363,
+          0.8181828586384654
+        ],
+        "peak_kib": [
+          86080,
+          86144,
+          86460,
+          86336,
+          86348,
+          86208
+        ]
+      }
+    },
+    "polyglot-math": {
+      "cpu_affinity": [
+        16,
+        17
+      ],
+      "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+      "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b",
+      "pages": 6,
+      "passes": 2,
+      "comparison": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -638.5213024914265,
+        "gain_pct": 28.992251573736226
+      },
+      "xetex": {
+        "wall_s": [
+          2.2318272721022367,
+          2.2006262335926294,
+          2.1934057399630547,
+          2.2041458543390036,
+          2.196908871643245,
+          2.2259116638451815
+        ],
+        "peak_kib": [
+          237116,
+          237008,
+          237172,
+          236752,
+          237116,
+          237000
+        ]
+      },
+      "bangtex": {
+        "wall_s": [
+          1.5700299413874745,
+          1.5675035445019603,
+          1.5615368150174618,
+          1.5601778095588088,
+          1.5661926679313183,
+          1.5577236916869879
+        ],
+        "peak_kib": [
+          103288,
+          103024,
+          102920,
+          103260,
+          103096,
+          103120
+        ]
+      }
+    },
+    "ams-guide": {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+      "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f",
+      "pages": 39,
+      "passes": 3,
+      "comparison": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -975.307262968272,
+        "gain_pct": 31.80863165257599
+      },
+      "xetex": {
+        "wall_s": [
+          3.126213639974594,
+          3.0583604415878654,
+          3.055935636162758,
+          3.0680465577170253,
+          3.1058259969577193,
+          3.0642968490719795
+        ],
+        "peak_kib": [
+          223428,
+          223280,
+          222912,
+          223336,
+          223076,
+          223336
+        ]
+      },
+      "bangtex": {
+        "wall_s": [
+          2.0996435582637787,
+          2.08799537923187,
+          2.0835136445239186,
+          2.0885934503749013,
+          2.1311849085614085,
+          2.0931354304775596
+        ],
+        "peak_kib": [
+          88964,
+          88836,
+          88876,
+          88756,
+          88684,
+          88912
+        ]
+      }
+    },
+    "thu-dissertation": {
+      "cpu_affinity": [
+        30,
+        31
+      ],
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881",
+      "pages": 34,
+      "passes": 4,
+      "comparison": {
+        "pairs": 6,
+        "wins": 6,
+        "delta_ms": -1905.4032764397562,
+        "gain_pct": 22.35570175311723
+      },
+      "xetex": {
+        "wall_s": [
+          8.490270662121475,
+          8.534811754710972,
+          8.526151274330914,
+          8.551888212561607,
+          8.519444718956947,
+          8.520088628865778
+        ],
+        "peak_kib": [
+          295732,
+          295952,
+          295748,
+          295952,
+          295668,
+          296020
+        ]
+      },
+      "bangtex": {
+        "wall_s": [
+          6.596879831515253,
+          6.689129871316254,
+          6.643360306508839,
+          6.606376686133444,
+          6.614374523982406,
+          6.6210588263347745
+        ],
+        "peak_kib": [
+          162616,
+          162504,
+          162692,
+          162748,
+          162504,
+          162716
+        ]
+      }
+    }
+  }
+}
