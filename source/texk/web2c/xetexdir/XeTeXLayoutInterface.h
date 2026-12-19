@@ -115,6 +115,7 @@ int layoutChars(XeTeXLayoutEngine engine, uint16_t* chars, int32_t offset, int32
 void getGlyphs(XeTeXLayoutEngine engine, uint32_t* glyphs);
 void getGlyphAdvances(XeTeXLayoutEngine engine, float *advances);
 void getGlyphPositions(XeTeXLayoutEngine engine, FloatPoint* positions);
+float getPackedGlyphs(XeTeXLayoutEngine engine, FixedPoint* locations, uint16_t* glyphs);
 
 float getPointSize(XeTeXLayoutEngine engine);
 

@@ -814,37 +814,60 @@ getGlyphAdvances(XeTeXLayoutEngine engine, float advances[])
     }
 }
 
-void
-getGlyphPositions(XeTeXLayoutEngine engine, FloatPoint positions[])
+/* Store each glyph origin, then return the final pen position. */
+template<typename Store>
+static FloatPoint
+convertGlyphPositions(XeTeXLayoutEngine engine, int glyphCount, Store store)
 {
-    int glyphCount = hb_buffer_get_length(engine->hbBuffer);
-    hb_glyph_position_t *hbPositions = hb_buffer_get_glyph_positions(engine->hbBuffer, NULL);
-
+    hb_glyph_position_t* hbPositions = hb_buffer_get_glyph_positions(engine->hbBuffer, NULL);
+    const bool vertical = engine->font->getLayoutDirVertical();
+    const bool transform = engine->extend != 1.0 || engine->slant != 0.0;
     float x = 0, y = 0;
+    FloatPoint position;
+    /* XeTeX uses negative x for forward vertical movement and negative y for up. */
 
-    if (engine->font->getLayoutDirVertical()) {
-        for (int i = 0; i < glyphCount; i++) {
-            positions[i].x = -engine->font->unitsToPoints(x + hbPositions[i].y_offset); /* negative is forwards */
-            positions[i].y =  engine->font->unitsToPoints(y - hbPositions[i].x_offset);
+    for (int i = 0; i < glyphCount; ++i) {
+        if (vertical) {
+            position.x = -engine->font->unitsToPoints(x + hbPositions[i].y_offset);
+            position.y =  engine->font->unitsToPoints(y - hbPositions[i].x_offset);
             x += hbPositions[i].y_advance;
             y += hbPositions[i].x_advance;
-        }
-        positions[glyphCount].x = -engine->font->unitsToPoints(x);
-        positions[glyphCount].y =  engine->font->unitsToPoints(y);
-    } else {
-        for (int i = 0; i < glyphCount; i++) {
-            positions[i].x =  engine->font->unitsToPoints(x + hbPositions[i].x_offset);
-            positions[i].y = -engine->font->unitsToPoints(y + hbPositions[i].y_offset); /* negative is upwards */
+        } else {
+            position.x =  engine->font->unitsToPoints(x + hbPositions[i].x_offset);
+            position.y = -engine->font->unitsToPoints(y + hbPositions[i].y_offset);
             x += hbPositions[i].x_advance;
             y += hbPositions[i].y_advance;
         }
-        positions[glyphCount].x =  engine->font->unitsToPoints(x);
-        positions[glyphCount].y = -engine->font->unitsToPoints(y);
+        if (transform)
+            position.x = position.x * engine->extend - position.y * engine->slant;
+        store(i, position);
     }
 
-    if (engine->extend != 1.0 || engine->slant != 0.0)
-        for (int i = 0; i <= glyphCount; ++i)
-            positions[i].x = positions[i].x * engine->extend - positions[i].y * engine->slant;
+    position.x = vertical ? -engine->font->unitsToPoints(x) : engine->font->unitsToPoints(x);
+    position.y = vertical ? engine->font->unitsToPoints(y) : -engine->font->unitsToPoints(y);
+    if (transform)
+        position.x = position.x * engine->extend - position.y * engine->slant;
+    return position;
+}
+
+void
+getGlyphPositions(XeTeXLayoutEngine engine, FloatPoint positions[])
+{
+    int count = hb_buffer_get_length(engine->hbBuffer);
+    positions[count] = convertGlyphPositions(engine, count,
+        [positions](int i, FloatPoint p) { positions[i] = p; });
+}
+
+float
+getPackedGlyphs(XeTeXLayoutEngine engine, FixedPoint locations[], uint16_t glyphs[])
+{
+    int count = hb_buffer_get_length(engine->hbBuffer);
+    hb_glyph_info_t* info = hb_buffer_get_glyph_infos(engine->hbBuffer, NULL);
+    return convertGlyphPositions(engine, count, [=](int i, FloatPoint p) {
+        locations[i].x = D2Fix(p.x);
+        locations[i].y = D2Fix(p.y);
+        glyphs[i] = info[i].codepoint;
+    }).x;
 }
 
 float

@@ -1,0 +1,19 @@
+\documentclass{article}
+\font\plainface="[DejaVuSans.ttf]/OT:+liga" at 10pt
+\font\tilted="[DejaVuSans.ttf]/OT:extend=1.25;slant=0.2" at 10pt
+\font\spaced="[DejaVuSans.ttf]/OT:letterspace=1;extend=1.25;slant=0.2" at 10pt
+\font\verticalface="[FandolSong-Regular.otf]/OT:vertical" at 10pt
+\begin{document}
+\tracinglostchars=3
+\XeTeXgenerateactualtext=1
+\def\examples{%
+  \hbox{\plainface ffi Wo\char"0301 rd שָׁלוֹם \char"200B}%
+  \hbox{\tilted ffi Wo\char"0301 rd شَمس42אבג}%
+  \hbox{\spaced ffi Wo\char"0301 rd شَمس42אבג}%
+  \hbox{\verticalface 中文段落}%
+}
+\setbox0=\vbox{\XeTeXuseglyphmetrics=0 \examples}
+\setbox2=\vbox{\XeTeXuseglyphmetrics=1 \examples}
+\ifdim\wd0=\wd2\else\errmessage{Glyph metrics changed advance}\fi
+\copy2\copy0\box2
+\end{document}
