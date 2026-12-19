@@ -18,6 +18,7 @@
 
 #include <kpathsea/config.h>
 #include <kpathsea/c-ctype.h>
+#include <limits.h>
 
 #include <kpathsea/hash.h>
 #include <kpathsea/str-list.h>
@@ -133,13 +134,40 @@ hash_insert_normalized (hash_table_type *table,
     }
 }
 
+/* Delay the division for normalized ASCII filenames in ls-R.  Starting
+   with n <= 65535, fifteen steps give at most
+   (65535 + 127) * 2^15 - 127, which fits in a 32-bit unsigned.
+   For high bytes preserve the original char promotion and wraparound.  */
+static unsigned
+hash_db (hash_table_type table, const_string key, size_t length)
+{
+  unsigned n = 0;
+  const_string p = key;
+
+  if (UINT_MAX < 4294967295UL || table.size > 65536UL)
+    return hash_normalized (table, key);
+
+  while (length) {
+    size_t count = length > 15 ? 15 : length;
+    length -= count;
+    while (count--) {
+      unsigned c = *p++;
+      if (c > 127)
+        return hash_normalized (table, key);
+      n = n + n + c;
+    }
+    n %= table.size;
+  }
+  return n;
+}
+
 /* A single owner for the node and its filename. The directory remains
    shared by all its files. The normal hash and lookup order are unchanged.  */
 void
 hash_insert_db (hash_table_type *table, hash_element_type **tails,
                 const_string key, size_t length, const_string value)
 {
-  unsigned n = hash_normalized (*table, key);
+  unsigned n = hash_db (*table, key, length);
   hash_element_type *node = (hash_element_type *) xmalloc (sizeof (*node) + length + 1);
 
   node->key = memcpy (node + 1, key, length + 1);

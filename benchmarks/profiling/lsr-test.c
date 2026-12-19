@@ -20,6 +20,51 @@ __wrap_calloc (size_t n, size_t size)
   return __real_calloc (n, size);
 }
 
+/* Check every bucket and every link against the original insert routine.
+   Include the block boundaries, a non-ASCII suffix after several complete
+   blocks, the worst ASCII byte, and a table larger than the fast limit.  */
+static void
+check_buckets (unsigned size)
+{
+  hash_table_type reference = hash_create (size);
+  hash_table_type test = hash_create (size);
+  hash_element_type **tails = calloc (size, sizeof (*tails));
+  unsigned i, j, seed = 12345;
+  char key[1025];
+
+  assert (tails);
+  for (i = 0; i < 1025; i++) {
+    for (j = 0; j < i; j++) {
+      seed = 1664525U * seed + 1013904223U;
+      key[j] = i % 3 == 0 ? 127 : 1 + ((seed >> 16) % 127);
+    }
+    if (i % 3 == 2)
+      key[i - 1] = (char) (128 + i % 128);
+    key[i] = 0;
+    hash_insert_normalized (&reference, xstrdup (key), "directory");
+    hash_insert_db (&test, tails, key, i, "directory");
+  }
+  for (i = 0; i < size; i++) {
+    hash_element_type *a = reference.buckets[i], *b = test.buckets[i];
+    while (a) {
+      hash_element_type *next = a->next;
+      assert (b && STREQ (a->key, b->key) && STREQ (a->value, b->value));
+      if (!next)
+        assert (tails[i] == b);
+      free ((void *) a->key);
+      free (a);
+      a = next;
+      next = b->next;
+      free (b);
+      b = next;
+    }
+    assert (!b);
+  }
+  free (reference.buckets);
+  free (test.buckets);
+  free (tails);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -44,5 +89,11 @@ main (int argc, char **argv)
   free (hits);
   assert (!hash_lookup (kpse->db, "AC.tex"));
   assert (!hash_lookup (kpse->db, "ignored.tex"));
+  if (kpse->fast_lsr && !fail) {
+    check_buckets (1);
+    check_buckets (DB_HASH_SIZE);
+    check_buckets (65536);
+    check_buckets (65537);
+  }
   return 0;
 }
