@@ -1,0 +1,2523 @@
+{
+ "driver/beamer-conference/overlap-block-2.json": {
+  "default": [
+   2847.82,
+   2852.98,
+   2872.6,
+   2871.18,
+   2866.67,
+   2855.9
+  ],
+  "early": [
+   2853.77,
+   2897.54,
+   2866.48,
+   2876.84,
+   2845.0,
+   2834.29
+  ]
+ },
+ "driver/beamer-conference/timing.json": {
+  "times": {
+   "pdf": [
+    2851.0,
+    2834.6,
+    2846.3,
+    2847.8
+   ],
+   "xdv": [
+    2787.0,
+    2803.2,
+    2807.0,
+    2807.9
+   ]
+  },
+  "sha256": "77c03b86f6a2604544d172e7d4a0f142bf49bc6057ca68b5bd463fec6cbd95b1",
+  "xdv": "1c3e4619904a09db1518b55dc4510ffc4d212e843aff855c9d9e9a13249710c6"
+ },
+ "driver/bilingual-thesis/overlap-block-1.json": {
+  "default": [
+   274.85,
+   278.42,
+   275.76,
+   277.59,
+   275.57,
+   276.74
+  ],
+  "early": [
+   278.59,
+   281.62,
+   278.26,
+   283.34,
+   283.5,
+   287.3
+  ]
+ },
+ "driver/bilingual-thesis/overlap-block-2.json": {
+  "default": [
+   258.93,
+   256.1,
+   256.32,
+   257.55,
+   258.51,
+   259.66
+  ],
+  "early": [
+   223.72,
+   221.25,
+   223.29,
+   221.06,
+   222.69,
+   222.18
+  ]
+ },
+ "driver/bilingual-thesis/timing.json": {
+  "times": {
+   "pdf": [
+    258.1,
+    260.6,
+    261.2,
+    256.6
+   ],
+   "xdv": [
+    50.6,
+    50.1,
+    51.1,
+    49.9
+   ]
+  },
+  "sha256": "d928d039f9a39157cfb4bbbaa96bcac5646f293ecf66826815cb43b31effe9eb",
+  "xdv": "2e8c5527d7d3593a21fc09d28223177f38e43eedd08568585a8e03a73b4bdc96"
+ },
+ "driver/chess-lecture/timing.json": {
+  "times": {
+   "pdf": [
+    5876.8,
+    5891.8,
+    5868.1,
+    5920.0
+   ],
+   "xdv": [
+    5864.7,
+    5891.8,
+    5857.6,
+    5809.2
+   ]
+  },
+  "sha256": "1ec39d0d6a2dbde34c0910af3a77bd3a3651582842de6cc1c86c0ec6d24d2e0a",
+  "xdv": "918871cc1ad0591a9de912d021fbc795aad0213b0b3ed7d0cf55a2dc0f171b56"
+ },
+ "driver/exam-table/overlap-block-1.json": {
+  "default": [
+   350.85,
+   362.01,
+   358.16,
+   352.09,
+   350.62,
+   354.25
+  ],
+  "early": [
+   357.58,
+   357.77,
+   358.11,
+   357.1,
+   357.29,
+   357.09
+  ]
+ },
+ "driver/exam-table/overlap-block-2.json": {
+  "default": [
+   352.76,
+   349.54,
+   350.62,
+   348.9,
+   342.92,
+   352.32
+  ],
+  "early": [
+   216.42,
+   212.48,
+   214.0,
+   210.08,
+   211.8,
+   210.19
+  ]
+ },
+ "driver/exam-table/timing.json": {
+  "times": {
+   "pdf": [
+    350.8,
+    351.1,
+    346.4,
+    348.0
+   ],
+   "xdv": [
+    136.0,
+    137.1,
+    136.8,
+    137.1
+   ]
+  },
+  "sha256": "bb62acf8827d9f103b859e579f60abd28e3df1cc412de731a41ff59d40e54d51",
+  "xdv": "1f67594a47b31839e353381aa613f8055d11a427d9a73bbcd9c04d4129501eb5"
+ },
+ "driver/leaf-samples.txt": [
+  "beamer-conference sample 8507 [('expand', 33.9), ('maincontrol', 29.0), ('zscantoks', 10.4), ('scanint', 3.9), ('prefixedcommand', 3.7), ('macrocall', 3.1), ('passtext', 2.6), ('getxtoken', 1.9), ('gettoken', 1.7), ('getnext', 1.7), ('getrtoken', 1.3), ('thetoks', 0.8), ('zshowtokenlist', 0.7), ('zgeqdefine', 0.6), ('unsave', 0.6), ('zscankeyword', 0.6)]",
+  "expand 2883 [('0x1f940', 144), ('0x1f9c4', 136), ('0x58a0', 74), ('0x57f7', 71), ('0xb1', 70), ('0xea4', 62), ('0x1f945', 55), ('0x1c686', 46), ('0x57d9', 34), ('0xdc2', 33)]",
+  "maincontrol 2469 [('0xd09', 125), ('0xd7b', 114), ('0x161', 108), ('0x7922', 97), ('0x637', 88), ('0xd3', 82), ('0x43e', 75), ('0x42a', 72), ('0xdd6', 72), ('0x897', 66)]",
+  "zscantoks 888 [('0x4aa', 109), ('0x29e', 51), ('0x51e', 41), ('0x243', 40), ('0x4cf', 28), ('0x5dd', 17), ('0x335', 17), ('0x408', 16), ('0x223', 16), ('0x248', 14)]",
+  "scanint 330 [('0x8598', 25), ('0x6e', 19), ('0x8489', 12), ('0x128', 11), ('0xf2', 10), ('0x8c3c', 9), ('0x50', 8), ('0xb3', 6), ('0x73', 6), ('0x859d', 6)]",
+  "prefixedcommand 317 [('0x29b', 69), ('0x446', 29), ('0x387', 14), ('0x370', 13), ('0x82', 11), ('0x0', 8), ('0x2a9', 7), ('0xa', 7), ('0x296', 6), ('0x39', 6)]",
+  "bilingual-thesis sample 118 [('maincontrol', 33.9), ('other/dso', 12.7), ('expand', 10.2), ('macrocall', 9.3), ('endname', 5.9), ('zscantoks', 5.1), ('scanint', 3.4), ('zgeqdefine', 2.5), ('getnext', 2.5), ('prefixedcommand', 1.7), ('getxtoken', 1.7), ('thetoks', 1.7), ('zdoregistercommand', 1.7), ('mainbody', 0.8), ('layoutChars', 0.8), ('zprint', 0.8)]",
+  "maincontrol 40 [('0x982', 3), ('0x7922', 3), ('0x637', 3), ('0xf8e', 2), ('0xd09', 2), ('0x14f7', 1), ('0x37a', 1), ('0xda3', 1), ('0xd18', 1), ('0xe60', 1)]",
+  "other/dso 15 [('0x0', 15)]",
+  "expand 12 [('0xb1', 2), ('0x5605', 2), ('0x20489', 1), ('0x2d96', 1), ('0x57f7', 1), ('0x1f9e7', 1), ('0x1fa0b', 1), ('0x58b6', 1), ('0xdc2', 1), ('0x6cba', 1)]",
+  "macrocall 11 [('0x8f9', 2), ('0x886', 2), ('0x88c', 1), ('0x65a', 1), ('0x92d', 1), ('0x290', 1), ('0x909', 1), ('0xa19', 1), ('0x38a', 1)]",
+  "endname 7 [('0x4c5', 2), ('0x4f8', 1), ('0x3f6', 1), ('0x34d', 1), ('0x3e6', 1), ('0x432', 1)]",
+  "chess-lecture sample 17779 [('maincontrol', 32.5), ('expand', 20.3), ('zscantoks', 13.5), ('prefixedcommand', 7.2), ('thetoks', 7.1), ('passtext', 3.1), ('scanint', 2.5), ('macrocall', 2.4), ('zeqdefine', 1.9), ('getxtoken', 1.5), ('getnext', 1.4), ('gettoken', 1.2), ('getrtoken', 1.1), ('zgeqdefine', 0.7), ('backinput', 0.6), ('zscankeyword', 0.4)]",
+  "maincontrol 5774 [('0xd09', 446), ('0x637', 371), ('0x7922', 359), ('0xd7b', 240), ('0x161', 211), ('0xdd6', 206), ('0xd3', 161), ('0x42a', 140), ('0x8d9e', 127), ('0x43e', 123)]",
+  "expand 3613 [('0x1f940', 135), ('0xb1', 133), ('0x57f7', 129), ('0x1f9c4', 107), ('0xea4', 93), ('0x58a0', 79), ('0x1736d', 56), ('0x1c554', 52), ('0xdc2', 51), ('0x5a8c', 44)]",
+  "zscantoks 2398 [('0x4aa', 353), ('0x29e', 134), ('0x243', 109), ('0x51e', 91), ('0x2f9', 82), ('0x4bb', 71), ('0x4cf', 54), ('0x408', 52), ('0x248', 50), ('0xe5', 49)]",
+  "prefixedcommand 1281 [('0x29b', 899), ('0x2a9', 57), ('0x370', 30), ('0x446', 27), ('0x387', 19), ('0x82', 11), ('0xa', 9), ('0x39', 9), ('0x8f', 8), ('0x1ac', 6)]",
+  "thetoks 1254 [('0x282', 299), ('0x7b2', 217), ('0x7a1', 92), ('0x7d5', 88), ('0x2f5', 86), ('0x214', 46), ('0x293', 34), ('0x7c0', 27), ('0x252', 26), ('0x2fa', 20)]",
+  "exam-table sample 381 [('maincontrol', 52.0), ('thetoks', 12.6), ('expand', 8.1), ('prefixedcommand', 6.8), ('macrocall', 5.5), ('zscantoks', 3.9), ('scanint', 3.7), ('other/dso', 2.6), ('endname', 1.0), ('zgeqdefine', 0.8), ('getnext', 0.5), ('getxtoken', 0.5), ('scanexpr', 0.3), ('cf2_hintmap_build', 0.3), ('zscansomethinginternal', 0.3), ('backinput', 0.3)]",
+  "maincontrol 198 [('0x637', 25), ('0x7922', 21), ('0xd09', 21), ('0xdd6', 12), ('0xde8', 8), ('0xaf8', 7), ('0xd7b', 5), ('0xe50', 4), ('0xd0f', 4), ('0xd98', 4)]",
+  "thetoks 48 [('0x282', 19), ('0x2f5', 6), ('0x2fa', 5), ('0x293', 3), ('0x2a9', 2), ('0x28b', 2), ('0x226', 2), ('0x24c', 2), ('0x5a7', 1), ('0x313', 1)]",
+  "expand 31 [('0xea4', 2), ('0x1f9c4', 2), ('0x57d9', 2), ('0x60', 2), ('0x6e8a', 1), ('0x5847', 1), ('0xb4d', 1), ('0x58a0', 1), ('0x57f7', 1), ('0x20489', 1)]",
+  "prefixedcommand 26 [('0x29b', 20), ('0x2a9', 3), ('0x275', 1), ('0x446', 1), ('0x5b8', 1)]",
+  "macrocall 21 [('0x644', 3), ('0xbcf', 2), ('0x14a', 2), ('0x150', 1), ('0x968', 1), ('0x858', 1), ('0x854', 1), ('0x16e', 1), ('0x4da', 1), ('0x88c', 1)]",
+  "thu-dissertation sample 1327 [('maincontrol', 28.0), ('expand', 21.7), ('other/dso', 8.0), ('macrocall', 6.9), ('scanint', 4.0), ('zscantoks', 3.5), ('thetoks', 2.9), ('prefixedcommand', 2.3), ('endname', 2.2), ('getnext', 1.7), ('zcopynodelist', 1.4), ('passtext', 1.3), ('getxtoken', 1.1), ('zgeqdefine', 1.0), ('cf2_interpT2CharString', 1.0), ('gettoken', 0.9)]",
+  "maincontrol 371 [('0x637', 28), ('0xd09', 19), ('0x7922', 17), ('0x161', 16), ('0xdd6', 16), ('0xd7b', 14), ('0xd3', 12), ('0x43e', 10), ('0x42a', 9), ('0xaf8', 9)]",
+  "expand 288 [('0x58a0', 21), ('0xea4', 11), ('0x5605', 9), ('0x57f7', 9), ('0x5a8c', 6), ('0x56de', 6), ('0xec9', 5), ('0x57d9', 5), ('0xb1', 4), ('0x1736d', 4)]",
+  "other/dso 106 [('0x0', 106)]",
+  "macrocall 91 [('0x7fd', 7), ('0x886', 6), ('0x8f9', 6), ('0x6a', 4), ('0x856', 3), ('0x895', 3), ('0x644', 3), ('0x4da', 2), ('0x27f', 2), ('0x7f6', 2)]",
+  "scanint 53 [('0x6e', 3), ('0xf2', 3), ('0x8598', 2), ('0x25c6', 2), ('0x2d78', 2), ('0x4ac', 2), ('0xb50', 2), ('0x8518', 1), ('0x5f7a', 1), ('0x2345', 1)]"
+ ],
+ "driver/thu-dissertation/overlap-block-1.json": {
+  "default": [
+   759.29,
+   768.31,
+   757.62,
+   768.98,
+   766.33,
+   769.66
+  ],
+  "early": [
+   762.83,
+   766.95,
+   762.02,
+   772.92,
+   762.51,
+   764.9
+  ]
+ },
+ "driver/thu-dissertation/overlap-block-2.json": {
+  "default": [
+   664.92,
+   664.82,
+   668.08,
+   670.08,
+   678.76,
+   670.3
+  ],
+  "early": [
+   522.01,
+   526.28,
+   518.4,
+   518.41,
+   529.6,
+   527.3
+  ]
+ },
+ "driver/thu-dissertation/timing.json": {
+  "times": {
+   "pdf": [
+    654.9,
+    664.6,
+    671.2,
+    665.7
+   ],
+   "xdv": [
+    455.9,
+    456.2,
+    457.4,
+    459.3
+   ]
+  },
+  "sha256": "5e578968c243aa73a8f3d3107945006b1565765a0e8ce8b88b703a92fc93bce9",
+  "xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3"
+ },
+ "hash/format-faults.json": {
+  "plain": {
+   "status": 0,
+   "sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f",
+   "diagnostic": null,
+   "files": {
+    "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+    "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+    "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+   }
+  },
+  "bad-header": {
+   "status": 1,
+   "sha256": "4292ae84674799372ba9fad8a6dac640eecc005704ba4b4e28d8330651c01daa",
+   "diagnostic": "(Fatal format file error; I'm stymied)",
+   "files": {}
+  },
+  "bad-header-and-crc": {
+   "status": 1,
+   "sha256": "3575fd80281de6d77e56e655aff0700bd2ac20c844de992a373e4a82633799cd",
+   "diagnostic": "(Fatal format file error; I'm stymied)",
+   "files": {}
+  },
+  "bad-version": {
+   "status": 1,
+   "sha256": "0f43679e49c8949a8f6490e6263857863aa10217f8b6fbeba1071f03773eabe3",
+   "diagnostic": "(Fatal format file error; I'm stymied)",
+   "files": {}
+  },
+  "deflate-header": {
+   "status": 1,
+   "sha256": "bff5e5adaf188235b7a449a7a9bc3842633fe6574cdb83f1cc6ce9229a47a4c5",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc": {
+   "status": 1,
+   "sha256": "e1e6eee6a76e13db626d16de04fb5cbb63e920ab9171be0b3d3f2a819a1331ee",
+   "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "trailer": {
+   "status": 1,
+   "sha256": "c1085ce09297d37fee6f9c39878f5e4d500932754772c6f6e93bc988fa5dd5e0",
+   "diagnostic": "bangtex: fatal: Could not close format file current.fmt.",
+   "files": {}
+  },
+  "empty": {
+   "status": 1,
+   "sha256": "458c5a203299dd326aa747fee1bbc7709bfbd560507d1603459d9f7d9eb6be76",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "members": {
+   "status": 0,
+   "sha256": "b2356eac6fdd9ea9cb0f3b60d4bbe17a13b0e70126e8ae363ccf471c3ff34b4e",
+   "diagnostic": null,
+   "files": {
+    "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+    "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+    "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+   }
+  },
+  "unused-bad-member": {
+   "status": 0,
+   "sha256": "5b63df965c6884b5cdef97c84ecaf0e8ca7087d7474560193b359d3f75bb622a",
+   "diagnostic": null,
+   "files": {
+    "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+    "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+    "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+   }
+  },
+  "short-8": {
+   "status": 1,
+   "sha256": "87bcdd44f7d4d2605074cefe3f0a5e41dfdab2700c027148a4e8273fb1d4284a",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "short-1048576": {
+   "status": 1,
+   "sha256": "57c5f2f1e520c07ce828222f876b65f2f51d9795a845102440f606a7ed86aacb",
+   "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "short-2097152": {
+   "status": 1,
+   "sha256": "48c63d3aa069ab187473d7ac75c4fd207a98d836efde5cf04ec4df7c4dce7f6e",
+   "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "short-3145728": {
+   "status": 1,
+   "sha256": "7944e83896a40694344b6a021448df705485e46043e30b2f7d89c0fe0a447b5a",
+   "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "short-5593637": {
+   "status": 1,
+   "sha256": "fe22dc05a3f1c0d8cdd437f959edfbbffc30a3182ffe49ec1196f4e227ab94c2",
+   "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "short-11186762": {
+   "status": 1,
+   "sha256": "1e98bc8105a6806d70399a12314f822a04777eee665e7a8f0a6f120cd6f4246c",
+   "diagnostic": "bangtex: fatal: Could not undump 9543 2-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc-2097151": {
+   "status": 1,
+   "sha256": "0fe0d7b5b69c3b8ef76322f1b0adaea88c4ad79d91b6fa7be32de04647558f26",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc-2097152": {
+   "status": 1,
+   "sha256": "540ad6cb84699ac80427b31dde0018c8db7849530e9669c8bdc9d0eab20e63ad",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc-2097153": {
+   "status": 1,
+   "sha256": "b1197c9168c89a6a686f47cecff0698abd15153a8de4df74a9d8aac188cc3176",
+   "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc-17760968": {
+   "status": 1,
+   "sha256": "01e2a1764859e3dc3b2152790cc8a192f262830ddb4602c94026d67fb44a4d65",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc-29433464": {
+   "status": 1,
+   "sha256": "841e803f8f6f9ef79b7801208c4571c8e0ed83c8496e4ad445c04cf4bc6e282c",
+   "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "crc-39764756": {
+   "status": 1,
+   "sha256": "33a67fa32a8e2cb3aea30a93434cdfe5dc0414ad8ce8ab2376cffb6480318d25",
+   "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+   "files": {}
+  },
+  "recovery": {
+   "status": 0,
+   "sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+   "diagnostic": null,
+   "files": {
+    "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+    "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+    "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+   }
+  }
+ },
+ "hash/paragraph-pdf.json": {
+  "runs": {
+   "A": [
+    [
+     597.35,
+     210.84,
+     60870,
+     621.57
+    ],
+    [
+     597.75,
+     210.81,
+     60870,
+     621.88
+    ],
+    [
+     595.76,
+     209.98,
+     60865,
+     620.06
+    ],
+    [
+     604.99,
+     210.57,
+     60866,
+     629.76
+    ],
+    [
+     600.69,
+     210.32,
+     60869,
+     626.09
+    ],
+    [
+     596.58,
+     210.76,
+     60867,
+     622.1
+    ]
+   ],
+   "B": [
+    [
+     552.4,
+     146.88,
+     44479,
+     576.06
+    ],
+    [
+     555.23,
+     146.48,
+     44477,
+     579.04
+    ],
+    [
+     550.05,
+     146.75,
+     44480,
+     574.65
+    ],
+    [
+     552.59,
+     147.04,
+     44475,
+     574.93
+    ],
+    [
+     552.13,
+     146.9,
+     44478,
+     578.41
+    ],
+    [
+     551.1,
+     146.33,
+     44483,
+     575.44
+    ]
+   ]
+  },
+  "medians": [
+   [
+    597.55,
+    210.66,
+    60868.0,
+    621.99
+   ],
+   [
+    552.26,
+    146.81,
+    44478.5,
+    575.75
+   ]
+  ],
+  "hashes": [
+   "1ed340f05aa8dee20b83b7a1e8cfa5a7e451549db8cdf0230506fab5adb0512e",
+   "eb60081eaa55e552fa2fe77c7d13d8bf529b59a8af22af94c744a89a1c15e6b8"
+  ]
+ },
+ "hash/startup-pdf.json": {
+  "runs": {
+   "A": [
+    [
+     514.51,
+     210.5,
+     60029,
+     514.62
+    ],
+    [
+     508.04,
+     210.05,
+     60025,
+     508.32
+    ],
+    [
+     506.22,
+     210.44,
+     60028,
+     506.49
+    ],
+    [
+     507.68,
+     209.82,
+     60030,
+     507.91
+    ],
+    [
+     509.68,
+     210.6,
+     60031,
+     509.91
+    ],
+    [
+     507.53,
+     210.5,
+     60028,
+     507.8
+    ]
+   ],
+   "B": [
+    [
+     464.24,
+     146.01,
+     43637,
+     464.49
+    ],
+    [
+     462.1,
+     146.64,
+     43642,
+     462.37
+    ],
+    [
+     460.58,
+     146.45,
+     43637,
+     460.8
+    ],
+    [
+     464.68,
+     146.49,
+     43642,
+     464.93
+    ],
+    [
+     463.5,
+     146.31,
+     43640,
+     463.71
+    ],
+    [
+     461.3,
+     145.88,
+     43633,
+     461.58
+    ]
+   ]
+  },
+  "medians": [
+   [
+    507.86,
+    210.47,
+    60028.5,
+    508.12
+   ],
+   [
+    462.8,
+    146.38,
+    43638.5,
+    463.04
+   ]
+  ],
+  "hashes": [
+   "f7fcdc4e06287be8b03d416e0c9e0f6a8d66f0b48b0bb4af4fe6b53d2be35f0e",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "hash/startup-plain-xdv.json": {
+  "runs": {
+   "A": [
+    [
+     231.63,
+     210.39,
+     51628,
+     231.34
+    ],
+    [
+     232.2,
+     209.95,
+     51631,
+     231.9
+    ],
+    [
+     232.76,
+     209.88,
+     51628,
+     232.48
+    ],
+    [
+     232.88,
+     209.9,
+     51626,
+     232.58
+    ],
+    [
+     232.27,
+     210.03,
+     51629,
+     231.98
+    ],
+    [
+     232.12,
+     209.88,
+     51631,
+     231.81
+    ]
+   ],
+   "B": [
+    [
+     186.95,
+     146.43,
+     35239,
+     186.66
+    ],
+    [
+     188.91,
+     146.39,
+     35238,
+     188.6
+    ],
+    [
+     187.82,
+     146.34,
+     35241,
+     187.52
+    ],
+    [
+     187.38,
+     146.13,
+     35233,
+     187.09
+    ],
+    [
+     186.14,
+     145.86,
+     35240,
+     185.85
+    ],
+    [
+     187.02,
+     146.27,
+     35237,
+     186.72
+    ]
+   ]
+  },
+  "medians": [
+   [
+    232.24,
+    209.93,
+    51628.5,
+    231.94
+   ],
+   [
+    187.2,
+    146.31,
+    35238.5,
+    186.91
+   ]
+  ],
+  "hashes": [
+   "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "hash/startup-prefetch-xdv.json": {
+  "runs": {
+   "A": [
+    [
+     251.25,
+     209.95,
+     53165,
+     308.34
+    ],
+    [
+     253.06,
+     210.42,
+     53171,
+     310.72
+    ],
+    [
+     252.38,
+     210.54,
+     53170,
+     309.67
+    ],
+    [
+     253.13,
+     210.29,
+     53162,
+     310.35
+    ],
+    [
+     252.84,
+     210.44,
+     53163,
+     310.05
+    ],
+    [
+     254.23,
+     210.04,
+     53170,
+     311.51
+    ]
+   ],
+   "B": [
+    [
+     220.2,
+     146.36,
+     36782,
+     262.92
+    ],
+    [
+     221.23,
+     146.01,
+     36779,
+     264.13
+    ],
+    [
+     220.0,
+     145.97,
+     36773,
+     262.83
+    ],
+    [
+     221.74,
+     146.27,
+     36777,
+     264.84
+    ],
+    [
+     219.73,
+     146.02,
+     36777,
+     262.72
+    ],
+    [
+     222.41,
+     146.3,
+     36781,
+     265.59
+    ]
+   ]
+  },
+  "medians": [
+   [
+    252.95,
+    210.35,
+    53167.5,
+    310.2
+   ],
+   [
+    220.71,
+    146.15,
+    36778.0,
+    263.52
+   ]
+  ],
+  "hashes": [
+   "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "hash/startup-xdv.json": {
+  "runs": {
+   "A": [
+    [
+     298.91,
+     210.15,
+     51630,
+     298.64
+    ],
+    [
+     298.32,
+     210.41,
+     51622,
+     298.02
+    ],
+    [
+     301.06,
+     210.62,
+     51631,
+     300.28
+    ],
+    [
+     301.85,
+     209.83,
+     51623,
+     301.52
+    ],
+    [
+     303.0,
+     210.33,
+     51628,
+     302.7
+    ],
+    [
+     310.91,
+     209.99,
+     51646,
+     310.3
+    ]
+   ],
+   "B": [
+    [
+     252.61,
+     145.88,
+     35236,
+     252.3
+    ],
+    [
+     252.28,
+     146.41,
+     35239,
+     251.99
+    ],
+    [
+     255.68,
+     146.45,
+     35241,
+     255.38
+    ],
+    [
+     255.47,
+     145.83,
+     35240,
+     255.18
+    ],
+    [
+     254.35,
+     146.3,
+     35242,
+     254.05
+    ],
+    [
+     263.55,
+     146.48,
+     35249,
+     263.06
+    ]
+   ]
+  },
+  "medians": [
+   [
+    301.46,
+    210.24,
+    51629.0,
+    300.9
+   ],
+   [
+    254.91,
+    146.36,
+    35240.5,
+    254.62
+   ]
+  ],
+  "hashes": [
+   "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "paragraphs/cjk-paragraphs.json": {
+  "name": "cjk-paragraphs",
+  "hashes": {
+   "xdv": "fb18ebaef8fca10f5a84e87166a483646dbdacb2e03d1f0350e1371c53bd06bd",
+   "aux": "e24e7b6049f61255fadc62b623651e08cae48f5c9f6a0038424929ff3e1ecd3c"
+  },
+  "pages": 12,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.668020904995501,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.6633177353069186,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.668020904995501,
+   "b": 0.6633177353069186,
+   "saving": 0.7040452856208246,
+   "wins": 1,
+   "pairs": 1,
+   "median_paired_pct": 0.7040452856208246
+  }
+ },
+ "paragraphs/edges.json": {
+  "name": "edges",
+  "hashes": {
+   "xdv": "ce5fd954e3eef6362a59fa319d9fb61a930bced81e155ad55cd8602612daee9a",
+   "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  },
+  "pages": 1,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.30156935565173626,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.30559848342090845,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.30156935565173626,
+   "b": 0.30559848342090845,
+   "saving": -1.3360534463008111,
+   "wins": 0,
+   "pairs": 1,
+   "median_paired_pct": -1.3360534463008111
+  }
+ },
+ "paragraphs/long-paragraphs-pdf.json": {
+  "name": "long-paragraphs-pdf",
+  "hashes": {
+   "pdf": "0428e9b2f4459f4d548dfdfe040a08e37187708d0f21b20984f71f75dc6beaa4",
+   "aux": "a95e9ada8e14beb280a57ca05b6714ea481467bc1fdf40a9e3743e880ae1edeb"
+  },
+  "pages": 58,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.7838373798877001,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.7212527645751834,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.7279218649491668,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.7945789257064462,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.7953461594879627,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.728403503075242,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.7255744785070419,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.7908284664154053,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.7927036960609257,
+   "b": 0.7267481717281044,
+   "saving": 8.320325067306378,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 8.320162273149245
+  }
+ },
+ "paragraphs/long-paragraphs-serial.json": {
+  "name": "long-paragraphs-serial",
+  "hashes": {
+   "xdv": "d2b51aba63a9fdca88b0509b7f3a795c75e870aded2dcf6814862e399d711880",
+   "aux": "a95e9ada8e14beb280a57ca05b6714ea481467bc1fdf40a9e3743e880ae1edeb"
+  },
+  "pages": 58,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.5781151438131928,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.5156003581359982,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.5143728610128164,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.5796848274767399,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.5779053792357445,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.5141899818554521,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.5177791304886341,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.5834223357960582,
+    "inner": null
+   },
+   {
+    "i": 4,
+    "v": "A",
+    "s": 0.5827058544382453,
+    "inner": null
+   },
+   {
+    "i": 4,
+    "v": "B",
+    "s": 0.5130928289145231,
+    "inner": null
+   },
+   {
+    "i": 5,
+    "v": "B",
+    "s": 0.5136403115466237,
+    "inner": null
+   },
+   {
+    "i": 5,
+    "v": "A",
+    "s": 0.5811567418277264,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.5804207846522331,
+   "b": 0.5142814214341342,
+   "saving": 11.39507146659594,
+   "wins": 6,
+   "pairs": 6,
+   "median_paired_pct": 11.259105242653632
+  }
+ },
+ "paragraphs/long-paragraphs.json": {
+  "name": "long-paragraphs",
+  "hashes": {
+   "xdv": "d2b51aba63a9fdca88b0509b7f3a795c75e870aded2dcf6814862e399d711880",
+   "aux": "a95e9ada8e14beb280a57ca05b6714ea481467bc1fdf40a9e3743e880ae1edeb"
+  },
+  "pages": 58,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.5811781072989106,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.5152965104207397,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.517112541012466,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.5859344974160194,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.5784054221585393,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.5175502169877291,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.518453867174685,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.5841915989294648,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.5826848531141877,
+   "b": 0.5173313790000975,
+   "saving": 11.215921224793357,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 11.294319738567214
+  }
+ },
+ "paragraphs/mixed-bidi.json": {
+  "name": "mixed-bidi",
+  "hashes": {
+   "xdv": "10f65d86653d7d64f2297afaa892d1ebb9358abdffc954e5b7eaee87fa333315",
+   "aux": "388a19499d4890ffea5b3e4263c54cfeb9311991f4a473ba948bb0472084c4aa"
+  },
+  "pages": 18,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.47823212295770645,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.4823176609352231,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.47823212295770645,
+   "b": 0.4823176609352231,
+   "saving": -0.8543001988760013,
+   "wins": 0,
+   "pairs": 1,
+   "median_paired_pct": -0.8543001988760013
+  }
+ },
+ "paragraphs/paragraph-breaks-pdf.json": {
+  "name": "paragraph-breaks-pdf",
+  "hashes": {
+   "pdf": "166c3165d473c929d91884f4203ccf88df37733c007d0cd844eb4f32755848a3",
+   "aux": "eb60081eaa55e552fa2fe77c7d13d8bf529b59a8af22af94c744a89a1c15e6b8"
+  },
+  "pages": 39,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.6051024850457907,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.6051914924755692,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.6085065063089132,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.6097795963287354,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.6091003697365522,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.612107252702117,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.6052467906847596,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.6055347174406052,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.6073175435885787,
+   "b": 0.6068766484968364,
+   "saving": 0.07259712754831282,
+   "wins": 2,
+   "pairs": 4,
+   "median_paired_pct": 0.01641984688914855
+  }
+ },
+ "paragraphs/paragraph-breaks-serial.json": {
+  "name": "paragraph-breaks-serial",
+  "hashes": {
+   "xdv": "feb6b27661199eee87c6fef7d999c7d0d6453aff48187d25137f6b7530a7296e",
+   "aux": "eb60081eaa55e552fa2fe77c7d13d8bf529b59a8af22af94c744a89a1c15e6b8"
+  },
+  "pages": 39,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.39807135332375765,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.3999065840616822,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.39907945692539215,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.4030847419053316,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.3996726367622614,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.4050124669447541,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.3987299855798483,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.4009466702118516,
+    "inner": null
+   },
+   {
+    "i": 4,
+    "v": "A",
+    "s": 0.3966626347973943,
+    "inner": null
+   },
+   {
+    "i": 4,
+    "v": "B",
+    "s": 0.40020613092929125,
+    "inner": null
+   },
+   {
+    "i": 5,
+    "v": "B",
+    "s": 0.39975674264132977,
+    "inner": null
+   },
+   {
+    "i": 5,
+    "v": "A",
+    "s": 0.40428625233471394,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.4003096534870565,
+   "b": 0.399831663351506,
+   "saving": 0.11940509837491398,
+   "wins": 3,
+   "pairs": 6,
+   "median_paired_pct": 0.04591605702332635
+  }
+ },
+ "paragraphs/paragraph-breaks.json": {
+  "name": "paragraph-breaks",
+  "hashes": {
+   "xdv": "feb6b27661199eee87c6fef7d999c7d0d6453aff48187d25137f6b7530a7296e",
+   "aux": "eb60081eaa55e552fa2fe77c7d13d8bf529b59a8af22af94c744a89a1c15e6b8"
+  },
+  "pages": 39,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.40072122123092413,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.4026206061244011,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.4004226513206959,
+    "inner": null
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.403292098082602,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.39958561211824417,
+    "inner": null
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.4024006687104702,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.4026380768045783,
+    "inner": null
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.4015905009582639,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.401155861094594,
+   "b": 0.40251063741743565,
+   "saving": -0.3377181924115513,
+   "wins": 1,
+   "pairs": 4,
+   "median_paired_pct": -0.3674241603776385
+  }
+ },
+ "paragraphs/shaping-isolation.json": {
+  "name": "shaping-isolation",
+  "hashes": {
+   "xdv": "a208ddb5cf17fa2a2b022a1be624daee635ecf41bc49fe9fd14938d7723fed4e",
+   "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  },
+  "pages": 1,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.4341233251616359,
+    "inner": null
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.43822588585317135,
+    "inner": null
+   }
+  ],
+  "s": {
+   "a": 0.4341233251616359,
+   "b": 0.43822588585317135,
+   "saving": -0.9450219450908293,
+   "wins": 0,
+   "pairs": 1,
+   "median_paired_pct": -0.9450219450908293
+  }
+ },
+ "paragraphs/words4096-pdf.json": {
+  "name": "words4096-pdf",
+  "hashes": {
+   "pdf": "2201e1f7a23c1b5c956e2aac6fce11f0a6a7940c1e69bf66ae0db00cdf5aaabd",
+   "aux": "e24e7b6049f61255fadc62b623651e08cae48f5c9f6a0038424929ff3e1ecd3c"
+  },
+  "pages": 12,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.6127269342541695,
+    "inner": 0.2877349853515625
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.5400243205949664,
+    "inner": 0.2139739990234375
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.5416472936049104,
+    "inner": 0.216033935546875
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.6054406380280852,
+    "inner": 0.2818603515625
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.6064672833308578,
+    "inner": 0.2820892333984375
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.5424914080649614,
+    "inner": 0.2155609130859375
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.5388167090713978,
+    "inner": 0.21307373046875
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.6079196110367775,
+    "inner": 0.2823944091796875
+   }
+  ],
+  "s": {
+   "a": 0.6071934471838176,
+   "b": 0.5408358070999384,
+   "saving": 10.928583039169492,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 10.958026357741124
+  },
+  "inner": {
+   "a": 0.2822418212890625,
+   "b": 0.2147674560546875,
+   "saving": 23.906579445315458,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 24.06580436602725
+  }
+ },
+ "paragraphs/words4096-serial.json": {
+  "name": "words4096-serial",
+  "hashes": {
+   "xdv": "fe7b4b4386687a89bc7dde2a338ace0ab76eb07da8d8f01c7bd5197c954e6027",
+   "aux": "e24e7b6049f61255fadc62b623651e08cae48f5c9f6a0038424929ff3e1ecd3c"
+  },
+  "pages": 12,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.39541417825967073,
+    "inner": 0.090728759765625
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.3311993470415473,
+    "inner": 0.020538330078125
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.32655156031250954,
+    "inner": 0.0204620361328125
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.39643983636051416,
+    "inner": 0.0904388427734375
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.39801335893571377,
+    "inner": 0.09027099609375
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.3281232612207532,
+    "inner": 0.0207366943359375
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.32553428318351507,
+    "inner": 0.02056884765625
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.3985216645523906,
+    "inner": 0.090545654296875
+   },
+   {
+    "i": 4,
+    "v": "A",
+    "s": 0.39479849580675364,
+    "inner": 0.0905914306640625
+   },
+   {
+    "i": 4,
+    "v": "B",
+    "s": 0.32761545572429895,
+    "inner": 0.0206146240234375
+   },
+   {
+    "i": 5,
+    "v": "B",
+    "s": 0.32776162680238485,
+    "inner": 0.0206298828125
+   },
+   {
+    "i": 5,
+    "v": "A",
+    "s": 0.3964147884398699,
+    "inner": 0.0908660888671875
+   }
+  ],
+  "s": {
+   "a": 0.396427312400192,
+   "b": 0.3276885412633419,
+   "saving": 17.339564905522597,
+   "wins": 6,
+   "pairs": 6,
+   "median_paired_pct": 17.439126719658965
+  },
+  "inner": {
+   "a": 0.09056854248046875,
+   "b": 0.02059173583984375,
+   "saving": 77.26392047847696,
+   "wins": 6,
+   "pairs": 6,
+   "median_paired_pct": 77.28992044309402
+  }
+ },
+ "paragraphs/words4096.json": {
+  "name": "words4096",
+  "hashes": {
+   "xdv": "fe7b4b4386687a89bc7dde2a338ace0ab76eb07da8d8f01c7bd5197c954e6027",
+   "aux": "e24e7b6049f61255fadc62b623651e08cae48f5c9f6a0038424929ff3e1ecd3c"
+  },
+  "pages": 12,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.3959233984351158,
+    "inner": 0.0908355712890625
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.3321294831112027,
+    "inner": 0.020751953125
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.3286803159862757,
+    "inner": 0.0205841064453125
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.40044007170945406,
+    "inner": 0.0907745361328125
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.39898213278502226,
+    "inner": 0.0903472900390625
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.33209506142884493,
+    "inner": 0.0205078125
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.3249969417229295,
+    "inner": 0.0206756591796875
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.3924785517156124,
+    "inner": 0.08984375
+   }
+  ],
+  "s": {
+   "a": 0.39745276561006904,
+   "b": 0.3303876887075603,
+   "saving": 16.873722541486757,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 16.979067087515368
+  },
+  "inner": {
+   "a": 0.0905609130859375,
+   "b": 0.0206298828125,
+   "saving": 77.21988205560237,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 77.22775375525782
+  }
+ },
+ "paragraphs/words512.json": {
+  "name": "words512",
+  "hashes": {
+   "xdv": "8860575b9cfda104ba86919ba58f2cfd6cc4bcfbea5aceae477fd33beaee4eee",
+   "aux": "e24e7b6049f61255fadc62b623651e08cae48f5c9f6a0038424929ff3e1ecd3c"
+  },
+  "pages": 12,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.3345600161701441,
+    "inner": 0.0297393798828125
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.32538164407014847,
+    "inner": 0.0203857421875
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.32570964470505714,
+    "inner": 0.0204010009765625
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.3346983902156353,
+    "inner": 0.029296875
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.3355099679902196,
+    "inner": 0.0292205810546875
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.32929218746721745,
+    "inner": 0.0205841064453125
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.3242376744747162,
+    "inner": 0.0203704833984375
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.3349815383553505,
+    "inner": 0.0291748046875
+   }
+  ],
+  "s": {
+   "a": 0.3348399642854929,
+   "b": 0.3255456443876028,
+   "saving": 2.775749877325129,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 2.7145206426288757
+  },
+  "inner": {
+   "a": 0.02925872802734375,
+   "b": 0.02039337158203125,
+   "saving": 30.299869621903518,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 30.271203800557878
+  }
+ },
+ "paragraphs/words64.json": {
+  "name": "words64",
+  "hashes": {
+   "xdv": "91f312a0d3f038e84893088f2a58186d5d64a27cc0ead52143e15365e230465e",
+   "aux": "e24e7b6049f61255fadc62b623651e08cae48f5c9f6a0038424929ff3e1ecd3c"
+  },
+  "pages": 12,
+  "runs": [
+   {
+    "i": 0,
+    "v": "A",
+    "s": 0.3266800381243229,
+    "inner": 0.022918701171875
+   },
+   {
+    "i": 0,
+    "v": "B",
+    "s": 0.33955291472375393,
+    "inner": 0.0215911865234375
+   },
+   {
+    "i": 1,
+    "v": "B",
+    "s": 0.3289196137338877,
+    "inner": 0.0215606689453125
+   },
+   {
+    "i": 1,
+    "v": "A",
+    "s": 0.3281636377796531,
+    "inner": 0.0225830078125
+   },
+   {
+    "i": 2,
+    "v": "A",
+    "s": 0.32755089830607176,
+    "inner": 0.022613525390625
+   },
+   {
+    "i": 2,
+    "v": "B",
+    "s": 0.33148590102791786,
+    "inner": 0.021484375
+   },
+   {
+    "i": 3,
+    "v": "B",
+    "s": 0.3316157152876258,
+    "inner": 0.02154541015625
+   },
+   {
+    "i": 3,
+    "v": "A",
+    "s": 0.3308319002389908,
+    "inner": 0.02325439453125
+   }
+  ],
+  "s": {
+   "a": 0.3278572680428624,
+   "b": 0.3315508081577718,
+   "saving": -1.1265695395310082,
+   "wins": 0,
+   "pairs": 4,
+   "median_paired_pct": -0.7191316471163112
+  },
+  "inner": {
+   "a": 0.02276611328125,
+   "b": 0.02155303955078125,
+   "saving": 5.3284182305630035,
+   "wins": 4,
+   "pairs": 4,
+   "median_paired_pct": 5.392764662860677
+  }
+ },
+ "parameters/beamer-conference.json": {
+  "ms": {
+   "A": [
+    3176.73,
+    3192.88,
+    3187.58,
+    3184.27
+   ],
+   "B": [
+    3083.04,
+    3081.88,
+    3082.96,
+    3107.27
+   ]
+  },
+  "pdf": "77c03b86f6a2604544d172e7d4a0f142bf49bc6057ca68b5bd463fec6cbd95b1",
+  "aux": {
+   "beamerexample-conference-talk.snm": "804afed5094679d08e50e1aaa1cdcb490d0cc066a93feb0ecf1c403a0edfb4d7",
+   "beamerexample-conference-talk.out": "36df3eecda1e693a3ff696af6a42e6fc14329ca7d2ae2ec107b62879e7671b90",
+   "beamerexample-conference-talk.nav": "3b0a03fb631bdc62135e3c6a1a3e3197c177ee21215c79b10aa9832ebd91cfea",
+   "beamerexample-conference-talk.toc": "4626b823c573f59750d704545c577ba9378514cf6d3f5e87b960504d78510ca2",
+   "beamerexample-conference-talk.aux": "78cb8ce26827c62e8284b56f0c3bec63b9e3c98b20cf93d17e8560afd67a14e9"
+  }
+ },
+ "parameters/chess-lecture-recheck.json": {
+  "ms": {
+   "A": [
+    6452.69,
+    6440.09,
+    6469.88,
+    6462.88
+   ],
+   "B": [
+    6197.66,
+    6152.44,
+    6186.6,
+    6169.21
+   ]
+  },
+  "pdf": "1ec39d0d6a2dbde34c0910af3a77bd3a3651582842de6cc1c86c0ec6d24d2e0a",
+  "aux": {
+   "xskak_and_beamer.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "xskak_and_beamer.nav": "e9e84a6b8b1a51119297f7b2fa7ed622e51dbf96fdf82ed454c585c4806508db",
+   "xskak_and_beamer.snm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "xskak_and_beamer.toc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "xskak_and_beamer.aux": "f8e10468129b50851aa7fd6a8bd17fda240099193d286e17e144f80abb39d3c8"
+  }
+ },
+ "parameters/chess-lecture.json": {
+  "ms": {
+   "A": [
+    6513.41,
+    6490.92,
+    6499.42,
+    6521.52
+   ],
+   "B": [
+    6592.95,
+    6671.79,
+    6690.94,
+    6648.5
+   ]
+  },
+  "pdf": "1ec39d0d6a2dbde34c0910af3a77bd3a3651582842de6cc1c86c0ec6d24d2e0a",
+  "aux": {
+   "xskak_and_beamer.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "xskak_and_beamer.nav": "e9e84a6b8b1a51119297f7b2fa7ed622e51dbf96fdf82ed454c585c4806508db",
+   "xskak_and_beamer.snm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "xskak_and_beamer.toc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "xskak_and_beamer.aux": "f8e10468129b50851aa7fd6a8bd17fda240099193d286e17e144f80abb39d3c8"
+  }
+ },
+ "parameters/exam-table.json": {
+  "ms": {
+   "A": [
+    357.14,
+    357.76,
+    360.25,
+    360.99
+   ],
+   "B": [
+    341.3,
+    340.0,
+    345.81,
+    344.99
+   ]
+  },
+  "pdf": "bb62acf8827d9f103b859e579f60abd28e3df1cc412de731a41ff59d40e54d51",
+  "aux": {
+   "grading-table.aux": "952153beb928c1db93e9a1eada0bf19d8b76e07b4b5a11414922d7ddada36eec"
+  }
+ },
+ "parameters/results": [
+  "exam-table -1 {'B': 1.06235, 'A': 1.16176} 9e4c1e5a308c",
+  "exam-table 0 {'A': 1.16952, 'B': 1.06748} 9e4c1e5a308c",
+  "exam-table 1 {'B': 1.06569, 'A': 1.16667} 9e4c1e5a308c",
+  "exam-table 2 {'A': 1.16793, 'B': 1.06074} 9e4c1e5a308c",
+  "exam-table 3 {'B': 1.06242, 'A': 1.16102} 9e4c1e5a308c",
+  "RESULT exam-table 1.1673 1.06405 8.845 4",
+  "beamer-conference -1 {'B': 2.32726, 'A': 2.42859} 6b86d0bd0402",
+  "beamer-conference 0 {'A': 2.42225, 'B': 2.3536} 6b86d0bd0402",
+  "beamer-conference 1 {'B': 2.41981, 'A': 2.4308} 6b86d0bd0402",
+  "beamer-conference 2 {'A': 2.42594, 'B': 2.33026} 6b86d0bd0402",
+  "beamer-conference 3 {'B': 2.34771, 'A': 2.42743} 6b86d0bd0402",
+  "RESULT beamer-conference 2.42668 2.35066 3.133 4",
+  "macro-expansion -1 {'B': 1.77672, 'A': 1.84503} efe97a5cbb64",
+  "macro-expansion 0 {'A': 1.8777, 'B': 1.84351} efe97a5cbb64",
+  "macro-expansion 1 {'B': 1.8176, 'A': 1.87948} efe97a5cbb64",
+  "macro-expansion 2 {'A': 1.84366, 'B': 1.78122} efe97a5cbb64",
+  "macro-expansion 3 {'B': 1.77576, 'A': 1.83875} efe97a5cbb64",
+  "RESULT macro-expansion 1.86068 1.79941 3.293 4",
+  "chess-lecture -1 {'B': 6.94803, 'A': 7.26052} fef584e6c97e",
+  "chess-lecture 0 {'A': 7.24876, 'B': 6.95598} fef584e6c97e",
+  "chess-lecture 1 {'B': 6.97832, 'A': 7.21622} fef584e6c97e",
+  "chess-lecture 2 {'A': 7.20453, 'B': 6.92256} fef584e6c97e",
+  "chess-lecture 3 {'B': 6.91902, 'A': 7.23966} fef584e6c97e",
+  "RESULT chess-lecture 7.22794 6.93927 3.994 4"
+ ],
+ "parameters/short.results": [
+  "startup-page -1 {'B': 0.30235, 'A': 0.30343} 2e60eabddac6",
+  "startup-page 0 {'A': 0.30156, 'B': 0.30198} 2e60eabddac6",
+  "startup-page 1 {'B': 0.30024, 'A': 0.30404} 2e60eabddac6",
+  "startup-page 2 {'A': 0.30735, 'B': 0.30322} 2e60eabddac6",
+  "startup-page 3 {'B': 0.30056, 'A': 0.3039} 2e60eabddac6",
+  "RESULT startup-page 0.30397 0.30127 0.888 3"
+ ],
+ "parameters/thu-dissertation.json": {
+  "ms": {
+   "A": [
+    688.64,
+    688.8,
+    690.68,
+    697.47
+   ],
+   "B": [
+    674.43,
+    670.15,
+    679.56,
+    663.89
+   ]
+  },
+  "pdf": "5e578968c243aa73a8f3d3107945006b1565765a0e8ce8b88b703a92fc93bce9",
+  "aux": {
+   "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365",
+   "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+   "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+   "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+   "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+   "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+   "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3"
+  }
+ },
+ "simd/recheck.txt": [
+  "startup-xdv [[298.48, 209.98, 51625.0, 297.99], [295.63, 210.01, 51628.5, 295.22]] 0.95 wins 8",
+  "startup-pdf [[507.95, 210.13, 60025.5, 508.06], [505.88, 210.19, 60025.0, 506.04]] 0.41 wins 6",
+  "startup-plain-xdv [[233.23, 210.1, 51628.0, 232.76], [230.88, 210.44, 51630.0, 230.56]] 1.01 wins 7",
+  "startup-prefetch-xdv [[254.01, 210.06, 53167.5, 311.31], [252.98, 210.03, 53169.0, 309.31]] 0.41 wins 8"
+ ],
+ "simd/startup-pdf.json": {
+  "runs": {
+   "A": [
+    [
+     509.99,
+     210.07,
+     60033,
+     510.28
+    ],
+    [
+     510.59,
+     210.57,
+     60031,
+     510.83
+    ],
+    [
+     507.49,
+     210.36,
+     60039,
+     507.79
+    ],
+    [
+     514.61,
+     210.14,
+     60035,
+     514.82
+    ],
+    [
+     508.57,
+     209.93,
+     60030,
+     508.82
+    ],
+    [
+     516.01,
+     210.12,
+     60028,
+     515.92
+    ],
+    [
+     511.36,
+     210.41,
+     60033,
+     511.61
+    ],
+    [
+     514.81,
+     210.43,
+     60033,
+     515.15
+    ]
+   ],
+   "B": [
+    [
+     509.92,
+     209.86,
+     60034,
+     510.19
+    ],
+    [
+     507.5,
+     209.88,
+     60033,
+     507.73
+    ],
+    [
+     506.71,
+     210.55,
+     60036,
+     506.99
+    ],
+    [
+     509.81,
+     210.36,
+     60033,
+     510.02
+    ],
+    [
+     508.8,
+     210.53,
+     60035,
+     509.03
+    ],
+    [
+     528.97,
+     210.38,
+     60032,
+     529.16
+    ],
+    [
+     509.77,
+     210.52,
+     60031,
+     510.0
+    ],
+    [
+     509.94,
+     209.86,
+     60033,
+     510.11
+    ]
+   ]
+  },
+  "medians": [
+   [
+    510.98,
+    210.25,
+    60033.0,
+    511.22
+   ],
+   [
+    509.79,
+    210.37,
+    60033.0,
+    510.01
+   ]
+  ],
+  "hashes": [
+   "f7fcdc4e06287be8b03d416e0c9e0f6a8d66f0b48b0bb4af4fe6b53d2be35f0e",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "simd/startup-plain-xdv.json": {
+  "runs": {
+   "A": [
+    [
+     233.13,
+     210.39,
+     51632,
+     232.83
+    ],
+    [
+     234.69,
+     209.96,
+     51628,
+     234.39
+    ],
+    [
+     240.89,
+     210.15,
+     51632,
+     240.58
+    ],
+    [
+     234.55,
+     210.33,
+     51634,
+     234.26
+    ],
+    [
+     236.04,
+     210.35,
+     51631,
+     235.74
+    ],
+    [
+     233.53,
+     209.98,
+     51635,
+     233.21
+    ],
+    [
+     232.0,
+     210.42,
+     51635,
+     231.64
+    ],
+    [
+     235.74,
+     210.43,
+     51633,
+     235.45
+    ]
+   ],
+   "B": [
+    [
+     232.41,
+     210.48,
+     51634,
+     232.11
+    ],
+    [
+     230.18,
+     210.46,
+     51632,
+     229.86
+    ],
+    [
+     234.27,
+     210.5,
+     51636,
+     233.98
+    ],
+    [
+     232.22,
+     210.48,
+     51638,
+     231.92
+    ],
+    [
+     232.49,
+     210.38,
+     51636,
+     232.19
+    ],
+    [
+     231.81,
+     209.98,
+     51626,
+     231.5
+    ],
+    [
+     230.57,
+     209.79,
+     51630,
+     230.27
+    ],
+    [
+     231.38,
+     209.99,
+     51632,
+     231.1
+    ]
+   ]
+  },
+  "medians": [
+   [
+    234.62,
+    210.34,
+    51632.5,
+    234.32
+   ],
+   [
+    232.01,
+    210.42,
+    51633.0,
+    231.71
+   ]
+  ],
+  "hashes": [
+   "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "simd/startup-prefetch-xdv.json": {
+  "runs": {
+   "A": [
+    [
+     251.74,
+     210.29,
+     53168,
+     309.12
+    ],
+    [
+     252.96,
+     209.83,
+     53166,
+     310.26
+    ],
+    [
+     254.3,
+     210.0,
+     53168,
+     311.74
+    ],
+    [
+     254.02,
+     209.72,
+     53169,
+     311.89
+    ],
+    [
+     252.51,
+     209.82,
+     53170,
+     310.12
+    ],
+    [
+     254.55,
+     209.94,
+     53168,
+     312.2
+    ],
+    [
+     252.33,
+     210.04,
+     53169,
+     309.77
+    ],
+    [
+     257.88,
+     210.04,
+     53164,
+     315.32
+    ]
+   ],
+   "B": [
+    [
+     251.86,
+     210.33,
+     53171,
+     308.78
+    ],
+    [
+     250.94,
+     209.75,
+     53171,
+     307.31
+    ],
+    [
+     253.39,
+     209.92,
+     53165,
+     310.88
+    ],
+    [
+     252.77,
+     209.93,
+     53171,
+     309.51
+    ],
+    [
+     253.41,
+     210.3,
+     53163,
+     310.93
+    ],
+    [
+     252.47,
+     209.86,
+     53169,
+     309.66
+    ],
+    [
+     255.41,
+     210.61,
+     53168,
+     312.51
+    ],
+    [
+     255.96,
+     209.82,
+     53170,
+     313.09
+    ]
+   ]
+  },
+  "medians": [
+   [
+    253.49,
+    209.97,
+    53168.0,
+    311.0
+   ],
+   [
+    253.08,
+    209.93,
+    53169.5,
+    310.27
+   ]
+  ],
+  "hashes": [
+   "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "simd/startup-xdv.json": {
+  "runs": {
+   "A": [
+    [
+     300.38,
+     210.17,
+     51633,
+     299.86
+    ],
+    [
+     302.88,
+     210.43,
+     51632,
+     302.56
+    ],
+    [
+     300.77,
+     209.85,
+     51628,
+     300.4
+    ],
+    [
+     302.16,
+     210.42,
+     51632,
+     301.8
+    ],
+    [
+     299.24,
+     210.37,
+     51633,
+     298.93
+    ],
+    [
+     302.01,
+     210.34,
+     51631,
+     301.69
+    ],
+    [
+     300.23,
+     210.03,
+     51634,
+     299.91
+    ],
+    [
+     302.79,
+     210.15,
+     51633,
+     302.51
+    ]
+   ],
+   "B": [
+    [
+     299.55,
+     209.99,
+     51629,
+     299.28
+    ],
+    [
+     298.03,
+     210.25,
+     51638,
+     297.71
+    ],
+    [
+     299.49,
+     210.56,
+     51637,
+     299.21
+    ],
+    [
+     297.06,
+     210.34,
+     51632,
+     296.76
+    ],
+    [
+     299.34,
+     210.51,
+     51630,
+     299.05
+    ],
+    [
+     298.31,
+     210.09,
+     51632,
+     298.0
+    ],
+    [
+     299.49,
+     209.99,
+     51636,
+     299.2
+    ],
+    [
+     299.41,
+     209.91,
+     51634,
+     298.83
+    ]
+   ]
+  },
+  "medians": [
+   [
+    301.39,
+    210.25,
+    51632.5,
+    301.04
+   ],
+   [
+    299.38,
+    210.17,
+    51633.0,
+    298.94
+   ]
+  ],
+  "hashes": [
+   "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+   "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+  ]
+ },
+ "web2c-summary.txt": [
+  "# TOTAL: 94",
+  "# PASS:  94",
+  "# SKIP:  0",
+  "# XFAIL: 0",
+  "# FAIL:  0",
+  "# XPASS: 0",
+  "# ERROR: 0",
+  "# TOTAL: 16",
+  "# PASS:  16",
+  "# SKIP:  0",
+  "# XFAIL: 0",
+  "# FAIL:  0",
+  "# XPASS: 0",
+  "# ERROR: 0",
+  "# TOTAL: 2",
+  "# PASS:  2",
+  "# SKIP:  0",
+  "# XFAIL: 0",
+  "# FAIL:  0",
+  "# XPASS: 0",
+  "# ERROR: 0"
+ ]
+}

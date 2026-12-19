@@ -1,0 +1,13 @@
+\catcode123=1 \catcode125=2
+% The hash used by id_lookup maps az, bx, cv, dt and er to the same bucket.
+\ifcsname az\endcsname
+\else
+  \def\az{A}\def\bx{B}\def\cv{C}
+  \expandafter\dump
+\fi
+\ifcsname dt\endcsname \errmessage{unexpected definition}\fi
+\def\dt{D}\expandafter\def\csname er\endcsname{E}
+\immediate\write16{BT-HASH=\az\bx\cv\dt\er}
+{\def\bx{X}\immediate\write16{BT-LOCAL=\az\bx\cv\dt\er}}
+\immediate\write16{BT-RESTORED=\az\bx\cv\dt\er}
+\end

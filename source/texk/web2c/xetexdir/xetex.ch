@@ -857,6 +857,19 @@ format_engine:=xmalloc_array(char, x);
 @y
 @z
 
+@x [50.1308] BangTex: leave unused pages of the sparse hash table untouched.
+  yhash:=xmalloc_array(two_halves,1+hash_top-hash_offset);
+  hash:=yhash - hash_offset;
+  next(hash_base):=0; text(hash_base):=0;
+  for x:=hash_base+1 to hash_top do hash[x]:=hash[hash_base];
+@y
+  {The low and extended hash ranges are separated by the Unicode tables.
+   Both fields of an empty entry are zero. |xcalloc_array| adds one to
+   each dimension, so a final index of zero gives one |two_halves| per row.}
+  yhash:=xcalloc_array(two_halves,1+hash_top-hash_offset,0);
+  hash:=yhash - hash_offset;
+@z
+
 @x [50.1309] l.23814 - Make dumping/undumping more efficient.
 dump_things(str_start[0], str_ptr+1);
 @y
@@ -942,6 +955,16 @@ end
   eof_seen:=xmalloc_array (boolean, max_in_open);
   grp_stack:=xmalloc_array (save_pointer, max_in_open);
   if_stack:=xmalloc_array (pointer, max_in_open);
+@z
+
+@x [51.1332] BangTex: initialize the same sparse table in INITEX.
+  yhash:=xmalloc_array (two_halves,1+hash_top-hash_offset);
+  hash:=yhash - hash_offset;   {Some compilers require |hash_offset=0|}
+  next(hash_base):=0; text(hash_base):=0;
+  for hash_used:=hash_base+1 to hash_top do hash[hash_used]:=hash[hash_base];
+@y
+  yhash:=xcalloc_array(two_halves,1+hash_top-hash_offset,0);
+  hash:=yhash - hash_offset;
 @z
 
 @x [51.1333] l.24254 - Print new line before termination; switch to editor if necessary.
