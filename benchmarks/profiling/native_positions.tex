@@ -13,6 +13,11 @@
   \hbox{\verticalface 中文段落}%
 }
 \setbox0=\vbox{\XeTeXuseglyphmetrics=0 \examples}
+\newcount\rounds
+\loop
+  \setbox4=\vbox{\examples}
+  \advance\rounds by 1
+\ifnum\rounds<48 \repeat
 \setbox2=\vbox{\XeTeXuseglyphmetrics=1 \examples}
 \ifdim\wd0=\wd2\else\errmessage{Glyph metrics changed advance}\fi
 \copy2\copy0\box2

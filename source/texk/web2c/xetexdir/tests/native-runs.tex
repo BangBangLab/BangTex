@@ -1,0 +1,30 @@
+\catcode123=1 \catcode125=2 \catcode35=6
+\font\native="[native.otf]/OT:+liga" at 10pt
+\font\separate="[native.otf]/OT:-liga" at 10pt
+\font\larger="[native.otf]/OT:+liga" at 14pt
+\native
+\setbox0=\hbox{Aa}
+\setbox1=\hbox{BB}
+\ifdim\wd0=\wd1\errmessage{Collision test needs distinct widths}\fi
+\setbox2=\hbox{ffi}
+\setbox3=\hbox{\separate ffi}
+\setbox4=\hbox{\larger ffi}
+\ifdim\wd2=\wd3\errmessage{Ligature test needs distinct widths}\fi
+\def\check#1#2{\setbox5=\hbox{#2}%
+  \ifdim\wd5=\wd#1\else\errmessage{Changed advance}\fi
+  \ifdim\ht5=\ht#1\else\errmessage{Changed height}\fi
+  \ifdim\dp5=\dp#1\else\errmessage{Changed depth}\fi}
+\count1=0
+\def\exercise{\check0{Aa}\check1{BB}\check1{BB}\check0{Aa}%
+  \check2{ffi}\check3{\separate ffi}\check4{\larger ffi}%
+  \advance\count1 by 1 \ifnum\count1<70 \expandafter\exercise\fi}
+\exercise
+\XeTeXuseglyphmetrics=1
+\setbox6=\hbox{g}\setbox7=\hbox{H}
+\ifdim\dp6>\dp7\else\errmessage{Expected descender}\fi
+\check6{g}\check7{H}
+\XeTeXuseglyphmetrics=0
+\setbox8=\hbox{g}\check8{g}
+\ifdim\dp6=\dp8\errmessage{Stale depth}\fi
+\shipout\hbox{\copy0\copy1\copy2\copy3\copy4\copy5\copy6\copy7\copy8}
+\end

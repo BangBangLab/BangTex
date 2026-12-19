@@ -2167,12 +2167,9 @@ measure_native_node(void* pNode, int use_glyph_metrics)
         } else if (fontletterspace[f] == 0) {
             /* A single run needs no later buffer reset or spacing adjustments.
                Its final glyph count is known, so fill the node directly. */
-            totalGlyphCount = layoutChars(engine, txtPtr, 0, txtLen, txtLen, dir == UBIDI_RTL);
-            if (totalGlyphCount > 0) {
-                FixedPoint* points = (FixedPoint*) xcalloc(totalGlyphCount, native_glyph_info_size);
-                glyph_info = points;
-                width = getPackedGlyphs(engine, points, (uint16_t*) (points + totalGlyphCount));
-            }
+            totalGlyphCount = layoutPackedRun(engine, txtPtr, txtLen, dir == UBIDI_RTL,
+                                              &locations, &width);
+            glyph_info = locations;
         } else {
             struct native_visual_run single;
             totalGlyphCount = shape_visual_run(engine, txtPtr, 0, txtLen, txtLen,

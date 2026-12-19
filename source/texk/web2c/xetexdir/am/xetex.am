@@ -220,6 +220,7 @@ xetex_tests = \
 	xetexdir/xetex-xdv-font.test \
 	xetexdir/xetex-native-dump.test \
 	xetexdir/xetex-native-tail.test \
+	xetexdir/xetex-native-runs.test \
 	xetexdir/xetex-preamble-audit.test \
 	xetexdir/xetex-format-hash.test \
 	xetexdir/xetex-format-tokens.test \
@@ -231,6 +232,7 @@ xetex_tests = \
 xetexdir/xetex-macro-args.log: xetex$(EXEEXT)
 xetexdir/xetex-native-dump.log: xetex$(EXEEXT)
 xetexdir/xetex-native-tail.log: xetex$(EXEEXT)
+xetexdir/xetex-native-runs.log: xetex$(EXEEXT)
 xetexdir/xetex-preamble-audit.log: xetex$(EXEEXT)
 xetexdir/xetex-format-hash.log: xetex$(EXEEXT)
 xetexdir/xetex-xdv-font.log: xetex$(EXEEXT)
@@ -256,6 +258,7 @@ DISTCLEANFILES += bug73.fmt bug73.log bug73.out bug73.tex
 
 EXTRA_DIST += xetexdir/tests/native-dump.log xetexdir/tests/native-dump.tex
 EXTRA_DIST += xetexdir/tests/native-tail.log xetexdir/tests/native-tail.tex
+EXTRA_DIST += xetexdir/tests/native-runs.log xetexdir/tests/native-runs.tex
 EXTRA_DIST += xetexdir/tests/preamble-audit.tex
 EXTRA_DIST += xetexdir/tests/format-hash.tex xetexdir/tests/format-hash.log
 EXTRA_DIST += xetexdir/tests/xdv-font.log xetexdir/tests/xdv-font.tex

@@ -1,0 +1,42 @@
+{
+  "short-words": {
+    "without-cache": 200010,
+    "with-cache": 45
+  },
+  "font-metrics": {
+    "without-cache": 144017,
+    "with-cache": 36893
+  },
+  "long-paragraphs": {
+    "without-cache": 101955,
+    "with-cache": 63063
+  },
+  "paragraph-breaks": {
+    "without-cache": 46933,
+    "with-cache": 28337
+  },
+  "mixed-bidi": {
+    "without-cache": 25316,
+    "with-cache": 23006
+  },
+  "cjk-paragraphs": {
+    "without-cache": 17664,
+    "with-cache": 10339
+  },
+  "ams-guide": {
+    "without-cache": 55893,
+    "with-cache": 39793
+  },
+  "ieee-paper": {
+    "without-cache": 596,
+    "with-cache": 514
+  },
+  "class-design": {
+    "without-cache": 3,
+    "with-cache": 3
+  },
+  "glyph-transforms": {
+    "without-cache": 756,
+    "with-cache": 681
+  }
+}

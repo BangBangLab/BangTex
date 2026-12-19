@@ -45,6 +45,7 @@ authorization from the copyright holders.
 #include <hb-icu.h>
 #endif
 #include <hb-ot.h>
+#include <new>
 
 #include "XeTeX_web.h"
 
@@ -54,6 +55,20 @@ authorization from the copyright holders.
 #include "XeTeXFontInst_Mac.h"
 #endif
 #include "XeTeXFontMgr.h"
+
+// Bound memory for short, unspaced OpenType runs. A zero length marks an
+// empty slot. Every hit is copied into a separately owned native node.
+struct ShortRunCache {
+    enum { slots = 128, limit = 12, warmup = 32 };
+    struct Entry {
+        hb_script_t script;
+        float width;
+        uint8_t length, count;
+        bool rtl;
+        uint16_t text[limit];
+        unsigned char glyphs[limit * native_glyph_info_size];
+    } entries[slots];
+};
 
 struct XeTeXLayoutEngine_rec
 {
@@ -70,6 +85,8 @@ struct XeTeXLayoutEngine_rec
     float           slant;
     float           embolden;
     hb_buffer_t*    hbBuffer;
+    ShortRunCache*  shortRuns;
+    unsigned int    shortRunCount;
 };
 
 /*******************************************************************/
@@ -652,6 +669,8 @@ createLayoutEngine(PlatformFontRef fontRef, XeTeXFont font, hb_tag_t script, cha
     result->slant = slant;
     result->embolden = embolden;
     result->hbBuffer = hb_buffer_create();
+    result->shortRuns = NULL;
+    result->shortRunCount = 0;
 
     // For Graphite fonts treat the language as BCP 47 tag, for OpenType we
     // treat it as a OT language tag for backward compatibility with pre-0.9999
@@ -669,6 +688,7 @@ createLayoutEngine(PlatformFontRef fontRef, XeTeXFont font, hb_tag_t script, cha
 void
 deleteLayoutEngine(XeTeXLayoutEngine engine)
 {
+    delete engine->shortRuns;
     hb_buffer_destroy(engine->hbBuffer);
     delete engine->font;
     free(engine->shaper);
@@ -858,7 +878,7 @@ getGlyphPositions(XeTeXLayoutEngine engine, FloatPoint positions[])
         [positions](int i, FloatPoint p) { positions[i] = p; });
 }
 
-float
+static float
 getPackedGlyphs(XeTeXLayoutEngine engine, FixedPoint locations[], uint16_t glyphs[])
 {
     int count = hb_buffer_get_length(engine->hbBuffer);
@@ -868,6 +888,65 @@ getPackedGlyphs(XeTeXLayoutEngine engine, FixedPoint locations[], uint16_t glyph
         locations[i].y = D2Fix(p.y);
         glyphs[i] = info[i].codepoint;
     }).x;
+}
+
+static ShortRunCache::Entry*
+shortRunSlot(XeTeXLayoutEngine engine, const uint16_t* text, int length)
+{
+    if (length <= 0 || length > ShortRunCache::limit || engine->font->getLayoutDirVertical()
+        || !engine->ShaperList || !engine->ShaperList[0] || engine->ShaperList[1]
+        || strcmp(engine->ShaperList[0], "ot") != 0 || !usingOpenType(engine))
+        return NULL;
+
+    // Most document fonts are opened just for inspection or a few runs.
+    if (!engine->shortRuns && engine->shortRunCount < ShortRunCache::warmup
+        && ++engine->shortRunCount == ShortRunCache::warmup)
+        engine->shortRuns = new(std::nothrow) ShortRunCache();
+    if (!engine->shortRuns)
+        return NULL;
+
+    unsigned int hash = length;
+    for (int i = 0; i < length; ++i)
+        hash = hash * 31 + text[i];
+    return &engine->shortRuns->entries[hash % ShortRunCache::slots];
+}
+
+int
+layoutPackedRun(XeTeXLayoutEngine engine, uint16_t* text, int length, bool rtl,
+                FixedPoint** output, double* width)
+{
+    ShortRunCache::Entry* slot = shortRunSlot(engine, text, length);
+    // getDefaultDirection reads the last buffer script. Require the same
+    // post-shaping script so a hit leaves that observable state unchanged.
+    if (slot && slot->length == length && slot->rtl == rtl
+        && slot->script == hb_buffer_get_script(engine->hbBuffer)
+        && memcmp(slot->text, text, length * sizeof(*text)) == 0) {
+        const size_t bytes = slot->count * native_glyph_info_size;
+        *output = (FixedPoint*) xmalloc(bytes);
+        memcpy(*output, slot->glyphs, bytes);
+        *width = slot->width;
+        return slot->count;
+    }
+
+    const int count = layoutChars(engine, text, 0, length, length, rtl);
+    if (count == 0) {
+        *output = NULL;
+        *width = 0;
+        return 0;
+    }
+
+    *output = (FixedPoint*) xcalloc(count, native_glyph_info_size);
+    *width = getPackedGlyphs(engine, *output, (uint16_t*) (*output + count));
+    if (slot && count <= ShortRunCache::limit && usingOpenType(engine)) {
+        slot->length = length;
+        slot->count = count;
+        slot->rtl = rtl;
+        slot->script = hb_buffer_get_script(engine->hbBuffer);
+        slot->width = *width;
+        memcpy(slot->text, text, length * sizeof(*text));
+        memcpy(slot->glyphs, *output, count * native_glyph_info_size);
+    }
+    return count;
 }
 
 float

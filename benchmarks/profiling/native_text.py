@@ -1,4 +1,4 @@
-"""Alternate two engines on a fresh copy of each single-pass native-text case."""
+"""Alternate two engines on a fresh copy of each native-text case."""
 
 import argparse
 import os
@@ -19,7 +19,7 @@ def prepare(key, directory):
         source.write_text("\\documentclass{article}\n\\begin{document}\n"
                           + ("\\noindent " + words + "\\par\n") * (8192 // size)
                           + "\\end{document}\n")
-        return source.name, bench.digest(source)
+        return source.name, bench.digest(source), 1
     if key in ("short-words", "glyph-transforms"):
         source = directory / "main.tex"
         if key == "short-words":
@@ -27,19 +27,19 @@ def prepare(key, directory):
             source.write_text("\\def\\StressCount{40000}\n" + tex)
         else:
             shutil.copyfile(Path(__file__).with_name("native_positions.tex"), source)
-        return source.name, bench.digest(source)
+        return source.name, bench.digest(source), 1
     cases = {**bench.catalog("full"), **bench.catalog("stress", seed=20261213)}
     case = bench.select(cases, [key])[key]
-    if case.get("passes") != 1 or case.get("tools") or case.get("edits"):
-        raise ValueError(f"{key} is not a single-pass case")
-    return case["main"], bench.prepare(case, directory)
+    if case.get("tools") or case.get("bibtex_after_pass") or case.get("edits"):
+        raise ValueError(f"{key} has steps other than TeX passes")
+    return case["main"], bench.prepare(case, directory), case["passes"]
 
 
 def measure(key, engines, fmt, mode, pairs):
     with tempfile.TemporaryDirectory(prefix="bangtex-native-") as tmp:
         source = Path(tmp) / "inputs"
         source.mkdir()
-        main, inputs = prepare(key, source)
+        main, inputs, passes = prepare(key, source)
         stem = Path(main).stem
         job = Path(tmp) / "job"
         reference = None
@@ -48,20 +48,23 @@ def measure(key, engines, fmt, mode, pairs):
             nonlocal reference
             shutil.copytree(source, job)
             cmd = execution.xelatex_cmd(engines[label], main, fmt, no_pdf=mode == "xdv")
-            result = execution.execute(cmd, job, 240)
-            hashes = {ext: bench.digest(job / f"{stem}.{ext}") for ext in (mode, "aux")}
+            timings, hashes = [], []
+            for _ in range(passes):
+                timings.append(execution.execute(cmd, job, 240))
+                hashes.append({ext: bench.digest(job / f"{stem}.{ext}") for ext in (mode, "aux")})
             if reference is None:
                 reference = hashes
             elif reference != hashes:
                 raise ValueError(f"{key} {label} changed output: {hashes} vs {reference}")
             shutil.rmtree(job)
-            return dict(total_s=result.seconds, cpu_s=result.user + result.system,
-                        peak_kib=result.peak_kib)
+            return dict(total_s=sum(step.seconds for step in timings),
+                        cpu_s=sum(step.user + step.system for step in timings),
+                        peak_kib=max(step.peak_kib for step in timings))
 
         samples = paired_trials(("before", "after"), one, pairs=pairs)
         diff = comparison(samples, "after")
         print(f"{key}: {diff['gain_pct']:+.2f}% ({diff['wins']}/{pairs})", flush=True)
-        return dict(inputs_sha256=inputs, output_sha256=reference, samples=samples,
+        return dict(inputs_sha256=inputs, output_sha256=reference, passes=passes, samples=samples,
                     metrics={k: metrics(v) for k, v in samples.items()}, comparison=diff)
 
 
