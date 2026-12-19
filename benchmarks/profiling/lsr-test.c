@@ -65,10 +65,19 @@ check_buckets (unsigned size)
   free (tails);
 }
 
+static void
+check_line (hash_table_type db, const_string key)
+{
+  const_string *hits = hash_lookup (db, key);
+  assert (hits && hits[0] && !hits[1] && STREQ (hits[0], "a/lines/"));
+  free (hits);
+}
+
 int
 main (int argc, char **argv)
 {
   const_string *hits;
+  char *long_name;
   kpathsea kpse = kpathsea_new ();
   assert (argc == 2 && !kpse->fast_lsr);
   kpse->fast_lsr = !STREQ (argv[1], "off");
@@ -89,6 +98,16 @@ main (int argc, char **argv)
   free (hits);
   assert (!hash_lookup (kpse->db, "AC.tex"));
   assert (!hash_lookup (kpse->db, "ignored.tex"));
+  check_line (kpse->db, "\346\226\207\346\241\243.tex");
+  check_line (kpse->db, "visible");
+  assert (!hash_lookup (kpse->db, "hidden"));
+  check_line (kpse->db, "boundary.tex");
+  check_line (kpse->db, "last.tex");
+  long_name = xmalloc (70001);
+  memset (long_name, 'x', 70000);
+  long_name[70000] = 0;
+  check_line (kpse->db, long_name);
+  free (long_name);
   if (kpse->fast_lsr && !fail) {
     check_buckets (1);
     check_buckets (DB_HASH_SIZE);

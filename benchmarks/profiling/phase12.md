@@ -113,3 +113,21 @@ python3 -B benchmarks/bench.py compare "$base" "$out/full.json"
 | 试卷 | 3673.41 → 3657.12 | 0.44% | 4/6 |
 
 长项目的差值小，结论以启动页为主。按第二节复跑，另在构建时运行 `make -C build/bangtex-obj/texk/kpathsea -j8`，测试时运行同目录的 `make check` 和 `python3 -B -m unittest benchmarks.test_phase4.Database`。Web2C 115/115、Kpathsea 6/6 通过。扩充的 [lsr-test.c](lsr-test.c) 逐桶逐链比较原算法和候选，覆盖 1、64007、65536、65537 桶，文件名长度 0 到 1024，含 127 连串、固定种子 ASCII、末尾高位字节。保留原有的跨目录同名、冲突、隐藏目录、动态插入、关闭快路和尾指针分配失败测试。
+
+## 五、分块读取 ls-R
+
+[db.c](../../source/texk/kpathsea/db.c) 以前每行都调用 `read_line`，分配 75 字节、逐字节读取、必要时增大缓冲区、复制文件名、释放行。保留第 4 阶段的尾指针和节点所有权，将读取改成每个数据库一次申请 32 KiB 和一个结束符，用 fread 填充，用 strcspn 定位 CR 和 LF。常见行只从缓冲区借用到下次读取之前。跨块仅搬移未完成的尾行，单行超过容量时检查上界并按倍数增长。NUL 后的字节仍消费至行末，调用方继续只看到第一个 NUL 以前的名字。CRLF 多产生的空行本来就忽略。
+
+Windows 保留有专用字符处理的 read_line。关闭快路、尾指针分配失败、读取 aliases 和程序运行时添加的文件都维持原路径。读取缓冲只在数据库构建期间存在。没有把节点存进不能逐项 free 的共享内存池，保持 hash_remove 的释放规则。
+
+[原始数据](phase12-reader.json)中 `index/line` 为启动页 XDV 初筛，单位与第四节相同。CPU 5，预热一次后四版轮换测量 16 次。首个实验脚本将局部变量插到了辅助函数中，编译报 reader 未声明，修正后重建，未使用失败产物。原版 250.57 ms，复用行缓冲但继续 getc_unlocked 为 250.52 ms，收益不可辨。fread 加逐字节扫描为 243.01 ms，改为 strcspn 达到 241.28 ms，两版均 16/16 更快。
+
+正式对照为上一节的 `031eb41d` 和改动后的 `d14a08bc`，复用第二节的普通 PDF 命令。首轮与其他构建有重叠，再分别用 CPU 26、27 在 Web2C 检查结束后复测前两项。差值波动明显，不用首批最大降幅预测所有文档。
+
+| 项目 | 首批，ms | 降幅，胜出 | 复测，ms | 降幅，胜出 |
+|---|---:|---:|---:|---:|
+| 启动页 | 477.64 → 456.46 | 4.44%，5/6 | 462.00 → 456.03 | 1.29%，6/6 |
+| IEEE 论文 | 1032.53 → 1017.68 | 1.44%，5/6 | 1015.53 → 987.27 | 2.78%，6/6 |
+| AMS 手册 | 2412.79 → 2396.16 | 0.69%，5/6 | 未复测 | — |
+
+Web2C 115/115、Kpathsea 6/6。扩展 [Database](../test_phase4.py) 和 [原生探针](lsr-test.c)，覆盖正好跨 32 KiB 的 CRLF、孤立 CR、UTF-8、嵌入 NUL、70000 字节文件名、缺末尾换行。原路径、新路径、calloc 注入失败回退三种都过。额外把 db.c 和 hash.c 用 `-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie` 编译到同一探针，保留 `--wrap=calloc`，`ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1` 下三种路径全部通过。这个探针故意保留进程生命周期的 Kpathsea 数据库，不以此判断泄漏。

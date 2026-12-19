@@ -77,6 +77,62 @@ ignore_dir_p (const_string dirname)
   return false;
 }
 
+/* Only the fast ls-R builder borrows lines from this buffer.  Each filename
+   and directory is copied before the next call.  Keep read_line for the
+   fallback path and for Windows, where it uses win32_getc.  */
+struct db_reader {
+  string data;
+  size_t capacity, start, end;
+};
+
+static string
+db_read_line (FILE *f, struct db_reader *r)
+{
+  size_t pos = r->start;
+
+  if (!r->data)
+    return read_line (f);
+
+  for (;;) {
+    size_t got, keep;
+    while (pos < r->end) {
+      pos += strcspn (r->data + pos, "\r\n");
+      if (pos == r->end)
+        break;
+      if (r->data[pos]) {
+        string line = r->data + r->start;
+        r->data[pos] = 0;
+        r->start = pos + 1;
+        /* Any LF after CR produces a harmless empty line.  */
+        return line;
+      }
+      /* As in read_line, consume the rest of a line containing NUL.
+         The caller sees only the part before the first NUL.  */
+      pos++;
+    }
+
+    /* Keep a partial line and continue scanning at the first new byte.  */
+    keep = pos - r->start;
+    if (keep == r->capacity) {
+      if (keep > ((size_t) -1 - 1) / 2)
+        FATAL ("ls-R entry too long");
+      r->capacity = keep * 2;
+      r->data = xrealloc (r->data, r->capacity + 1);
+    }
+    if (keep && r->start)
+      memmove (r->data, r->data + r->start, keep);
+    pos = keep;
+    r->start = 0;
+    got = fread (r->data + keep, 1, r->capacity - keep, f);
+    r->end = keep + got;
+    r->data[r->end] = 0;
+    if (!got) {
+      r->start = keep;
+      return keep ? r->data : NULL;
+    }
+  }
+}
+
 /* If no DB_FILENAME, return false (maybe they aren't using this feature).
    Otherwise, add entries from DB_FILENAME to TABLE, and return true.  */
 
@@ -85,6 +141,7 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
           hash_element_type **tails)
 {
   string line;
+  struct db_reader reader = { NULL, 32768, 0, 0 };
   unsigned dir_count = 0, file_count = 0, ignore_dir_count = 0;
   size_t len = strlen (db_filename) - sizeof (DB_NAME) + 1; /* Keep the /. */
   string top_dir = (string)xmalloc (len + 1);
@@ -101,7 +158,11 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
   if (db_file) {
     if (kpse->record_preload_input)
       kpse->record_preload_input (db_filename);
-    while ((line = read_line (db_file)) != NULL) {
+#if !defined(WIN32)
+    if (tails)
+      reader.data = xmalloc (reader.capacity + 1);
+#endif
+    while ((line = db_read_line (db_file, &reader)) != NULL) {
       len = strlen (line);
 
 #if defined(WIN32)
@@ -159,8 +220,10 @@ db_build (kpathsea kpse, hash_table_type *table, const_string db_filename,
       } /* else ignore blank lines or top-level files
            or files in ignored directories*/
 
-      free (line);
+      if (!reader.data)
+        free (line);
     }
+    free (reader.data);
 
     if (!dir_used)
       free (cur_dir);

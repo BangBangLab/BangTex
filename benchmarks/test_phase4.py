@@ -37,8 +37,14 @@ class Database(unittest.TestCase):
             (job / "texmf.cnf").write_text("TEXMFDBS = a:b\n")
             (job / "a").mkdir()
             (job / "b").mkdir()
-            (job / "a/ls-R").write_text("./first:\nac.tex\n./middle:\nba.tex\n./empty:\n")
-            (job / "b/ls-R").write_text("./.hidden:\nignored.tex\n./last:\nac.tex\n")
+            first = b"./first:\nac.tex\n./middle:\nba.tex\n./empty:\n"
+            lines = b"./lines:\r\n" + "文档.tex".encode() + b"\rvisible\0hidden\rboundary.tex"
+            # CR ends the first 32 KiB block. Split a second name across
+            # three blocks and finish both databases without a newline.
+            first += b"\n" * (32767 - len(first) - len(lines)) + lines
+            first += b"\r\n" + b"x" * 70000 + b"\nlast.tex"
+            (job / "a/ls-R").write_bytes(first)
+            (job / "b/ls-R").write_bytes(b"./.hidden:\rignored.tex\r./last:\rac.tex")
             env = dict(os.environ, TEXMFCNF=tmp, TEXMFDBS="a:b", BANGTEX_FAST_LSR="1")
             for mode in ("off", "on", "fail"):
                 subprocess.run(["./test", mode], cwd=job, env=env, timeout=10, check=True)
