@@ -1,22 +1,26 @@
-Observe executed operations. A control sequence in an unexpanded definition
-is not a read of the clock, and a deferred write is not an immediate write.
+Observe executed operations. Instrument the entry to each audited branch
+so the offline trace and the optional preamble audit remain independent.
 
 @x
-assign_int: scanned_result(eqtb[m].int)(int_val);
+assign_int: begin
 @y
 assign_int: begin
   if (m>=int_base+time_code)and(m<=int_base+year_code) then
     bt_phase(15,m-int_base-time_code);
-  scanned_result(eqtb[m].int)(int_val);
-end;
 @z
 
 @x
-  elapsed_time_code: cur_val := get_microinterval;
-  random_seed_code:  cur_val := random_seed;
+  elapsed_time_code: begin
 @y
-  elapsed_time_code: begin bt_phase(16,0); cur_val := get_microinterval; end;
-  random_seed_code: begin bt_phase(17,0); cur_val := random_seed; end;
+  elapsed_time_code: begin
+    bt_phase(16,0);
+@z
+
+@x
+  random_seed_code: begin
+@y
+  random_seed_code: begin
+    bt_phase(17,0);
 @z
 
 @x
