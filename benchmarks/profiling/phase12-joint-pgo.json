@@ -1,0 +1,208 @@
+{
+ "environment": {
+  "engine_sha256": "124d1998b33ea9786edbfc269a490f48a2ef950ce1c573da3bb03a93cea74691",
+  "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+  "cpu_affinity": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "candidate_options": [
+   "--preload-bibtex-index",
+   "--prestart-pdf"
+  ],
+  "warmup_pairs": 1,
+  "pairs": 6
+ },
+ "ordinary": {
+  "bibtex-citations": {
+   "ms": {
+    "stock": [
+     844.37,
+     841.74,
+     857.37,
+     852.98,
+     836.94,
+     850.73
+    ],
+    "early": [
+     654.31,
+     627.07,
+     646.15,
+     649.84,
+     623.26,
+     637.25
+    ]
+   },
+   "sha256": {
+    "main.log": "35748ed7acb2b8c71f09a1b0f48f692d2f08ff15909debd2cfc16ec5b7421d4b",
+    "main.xdv": "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638",
+    "main.pdf": "1ab45a5827e9d0518eeb967c01161c9fbb2f0c7f55778434aedc97db717b3227",
+    "main.blg": "3e391423f961048ca5522f7daec73fe2b56e54278d78a93eca35680dc17b0b72",
+    "main.aux": "78eaf5835ba1c0f00cbc84f34ab29142f8b01a30f0249929bad401f93f30c68a",
+    "main.bbl": "b81ee958b841802388dce36bd7d2e72c43d081d2404dd1a176324123d8a76b2f",
+    "stdout": "6a64b4f62ce9ed68ce3b76b1a52ef5482d7046750fa2d4fb24b063f87f2f4774",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "wins": 6,
+   "median_ms": {
+    "stock": 847.55,
+    "early": 641.7
+   },
+   "reduction_pct": 24.29
+  },
+  "two-column-paper": {
+   "ms": {
+    "stock": [
+     1240.67,
+     1265.11,
+     1238.06,
+     1264.46,
+     1273.02,
+     1237.92
+    ],
+    "early": [
+     999.81,
+     1002.97,
+     1015.97,
+     998.02,
+     1004.37,
+     997.73
+    ]
+   },
+   "sha256": {
+    "main.log": "8483987f183e0967cec9fd129321e708824441ad33480f6c590c0fcdca6c0dbd",
+    "main.xdv": "2cc60f7793be12565c086b3f29e1107057e99b8ea06f4166a78ef717d5e89bf3",
+    "main.pdf": "950900869d65b0503f699af5688dd82b9394193b0ad475ff0880e868239a1366",
+    "main.blg": "0029990ffe91c2c9020e2332f45fdc49aad411e39371fe8f1911ab6966dcc428",
+    "main.aux": "d771bb950029a5574962c79f4ff4c7d11ec02c6165ba6fbd3e4a515987732a99",
+    "main.bbl": "f3804dc7555647c816fb32516c1e55f1e6b3a7a86a5d80486b12b36a9ac9547b",
+    "stdout": "ca9976ffad65f3d99b6f0baa71723264d5d4bc682427a3e94d25086ad8a6fb36",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "wins": 6,
+   "median_ms": {
+    "stock": 1252.57,
+    "early": 1001.39
+   },
+   "reduction_pct": 20.05
+  }
+ },
+ "audited": {
+  "bibtex-citations": {
+   "ms": {
+    "stock": [
+     413.16,
+     417.2,
+     417.28,
+     418.19,
+     422.25,
+     431.12
+    ],
+    "early": [
+     387.69,
+     389.66,
+     389.06,
+     397.08,
+     398.28,
+     400.24
+    ]
+   },
+   "sha256": {
+    "main.log": "2d832b6eaa8d9febb467e9fada32d3c078ae1c427d30d35385c04d2177460059",
+    "main.xdv": "da9a2d47b96de1d639a3c015bd3e0702b80b79cc96e61c1c2d54a95eca5ae638",
+    "main.pdf": "1ab45a5827e9d0518eeb967c01161c9fbb2f0c7f55778434aedc97db717b3227",
+    "main.blg": "3e391423f961048ca5522f7daec73fe2b56e54278d78a93eca35680dc17b0b72",
+    "main.aux": "78eaf5835ba1c0f00cbc84f34ab29142f8b01a30f0249929bad401f93f30c68a",
+    "main.bbl": "b81ee958b841802388dce36bd7d2e72c43d081d2404dd1a176324123d8a76b2f",
+    "stdout": "4a68b2302314c1162177882dbf22cd42b26e47c47875fb76707a4274aa998653",
+    "stderr": "0862e7df4ad10d2a100a2a6fb4d02cea4b39077bc46d94a43e73dcb9dff322d9"
+   },
+   "wins": 6,
+   "median_ms": {
+    "stock": 417.74,
+    "early": 393.37
+   },
+   "reduction_pct": 5.83
+  },
+  "two-column-paper": {
+   "ms": {
+    "stock": [
+     536.73,
+     532.13,
+     533.55,
+     542.05,
+     533.2,
+     540.52
+    ],
+    "early": [
+     465.95,
+     452.72,
+     454.96,
+     473.53,
+     450.49,
+     456.7
+    ]
+   },
+   "sha256": {
+    "main.log": "634fe853af091306a6f11a649d96f33f38b7b3d623dba0eb2d6445e7e3442747",
+    "main.xdv": "2cc60f7793be12565c086b3f29e1107057e99b8ea06f4166a78ef717d5e89bf3",
+    "main.pdf": "950900869d65b0503f699af5688dd82b9394193b0ad475ff0880e868239a1366",
+    "main.blg": "0029990ffe91c2c9020e2332f45fdc49aad411e39371fe8f1911ab6966dcc428",
+    "main.aux": "d771bb950029a5574962c79f4ff4c7d11ec02c6165ba6fbd3e4a515987732a99",
+    "main.bbl": "f3804dc7555647c816fb32516c1e55f1e6b3a7a86a5d80486b12b36a9ac9547b",
+    "stdout": "9d3b3b78504887ef6cfe7ff0c08f1b871fa8f35c710305c701f83b81ce616c81",
+    "stderr": "0862e7df4ad10d2a100a2a6fb4d02cea4b39077bc46d94a43e73dcb9dff322d9"
+   },
+   "wins": 6,
+   "median_ms": {
+    "stock": 535.14,
+    "early": 455.83
+   },
+   "reduction_pct": 14.82
+  },
+  "thu-dissertation": {
+   "ms": {
+    "stock": [
+     2121.12,
+     2173.59,
+     2159.18,
+     2130.66,
+     2147.81,
+     2120.21
+    ],
+    "early": [
+     1894.51,
+     1920.81,
+     1890.49,
+     1872.93,
+     1884.04,
+     1859.7
+    ]
+   },
+   "sha256": {
+    "example-image-a.pdf": "613c2745667cf07dd1140234f2efb4147f3c7b3f8d6c6bd574f4668f371bb96c",
+    "thuthesis-example-appendix-a.blg": "d35ef72ff52237ae6d58383c42d9a2afa099504a788b52b7849af3722138c089",
+    "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+    "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+    "thuthesis-example.blg": "8a0c4f6a9c635cd0468e5a57b0cde57e4653f56ba6500cc806cc4269a8c662b7",
+    "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+    "example-image-b.pdf": "25b85f1e8a6c530ebf98cfd83e91e4225037b8dbc29aef7316a7d77008088ff5",
+    "thuthesis-example.xdv": "cac4b906c6f9f6fc70fa4a57d3b85e4583c7dd4976b368440429958e0b84c6f3",
+    "thuthesis-example.log": "4178ad54697d0074bea4b792732071149d735d7397f50555a0a0fb9fc35f22ee",
+    "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+    "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+    "thuthesis-example.pdf": "5e578968c243aa73a8f3d3107945006b1565765a0e8ce8b88b703a92fc93bce9",
+    "stdout": "4ca3e8be2f2e37e5d6861bcc0d9db9a9f1bd6aa943ce44a93aef7b5e4b4f4d34",
+    "stderr": "0862e7df4ad10d2a100a2a6fb4d02cea4b39077bc46d94a43e73dcb9dff322d9"
+   },
+   "wins": 6,
+   "median_ms": {
+    "stock": 2139.23,
+    "early": 1887.26
+   },
+   "reduction_pct": 11.78
+  }
+ }
+}

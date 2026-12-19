@@ -21,7 +21,7 @@
 
 ## 复现
 
-Linux x86-64，AMD EPYC 7763，CPU 54–59。对照和候选引擎摘要分别以 `8d2b38cc` 和 `3531e85f` 起始，共用 `d288cb3a` 的私有 gzip 格式及相同的 xdvipdfmx。固定日期、时区及语言环境，不启用 Zygote、导言区缓存或 gzip 预读。下列路径是本次使用的本地构建产物。可省略 `--baseline` 以单独比较两版及干净重建。
+Linux x86-64，AMD EPYC 7763，CPU 54–59。对照和候选引擎摘要分别以 `8d2b38cc` 和 `3531e85f` 起始，共用 `d288cb3a` 的私有 gzip 格式及相同的 xdvipdfmx。固定日期、时区及语言环境，不启用 Zygote 或导言区缓存。脚本清除 `BANGTEX_FMT_PREFETCH`，两版各自使用默认值，旧版同步，候选满足自动预读条件。下列路径是本次使用的本地构建产物。可省略 `--baseline` 以单独比较两版及干净重建。
 
 ```bash
 export TEXMFCNF=/etc/texmf/web2c:/usr/share/texmf/web2c:/usr/share/texlive/texmf-dist/web2c

@@ -36,11 +36,14 @@ def measure(name, args):
             raise ValueError("use --audited for projects with a class prefix")
         env = cases.base_env()
         samples = {"stock": [], "early": []}
+        early_flags = ["--preload-bibtex-index"]
+        if args.prestart_pdf:
+            early_flags.append("--prestart-pdf")
         reference = None
         try:
             for i in range(args.pairs + 1):
                 for mode in (("stock", "early") if i % 2 else ("early", "stock")):
-                    cmd = [*argv, *(["--preload-bibtex-index"] if mode == "early" else []), str(doc)]
+                    cmd = [*argv, *(early_flags if mode == "early" else []), str(doc)]
                     t0 = time.perf_counter_ns()
                     proc = subprocess.run(cmd, env=env, capture_output=True, timeout=120)
                     elapsed = (time.perf_counter_ns() - t0) / 1e6
@@ -71,6 +74,8 @@ if __name__ == "__main__":
     parser.add_argument("--format", type=Path, required=True)
     parser.add_argument("--pairs", type=int, default=6)
     parser.add_argument("--audited", action="store_true")
+    parser.add_argument("--prestart-pdf", action="store_true",
+                        help="also prestart the final PDF driver for the candidate")
     parser.add_argument("case", nargs="+")
     options = parser.parse_args()
     options.engine = options.engine.resolve(strict=True)
