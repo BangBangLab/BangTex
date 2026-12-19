@@ -1,0 +1,1105 @@
+{
+  "environment": {
+    "engine_sha256": "d9e441d76ed2001b12dbebc3a4ac4e0596cd49b72d94a92748e74cfde8a10cf7",
+    "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "baseline_sha256": "08473421bd6adb7a44013d9cf8db9c42f26150907d19fc93986f15efd38d0a1c",
+  "protocol": "wall clock in milliseconds, 1 warmup pair then 6 alternating AB/BA pairs. Unrounded inputs for the gate.",
+  "local": {
+    "engines": {
+      "before": "d9e441d76ed2001b12dbebc3a4ac4e0596cd49b72d94a92748e74cfde8a10cf7",
+      "macro": "410448454d411f710334c844b2884b64fbfb8e2811479e10d556222630d0e24e"
+    },
+    "gate": {
+      "improved": [
+        "chess-lecture",
+        "thu-dissertation"
+      ],
+      "investigate_regressions": [],
+      "timing_passed": true
+    },
+    "pdf": {
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            14902.47,
+            14963.142,
+            14784.736,
+            14564.378,
+            14588.769,
+            14696.395
+          ],
+          "macro": [
+            14484.242,
+            14339.306,
+            14312.353,
+            14230.382,
+            14631.347,
+            14497.898
+          ]
+        },
+        "medians_ms": [
+          14740.566,
+          14411.774
+        ],
+        "gain_pct": 2.231,
+        "wins": 5,
+        "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+        "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c"
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            8532.469,
+            8574.105,
+            8559.211,
+            8589.636,
+            8583.203,
+            8400.616
+          ],
+          "macro": [
+            8302.847,
+            8283.985,
+            8230.46,
+            8329.119,
+            8109.547,
+            8072.466
+          ]
+        },
+        "medians_ms": [
+          8566.658,
+          8257.222
+        ],
+        "gain_pct": 3.612,
+        "wins": 6,
+        "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+        "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881"
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            3877.482,
+            3838.186,
+            3853.886,
+            4004.098,
+            4027.238,
+            4000.467
+          ],
+          "macro": [
+            3682.182,
+            3685.322,
+            3691.573,
+            3697.052,
+            3850.557,
+            3781.105
+          ]
+        },
+        "medians_ms": [
+          3938.975,
+          3694.312
+        ],
+        "gain_pct": 6.211,
+        "wins": 6,
+        "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+        "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797"
+      },
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            11161.158,
+            11075.527,
+            11206.129,
+            11027.254,
+            10944.779,
+            10915.959
+          ],
+          "macro": [
+            11001.999,
+            10998.082,
+            11166.345,
+            10892.156,
+            10753.567,
+            10665.356
+          ]
+        },
+        "medians_ms": [
+          11051.391,
+          10945.119
+        ],
+        "gain_pct": 0.962,
+        "wins": 6,
+        "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+        "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a"
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            2119.686,
+            2093.283,
+            2089.032,
+            2056.793,
+            2061.27,
+            2061.065
+          ],
+          "macro": [
+            2106.321,
+            2090.251,
+            2055.946,
+            2050.22,
+            2295.346,
+            2036.075
+          ]
+        },
+        "medians_ms": [
+          2075.151,
+          2073.099
+        ],
+        "gain_pct": 0.099,
+        "wins": 5,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      },
+      "startup-page": {
+        "wall_ms": {
+          "before": [
+            528.408,
+            550.879,
+            537.95,
+            558.615,
+            545.285,
+            556.96
+          ],
+          "macro": [
+            543.06,
+            558.16,
+            545.089,
+            549.93,
+            529.151,
+            595.183
+          ]
+        },
+        "medians_ms": [
+          548.082,
+          547.51
+        ],
+        "gain_pct": 0.104,
+        "wins": 2,
+        "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+        "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+      },
+      "indexed-handbook": {
+        "wall_ms": {
+          "before": [
+            3393.079,
+            3354.954,
+            3331.028,
+            3345.034,
+            3369.672,
+            3371.349
+          ],
+          "macro": [
+            3328.732,
+            3332.228,
+            3269.309,
+            3358.93,
+            3385.194,
+            3441.832
+          ]
+        },
+        "medians_ms": [
+          3362.313,
+          3345.579
+        ],
+        "gain_pct": 0.498,
+        "wins": 3,
+        "inputs_sha256": "1fb91c74f845bc1340e06d256715376ae6d6a0b7fc479fc8d147b3c306af7005",
+        "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42"
+      },
+      "polyglot-math": {
+        "wall_ms": {
+          "before": [
+            2051.509,
+            2067.867,
+            2023.516,
+            2057.49,
+            2053.047,
+            2026.486
+          ],
+          "macro": [
+            2005.649,
+            1976.753,
+            1951.284,
+            1977.988,
+            1980.287,
+            1982.616
+          ]
+        },
+        "medians_ms": [
+          2052.278,
+          1979.138
+        ],
+        "gain_pct": 3.564,
+        "wins": 6,
+        "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+        "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b"
+      },
+      "ieee-paper": {
+        "wall_ms": {
+          "before": [
+            1167.594,
+            1149.602,
+            1133.325,
+            1136.342,
+            1169.764,
+            1126.927
+          ],
+          "macro": [
+            1149.852,
+            1127.432,
+            1129.634,
+            1123.381,
+            1129.064,
+            1134.516
+          ]
+        },
+        "medians_ms": [
+          1142.972,
+          1129.349
+        ],
+        "gain_pct": 1.192,
+        "wins": 5,
+        "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+        "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83"
+      },
+      "ams-guide": {
+        "wall_ms": {
+          "before": [
+            2827.155,
+            2905.099,
+            2981.561,
+            2948.783,
+            3012.675,
+            2915.825
+          ],
+          "macro": [
+            2793.369,
+            2810.265,
+            2992.467,
+            2951.56,
+            2935.847,
+            2950.974
+          ]
+        },
+        "medians_ms": [
+          2932.304,
+          2943.41
+        ],
+        "gain_pct": -0.379,
+        "wins": 3,
+        "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+        "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f"
+      }
+    },
+    "zygote": {
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            6543.392,
+            6575.688,
+            6547.632,
+            6541.346,
+            6641.439,
+            6501.026
+          ],
+          "macro": [
+            6316.444,
+            6348.449,
+            6318.691,
+            6318.733,
+            6304.44,
+            6298.412
+          ]
+        },
+        "medians_ms": [
+          6545.512,
+          6317.568
+        ],
+        "gain_pct": 3.482,
+        "wins": 6,
+        "pdf": "1ec39d0d6a2dbde34c0910af3a77bd3a3651582842de6cc1c86c0ec6d24d2e0a",
+        "aux": {
+          "xskak_and_beamer.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "xskak_and_beamer.nav": "e9e84a6b8b1a51119297f7b2fa7ed622e51dbf96fdf82ed454c585c4806508db",
+          "xskak_and_beamer.snm": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "xskak_and_beamer.toc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "xskak_and_beamer.aux": "f8e10468129b50851aa7fd6a8bd17fda240099193d286e17e144f80abb39d3c8"
+        }
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            801.87,
+            775.925,
+            783.236,
+            791.125,
+            852.456,
+            836.412
+          ],
+          "macro": [
+            788.69,
+            760.717,
+            804.683,
+            773.875,
+            850.588,
+            810.395
+          ]
+        },
+        "medians_ms": [
+          796.497,
+          796.687
+        ],
+        "gain_pct": -0.024,
+        "wins": 5,
+        "pdf": "5e578968c243aa73a8f3d3107945006b1565765a0e8ce8b88b703a92fc93bce9",
+        "aux": {
+          "thuthesis-example.toc": "6af04edbb3c80730d98328ab87ae04d0ee58e417afb2e6b77bf7ce63eeba0365",
+          "thuthesis-example-appendix-a.bbl": "cf661be94620e8da0fbac9ad19277ecc300f721cb4cd42e3c103e6970977a8fc",
+          "thuthesis-example.bbl": "ec0f47965b34d622e0ffcca01a316becb4f303fbdd26145811acc0a25af01e3a",
+          "thuthesis-example-appendix-a.aux": "fdb9c3b37cf4260dfd08a5303e6619239b74c992096f5ca98cac4452c56a06a8",
+          "bu.aux": "255137807a5bb086b7be65e5275bf199ec2b87f7d3145e5532afd49b7d92f559",
+          "thuthesis-example.aux": "d5b07562a8971cc845b6bb874648599ed89aae5727ae2e94a14ae820a75061ea",
+          "thuthesis-example.out": "d0960c7e149e20df961c55f3e15e0fbf3361adc9917594b04ebc7a04a0eb52d3"
+        }
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            355.054,
+            359.617,
+            347.723,
+            375.695,
+            362.203,
+            354.835
+          ],
+          "macro": [
+            353.567,
+            349.19,
+            351.831,
+            338.944,
+            351.075,
+            351.137
+          ]
+        },
+        "medians_ms": [
+          357.336,
+          351.106
+        ],
+        "gain_pct": 1.743,
+        "wins": 5,
+        "pdf": "bb62acf8827d9f103b859e579f60abd28e3df1cc412de731a41ff59d40e54d51",
+        "aux": {
+          "grading-table.aux": "952153beb928c1db93e9a1eada0bf19d8b76e07b4b5a11414922d7ddada36eec"
+        }
+      },
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            3444.381,
+            3381.601,
+            3407.593,
+            3429.01,
+            3383.297,
+            3489.271
+          ],
+          "macro": [
+            3348.648,
+            3329.111,
+            3327.084,
+            3325.915,
+            3356.907,
+            3384.904
+          ]
+        },
+        "medians_ms": [
+          3418.302,
+          3338.88
+        ],
+        "gain_pct": 2.323,
+        "wins": 6,
+        "pdf": "77c03b86f6a2604544d172e7d4a0f142bf49bc6057ca68b5bd463fec6cbd95b1",
+        "aux": {
+          "beamerexample-conference-talk.snm": "804afed5094679d08e50e1aaa1cdcb490d0cc066a93feb0ecf1c403a0edfb4d7",
+          "beamerexample-conference-talk.out": "36df3eecda1e693a3ff696af6a42e6fc14329ca7d2ae2ec107b62879e7671b90",
+          "beamerexample-conference-talk.nav": "3b0a03fb631bdc62135e3c6a1a3e3197c177ee21215c79b10aa9832ebd91cfea",
+          "beamerexample-conference-talk.toc": "4626b823c573f59750d704545c577ba9378514cf6d3f5e87b960504d78510ca2",
+          "beamerexample-conference-talk.aux": "78cb8ce26827c62e8284b56f0c3bec63b9e3c98b20cf93d17e8560afd67a14e9"
+        }
+      }
+    }
+  },
+  "scan": {
+    "engines": {
+      "before": "d9e441d76ed2001b12dbebc3a4ac4e0596cd49b72d94a92748e74cfde8a10cf7",
+      "macro": "478d5280b6ee89f772f8614389e6b4df6063b3dd840323c364a07b4d0e60925f"
+    },
+    "gate": {
+      "improved": [
+        "thu-dissertation"
+      ],
+      "investigate_regressions": [],
+      "timing_passed": false
+    },
+    "pdf": {
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            14689.647,
+            14436.759,
+            14434.01,
+            14467.139,
+            14327.37,
+            14460.269
+          ],
+          "macro": [
+            14334.089,
+            14482.228,
+            14169.472,
+            14114.684,
+            14310.824,
+            14134.192
+          ]
+        },
+        "medians_ms": [
+          14448.514,
+          14240.148
+        ],
+        "gain_pct": 1.442,
+        "wins": 5,
+        "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+        "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c"
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            8422.952,
+            8354.445,
+            8495.888,
+            8129.887,
+            8558.583,
+            8230.47
+          ],
+          "macro": [
+            8285.096,
+            8247.239,
+            8130.918,
+            8007.696,
+            8006.724,
+            7978.795
+          ]
+        },
+        "medians_ms": [
+          8388.698,
+          8069.307
+        ],
+        "gain_pct": 3.807,
+        "wins": 6,
+        "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+        "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881"
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            3824.954,
+            3855.074,
+            3815.277,
+            3822.621,
+            3851.345,
+            3859.458
+          ],
+          "macro": [
+            3716.028,
+            3721.422,
+            3721.722,
+            3714.113,
+            3793.712,
+            3775.433
+          ]
+        },
+        "medians_ms": [
+          3838.149,
+          3721.572
+        ],
+        "gain_pct": 3.037,
+        "wins": 6,
+        "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+        "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797"
+      },
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            10954.159,
+            11004.267,
+            10775.979,
+            10808.662,
+            10713.661,
+            10766.728
+          ],
+          "macro": [
+            10857.243,
+            10764.889,
+            10584.605,
+            10580.469,
+            10701.024,
+            10689.987
+          ]
+        },
+        "medians_ms": [
+          10792.32,
+          10695.505
+        ],
+        "gain_pct": 0.897,
+        "wins": 6,
+        "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+        "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a"
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            2036.097,
+            2074.223,
+            2036.224,
+            2027.815,
+            2059.775,
+            2025.651
+          ],
+          "macro": [
+            2052.214,
+            2012.27,
+            2005.111,
+            2027.74,
+            2018.329,
+            2038.65
+          ]
+        },
+        "medians_ms": [
+          2036.16,
+          2023.034
+        ],
+        "gain_pct": 0.645,
+        "wins": 4,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      },
+      "startup-page": {
+        "wall_ms": {
+          "before": [
+            512.725,
+            519.146,
+            513.78,
+            521.025,
+            518.053,
+            505.648
+          ],
+          "macro": [
+            521.785,
+            511.646,
+            549.859,
+            518.402,
+            520.634,
+            513.52
+          ]
+        },
+        "medians_ms": [
+          515.917,
+          519.518
+        ],
+        "gain_pct": -0.698,
+        "wins": 2,
+        "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+        "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+      },
+      "indexed-handbook": {
+        "wall_ms": {
+          "before": [
+            3175.56,
+            3142.846,
+            3137.056,
+            3148.664,
+            3164.56,
+            3132.83
+          ],
+          "macro": [
+            3154.43,
+            3117.127,
+            3115.938,
+            3135.498,
+            3163.653,
+            3153.988
+          ]
+        },
+        "medians_ms": [
+          3145.755,
+          3144.743
+        ],
+        "gain_pct": 0.032,
+        "wins": 5,
+        "inputs_sha256": "1fb91c74f845bc1340e06d256715376ae6d6a0b7fc479fc8d147b3c306af7005",
+        "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42"
+      },
+      "polyglot-math": {
+        "wall_ms": {
+          "before": [
+            1976.266,
+            1982.067,
+            2028.484,
+            2032.896,
+            2023.932,
+            2004.321
+          ],
+          "macro": [
+            1945.118,
+            1948.156,
+            1990.835,
+            1986.209,
+            1980.833,
+            1970.441
+          ]
+        },
+        "medians_ms": [
+          2014.126,
+          1975.637
+        ],
+        "gain_pct": 1.911,
+        "wins": 6,
+        "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+        "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b"
+      },
+      "ieee-paper": {
+        "wall_ms": {
+          "before": [
+            1147.421,
+            1165.629,
+            1147.421,
+            1137.325,
+            1141.678,
+            1169.148
+          ],
+          "macro": [
+            1138.933,
+            1145.72,
+            1175.875,
+            1133.008,
+            1158.503,
+            1150.977
+          ]
+        },
+        "medians_ms": [
+          1147.421,
+          1148.349
+        ],
+        "gain_pct": -0.081,
+        "wins": 4,
+        "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+        "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83"
+      },
+      "ams-guide": {
+        "wall_ms": {
+          "before": [
+            2934.188,
+            2863.219,
+            2987.041,
+            2892.261,
+            2936.296,
+            2887.673
+          ],
+          "macro": [
+            2873.851,
+            2838.211,
+            2872.092,
+            2909.024,
+            2854.017,
+            2901.839
+          ]
+        },
+        "medians_ms": [
+          2913.225,
+          2872.972
+        ],
+        "gain_pct": 1.382,
+        "wins": 4,
+        "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+        "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f"
+      }
+    }
+  },
+  "whole": {
+    "engines": {
+      "before": "d9e441d76ed2001b12dbebc3a4ac4e0596cd49b72d94a92748e74cfde8a10cf7",
+      "macro": "5886057502571079cb04b5cbf8f6224e9c5045b5460f777accaf383ad2f3c333"
+    },
+    "gate": {
+      "improved": [
+        "chess-lecture",
+        "thu-dissertation"
+      ],
+      "investigate_regressions": [
+        "macro-expansion"
+      ],
+      "timing_passed": false
+    },
+    "pdf": {
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            14755.4,
+            14756.907,
+            15010.689,
+            14874.395,
+            14838.021,
+            14646.291
+          ],
+          "macro": [
+            14294.574,
+            14457.066,
+            14611.666,
+            14488.665,
+            14370.406,
+            14315.327
+          ]
+        },
+        "medians_ms": [
+          14797.464,
+          14413.736
+        ],
+        "gain_pct": 2.593,
+        "wins": 6,
+        "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+        "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c"
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            8382.146,
+            8459.916,
+            8550.715,
+            9165.514,
+            8633.615,
+            8587.907
+          ],
+          "macro": [
+            8251.171,
+            8286.955,
+            8318.852,
+            8295.613,
+            8371.084,
+            8373.112
+          ]
+        },
+        "medians_ms": [
+          8569.311,
+          8307.233
+        ],
+        "gain_pct": 3.058,
+        "wins": 6,
+        "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+        "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881"
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            4035.406,
+            3951.899,
+            3949.594,
+            3903.035,
+            3958.177,
+            3906.083
+          ],
+          "macro": [
+            3853.933,
+            3840.06,
+            3854.211,
+            3834.784,
+            3744.713,
+            3794.454
+          ]
+        },
+        "medians_ms": [
+          3950.747,
+          3837.422
+        ],
+        "gain_pct": 2.868,
+        "wins": 6,
+        "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+        "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797"
+      },
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            11025.244,
+            11138.774,
+            11103.459,
+            11269.266,
+            11103.356,
+            11182.99
+          ],
+          "macro": [
+            10943.643,
+            10962.882,
+            11082.051,
+            11110.091,
+            11089.498,
+            11193.278
+          ]
+        },
+        "medians_ms": [
+          11121.117,
+          11085.774
+        ],
+        "gain_pct": 0.318,
+        "wins": 5,
+        "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+        "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a"
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            2021.474,
+            2033.141,
+            2060.974,
+            2050.954,
+            2088.413,
+            2021.243
+          ],
+          "macro": [
+            2153.213,
+            2121.935,
+            2149.538,
+            2139.237,
+            2120.41,
+            2130.968
+          ]
+        },
+        "medians_ms": [
+          2042.048,
+          2135.102
+        ],
+        "gain_pct": -4.557,
+        "wins": 0,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      },
+      "startup-page": {
+        "wall_ms": {
+          "before": [
+            521.537,
+            531.278,
+            520.646,
+            520.403,
+            534.187,
+            530.102
+          ],
+          "macro": [
+            534.936,
+            548.918,
+            533.723,
+            536.509,
+            541.637,
+            538.63
+          ]
+        },
+        "medians_ms": [
+          525.82,
+          537.57
+        ],
+        "gain_pct": -2.235,
+        "wins": 0,
+        "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+        "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+      },
+      "indexed-handbook": {
+        "wall_ms": {
+          "before": [
+            3267.537,
+            3298.548,
+            3308.808,
+            3298.248,
+            3373.0,
+            3279.066
+          ],
+          "macro": [
+            3234.15,
+            3293.151,
+            3258.686,
+            3350.814,
+            3307.778,
+            3254.806
+          ]
+        },
+        "medians_ms": [
+          3298.398,
+          3275.918
+        ],
+        "gain_pct": 0.682,
+        "wins": 5,
+        "inputs_sha256": "1fb91c74f845bc1340e06d256715376ae6d6a0b7fc479fc8d147b3c306af7005",
+        "oracle_sha256": "325b9afee3ea9371774d483a291b4ec502ea35acbc2fa17933ff2b2e2492fc42"
+      },
+      "polyglot-math": {
+        "wall_ms": {
+          "before": [
+            2059.873,
+            2087.267,
+            2082.156,
+            2072.473,
+            2041.14,
+            2045.278
+          ],
+          "macro": [
+            2007.377,
+            1980.175,
+            1971.598,
+            2056.046,
+            1981.391,
+            2008.843
+          ]
+        },
+        "medians_ms": [
+          2066.173,
+          1994.384
+        ],
+        "gain_pct": 3.474,
+        "wins": 6,
+        "inputs_sha256": "2db1e2a2dd2688d39f21c03b8c9787ee52c00be4f2d06e48013b9262639480ce",
+        "oracle_sha256": "27524a44db8da0f1b32fc6d201b7987885e644c486c89c24cbfedca9e474d23b"
+      },
+      "ieee-paper": {
+        "wall_ms": {
+          "before": [
+            1185.174,
+            1188.56,
+            1216.225,
+            1178.009,
+            1175.786,
+            1184.405
+          ],
+          "macro": [
+            1188.467,
+            1167.593,
+            1185.005,
+            1177.606,
+            1178.911,
+            1209.27
+          ]
+        },
+        "medians_ms": [
+          1184.789,
+          1181.958
+        ],
+        "gain_pct": 0.239,
+        "wins": 3,
+        "inputs_sha256": "9dfa006970b76909cc558cf71a431ddc3de657bf474f1536e1fea4bef2cf84f6",
+        "oracle_sha256": "13a6d75e8a0024044d75601b1e8ae9d465bc7ad07146c0cae1160dba1b755b83"
+      },
+      "ams-guide": {
+        "wall_ms": {
+          "before": [
+            2903.629,
+            2948.968,
+            2964.07,
+            2936.944,
+            2903.192,
+            2913.375
+          ],
+          "macro": [
+            2936.446,
+            2894.312,
+            2979.524,
+            2937.94,
+            2907.849,
+            2919.343
+          ]
+        },
+        "medians_ms": [
+          2925.159,
+          2927.894
+        ],
+        "gain_pct": -0.093,
+        "wins": 1,
+        "inputs_sha256": "295f1b92f10cc673a09c0ef6109d72d963c8fae51da92fc3d57e4b08b7281568",
+        "oracle_sha256": "51b50c77503cfd63d24338f1f9db91d4c2efbf1bf2afec6002526d1f5e0b473f"
+      }
+    },
+    "retest": {
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            2036.064,
+            2096.188,
+            2047.11,
+            2047.248,
+            2108.709,
+            2124.813
+          ],
+          "macro": [
+            2158.367,
+            2142.326,
+            2149.922,
+            2209.081,
+            2625.89,
+            2168.07
+          ]
+        },
+        "medians_ms": [
+          2071.718,
+          2163.218
+        ],
+        "gain_pct": -4.417,
+        "wins": 0,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      },
+      "startup-page": {
+        "wall_ms": {
+          "before": [
+            554.39,
+            541.746,
+            554.085,
+            552.31,
+            584.362,
+            560.114
+          ],
+          "macro": [
+            570.153,
+            549.498,
+            593.357,
+            549.97,
+            549.259,
+            559.919
+          ]
+        },
+        "medians_ms": [
+          554.237,
+          554.945
+        ],
+        "gain_pct": -0.128,
+        "wins": 3,
+        "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+        "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+      }
+    }
+  }
+}

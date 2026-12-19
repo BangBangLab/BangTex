@@ -1,0 +1,20 @@
+\catcode123=1 \catcode125=2 \catcode35=6 \catcode38=4 \catcode126=13
+\def\plain#1{[#1]}
+\def\pair#1#2{(#2/#1)}
+\def\chain#1#2{\pair{#1{\relax #2}}{\plain{#2}}}
+\def~{A}
+\def\packed#1{\message{TOKENS \chain{~}{A{B}} \pair{}{#1}}}
+\def~{B}
+\packed{X}
+\protected\def\guard{guard}
+\def\esc{\plain{\noexpand\guard}}
+\edef\result{\esc}
+\message{ESCAPE \meaning\result}
+\let\leftbrace={\let\rightbrace=}
+\let\entry=&\let\finish=\cr
+\def\row{\plain{\leftbrace} \entry \plain{\rightbrace}\finish}
+\setbox0=\vbox{\halign{\message{LEFT #}&\message{RIGHT #}\cr\row}}
+\long\def\keep#1{kept}
+\long\def\para{\message{PAR \keep{one\par two}}}
+\para
+\end

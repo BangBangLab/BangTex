@@ -281,6 +281,41 @@ last_node_type:=-1;
           end;
 @z
 
+[25] BangTex: read simple argument tokens without re-entering get_next.
+A character brace changes align_state. A control sequence with the same
+meaning does not. Leave loc untouched for get_token on template switches,
+parameter substitution, outer commands, suppression markers and list ends.
+The parameter delimiter and illegal par checks remain in the caller.
+@x
+@<Declare the procedure called |macro_call|@>=
+procedure macro_call; {invokes a user-defined control sequence}
+label exit, continue, done, done1, found;
+@y
+@d read_arg_token(#)==
+  begin if state=token_list then if loc<>null then
+    begin t:=info(loc);
+    if t>=cs_token_flag then
+      begin arg_cmd:=eq_type(t-cs_token_flag);
+      if (arg_cmd<outer_call)and((arg_cmd>car_ret)or(arg_cmd<tab_mark)) then
+        begin cur_cs:=t-cs_token_flag; cur_cmd:=arg_cmd; cur_chr:=equiv(cur_cs);
+        cur_tok:=t; loc:=link(loc); no_new_control_sequence:=true; goto #;
+        end;
+      end
+    else if (t<tab_token)or(t>=mac_param*max_char_val) then
+      begin cur_cs:=0; cur_cmd:=t div max_char_val; cur_chr:=t mod max_char_val;
+      if cur_cmd=left_brace then incr(align_state)
+      else if cur_cmd=right_brace then decr(align_state);
+      cur_tok:=t; loc:=link(loc); no_new_control_sequence:=true; goto #;
+      end;
+    end;
+  get_token;
+  #:do_nothing;
+  end
+@<Declare the procedure called |macro_call|@>=
+procedure macro_call; {invokes a user-defined control sequence}
+label exit, continue, done, done1, done2, done3, found;
+@z
+
 @x [25] BangTex: keep the metadata local until all arguments have matched.
 @!match_chr:ASCII_code; {character used in parameter}
 begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
@@ -288,6 +323,7 @@ begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
 @!match_chr:ASCII_code; {character used in parameter}
 @!arg_ends:array[0..8] of two_halves;
 @!arg_nodes:halfword; {unlike |m|, count all tokens inside groups}
+@!arg_cmd:eight_bits;
 begin save_scanner_status:=scanner_status; save_warning_index:=warning_index;
 arg_nodes:=0;
 @z
@@ -307,6 +343,12 @@ arg_nodes:=0;
   p:=temp_head; m:=0; arg_nodes:=0;
 @z
 
+@x [25] BangTex: read arguments and delimiters.
+continue: get_token; {set |cur_tok| to the next token of input}
+@y
+continue: read_arg_token(done3);
+@z
+
 @x [25] BangTex: count ordinary argument tokens.
 store_new_token(cur_tok);
 end
@@ -324,7 +366,7 @@ end
 @x [25] BangTex: count a group's opening brace and contents.
 loop@+  begin fast_store_new_token(cur_tok); get_token;
 @y
-loop@+  begin fast_store_new_token(cur_tok); incr(arg_nodes); get_token;
+loop@+  begin fast_store_new_token(cur_tok); incr(arg_nodes); read_arg_token(done2);
 @z
 
 @x [25] BangTex: include the closing brace until the outer pair is stripped.

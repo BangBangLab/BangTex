@@ -1,0 +1,8 @@
+(./macro-scan.tex TOKENS ([A{B}]/B{\relax A{B}}) (X/) ESCAPE macro:->[\guard ]
+LEFT [\leftbrace ]  RIGHT [\rightbrace ] PAR kept )
+No pages of output.
+! Paragraph ended before \readone was complete.
+! Too many }'s.
+! Forbidden control sequence found while scanning use of \readone.
+! Too many }'s.
+RECOVERED )

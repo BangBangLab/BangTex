@@ -1,0 +1,9 @@
+\catcode123=1 \catcode125=2 \catcode35=6
+\def\readone#1{}
+\long\def\withpar{\readone{a\par}}
+\def\withouter{\readone{\outside}}
+\outer\def\outside{}
+\withpar
+\withouter
+\message{RECOVERED}
+\end

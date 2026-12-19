@@ -225,11 +225,12 @@ xetex_tests = \
 	xetexdir/xetex-format-hash.test \
 	xetexdir/xetex-format-tokens.test \
 	xetexdir/xetex-macro-args.test \
+	xetexdir/xetex-macro-scan.test \
 	xetexdir/xetex-write-order.test \
 	xetexdir/xetex-filedump.test \
 	xetexdir/xetex-bug73.test \
 	xetexdir/xetex.test
-xetexdir/xetex-macro-args.log: xetex$(EXEEXT)
+xetexdir/xetex-macro-args.log xetexdir/xetex-macro-scan.log: xetex$(EXEEXT)
 xetexdir/xetex-native-dump.log: xetex$(EXEEXT)
 xetexdir/xetex-native-tail.log: xetex$(EXEEXT)
 xetexdir/xetex-native-runs.log: xetex$(EXEEXT)
@@ -277,3 +278,8 @@ DISTCLEANFILES += format-tokens.fmt format-tokens.log format-tokens.out format-t
 EXTRA_DIST += xetexdir/tests/macro-args.log xetexdir/tests/macro-args.tex
 DISTCLEANFILES += macro-args.log macro-args.out macro-args.tex \
 	macro-args-000.mem macro-args-999.mem
+
+EXTRA_DIST += xetexdir/tests/macro-scan.log xetexdir/tests/macro-scan.tex \
+	xetexdir/tests/macro-scan-errors.tex
+DISTCLEANFILES += macro-scan.log macro-scan.out macro-scan.tex \
+	macro-scan-errors.log macro-scan-errors.tex
