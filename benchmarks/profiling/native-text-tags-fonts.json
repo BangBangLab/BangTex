@@ -1,0 +1,429 @@
+[
+  {
+    "font": "Go-Bold-Italic.ttf",
+    "font_sha256": "3077e86bc9c65b4805fe8c95f86247e29e849d4b6c18179f22234f9f5eec85b7",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "3c52fc3b722c2c76040002586067d672d132f91291406fa63307d6b5b2e64a3b"
+  },
+  {
+    "font": "FreeSansBoldOblique.otf",
+    "font_sha256": "a1409ffee7417927fc7f1912d65f4004d0df1f5ca75808fb2e95c71c7eb378c9",
+    "lines": 1398,
+    "tags_sha256": "c824be00f982dba11e3f283bebc310e572acaf7c8ef6f5d5c88d8827b9a00a65",
+    "xdv_sha256": "e53fef3fd990bacc1f394dc2284cba204f25ea3472cb241243bc68cddb023d87"
+  },
+  {
+    "font": "FreeSerif.otf",
+    "font_sha256": "1c0a5fbd88f60dfdd54981c98486014f755559af9312248aedc862866dba7efe",
+    "lines": 4864,
+    "tags_sha256": "1c6a1fa4de403f1f8f8ec16fcbaa18def08b8dc665ae7e57b79801806191e69d",
+    "xdv_sha256": "26533776c5c7a26fd7aeeabadc48ba8f8f13e900564bf14ee49c1d0f6c98cff4"
+  },
+  {
+    "font": "LinLibertine_R.otf",
+    "font_sha256": "057bbfa1ac76133c8ae596eff0baf1fd662b2b60e830e6d45cfec5d21489eda3",
+    "lines": 779,
+    "tags_sha256": "998e5a216d501997c0b926ddaf8bfc78e9b250f2e86a54e413f10b2bd4f478b6",
+    "xdv_sha256": "e91483737d28990d704d2b48b50aae45388021dc1269515987d7938d64015cd5"
+  },
+  {
+    "font": "lobster.otf",
+    "font_sha256": "4605f4c5aac8d4bb55a28a63db6c1dd06394d4b6e0cb157f61603fb26021a617",
+    "lines": 30,
+    "tags_sha256": "aaf8b4eb0fd6d5be9e6ebb8393845b5fa0adc102cd632fc0ab034c7e6daf3e74",
+    "xdv_sha256": "499c906c28eef2f5b037b023b887a3c1442da43a4d9a5cee9405835a50b5fd27"
+  },
+  {
+    "font": "Laksaman-Italic.otf",
+    "font_sha256": "1bdda385e3a7cbeda14aff43b988da466326dd50ebc9e4fb53146d276c98723c",
+    "lines": 118,
+    "tags_sha256": "1f6f193e1691bd662e50f2dde36358b42667bf639a6d5c9e6cf103c72f3bcd96",
+    "xdv_sha256": "91523948ffc075caaa8d5717c0835580383b0c51710d3ea8ed5881f323578167"
+  },
+  {
+    "font": "NimbusSans-Regular.otf",
+    "font_sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08",
+    "lines": 299,
+    "tags_sha256": "b1368d9cdb22d94e7b4ead7eb35c5cad0b13ea2a8611f44114b1cdbdefea5841",
+    "xdv_sha256": "6e37f1d459b37dba0f255962c5939f02376f0d75929f3ba568f75223ac0ee772"
+  },
+  {
+    "font": "Andika-Italic.ttf",
+    "font_sha256": "7bb4c2230c0c5d39f652dbe84218bf6bf8ad4fc92a3b4a29084115ec50b8f0ae",
+    "lines": 888,
+    "tags_sha256": "08faa1d1aeff2ea7f7afd030a918ce8610db5830b03f068795071c42cf164db2",
+    "xdv_sha256": "48a93c96f368e31fc3c3b35f8b90f40757db3197cbbc7f63053c82f311cc4fa2"
+  },
+  {
+    "font": "DejaVuSans.ttf",
+    "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "lines": 625,
+    "tags_sha256": "4a3a961ff9b2307819e52986b473ff744a87d0b3186aa3249351608071d5894e",
+    "xdv_sha256": "842210d98fedb642dc222a77c1603c9958fc823cf0ee2a75c3d42e29e140602d"
+  },
+  {
+    "font": "DejaVuSerif-Italic.ttf",
+    "font_sha256": "1d7476da447f9455a47c41adfd6ac2b1fc1b65e660f3ea4bf36128506c7e094c",
+    "lines": 520,
+    "tags_sha256": "d9516d877f521dbd1d903c25aaa46c78f334dee5475dd0dc6c0067012102b5bc",
+    "xdv_sha256": "4c7a5824df72b3ee115a65fae533ae607bf7d2bfa9a1f1d47b4d24fc65f95d07"
+  },
+  {
+    "font": "Lato-Light.ttf",
+    "font_sha256": "e9d59afb6d9cb9cf6e8d8159d4639d5b577e29efc64a15182f228659cfc1e818",
+    "lines": 273,
+    "tags_sha256": "c603d75ce0acdf38d2c12af34e5a801fcf4ccefa9b3ad371b15fe68bc6cf6b0d",
+    "xdv_sha256": "f4204c09ac71d7456424594b07a1640656b7e0df96114902724bd50171ad7587"
+  },
+  {
+    "font": "NotoMono-Regular.ttf",
+    "font_sha256": "41fd7ccc82375e2a1e47f0cc2c941c14d7c99ba2f57cf69c9f738d07fb257686",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "c3cbbd0f8467febc9d62268aef4c7ccd78b6328ddd32d3e299479146dc476d30"
+  },
+  {
+    "font": "NotoSans-Regular.ttf",
+    "font_sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+    "lines": 708,
+    "tags_sha256": "ae15dda960d6b04ace326193640664a24b7ba0b7c0c94fa4afd753884cdd9aa4",
+    "xdv_sha256": "0a008a7683bcbd2430a7c45cb36a9dfc15f965a6f41ea1697709d10b0aba9fdf"
+  },
+  {
+    "font": "NotoSansArabic-Regular.ttf",
+    "font_sha256": "504d7407d86875acf7d04dfaa0fd7524d0b8797723bc4aa18022f29db25b0b6e",
+    "lines": 99,
+    "tags_sha256": "30d4f30cf6970fbf4a3dd52bba807e8c43c953e5d6da9e7c2987e67092944540",
+    "xdv_sha256": "faebcf88a17ff0f8c4a5ca7cef4ac5f9d964ee65c6750985f2ec511d2ead5d79"
+  },
+  {
+    "font": "NotoSansDevanagari-Regular.ttf",
+    "font_sha256": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "lines": 149,
+    "tags_sha256": "d322e896aa604cfd3418f6b28a604440653f41b0d7242a3dd25463bd0b2209a2",
+    "xdv_sha256": "ede5f1fe268f3f8347d28760949dfbb4f491a6e4869af5842b8450a335864feb"
+  },
+  {
+    "font": "NotoSansGothic-Regular.ttf",
+    "font_sha256": "c85e7780c3adda90f56591914d89c3ed4dc9ea1b23d7e3a462fcd39e888ec70f",
+    "lines": 37,
+    "tags_sha256": "d70baa5bc9dab053596c58b2dd68bedd503c86e683b37e561330b9fd64f8fa6b",
+    "xdv_sha256": "c55fb076b5d162c8d17bc3686e673b960f88e38c86adbfffdb81175d535796ab"
+  },
+  {
+    "font": "NotoSansMyanmar-Regular.ttf",
+    "font_sha256": "3fe9a4babc12081adc979e0313433e6ec85bb3ad069681c23ee8d8ea8b91332b",
+    "lines": 72,
+    "tags_sha256": "bd077836f54eda3f1f99903f1cb31022ca3b62e87adfceb89971fb445a6972d4",
+    "xdv_sha256": "c3b37f23a4df2f937bb733eac00d22aca81e95dc691c15863b721c6418cbd29a"
+  },
+  {
+    "font": "NotoSansThai-Bold.ttf",
+    "font_sha256": "97bbc8ea98328325285f2f552228c7aac1db39d8f38f0096a61ba7df1f1f780e",
+    "lines": 51,
+    "tags_sha256": "68dcb038e5ef6e3822b6af758aad95d198b1cde62b284e940e903374a9939a72",
+    "xdv_sha256": "986452e7491d2fb5bbbfda2ac828f099a093dc062fcf52c1cbb7bd2569c57120"
+  },
+  {
+    "font": "NotoSerifHebrew-Regular.ttf",
+    "font_sha256": "789b7e7e3ff4d95a5e105872a385db12c50c08b60ad5b773d25a3bec86621abf",
+    "lines": 43,
+    "tags_sha256": "3b65349a09a92ed923494f5dfb007e6e9e045c23f6d1ecc9ab16ea425fd47f88",
+    "xdv_sha256": "9c639aaf028c2d559b3b2df3a5eecf40df03dcff8c1451a5612420f279f67649"
+  },
+  {
+    "font": "NotoSerifNyiakengPuachueHmong-Regular.ttf",
+    "font_sha256": "437324d654ad5d8c0ed9cca7038dbdd62f2f2a3d3584c2dc24611fa36bfbf4fb",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "fcfa4b0b33fe7b08c408640dd41b038f17703154ef5d58082ee6d05da4d1cc25"
+  },
+  {
+    "font": "Padauk-Regular.ttf",
+    "font_sha256": "c89cf56e572abda9652d9e54203bd729b0c59541c4b569046b9b61acd0b532f3",
+    "lines": 758,
+    "tags_sha256": "bb07ec188ae3d1e85a87d25320b194c294c3672fc37ee0e19989d9d318eac2f1",
+    "xdv_sha256": "94c5163f41b64f30b1c8b3bc2e6dc80b852ca4b329165690bb1e2e2281d615c9"
+  },
+  {
+    "font": "Roboto-Italic.ttf",
+    "font_sha256": "5cd9337020d0b1593bae42dcca5cfc0fb86f5806ef469d66d09eae1e56ce346b",
+    "lines": 409,
+    "tags_sha256": "a7732cc9cedd6300c252174b79167bb60afb63a90ad474d8a393a97751476303",
+    "xdv_sha256": "7e5c55dcd0f0c665edd12988a3ffeb22b32f3f76e7c0fcf20f56918f0c958bb5"
+  },
+  {
+    "font": "SourceSansPro-RegularIt.otf",
+    "font_sha256": "d38e0d70cd4f4aa072457c5ae647b987f10c3cea34bff581ee358a7c2a526053",
+    "lines": 1922,
+    "tags_sha256": "91087fca695fa3cfa3c1b055caa4c86e7219ba28d7ef971faf48e070172a824e",
+    "xdv_sha256": "07500e11fd6116cff4ffaadc010c743d091815f064c84745f57b826e8d3da2e5"
+  },
+  {
+    "font": "RobotoSerif-BoldItalic.otf",
+    "font_sha256": "18616e204d611e0210ec63318da558db25a9b9d941827a0d9cacd53dfc6d51a8",
+    "lines": 241,
+    "tags_sha256": "b5fcbc204d367b878b509b0eecaffa960bb33e54e7b9911f9f6cbde313a42f15",
+    "xdv_sha256": "3e1669bd6087f4e289156dec6934fd57538621e975c9cd9c52aed09f2bc58e46"
+  },
+  {
+    "font": "antpoltltsemiexpd-bolditalic.otf",
+    "font_sha256": "cf0efc0aa72d952ef72a3eb27b2df50a9df5619a54b79fc51a52728c259da501",
+    "lines": 560,
+    "tags_sha256": "95d1fce37fccd54dbcb10ca7c81918c5672741284820da83d734ef6abfc19e16",
+    "xdv_sha256": "f4b7a36cb8b591cbaa5fc5bd0aa4a531918ec699a067c50282030dfecf6ccfb3"
+  },
+  {
+    "font": "IBMPlexMono-ExtraLightItalic.otf",
+    "font_sha256": "5bebac3547226ee55ccfd1556cd71805384ca191e7e1bbb13d011d58fe923370",
+    "lines": 132,
+    "tags_sha256": "24ed09614550af60c2142a4096cdde346e816cd1c752eb7a826a0e4c0d216b46",
+    "xdv_sha256": "54b7f6ff31a18b36c72ceccc2f1a8b31d15729f3265da9f2e5364a5f10e5cc7d"
+  },
+  {
+    "font": "FeFlow2.otf",
+    "font_sha256": "603c38b125d413ecdd583873ffb79275c1ddc56508aac9a496eef2b59b76c35c",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "5be189dfa92c93d7474a05d0502e294fd0ca573f7a85a82e2c535e26109c3205"
+  },
+  {
+    "font": "Iwona-Bold.otf",
+    "font_sha256": "1cee0917e9246e67384181a3c2fa1c5968cbab11f13e9f4f8f6efb8798841983",
+    "lines": 607,
+    "tags_sha256": "316146c6cd400fe70ea68a760f191ff04a49302baf8b5d7b511bf3581d801828",
+    "xdv_sha256": "0fafd8820ebf3e15da8780ecf62afeb0860459c7edb36622a15078a55aeeff51"
+  },
+  {
+    "font": "AntykwaTorunska-BoldItalic.otf",
+    "font_sha256": "a6bc550c448b53d4ccaead8e368004e7f63287253c097ee55c03d6fb16cb5ec2",
+    "lines": 357,
+    "tags_sha256": "05ebe85e943ab1191783c4197b729424eb2a3198af4d7398a549d81ca5a336c3",
+    "xdv_sha256": "615f59cad3fab32fd785bd723a4fb7af208cf75f9c563eab0470e024ca565470"
+  },
+  {
+    "font": "Chivo-ExtraLightItalic.otf",
+    "font_sha256": "d0c55f7dab0de4d2cef2503aef63fd076f400201ddb88d9741873d3c83ee58da",
+    "lines": 510,
+    "tags_sha256": "9b3cf428cb596d3b139970e4d09e801e07ddfccfd81caa2d814c8f9bd9e01ea3",
+    "xdv_sha256": "89167c35519545e527b94a75f23f16a20e6e5345fe3de998a16733b6bb5e9f5a"
+  },
+  {
+    "font": "CooperHewitt-BoldItalic.otf",
+    "font_sha256": "52f8820ede8f601e65426dc9d2e2bd9df296de0cfad41fc8398783b7b25147a1",
+    "lines": 177,
+    "tags_sha256": "099d22a25e0b25560d1921939e53d27f53c08cc6f5552125753fbb001c47a2fe",
+    "xdv_sha256": "deebab1070cd132418c432320bafae9df25403950ef8539526c304065b1b47f2"
+  },
+  {
+    "font": "drmbx6.otf",
+    "font_sha256": "c483a4dd0093d59c04c6e7691e93b84bf60b8e58a3316e0b592c03fb3e60e43e",
+    "lines": 35,
+    "tags_sha256": "314367d13bf6787f352ce3eaccd4b7207e5abe81420b9bed5b2973b902376ea9",
+    "xdv_sha256": "df88aa5032af8c492f1314d1b1685857fe45c04b6fa9ca6b607cc30401846443"
+  },
+  {
+    "font": "drmdozitsc8.otf",
+    "font_sha256": "22efb57e05019ce3cbe92863c54275ea1159b8d8567683c83500653e1e4ee560",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "41253da0893c5f101517e88850ef8a1b466bd4fe6925d8d38888f634be37a0e0"
+  },
+  {
+    "font": "drmdoztcbx10.otf",
+    "font_sha256": "b9eda8dcfea5517b01a25adbcf80978ca5ff137a74c142cc84205a9a6253aa1b",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "23df76ded3f1d7592b5180703149f1db3fb5a8330f82c155709398f8c8dd71b6"
+  },
+  {
+    "font": "drmitbx11.otf",
+    "font_sha256": "f7be3d4ec1193c156bdb8d9eacc678a7e2b11c142cc24cb81f268ace6b87c08e",
+    "lines": 35,
+    "tags_sha256": "314367d13bf6787f352ce3eaccd4b7207e5abe81420b9bed5b2973b902376ea9",
+    "xdv_sha256": "78460ec74f07b66b36f13682aa3335cbbac6f56fe954c02a6cb60dc2f7e698db"
+  },
+  {
+    "font": "drmsl12.otf",
+    "font_sha256": "5be5ec722a851b9235a88fb46986d3f66fb92967d67d0f58c731064664f74294",
+    "lines": 35,
+    "tags_sha256": "314367d13bf6787f352ce3eaccd4b7207e5abe81420b9bed5b2973b902376ea9",
+    "xdv_sha256": "7ce7b41535a9ffd6ddbacfb8ace8f29595e45fd1372b7b5260f883da82e02e49"
+  },
+  {
+    "font": "EBGaramond-Italic.otf",
+    "font_sha256": "31f03b4e31c5eecfce383c49f66c592e061ddda394f4bb62de42a784cb59d95a",
+    "lines": 583,
+    "tags_sha256": "3390dbb01c9f6d8ec802e50851cf314284c216c802c161466f2fd03eaa005d73",
+    "xdv_sha256": "0d54dd0690905fb1b041ba5cdbc14e1284f5457980d738b42aa92e6ac3b4e7c9"
+  },
+  {
+    "font": "FandolSong-Regular.otf",
+    "font_sha256": "a3820003227d4abe31fe28b493200d94a849ccfd078b50a019264f70353020b0",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "12262b48192594f3f62dba87767ffddd9fb0c1cfe7c5b5c446b07c6085b08369"
+  },
+  {
+    "font": "ffmlco10.otf",
+    "font_sha256": "5c0ae063086b57c42844ad62eb40fc9dbf40abe722ff6410df5d3db582393452",
+    "lines": 39,
+    "tags_sha256": "fb287a69f7f04e5ee334720e06919de11570756d806a08f8bb99d6edcee50997",
+    "xdv_sha256": "6382793ba51e8e4cc734687100128b1c77072a99de8d5a0e5cc8e21de6f4da60"
+  },
+  {
+    "font": "Vilnius-Regular.otf",
+    "font_sha256": "1fcef06766f431ac69b940b5d5bc3bf13bc6e5d956831e7f691d53244b32545c",
+    "lines": 75,
+    "tags_sha256": "d29c1e63ef307042a4a684a1d964fea5d0d1ff25248fa5f25768542dc79ae914",
+    "xdv_sha256": "51403f0e956fda3411f579d0adf7aa5a0c77fef06592b6cd27ca62b478083dfc"
+  },
+  {
+    "font": "Junicode-CondLightItalic.otf",
+    "font_sha256": "2682322765d0a12843270decc894ad0a849145ef6fe611a0e4e53b31b9a7e57e",
+    "lines": 3183,
+    "tags_sha256": "276f52b6580402dc8045d096994a343bc29f26191e220676fe8962f73e0a905d",
+    "xdv_sha256": "e867ab356e4411baa798fe429dfd4c83d7e215d6b7e5472889fd552812e1bd1f"
+  },
+  {
+    "font": "KpRoman-Regular.otf",
+    "font_sha256": "fc5644fb61c4bd44d2a0738f9ec28080ca9fc3baaa8018966b2d8b8bd8a6a66c",
+    "lines": 117,
+    "tags_sha256": "7623d14eb84759383d270a171442e25b63887aecc4190ec0ed13c8a78d5d00f1",
+    "xdv_sha256": "17868937b73d8ea3307496f393bf12e7384205c1caafcff4a61da13c41e4dac9"
+  },
+  {
+    "font": "Montserrat-Black.otf",
+    "font_sha256": "dc26880782a87c998ec08cf9122a17424c180194e8ea55469b85904fa1817ceb",
+    "lines": 818,
+    "tags_sha256": "7f76098b719f7f99647e42810c3418ec4ac812284bbcc98a380f6940c408dbc3",
+    "xdv_sha256": "1be8d50bf07202d9d214ad8a1c2e8a1aa8c15aa4be42988ab25e59c59c03ed43"
+  },
+  {
+    "font": "NewCMSans08-Oblique.otf",
+    "font_sha256": "a88cc081f5f5383cb4899a6df71d93785e2babe2a1220f67c59d47a704bf2f5b",
+    "lines": 1018,
+    "tags_sha256": "3e8c8723890781824c98caa153fee71e93787a8cd69f267a687cef336d9d2ce5",
+    "xdv_sha256": "7646a099de5f4ec437719e6b37cc349bc6e5618150ae1d9177a12abfba0d1348"
+  },
+  {
+    "font": "Nunito-ExtraLightItalic.otf",
+    "font_sha256": "7ea60a2b31ceee178493bc4ff6df300c5aac93c6a7bb01427d86961481f6c751",
+    "lines": 365,
+    "tags_sha256": "d569708e76222091d3f62d07d010ba2469956bef1254f29778841898f1fc1289",
+    "xdv_sha256": "86fdb11a5c649bc913478c51c807b4ee555f61b23136b11fdad0a416adc68f6c"
+  },
+  {
+    "font": "QTCaligulatype.otf",
+    "font_sha256": "9fb5b2a33296405d732e4aada4bdd7e7a1087c1b69ea150025e6991a8c810046",
+    "lines": 24,
+    "tags_sha256": "c4853cfc8ea23b342a5ea12db1c45c3d47c7560736e82027ab1841b6756c74d8",
+    "xdv_sha256": "6ccb12a0d776f990e763d6a267f7947a2faf83c4c3df4e5afb4e14f3091fbfac"
+  },
+  {
+    "font": "QTKung-Fu.otf",
+    "font_sha256": "b498933cb3f0f7dfe88b56a7f90f651445cf4cad592f889b9b03b71572cb8e38",
+    "lines": 24,
+    "tags_sha256": "c4853cfc8ea23b342a5ea12db1c45c3d47c7560736e82027ab1841b6756c74d8",
+    "xdv_sha256": "4a46299ea9480bf878891050c593be00b49f9aef34c9db14a73cf63e695779a9"
+  },
+  {
+    "font": "Rosario-Regular.otf",
+    "font_sha256": "05de0e45d3611c4213f656be2d4476f3ca80ff3aac8dd610143b55332be804ea",
+    "lines": 554,
+    "tags_sha256": "2493772a8513dc34173dc38adb01d733fc1fb175eacfb38cb973ca1899ef6817",
+    "xdv_sha256": "4418c1633bf2999e76eca8f86ba2e2face52fbce83b23a68c7a484a00bf305b7"
+  },
+  {
+    "font": "Talos-BoldItalic.otf",
+    "font_sha256": "6ae36a15f043441c8e8813a7dd66cd9306ab3321b1744727b63304fea05e4376",
+    "lines": 70,
+    "tags_sha256": "7cfc551c376bec280e977205d8cb94d4a3c3880e0993f2d1f2d047d8115a6c55",
+    "xdv_sha256": "2cfd85d11397e833fc2e69c0dd5e0e780b3aa10d0615993b99f826d75d27e696"
+  },
+  {
+    "font": "ComicNeueAngular-RegularItalic.otf",
+    "font_sha256": "2ae9b35fc691a065a040ec36c970e6d7366c8f6f65378b80fb733882e13c507c",
+    "lines": 15,
+    "tags_sha256": "e0beb4b751a4ca7aad3e6e643493ea284d0f1de4b30ad5f4d732295a7f18d9f8",
+    "xdv_sha256": "7986fee2a79e1a34da86880c75922027e211bdff5f256e53e5fe2b643f8b630e"
+  },
+  {
+    "font": "NotoSans-Black.ttf",
+    "font_sha256": "2059bc762f958866a4e58b7c202396af5c8557382a9e34dbbd82f978499a8b1b",
+    "lines": 786,
+    "tags_sha256": "cd6107bea76bd696df33ddcbf51f3f1ceb6509cd0684ca01b5c531b0dab55732",
+    "xdv_sha256": "cc219ee2c6113ad01e6d9c7c1afb430e07235b008a8f46105986109fea0c70a9"
+  },
+  {
+    "font": "Spectral-ExtraLightItalic.ttf",
+    "font_sha256": "7eb008f027fa5b1b39febccaad92ba6d22dccf6e616a088d519ecc7d060cc297",
+    "lines": 442,
+    "tags_sha256": "74c7f32399cacb2b0529398a5999d4b290a006efba11185c80dca481ea78281d",
+    "xdv_sha256": "edace9587e1b6df9eb27aaa6e5011a1eb0815faa5f695b0a0eee79ab8c4e1900"
+  },
+  {
+    "font": "MiriamMonoCLM-BoldOblique.ttf",
+    "font_sha256": "e997734ec644d94f360dca5696fa888609baa5d1eb88b7ee98af3c6aa9e7e844",
+    "lines": 32,
+    "tags_sha256": "490ce0e113f556b121c64748b73c5b44e27febdb44ebb6c73157fd715acd57c7",
+    "xdv_sha256": "509ba799ddb72157c495a8267d4164b3dbb2b78e1d9c6a13b74189eb9e55d177"
+  },
+  {
+    "font": "InconsolataLGCNerdFontMono-Bold.ttf",
+    "font_sha256": "ae3eb5a2b921e56c996241c56f5a19820858e4b44fdf83f0026542231ff0b8ca",
+    "lines": 34,
+    "tags_sha256": "6be9b2afe7bcaebabdf6767d5f5880329ce413a0addbee5d84dd13743446ab64",
+    "xdv_sha256": "ac34684fa3e522d72aad040cf3f9c44e03bdd81b19bf1d5bbdbf1c371bc7f163"
+  },
+  {
+    "font": "Junicode-SmCondMedium.ttf",
+    "font_sha256": "c744c3b47a40f757a9c21947d32c38c5f5afdb49a2b1c3f0a7aaa691ef077bc2",
+    "lines": 3325,
+    "tags_sha256": "81fa459f4b38f71ff2e1eccf9eb387839a5009bfe2631f52960aa151c3c2556e",
+    "xdv_sha256": "79c3dc7caf7404355823ca620102830f1fcbd16fd6247c78c553452b4f7d992c"
+  },
+  {
+    "font": "Ysabeau-Black.ttf",
+    "font_sha256": "fbca4f0e4f9400271cf129d262112f4d59d318ef28a7ead0cfa0c4eb578e72dc",
+    "lines": 1350,
+    "tags_sha256": "55e18d9d26c3784e6c29dec4607d824025585f9310812c12035e6bc38a8d7edf",
+    "xdv_sha256": "011db2d5095675cfb97072d9f19cf80c99880006b1cb59b5ae6160dcc59c14cf"
+  },
+  {
+    "font": "lmroman10-regular.otf",
+    "font_sha256": "1aa18cfefa58132c52ce5de70db1fd1154201c19cd2b2cdaffba4906a33e6852",
+    "lines": 320,
+    "tags_sha256": "c1211e61c9b01afc46a555a1f4f498fd87278c11b30f0bf9098d288cbe7e3455",
+    "xdv_sha256": "66d1ad1b143a37dc82c6b27c55b8e39edc8dbc98a18c5cc7eee682707125f55f"
+  },
+  {
+    "font": "lmromancaps10-regular.otf",
+    "font_sha256": "1ab40332a969892c7ed6cb010193b5276ccef1da6798bcbd1a465fee23d29334",
+    "lines": 273,
+    "tags_sha256": "7e6c3d4da6ad520845bebd7f41db28d7d42d7279218b3cb0d80e98dab8355f82",
+    "xdv_sha256": "89ba793c99d55c31f21e7da3d3798f2f07677dd681cc51dd6cff88e54b455278"
+  },
+  {
+    "font": "latinmodern-math.otf",
+    "font_sha256": "6075562b771f8b82f0c179e363389684f2dd09de30038269e2628e504bd7be0f",
+    "lines": 28,
+    "tags_sha256": "89873519be7c3e09156f9b46aabd253a3d2dbf59bb67ae5019ad5f5b0b066c77",
+    "xdv_sha256": "d1ab2a68f54d5bd9c744cf20d1eccc222712d0c8675486c653e049d82750fb12"
+  },
+  {
+    "font": "texgyretermes-italic.otf",
+    "font_sha256": "6dd103a1672e50568cd2f8a706ccd48443d44d7d073a59d2286f4e6f746575d6",
+    "lines": 460,
+    "tags_sha256": "ade1aac4ab95693a0d6e53430dc06da518d34b5fa46fdc9d8ce903bdbeaa4647",
+    "xdv_sha256": "556d54e18ca0cf4d04e87edcea450b1573542925b019fc9af41c6570d722267c"
+  },
+  {
+    "font": "texgyrepagella-math.otf",
+    "font_sha256": "1f9e010f60e947d0e925910009b2ea85ad54edc7cefb106f8cdefb9ffd1d5f2f",
+    "lines": 28,
+    "tags_sha256": "89873519be7c3e09156f9b46aabd253a3d2dbf59bb67ae5019ad5f5b0b066c77",
+    "xdv_sha256": "77d70ea1dd7fe24917ca0901b2562eac4e5b62bbc3909c23cf16628399fee532"
+  }
+]

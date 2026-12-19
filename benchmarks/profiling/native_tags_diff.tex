@@ -1,0 +1,30 @@
+\catcode123=1 \catcode125=2 \catcode35=6
+\font\native="[native.otf]/OT" at 10pt
+\native
+\immediate\openout0=tags.txt
+\def\show#1{\immediate\write0{#1}}
+\def\features{%
+  \count16=\XeTeXOTfeaturetag\font \count11 \count13 \count15
+  \show{F \the\count15, \the\count16}%
+  \advance\count15 by 1
+  \ifnum\count15>\count14 \else\expandafter\features\fi}
+\def\languages{%
+  \count13=\XeTeXOTlanguagetag\font \count11 \count12
+  \count14=\XeTeXOTcountfeatures\font \count11 \count13
+  \show{L \the\count12, \the\count13, \the\count14}%
+  \count15=-1 \features
+  \advance\count12 by 1
+  \ifnum\count12>\count17 \else\expandafter\languages\fi}
+\def\scripts{%
+  \count11=\XeTeXOTscripttag\font \count10
+  \count17=\XeTeXOTcountlanguages\font \count11
+  \show{S \the\count10, \the\count11, \the\count17}%
+  \count12=-1 \languages
+  \advance\count10 by 1
+  \ifnum\count10>\count18 \else\expandafter\scripts\fi}
+\count18=\XeTeXOTcountscripts\font
+\show{N \the\count18}%
+\count10=-1 \scripts
+\immediate\closeout0
+\shipout\hbox{a}
+\end

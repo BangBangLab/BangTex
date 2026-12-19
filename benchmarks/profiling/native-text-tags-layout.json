@@ -1,0 +1,226 @@
+{
+  "ams-guide": [
+    {
+      "nodes": 55893,
+      "node_ns": 77248011,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 39793,
+      "shape_ns": 40907063,
+      "queries": 0,
+      "time_s": 1.8551405714824796
+    },
+    {
+      "nodes": 55893,
+      "node_ns": 77153460,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 39793,
+      "shape_ns": 40795632,
+      "queries": 0,
+      "time_s": 1.8536410368978977
+    },
+    {
+      "nodes": 55893,
+      "node_ns": 77835107,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 39793,
+      "shape_ns": 41110944,
+      "queries": 0,
+      "time_s": 1.8633989607915282
+    }
+  ],
+  "ieee-paper": [
+    {
+      "nodes": 596,
+      "node_ns": 3347105,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 514,
+      "shape_ns": 1130391,
+      "queries": 0,
+      "time_s": 0.6739015365019441
+    },
+    {
+      "nodes": 596,
+      "node_ns": 3440752,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 514,
+      "shape_ns": 1169092,
+      "queries": 0,
+      "time_s": 0.6757899019867182
+    },
+    {
+      "nodes": 596,
+      "node_ns": 3339171,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 514,
+      "shape_ns": 1136812,
+      "queries": 0,
+      "time_s": 0.6781568042933941
+    }
+  ],
+  "class-design": [
+    {
+      "nodes": 3,
+      "node_ns": 151633,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 3,
+      "shape_ns": 42171,
+      "queries": 0,
+      "time_s": 1.2323529999703169
+    },
+    {
+      "nodes": 3,
+      "node_ns": 148355,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 3,
+      "shape_ns": 48861,
+      "queries": 0,
+      "time_s": 1.2476736446842551
+    },
+    {
+      "nodes": 3,
+      "node_ns": 153116,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 3,
+      "shape_ns": 43612,
+      "queries": 0,
+      "time_s": 1.2260986929759383
+    }
+  ],
+  "math-layout": [
+    {
+      "nodes": 6835,
+      "node_ns": 2898350,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 555,
+      "shape_ns": 675943,
+      "queries": 28,
+      "time_s": 0.7929088994860649
+    },
+    {
+      "nodes": 6835,
+      "node_ns": 2914696,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 555,
+      "shape_ns": 681185,
+      "queries": 28,
+      "time_s": 0.7917570397257805
+    },
+    {
+      "nodes": 6835,
+      "node_ns": 2871198,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 555,
+      "shape_ns": 655806,
+      "queries": 28,
+      "time_s": 0.7916418854147196
+    }
+  ],
+  "cjk-paragraphs": [
+    {
+      "nodes": 17664,
+      "node_ns": 12191943,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 10339,
+      "shape_ns": 3862485,
+      "queries": 3,
+      "time_s": 0.6636882182210684
+    },
+    {
+      "nodes": 17664,
+      "node_ns": 12139495,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 10339,
+      "shape_ns": 3827327,
+      "queries": 3,
+      "time_s": 0.6602047169581056
+    },
+    {
+      "nodes": 17664,
+      "node_ns": 12066677,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 10339,
+      "shape_ns": 3785826,
+      "queries": 3,
+      "time_s": 0.6635795347392559
+    }
+  ],
+  "font-switches": [
+    {
+      "nodes": 1209,
+      "node_ns": 1168313,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 469,
+      "shape_ns": 565862,
+      "queries": 0,
+      "time_s": 0.3196283280849457
+    },
+    {
+      "nodes": 1209,
+      "node_ns": 1201696,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 469,
+      "shape_ns": 577230,
+      "queries": 0,
+      "time_s": 0.3176289480179548
+    },
+    {
+      "nodes": 1209,
+      "node_ns": 1180102,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 469,
+      "shape_ns": 563157,
+      "queries": 0,
+      "time_s": 0.31895345356315374
+    }
+  ],
+  "long-paragraphs": [
+    {
+      "nodes": 101955,
+      "node_ns": 74675073,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 63063,
+      "shape_ns": 48835370,
+      "queries": 0,
+      "time_s": 0.4766373885795474
+    },
+    {
+      "nodes": 101955,
+      "node_ns": 73845528,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 63063,
+      "shape_ns": 48400218,
+      "queries": 0,
+      "time_s": 0.4737485572695732
+    },
+    {
+      "nodes": 101955,
+      "node_ns": 73708429,
+      "justified": 0,
+      "justified_ns": 0,
+      "shapes": 63063,
+      "shape_ns": 48092852,
+      "queries": 0,
+      "time_s": 0.4769869213923812
+    }
+  ]
+}

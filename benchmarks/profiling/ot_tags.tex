@@ -1,0 +1,17 @@
+\documentclass{article}
+\newcount\iteration
+\font\native="[lmroman10-regular.otf]/OT" at 10pt
+\begin{document}
+\native
+\loop
+  \count100=\XeTeXOTcountscripts\font
+  \count101=\XeTeXOTscripttag\font 0
+  \count102=\XeTeXOTcountlanguages\font \count101
+  \count103=\XeTeXOTlanguagetag\font \count101 0
+  \count104=\XeTeXOTcountfeatures\font \count101 0
+  \count105=\XeTeXOTfeaturetag\font \count101 0 0
+  \advance\iteration by 1
+\ifnum\iteration<80000 \repeat
+\noindent\the\count100, \the\count101, \the\count102, \the\count103,
+\the\count104, \the\count105.\par
+\end{document}
