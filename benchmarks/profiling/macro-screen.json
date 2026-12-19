@@ -1,0 +1,1129 @@
+{
+  "base": "e84c1b9a1",
+  "environment": {
+    "engine_sha256": "09a553d961ba593aa80972dadf0f57a2f068a2dcfbbdb83004bb498d1cf2e6b9",
+    "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 64,
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "font_inventory_sha256": "450ab796f8490ec26c41a43aa2e2a96f6170f152d1f90490f937ef23e93d42d1",
+    "fixed_env": {
+      "SOURCE_DATE_EPOCH": "1609459200",
+      "FORCE_SOURCE_DATE": "1",
+      "TZ": "UTC",
+      "LC_ALL": "C"
+    },
+    "font_probe_options": {
+      "XETEX_CACHE_FAILED_TFM": null,
+      "BANGTEX_PROBE_INSTALLED_TFM_ONLY": null
+    }
+  },
+  "baseline_sha256": "08473421bd6adb7a44013d9cf8db9c42f26150907d19fc93986f15efd38d0a1c",
+  "protocol": "Wall time in ms, one warmup pair then 6 alternating AB/BA pairs. Each candidate starts from the same baseline.",
+  "cpu": {
+    "protocol": "first fresh pass, -no-pdf; CPU samples in XeTeX process only",
+    "frequency_hz": 500,
+    "repetitions": 3,
+    "engine_sha256": "c30be12642e1b972e081961a379b737fce83c0acb210279dc7a21c50d50e0c6d",
+    "format_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "engine_version": "BangTex 0.1.0 (based on XeTeX 0.999992) (TeX Live 2015/dev)",
+    "libprofiler_sha256": "4de292cb738a2daebd150b7b16f0e0a69a906152118a5f5d475573074408803f",
+    "go_version": "go version go1.22.2 linux/amd64",
+    "named_stack_patterns": {
+      "format_loading": "loadfmtfile",
+      "macro_call": "macrocall",
+      "expansion": "^(?:z)?expand$",
+      "get_next": "^z?getnext$",
+      "get_x_token": "^z?getxtoken$",
+      "back_input": "^z?backinput$",
+      "end_list": "^z?endtokenlist$",
+      "token_reader": "^(?:z)?(?:getnext|gettoken|getxtoken)$",
+      "paragraph_breaking": "^(?:z)?(?:linebreak|trybreak|postlinebreak)$",
+      "native_measurement": "measure_native_node",
+      "harfbuzz": "(?:^hb_|^_hb_|libharfbuzz)",
+      "script_direction": "(?:ubidi_|^u?bidi_)",
+      "font_lookup": "(?:XeTeXFontMgr|^FcFont|libfontconfig)",
+      "freetype": "(?:^FT_|^ft_|libfreetype)",
+      "path_lookup": "(?:^kpse|libkpathsea)",
+      "deflate_inflate": "(?:^inflate|^gzread|^libz\\.|^\\[libz\\.)",
+      "shipout": "^(?:z)?shipout$",
+      "page_builder": "^z?(?:buildpage|fireup|vertbreak|vsplit|prunepagetop|freezepagespecs)$",
+      "image_bounds": "^(?:find_pic_file|countpdffilepages)$"
+    },
+    "exclusive_leaf_first": {
+      "format": [
+        "format_loading"
+      ],
+      "lookup": [
+        "path_lookup",
+        "font_lookup"
+      ],
+      "expansion": [
+        "macro_call",
+        "expansion",
+        "token_reader"
+      ],
+      "shaping": [
+        "native_measurement",
+        "harfbuzz",
+        "script_direction"
+      ],
+      "line_break": [
+        "paragraph_breaking"
+      ],
+      "page_build": [
+        "page_builder"
+      ],
+      "shipout": [
+        "shipout"
+      ],
+      "images": [
+        "image_bounds"
+      ]
+    },
+    "cases": {
+      "thu-dissertation": {
+        "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+        "samples": 2328,
+        "named_stack_samples": {
+          "expansion": 828,
+          "macro_call": 686,
+          "get_next": 579,
+          "token_reader": 579,
+          "format_loading": 275,
+          "deflate_inflate": 142,
+          "path_lookup": 82,
+          "end_list": 81,
+          "freetype": 74,
+          "font_lookup": 59,
+          "native_measurement": 45,
+          "back_input": 21,
+          "harfbuzz": 15,
+          "shipout": 6,
+          "page_builder": 1
+        },
+        "exclusive_samples": {
+          "expansion": 1504,
+          "other": 348,
+          "format": 275,
+          "lookup": 141,
+          "shaping": 53,
+          "shipout": 6,
+          "page_build": 1
+        },
+        "top_self_samples": {
+          "macrocall": 508,
+          "getnext": 428,
+          "[libc.so.6]": 146,
+          "loadfmtfile": 125,
+          "inflate_fast_avx2": 118,
+          "[bangtex]": 91,
+          "zeqdestroy": 90,
+          "expand": 84,
+          "endtokenlist": 81,
+          "getavail": 69,
+          "zbegintokenlist": 67,
+          "scangeneraltext": 65,
+          "zidlookup": 42,
+          "hash_insert_db": 29,
+          "zscantoks": 26
+        },
+        "top_inclusive_samples": {
+          "[libc.so.6]": 2328,
+          "[bangtex]": 2328,
+          "mainbody": 2259,
+          "maincontrol": 1973,
+          "prefixedcommand": 841,
+          "expand": 828,
+          "macrocall": 686,
+          "zscantoks": 682,
+          "getnext": 579,
+          "thetoks": 377,
+          "convtoks": 339,
+          "scangeneraltext": 315,
+          "conditional": 277,
+          "loadfmtfile": 275,
+          "scanint": 246,
+          "do_undump": 143,
+          "gz_read": 142,
+          "bangtex_format_read": 142,
+          "gzread": 142,
+          "insthetoks": 137
+        }
+      },
+      "beamer-conference": {
+        "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+        "samples": 3340,
+        "named_stack_samples": {
+          "expansion": 1438,
+          "get_next": 1068,
+          "token_reader": 1068,
+          "macro_call": 692,
+          "format_loading": 277,
+          "deflate_inflate": 145,
+          "end_list": 134,
+          "path_lookup": 82,
+          "back_input": 62,
+          "font_lookup": 59,
+          "shipout": 14,
+          "freetype": 2,
+          "paragraph_breaking": 1,
+          "harfbuzz": 1
+        },
+        "exclusive_samples": {
+          "expansion": 2427,
+          "other": 479,
+          "format": 277,
+          "lookup": 141,
+          "shipout": 14,
+          "line_break": 1,
+          "shaping": 1
+        },
+        "top_self_samples": {
+          "getnext": 866,
+          "macrocall": 490,
+          "[bangtex]": 197,
+          "expand": 164,
+          "endtokenlist": 134,
+          "passtext": 130,
+          "loadfmtfile": 125,
+          "inflate_fast_avx2": 123,
+          "[libc.so.6]": 107,
+          "getavail": 96,
+          "zscantoks": 82,
+          "zbegintokenlist": 81,
+          "zeqdestroy": 81,
+          "conditional": 61,
+          "zidlookup": 56
+        },
+        "top_inclusive_samples": {
+          "[libc.so.6]": 3340,
+          "[bangtex]": 3340,
+          "mainbody": 3269,
+          "maincontrol": 2982,
+          "expand": 1438,
+          "getnext": 1068,
+          "prefixedcommand": 1030,
+          "zscantoks": 769,
+          "macrocall": 692,
+          "conditional": 648,
+          "passtext": 338,
+          "loadfmtfile": 277,
+          "convtoks": 260,
+          "scanint": 235,
+          "do_undump": 147,
+          "bangtex_format_read": 146,
+          "gz_read": 145,
+          "gzread": 145,
+          "thetoks": 143,
+          "gz_decomp": 134
+        }
+      },
+      "chess-lecture": {
+        "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+        "samples": 9965,
+        "named_stack_samples": {
+          "get_next": 3470,
+          "token_reader": 3470,
+          "expansion": 3295,
+          "macro_call": 2148,
+          "end_list": 395,
+          "format_loading": 279,
+          "back_input": 218,
+          "deflate_inflate": 145,
+          "path_lookup": 83,
+          "font_lookup": 60,
+          "shipout": 31,
+          "page_builder": 1,
+          "paragraph_breaking": 1
+        },
+        "exclusive_samples": {
+          "expansion": 7064,
+          "other": 2446,
+          "format": 279,
+          "lookup": 143,
+          "shipout": 31,
+          "page_build": 1,
+          "line_break": 1
+        },
+        "top_self_samples": {
+          "getnext": 2952,
+          "macrocall": 1632,
+          "zeqdestroy": 830,
+          "[bangtex]": 465,
+          "expand": 411,
+          "zscantoks": 410,
+          "endtokenlist": 395,
+          "getavail": 374,
+          "passtext": 249,
+          "zbegintokenlist": 233,
+          "thetoks": 208,
+          "backinput": 149,
+          "conditional": 138,
+          "loadfmtfile": 129,
+          "prefixedcommand": 128
+        },
+        "top_inclusive_samples": {
+          "[libc.so.6]": 9965,
+          "[bangtex]": 9965,
+          "mainbody": 9895,
+          "maincontrol": 9606,
+          "prefixedcommand": 4541,
+          "getnext": 3470,
+          "expand": 3295,
+          "zscantoks": 2815,
+          "macrocall": 2148,
+          "conditional": 1127,
+          "thetoks": 834,
+          "zeqdestroy": 830,
+          "passtext": 768,
+          "zeqdefine": 727,
+          "scangeneraltext": 483,
+          "scanint": 469,
+          "convtoks": 414,
+          "endtokenlist": 395,
+          "getavail": 374,
+          "loadfmtfile": 279
+        }
+      },
+      "exam-table": {
+        "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+        "samples": 1466,
+        "named_stack_samples": {
+          "expansion": 505,
+          "macro_call": 396,
+          "get_next": 327,
+          "token_reader": 327,
+          "format_loading": 282,
+          "deflate_inflate": 145,
+          "path_lookup": 81,
+          "font_lookup": 61,
+          "end_list": 39,
+          "back_input": 18,
+          "freetype": 1,
+          "native_measurement": 1
+        },
+        "exclusive_samples": {
+          "expansion": 857,
+          "format": 282,
+          "other": 184,
+          "lookup": 142,
+          "shaping": 1
+        },
+        "top_self_samples": {
+          "macrocall": 309,
+          "getnext": 255,
+          "loadfmtfile": 133,
+          "inflate_fast_avx2": 120,
+          "[libc.so.6]": 89,
+          "zeqdestroy": 71,
+          "[bangtex]": 49,
+          "getavail": 48,
+          "scangeneraltext": 45,
+          "endtokenlist": 39,
+          "expand": 29,
+          "zbegintokenlist": 28,
+          "[libfontconfig.so.1.12.1]": 28,
+          "hash_insert_db": 26,
+          "zstrtokscat": 22
+        },
+        "top_inclusive_samples": {
+          "[libc.so.6]": 1466,
+          "[bangtex]": 1466,
+          "mainbody": 1392,
+          "maincontrol": 1097,
+          "prefixedcommand": 637,
+          "zscantoks": 538,
+          "expand": 505,
+          "macrocall": 396,
+          "getnext": 327,
+          "loadfmtfile": 282,
+          "conditional": 224,
+          "thetoks": 224,
+          "scangeneraltext": 183,
+          "gz_read": 145,
+          "bangtex_format_read": 145,
+          "do_undump": 145,
+          "gzread": 145,
+          "gz_decomp": 135,
+          "inflate": 131,
+          "inflate_fast_avx2": 121
+        }
+      },
+      "macro-expansion": {
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "samples": 2642,
+        "named_stack_samples": {
+          "expansion": 1025,
+          "get_next": 701,
+          "token_reader": 701,
+          "format_loading": 281,
+          "macro_call": 213,
+          "deflate_inflate": 150,
+          "end_list": 144,
+          "back_input": 87,
+          "path_lookup": 72,
+          "font_lookup": 60,
+          "freetype": 1,
+          "native_measurement": 1
+        },
+        "exclusive_samples": {
+          "expansion": 1720,
+          "other": 508,
+          "format": 281,
+          "lookup": 132,
+          "shaping": 1
+        },
+        "top_self_samples": {
+          "getnext": 633,
+          "expand": 251,
+          "[bangtex]": 235,
+          "scanint": 147,
+          "endtokenlist": 144,
+          "loadfmtfile": 128,
+          "macrocall": 125,
+          "inflate_fast_avx2": 123,
+          "zscantoks": 94,
+          "[libc.so.6]": 75,
+          "getavail": 70,
+          "backinput": 65,
+          "zstrtokscat": 58,
+          "zidlookup": 56,
+          "maincontrol": 55
+        },
+        "top_inclusive_samples": {
+          "[libc.so.6]": 2642,
+          "[bangtex]": 2642,
+          "mainbody": 2571,
+          "maincontrol": 2280,
+          "prefixedcommand": 1448,
+          "expand": 1025,
+          "zscantoks": 996,
+          "getnext": 701,
+          "scanint": 421,
+          "zdoregistercommand": 345,
+          "loadfmtfile": 281,
+          "conditional": 216,
+          "macrocall": 213,
+          "convtoks": 170,
+          "gz_read": 149,
+          "bangtex_format_read": 149,
+          "do_undump": 149,
+          "gzread": 149,
+          "endtokenlist": 144,
+          "gz_decomp": 137
+        }
+      }
+    }
+  },
+  "oracle": {
+    "beamer-conference": {
+      "inputs_sha256": "3df539154349711916dc285699faed7e728450b3f9b4e47ec45654ce2ff33262",
+      "oracle_sha256": "d5a35ccce354006b0848b7607b677a12a9a6db24f858fe18e2fa276417ac7e4a"
+    },
+    "macro-expansion": {
+      "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+      "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+    },
+    "chess-lecture": {
+      "inputs_sha256": "63b24b8c35fa3ed534abe915a97986e5df5988b149879e590ce33537d281017a",
+      "oracle_sha256": "74bb499ab91eae26997a74bb16be6a97839105fdbb072e9e0bae8c61cfb74e4c"
+    },
+    "thu-dissertation": {
+      "inputs_sha256": "91b859e9ca8ee4263295396fe4210dbc5b324933fb8ac7dfa1671ab645b5f2e0",
+      "oracle_sha256": "751bd2a09c8282f8c62dd501c363094a2b1311f11eddcc6c08a04c1a47eb4881"
+    },
+    "exam-table": {
+      "inputs_sha256": "c2b38e0def4b0d3be0328f5aaa14e4db4123671fc7f4d1d8a86a1a3e80b5f877",
+      "oracle_sha256": "ec8aee307698e9295060d7a973874fb2d5a27624270680fe27e56bae95403797"
+    },
+    "startup-page": {
+      "inputs_sha256": "96bedf076424a83c10694aa2b2ba04447f1cdaecaf96e81fc9f07ff67925630f",
+      "oracle_sha256": "76733722e5cf50e849379a9191264e21e6ac9f4a6861c9181544e8fa6554bfd8"
+    }
+  },
+  "tokfast": {
+    "engine": "a2ffdfdc9b3965d5a8695a570a140a5bd9bcfad38c793a5c0e38df56669c4e39",
+    "pdf": {
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            10507.593,
+            10603.325,
+            10479.61,
+            10504.126,
+            10546.97,
+            10540.965
+          ],
+          "macro": [
+            10563.008,
+            10584.984,
+            10656.279,
+            10593.879,
+            10670.517,
+            10614.863
+          ]
+        },
+        "medians_ms": [
+          10524.279,
+          10604.371
+        ],
+        "gain_pct": -0.761,
+        "wins": 1
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            2004.19,
+            1990.226,
+            1990.04,
+            1965.915,
+            1985.57,
+            1976.145
+          ],
+          "macro": [
+            2017.83,
+            2023.995,
+            2050.386,
+            2093.763,
+            2008.849,
+            2042.064
+          ]
+        },
+        "medians_ms": [
+          1987.805,
+          2033.03
+        ],
+        "gain_pct": -2.275,
+        "wins": 0
+      },
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            13869.54,
+            13905.969,
+            13998.006,
+            13965.971,
+            13967.438,
+            13813.351
+          ],
+          "macro": [
+            13981.584,
+            13965.324,
+            13965.799,
+            14046.593,
+            14015.864,
+            13940.098
+          ]
+        },
+        "medians_ms": [
+          13935.97,
+          13973.692
+        ],
+        "gain_pct": -0.271,
+        "wins": 1
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            7627.846,
+            7629.972,
+            7708.667,
+            7615.696,
+            7624.967,
+            7663.845
+          ],
+          "macro": [
+            7724.715,
+            7721.01,
+            7764.505,
+            7726.467,
+            7709.077,
+            7741.067
+          ]
+        },
+        "medians_ms": [
+          7628.909,
+          7725.591
+        ],
+        "gain_pct": -1.267,
+        "wins": 0
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            3519.376,
+            3510.227,
+            3517.757,
+            3528.694,
+            3499.028,
+            3495.386
+          ],
+          "macro": [
+            3530.963,
+            3554.115,
+            3543.46,
+            3541.541,
+            3509.285,
+            3526.935
+          ]
+        },
+        "medians_ms": [
+          3513.992,
+          3536.252
+        ],
+        "gain_pct": -0.633,
+        "wins": 0
+      }
+    },
+    "retest": {
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            1988.267,
+            1971.637,
+            1967.722,
+            1959.368,
+            1970.983,
+            1959.491
+          ],
+          "macro": [
+            2015.81,
+            2059.711,
+            2020.833,
+            2004.411,
+            2015.74,
+            2001.22
+          ]
+        },
+        "medians_ms": [
+          1969.352,
+          2015.775
+        ],
+        "gain_pct": -2.357,
+        "wins": 0,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      }
+    }
+  },
+  "tokrun": {
+    "engine": "ff10d7aa48ce8b23e13f229d9e7b4b38bd0517cf9c37170665341bc20447b9cb",
+    "pdf": {
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            10944.652,
+            10471.85,
+            10418.857,
+            10474.903,
+            10502.472,
+            10645.17
+          ],
+          "macro": [
+            10464.687,
+            10453.233,
+            10474.416,
+            10522.492,
+            10535.434,
+            10572.559
+          ]
+        },
+        "medians_ms": [
+          10488.688,
+          10498.454
+        ],
+        "gain_pct": -0.093,
+        "wins": 3
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            1970.36,
+            1983.104,
+            1985.01,
+            1971.807,
+            2054.795,
+            1967.987
+          ],
+          "macro": [
+            2099.225,
+            2030.943,
+            2017.506,
+            2036.32,
+            2019.628,
+            2012.603
+          ]
+        },
+        "medians_ms": [
+          1977.456,
+          2025.285
+        ],
+        "gain_pct": -2.419,
+        "wins": 1
+      },
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            13889.604,
+            13895.364,
+            13937.723,
+            13980.816,
+            14017.892,
+            13806.501
+          ],
+          "macro": [
+            13725.489,
+            13823.67,
+            13689.011,
+            13669.61,
+            13682.962,
+            13574.745
+          ]
+        },
+        "medians_ms": [
+          13916.543,
+          13685.986
+        ],
+        "gain_pct": 1.657,
+        "wins": 6
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            7774.782,
+            7870.929,
+            7886.132,
+            7809.906,
+            7837.387,
+            7893.922
+          ],
+          "macro": [
+            7811.382,
+            7863.139,
+            7846.252,
+            7831.453,
+            7855.992,
+            7900.08
+          ]
+        },
+        "medians_ms": [
+          7854.158,
+          7851.122
+        ],
+        "gain_pct": 0.039,
+        "wins": 2
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            3605.639,
+            3576.678,
+            3569.23,
+            3567.24,
+            3558.897,
+            3618.167
+          ],
+          "macro": [
+            3625.694,
+            3535.937,
+            3555.83,
+            3568.568,
+            3569.462,
+            3535.323
+          ]
+        },
+        "medians_ms": [
+          3572.954,
+          3562.199
+        ],
+        "gain_pct": 0.301,
+        "wins": 3
+      }
+    },
+    "retest": {
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            1999.38,
+            1965.392,
+            1958.555,
+            1995.803,
+            1973.253,
+            1976.736
+          ],
+          "macro": [
+            2029.061,
+            2043.372,
+            2015.541,
+            2016.582,
+            2021.97,
+            2006.179
+          ]
+        },
+        "medians_ms": [
+          1974.995,
+          2019.276
+        ],
+        "gain_pct": -2.242,
+        "wins": 0,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      }
+    }
+  },
+  "skiprun": {
+    "engine": "cee781041a149f5a44505030595550186d36676a1b9b1476f3a5ed58448a8a82",
+    "pdf": {
+      "beamer-conference": {
+        "wall_ms": {
+          "before": [
+            10565.895,
+            10616.0,
+            10477.307,
+            10555.238,
+            10578.363,
+            10615.707
+          ],
+          "macro": [
+            10438.417,
+            10415.135,
+            10500.933,
+            10454.869,
+            10541.049,
+            10509.03
+          ]
+        },
+        "medians_ms": [
+          10572.129,
+          10477.901
+        ],
+        "gain_pct": 0.891,
+        "wins": 5
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            1971.092,
+            1973.548,
+            2102.014,
+            2006.506,
+            2004.411,
+            1966.628
+          ],
+          "macro": [
+            2007.223,
+            2064.253,
+            2008.811,
+            1994.927,
+            2003.981,
+            1991.211
+          ]
+        },
+        "medians_ms": [
+          1988.979,
+          2005.602
+        ],
+        "gain_pct": -0.836,
+        "wins": 3
+      },
+      "chess-lecture": {
+        "wall_ms": {
+          "before": [
+            13487.409,
+            13889.224,
+            13906.038,
+            14014.198,
+            13951.243,
+            13776.368
+          ],
+          "macro": [
+            13953.47,
+            13937.572,
+            13939.566,
+            13927.174,
+            13884.373,
+            13858.221
+          ]
+        },
+        "medians_ms": [
+          13897.631,
+          13932.373
+        ],
+        "gain_pct": -0.25,
+        "wins": 2
+      },
+      "thu-dissertation": {
+        "wall_ms": {
+          "before": [
+            7855.826,
+            7825.512,
+            7774.612,
+            7833.108,
+            7852.133,
+            7904.439
+          ],
+          "macro": [
+            7884.357,
+            7878.774,
+            7915.988,
+            7896.902,
+            7889.893,
+            7877.126
+          ]
+        },
+        "medians_ms": [
+          7842.62,
+          7887.125
+        ],
+        "gain_pct": -0.567,
+        "wins": 1
+      },
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            3536.248,
+            3548.449,
+            3573.393,
+            3584.335,
+            3535.906,
+            3609.306
+          ],
+          "macro": [
+            3588.115,
+            3555.834,
+            3607.569,
+            3587.012,
+            3565.526,
+            3561.154
+          ]
+        },
+        "medians_ms": [
+          3560.921,
+          3576.269
+        ],
+        "gain_pct": -0.431,
+        "wins": 1
+      }
+    }
+  },
+  "idfold": {
+    "engine": "cbc1a5b8f78714c8bb22421d557b48c883c2404fe9ff4e18f16621dce0650af2",
+    "pdf": {
+      "exam-table": {
+        "wall_ms": {
+          "before": [
+            3508.843,
+            3534.887,
+            3539.454,
+            3486.569,
+            3512.657,
+            3525.156
+          ],
+          "macro": [
+            3485.349,
+            3497.528,
+            3532.284,
+            3485.15,
+            3563.55,
+            3512.977
+          ]
+        },
+        "medians_ms": [
+          3518.907,
+          3505.252
+        ],
+        "gain_pct": 0.388,
+        "wins": 5
+      },
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            1970.916,
+            1966.904,
+            1958.359,
+            1959.964,
+            1962.317,
+            1963.52
+          ],
+          "macro": [
+            2021.191,
+            2013.746,
+            2011.465,
+            2062.178,
+            2010.522,
+            2015.311
+          ]
+        },
+        "medians_ms": [
+          1962.918,
+          2014.528
+        ],
+        "gain_pct": -2.629,
+        "wins": 0
+      },
+      "startup-page": {
+        "wall_ms": {
+          "before": [
+            513.409,
+            508.635,
+            510.614,
+            509.979,
+            513.499,
+            516.107
+          ],
+          "macro": [
+            510.986,
+            510.83,
+            519.899,
+            512.527,
+            509.789,
+            512.45
+          ]
+        },
+        "medians_ms": [
+          512.011,
+          511.718
+        ],
+        "gain_pct": 0.057,
+        "wins": 3
+      }
+    },
+    "retest": {
+      "macro-expansion": {
+        "wall_ms": {
+          "before": [
+            2024.53,
+            1991.992,
+            1974.305,
+            1983.406,
+            2023.032,
+            1950.218
+          ],
+          "macro": [
+            2046.651,
+            2089.34,
+            2014.463,
+            2029.793,
+            2038.136,
+            2010.938
+          ]
+        },
+        "medians_ms": [
+          1987.699,
+          2033.965
+        ],
+        "gain_pct": -2.328,
+        "wins": 0,
+        "inputs_sha256": "7730fe89a33e82ddbee19e1f6f66815350d253cf48bc3a0e18dca48acb56441b",
+        "oracle_sha256": "fc8bf39ef49bf138bf6801676d50ea33614e487093554db12bd898a045d4d8e1"
+      }
+    },
+    "micro": {
+      "abc": {
+        "wall_ms": {
+          "before": [
+            155.516,
+            155.874,
+            153.12,
+            155.487,
+            159.359,
+            155.179
+          ],
+          "macro": [
+            158.798,
+            155.065,
+            154.884,
+            152.355,
+            156.051,
+            155.252
+          ]
+        },
+        "medians_ms": [
+          155.501,
+          155.159
+        ],
+        "gain_pct": 0.221,
+        "wins": 3
+      },
+      "internalcontrolsequencenamewithlength": {
+        "wall_ms": {
+          "before": [
+            286.104,
+            282.523,
+            284.415,
+            285.314,
+            287.598,
+            284.151
+          ],
+          "macro": [
+            279.815,
+            278.769,
+            278.412,
+            277.145,
+            280.185,
+            279.494
+          ]
+        },
+        "medians_ms": [
+          284.865,
+          279.132
+        ],
+        "gain_pct": 2.013,
+        "wins": 6
+      },
+      "章节标题排版": {
+        "wall_ms": {
+          "before": [
+            164.85,
+            168.407,
+            164.334,
+            167.104,
+            164.645,
+            164.302
+          ],
+          "macro": [
+            165.995,
+            164.574,
+            166.196,
+            168.078,
+            162.792,
+            159.701
+          ]
+        },
+        "medians_ms": [
+          164.748,
+          165.285
+        ],
+        "gain_pct": -0.326,
+        "wins": 3
+      },
+      "🍎🍐🍒🍊🍌🍓": {
+        "wall_ms": {
+          "before": [
+            170.206,
+            166.351,
+            164.958,
+            171.966,
+            167.536,
+            166.485
+          ],
+          "macro": [
+            169.948,
+            164.673,
+            167.371,
+            170.991,
+            162.884,
+            161.836
+          ]
+        },
+        "medians_ms": [
+          167.011,
+          166.022
+        ],
+        "gain_pct": 0.592,
+        "wins": 5
+      }
+    }
+  }
+}
