@@ -1,0 +1,743 @@
+{
+  "platform": "Linux x86-64, AMD EPYC 7763, GCC 13.3.0 -O2",
+  "base": "543bb84af plus eqtb COW experiment enabled on all paths",
+  "sha256": {
+    "probe_engine": "b9c03472c32c82977af2dcde8d846155198c74c0150d75b9f66410c651a025c2",
+    "xetex0.o": "a8b1b15d431fed0894024bf11e4828808c1f2f2d1c2be55e5d58387ad36c1455",
+    "xetexini.o": "002bb18e5369bc15106b3d99a45c837aaed1869b6a58667ff13e319dead29b9a",
+    "libxetex.a": "9a72f8bbcb8ab289b799c08af081a3297108b0ff93e49ee30fa6a19482629921",
+    "zlib-ng 2.3.3": "3df89779c93d3b8d6a8d278847f3611730386b13f4415172cb217aa2bb062658",
+    "libdeflate 1.19": "608c8d7e4345a9ff4b57aa853ce0c355cf2e1d5ec11b8bee86fb4760bba8a15f",
+    "startup-page/main.tex": "0356ce48a6643c9552362d731d2b3673593c8ce4c2830ab1612ac45ea35c9146"
+  },
+  "end_to_end": {
+    "columns": ["wall_ms", "cpu_ms", "peak_rss_KiB", "minor_faults"],
+    "order_cycle": [
+      ["sync", "prefetch", "plain", "libdeflate"],
+      ["prefetch", "libdeflate", "sync", "plain"],
+      ["libdeflate", "plain", "prefetch", "sync"],
+      ["plain", "sync", "libdeflate", "prefetch"]
+    ],
+    "warmups_per_method": 1,
+    "runs": [
+      {
+        "format": "current",
+        "cores": [48, 49],
+        "mode": "xdv",
+        "sha256": "35508350f311329a08de469d9d569a826c96e6b0abfed6cbe6ec37346f45ed10",
+        "size": 17935866,
+        "raw_size": 39764816,
+        "raw_sha256": "81efb163651b409b663fbb37ad029caa9ed11441061e27e78637d2485dbd3381",
+        "samples": {
+          "sync": [
+            [192.53, 192.256, 86112, 19286],
+            [193.631, 193.338, 85888, 19284],
+            [193.66, 193.39, 85648, 19285],
+            [194.506, 194.168, 86136, 19285],
+            [193.287, 193.021, 85612, 19290],
+            [192.935, 192.667, 86080, 19277],
+            [191.98, 191.738, 85616, 19280],
+            [192.413, 192.142, 85444, 19280],
+            [191.734, 191.478, 85972, 19287],
+            [195.795, 195.503, 85948, 19282],
+            [193.836, 193.543, 85600, 19287],
+            [193.023, 192.761, 86172, 19283]
+          ],
+          "prefetch": [
+            [165.325, 199.57, 85552, 20827],
+            [165.003, 199.13, 85512, 20825],
+            [165.544, 199.901, 86036, 20830],
+            [165.698, 198.475, 85536, 20828],
+            [165.344, 198.518, 85476, 20823],
+            [167.401, 201.174, 85560, 20822],
+            [182.201, 199.906, 85108, 20824],
+            [165.469, 199.222, 85988, 20827],
+            [165.703, 199.064, 86164, 20820],
+            [165.752, 199.359, 86132, 20825],
+            [167.883, 200.23, 85260, 20821],
+            [169.562, 203.971, 85920, 20825]
+          ],
+          "libdeflate": [
+            [222.874, 222.571, 108928, 32606],
+            [222.233, 221.964, 108988, 32611],
+            [222.092, 221.811, 109016, 32606],
+            [224.976, 224.679, 108528, 32606],
+            [222.28, 221.986, 108932, 32607],
+            [221.826, 221.551, 108952, 32608],
+            [221.294, 221.013, 109036, 32607],
+            [222.077, 221.795, 108968, 32609],
+            [224.082, 223.731, 108524, 32601],
+            [224.757, 224.439, 108928, 32612],
+            [224.733, 224.44, 108924, 32609],
+            [224.042, 223.72, 108980, 32610]
+          ],
+          "plain": [
+            [129.487, 129.221, 86104, 19282],
+            [131.701, 131.423, 85944, 19281],
+            [131.62, 131.227, 86060, 19280],
+            [134.077, 133.794, 85996, 19286],
+            [130.27, 129.988, 85920, 19287],
+            [131.05, 129.875, 85984, 19282],
+            [130.268, 129.982, 85632, 19282],
+            [130.288, 129.796, 86048, 19291],
+            [131.37, 131.098, 86100, 19280],
+            [133.254, 132.973, 85960, 19280],
+            [134.29, 134.009, 86068, 19288],
+            [132.657, 132.342, 85920, 19284]
+          ]
+        },
+        "output": {
+          "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+          "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+        }
+      },
+      {
+        "format": "legacy",
+        "cores": [48, 49],
+        "mode": "xdv",
+        "sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+        "size": 11187274,
+        "raw_size": 39764820,
+        "raw_sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f",
+        "samples": {
+          "sync": [
+            [202.312, 202.007, 86128, 19292],
+            [199.139, 198.84, 86124, 19292],
+            [200.741, 200.451, 85524, 19284],
+            [202.629, 202.349, 85576, 19287],
+            [209.895, 209.583, 86104, 19282],
+            [201.588, 201.327, 86248, 19285],
+            [200.622, 200.356, 86064, 19282],
+            [199.007, 198.732, 85476, 19281],
+            [200.712, 200.417, 86136, 19288],
+            [200.948, 200.631, 85556, 19283],
+            [201.01, 200.715, 85628, 19278],
+            [200.709, 200.423, 85616, 19284]
+          ],
+          "prefetch": [
+            [174.518, 207.885, 86180, 20825],
+            [172.845, 206.26, 86140, 20825],
+            [175.974, 210.025, 86172, 20825],
+            [182.578, 212.171, 85604, 20826],
+            [180.646, 215.112, 86124, 20823],
+            [199.993, 211.551, 85908, 20826],
+            [176.09, 210.999, 85564, 20826],
+            [173.795, 207.141, 86124, 20827],
+            [172.314, 206.133, 85544, 20830],
+            [174.746, 208.589, 86048, 20828],
+            [174.034, 207.99, 85564, 20825],
+            [174.393, 207.724, 85528, 20825]
+          ],
+          "libdeflate": [
+            [227.772, 227.505, 108952, 30955],
+            [229.804, 229.511, 108992, 30954],
+            [230.655, 230.385, 108936, 30962],
+            [232.454, 232.23, 109000, 30954],
+            [240.365, 240.008, 108924, 30954],
+            [232.201, 231.931, 108612, 30950],
+            [227.756, 227.514, 108604, 30953],
+            [226.69, 226.382, 108980, 30959],
+            [227.671, 227.333, 108560, 30952],
+            [228.047, 227.744, 108960, 30959],
+            [228.453, 228.11, 108544, 30956],
+            [229.131, 228.841, 108632, 30957]
+          ],
+          "plain": [
+            [130.644, 130.422, 86148, 19286],
+            [130.122, 129.816, 85676, 19287],
+            [130.189, 129.889, 85448, 19280],
+            [130.547, 130.283, 86088, 19283],
+            [139.15, 138.919, 86092, 19283],
+            [131.353, 131.086, 85960, 19278],
+            [132.471, 132.147, 86024, 19285],
+            [133.395, 133.138, 85952, 19277],
+            [131.217, 130.972, 85652, 19284],
+            [130.998, 130.721, 86088, 19285],
+            [133.392, 133.02, 86020, 19293],
+            [130.702, 130.454, 86048, 19286]
+          ]
+        },
+        "output": {
+          "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+          "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+        }
+      },
+      {
+        "format": "current",
+        "cores": [48],
+        "mode": "xdv",
+        "sha256": "35508350f311329a08de469d9d569a826c96e6b0abfed6cbe6ec37346f45ed10",
+        "size": 17935866,
+        "raw_size": 39764816,
+        "raw_sha256": "81efb163651b409b663fbb37ad029caa9ed11441061e27e78637d2485dbd3381",
+        "samples": {
+          "sync": [
+            [191.555, 191.243, 85496, 19284],
+            [192.323, 191.98, 85960, 19285],
+            [193.975, 193.698, 85840, 19285],
+            [192.507, 192.228, 86088, 19286],
+            [192.784, 192.49, 86164, 19285],
+            [192.207, 191.896, 86208, 19287],
+            [193.25, 192.952, 85984, 19278],
+            [193.656, 193.309, 86044, 19285],
+            [192.765, 192.489, 85960, 19284],
+            [194.21, 193.904, 86108, 19290],
+            [194.224, 193.778, 85588, 19290],
+            [192.257, 191.975, 86040, 19281]
+          ],
+          "prefetch": [
+            [198.262, 197.966, 85996, 20825],
+            [197.757, 197.419, 86216, 20823],
+            [198.984, 198.657, 86272, 20822],
+            [198.774, 198.444, 86180, 20825],
+            [198.064, 197.764, 86096, 20825],
+            [198.87, 198.562, 85988, 20824],
+            [198.906, 198.56, 86068, 20826],
+            [198.498, 198.205, 86308, 20827],
+            [198.182, 197.875, 86064, 20829],
+            [197.608, 197.319, 86076, 20820],
+            [196.67, 196.362, 85712, 20830],
+            [199.849, 199.512, 86120, 20824]
+          ],
+          "libdeflate": [
+            [222.127, 221.845, 108988, 32607],
+            [223.266, 222.945, 108928, 32611],
+            [222.571, 222.281, 108968, 32606],
+            [223.199, 222.883, 108600, 32605],
+            [222.93, 222.656, 108980, 32606],
+            [224.031, 223.755, 108636, 32603],
+            [224.169, 223.86, 108620, 32602],
+            [224.047, 223.765, 108976, 32606],
+            [223.901, 223.636, 108928, 32601],
+            [223.23, 222.887, 108936, 32612],
+            [221.287, 221.009, 108964, 32608],
+            [224.406, 224.068, 108588, 32600]
+          ],
+          "plain": [
+            [129.94, 129.663, 86096, 19285],
+            [129.962, 129.652, 85484, 19287],
+            [130.577, 130.243, 86052, 19288],
+            [131.37, 131.076, 85936, 19283],
+            [130.461, 130.165, 85908, 19281],
+            [131.934, 131.676, 85816, 19281],
+            [131.41, 131.133, 86048, 19286],
+            [130.657, 130.392, 86080, 19290],
+            [131.73, 131.466, 85924, 19287],
+            [130.332, 130.014, 85900, 19287],
+            [130.022, 129.744, 85840, 19283],
+            [134.883, 134.201, 85936, 19279]
+          ]
+        },
+        "output": {
+          "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+          "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+        }
+      },
+      {
+        "format": "current",
+        "cores": [48, 49],
+        "mode": "pdf",
+        "sha256": "35508350f311329a08de469d9d569a826c96e6b0abfed6cbe6ec37346f45ed10",
+        "size": 17935866,
+        "raw_size": 39764816,
+        "raw_sha256": "81efb163651b409b663fbb37ad029caa9ed11441061e27e78637d2485dbd3381",
+        "samples": {
+          "sync": [
+            [400.984, 401.241, 86108, 27688],
+            [409.949, 410.15, 86016, 27685],
+            [400.9, 401.071, 86300, 27686],
+            [410.458, 409.74, 85500, 27687],
+            [401.894, 402.098, 85980, 27681],
+            [401.286, 401.503, 85980, 27685],
+            [402.502, 402.652, 86080, 27688],
+            [406.12, 406.271, 86012, 27690],
+            [404.675, 404.792, 85636, 27684],
+            [405.325, 405.464, 86084, 27683],
+            [403.496, 403.729, 86048, 27691],
+            [399.813, 399.994, 85732, 27687]
+          ],
+          "prefetch": [
+            [375.763, 409.838, 85972, 29217],
+            [383.55, 417.632, 85984, 29216],
+            [374.726, 409.318, 86016, 29227],
+            [377.056, 411.181, 85460, 29217],
+            [375.702, 410.347, 85920, 29228],
+            [377.372, 411.577, 86028, 29228],
+            [375.256, 409.596, 85916, 29225],
+            [374.877, 409.035, 85936, 29228],
+            [376.119, 410.829, 86028, 29224],
+            [377.585, 411.775, 85996, 29230],
+            [377.405, 411.454, 85656, 29228],
+            [376.185, 410.582, 85576, 29226]
+          ],
+          "libdeflate": [
+            [431.298, 431.563, 108940, 41009],
+            [436.457, 436.694, 109064, 41003],
+            [433.65, 433.813, 108980, 41011],
+            [434.03, 434.237, 108584, 41004],
+            [431.023, 431.224, 108944, 41008],
+            [433.834, 434.019, 108988, 41005],
+            [433.563, 433.804, 108576, 41014],
+            [433.661, 433.913, 108892, 41007],
+            [440.15, 440.39, 109016, 41008],
+            [430.502, 430.634, 108928, 41013],
+            [433.651, 433.945, 108956, 41005],
+            [435.444, 435.592, 109000, 41003]
+          ],
+          "plain": [
+            [337.613, 337.88, 86032, 27689],
+            [346.913, 346.286, 85496, 27685],
+            [346.392, 345.693, 85448, 27683],
+            [346.409, 346.657, 85968, 27677],
+            [339.288, 339.588, 85928, 27682],
+            [337.66, 337.832, 85520, 27684],
+            [339.649, 339.828, 86024, 27691],
+            [340.652, 340.861, 85576, 27685],
+            [346.175, 346.411, 85940, 27690],
+            [338.818, 339.019, 85804, 27676],
+            [340.69, 340.872, 85528, 27678],
+            [340.191, 340.415, 85952, 27678]
+          ]
+        },
+        "output": {
+          "pdf": "f7fcdc4e06287be8b03d416e0c9e0f6a8d66f0b48b0bb4af4fe6b53d2be35f0e",
+          "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9"
+        }
+      }
+    ]
+  },
+  "memory_decode": {
+    "core": 54,
+    "columns": ["zlib_ng_ms", "libdeflate_ms"],
+    "order": "AB/BA",
+    "warmups_per_method": 1,
+    "samples": {
+      "current": [
+        [60.878, 50.81],
+        [60.73, 50.691],
+        [60.849, 50.725],
+        [60.837, 50.689],
+        [60.98, 50.763],
+        [60.832, 50.732],
+        [60.922, 50.687],
+        [61.105, 50.833],
+        [60.888, 50.659],
+        [60.988, 50.793],
+        [60.888, 50.691],
+        [60.697, 50.738],
+        [60.808, 50.609],
+        [60.709, 50.667],
+        [60.856, 50.667],
+        [60.713, 50.758],
+        [62.289, 50.69],
+        [60.706, 50.58],
+        [60.779, 50.693],
+        [60.864, 50.632]
+      ],
+      "legacy": [
+        [69.152, 62.909],
+        [69.189, 62.936],
+        [69.33, 63.004],
+        [69.174, 63.028],
+        [69.217, 62.962],
+        [69.271, 62.999],
+        [69.243, 62.993],
+        [69.196, 62.941],
+        [69.235, 63.125],
+        [69.244, 62.986],
+        [69.235, 62.92],
+        [69.328, 63.11],
+        [69.233, 62.937],
+        [70.83, 62.942],
+        [69.352, 63.014],
+        [69.326, 62.971],
+        [69.521, 62.964],
+        [69.384, 63.076],
+        [69.408, 63.02],
+        [69.27, 62.967]
+      ]
+    }
+  },
+  "fault_checks": {
+    "paths_for": ["sync", "prefetch", "libdeflate"],
+    "equal": ["exit_status", "stdout", "stderr", "xdv", "aux", "log"],
+    "formats": {
+      "current": {
+        "plain": {
+          "status": 0,
+          "paths": ["sync", "sync", "sync"],
+          "input_sha256": "81efb163651b409b663fbb37ad029caa9ed11441061e27e78637d2485dbd3381",
+          "diagnostic": null
+        },
+        "bad-header": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "libdeflate"],
+          "input_sha256": "28ffed14e7ff17723989c6020087499d913d3ed91862c25ff44e278134e2b96b",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "bad-header-and-crc": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "695caf2ba57058a80b54816e2551a167aedbae64e7a90ce3a732a016c499975f",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "bad-version": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "libdeflate"],
+          "input_sha256": "1c4817b5ced9b130969cdb211ce13c8e2b2dbba479e8d35ca3b45edcf98ad855",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "deflate-header": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "90b89b4f141debb70042b24263130068335b60a15735d987e4c673ab24b009c1",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "90398c3a2a05661b94819850da8cdfcbe49d74b6ab44bfdfc05ec408721306be",
+          "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt."
+        },
+        "trailer": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "e11412e859bcbe88295a5d15b34d23062e44f36ac735cb7ba943cbc1ba774732",
+          "diagnostic": "bangtex: fatal: Could not close format file current.fmt."
+        },
+        "empty": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "458c5a203299dd326aa747fee1bbc7709bfbd560507d1603459d9f7d9eb6be76",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "members": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "2010eca2327e56f34e488fcb6657ebbad446be2c520a6d8749facbbb8201fbc6",
+          "diagnostic": null
+        },
+        "unused-bad-member": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "526cd4a6743b7a6661344d06790b8c76a07e7522e5e544ad12ef6e58061a91ed",
+          "diagnostic": null
+        },
+        "short-8": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "87bcdd44f7d4d2605074cefe3f0a5e41dfdab2700c027148a4e8273fb1d4284a",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "short-1048576": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "db9338c7b50950adeccc294ac50fcde3c31f1c53fd27c10cccdc5e57103841e5",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-2097152": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "42cf0e67f217600d7971f188357b5a3d064ff0fda8ee8d0b5c997d53340a5ef3",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-3145728": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "d7a47838af277cfc9a84022a0752a4194f93d10b8f4585dbdf04097969a7e325",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-8967933": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "248b46660c939715ab66551b9c3f86863bb92927217077a1b93eecdc7dea9d59",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-17935354": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "cb57e71617f4a3746cbc1232c6a3434a70bf537990872d346e13d5fe13dbf21c",
+          "diagnostic": "bangtex: fatal: Could not undump 9543 2-byte item(s) from current.fmt."
+        },
+        "crc-2097151": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "44ed06be7d3dddc49d1bb41b8fea80d0fc1f55753326ab55e0822d8df53432c1",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-2097152": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "3531c58e7e03625a51f750979232f2bc047330a6fc770eb19dcbc276f89a21ec",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-2097153": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "303f5b2c514334ed922cf3dfb1146fe51da32d80714bf7d777fd5bcb6d2fe165",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "crc-17760968": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "0022a8879c8ba3dca5d0929d8d003bfbfc7c66264089a0ecca0da420e9c01f67",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-29433464": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "19717da7531e7ceb3642e0767a301d5882f6870fbd28ff5d32e7bbdc79bb8a20",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-39764752": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "5848ed3ae312b6e34e5e5d960aad5e406edd685626eabe85a0919e41eab46a54",
+          "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt."
+        },
+        "recovery": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "libdeflate"],
+          "input_sha256": "35508350f311329a08de469d9d569a826c96e6b0abfed6cbe6ec37346f45ed10",
+          "diagnostic": null
+        },
+        "bad-header-and-trailer": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "628070502bd6f7eab76165ba8b368ba46157ea5d80a889c5cc104f54233cce8d",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "bad-header-late-valid-member": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "440576b8815ebd04cc3dd508a1aecec00c76c930e866bebe9b4696bfa1ff62f6",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "trailing-data": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "1276207158a0a1b36091e6716e7da0af83d3327420910d7c66ed245de03b1993",
+          "diagnostic": null
+        },
+        "unused-short-member": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "6aad9b58912d50329b14eaf12ea067e058a3d8006b704b3f2e35709a87b64c7d",
+          "diagnostic": null
+        },
+        "unused-valid-member": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "e03fd53bb1165b354891dd479a01dcde40d28b9f1d616d999a2d2258cca47ef3",
+          "diagnostic": null
+        },
+        "gzip-header-crc": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "4e7ffbd2815577032db758a4f83747344b7f7a60fd24c2be368cd17de68be0fa",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "gzip-name": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "ada9c4ea47cc2e9e1dacea9f0cc86f2f762b36cc1b3c0facdafbcbf52f540f76",
+          "diagnostic": null
+        },
+        "bad-isize": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "71132056b79efa9340a16343083f8fe51120bf31c8acb5b3b58f8346d813f1c1",
+          "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt."
+        }
+      },
+      "legacy": {
+        "plain": {
+          "status": 0,
+          "paths": ["sync", "sync", "sync"],
+          "input_sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f",
+          "diagnostic": null
+        },
+        "bad-header": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "libdeflate"],
+          "input_sha256": "4292ae84674799372ba9fad8a6dac640eecc005704ba4b4e28d8330651c01daa",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "bad-header-and-crc": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "3575fd80281de6d77e56e655aff0700bd2ac20c844de992a373e4a82633799cd",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "bad-version": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "libdeflate"],
+          "input_sha256": "0f43679e49c8949a8f6490e6263857863aa10217f8b6fbeba1071f03773eabe3",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "deflate-header": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "bff5e5adaf188235b7a449a7a9bc3842633fe6574cdb83f1cc6ce9229a47a4c5",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "e1e6eee6a76e13db626d16de04fb5cbb63e920ab9171be0b3d3f2a819a1331ee",
+          "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt."
+        },
+        "trailer": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "c1085ce09297d37fee6f9c39878f5e4d500932754772c6f6e93bc988fa5dd5e0",
+          "diagnostic": "bangtex: fatal: Could not close format file current.fmt."
+        },
+        "empty": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "458c5a203299dd326aa747fee1bbc7709bfbd560507d1603459d9f7d9eb6be76",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "members": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "b2356eac6fdd9ea9cb0f3b60d4bbe17a13b0e70126e8ae363ccf471c3ff34b4e",
+          "diagnostic": null
+        },
+        "unused-bad-member": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "5b63df965c6884b5cdef97c84ecaf0e8ca7087d7474560193b359d3f75bb622a",
+          "diagnostic": null
+        },
+        "short-8": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "87bcdd44f7d4d2605074cefe3f0a5e41dfdab2700c027148a4e8273fb1d4284a",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "short-1048576": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "57c5f2f1e520c07ce828222f876b65f2f51d9795a845102440f606a7ed86aacb",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-2097152": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "48c63d3aa069ab187473d7ac75c4fd207a98d836efde5cf04ec4df7c4dce7f6e",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-3145728": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "7944e83896a40694344b6a021448df705485e46043e30b2f7d89c0fe0a447b5a",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-5593637": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "fe22dc05a3f1c0d8cdd437f959edfbbffc30a3182ffe49ec1196f4e227ab94c2",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "short-11186762": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "1e98bc8105a6806d70399a12314f822a04777eee665e7a8f0a6f120cd6f4246c",
+          "diagnostic": "bangtex: fatal: Could not undump 9543 2-byte item(s) from current.fmt."
+        },
+        "crc-2097151": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "0fe0d7b5b69c3b8ef76322f1b0adaea88c4ad79d91b6fa7be32de04647558f26",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-2097152": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "540ad6cb84699ac80427b31dde0018c8db7849530e9669c8bdc9d0eab20e63ad",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-2097153": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "b1197c9168c89a6a686f47cecff0698abd15153a8de4df74a9d8aac188cc3176",
+          "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt."
+        },
+        "crc-17760968": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "01e2a1764859e3dc3b2152790cc8a192f262830ddb4602c94026d67fb44a4d65",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-29433464": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "841e803f8f6f9ef79b7801208c4571c8e0ed83c8496e4ad445c04cf4bc6e282c",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "crc-39764756": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "33a67fa32a8e2cb3aea30a93434cdfe5dc0414ad8ce8ab2376cffb6480318d25",
+          "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt."
+        },
+        "recovery": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "libdeflate"],
+          "input_sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+          "diagnostic": null
+        },
+        "bad-header-and-trailer": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "628070502bd6f7eab76165ba8b368ba46157ea5d80a889c5cc104f54233cce8d",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "bad-header-late-valid-member": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "80bff65de5fe72a573ec8974ba1e8b287389b0813418b9cb75b2ad1cc569e7e5",
+          "diagnostic": "(Fatal format file error; I'm stymied)"
+        },
+        "trailing-data": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "11f6766146af5ccd9e7d2ff8292d5eb8561bd2909174e012d752dd4ac8268fd5",
+          "diagnostic": null
+        },
+        "unused-short-member": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "6904e5fd0b9f3d25a444b5a950b7a623f11c8000a08ab383728df816aa7e187f",
+          "diagnostic": null
+        },
+        "unused-valid-member": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "d060db81d53f5238e2e6207a0017d65b3cbee561b6b217f8cfcb8b385320c919",
+          "diagnostic": null
+        },
+        "gzip-header-crc": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "e37d097b5ad49a8e8488c0f7f56171e84c00ffba2de108e2dd94970c07c5a3de",
+          "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt."
+        },
+        "gzip-name": {
+          "status": 0,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "88b4e05b93b2cc62c37d88baa43f4c663a68e78c8ca68b6e27324e930012c0db",
+          "diagnostic": null
+        },
+        "bad-isize": {
+          "status": 1,
+          "paths": ["sync", "prefetch", "sync"],
+          "input_sha256": "2d133b3cb76a1ec0f6cba82d572ef6fed3297c64336762d5b2934c6edf3cbdde",
+          "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt."
+        }
+      }
+    }
+  }
+}
