@@ -51,6 +51,14 @@ Web2C programs keep their existing defaults. Failure to allocate this
 temporary table falls back to the original builder. There is no persistent
 filename index or change to missing-font generation.
 
+Unicode tables on Linux
+-----------------------
+When loading a format, BangTex can map repeated Unicode table values from a
+private, anonymous in-memory file. Linux gives each modified page its own
+copy. This works with both plain and gzip formats and needs no cache files.
+The engine falls back to ordinary fills if the system lacks support or a
+mapping fails. Set BANGTEX_EQTB_COW=0 to use heap storage throughout.
+
 Optional gzip prefetch on Linux
 --------------------------------
 On Linux with the bundled zlib-ng (in zlib-compat mode under source/libs/zlib)

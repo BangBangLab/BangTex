@@ -2,7 +2,7 @@
 
 目标是缩短单篇 LaTeX 文档从源码到可用 PDF 的时间，同时保持 XeLaTeX 的排版结果、执行顺序和错误行为。分别衡量首次完整编译、原样重编译和局部修改后的重编译。
 
-**第 12 阶段**正在复测和优化单篇编译。[实验记录](benchmarks/profiling/phase12.md)列出成功和未采用的方案、原始数据与复现步骤。控制序列哈希表已改用按需零页，常规构建中启动页 PDF 耗时下降 9.75%，峰值内存下降约 64 MiB。
+**第 12 阶段**正在复测和优化单篇编译。[实验记录](benchmarks/profiling/phase12.md)列出成功和未采用的方案、原始数据与复现步骤。已分别优化控制序列哈希表、ls-R 建表与读取、宏实参回收和读取、原生文字布局和重复短词缓存。Linux 恢复 Unicode 表时采用写时复制，常规构建中此项单独把启动页 PDF 从 451.26 ms 降至 407.88 ms，峰值内存减少约 62 MiB。多核 Linux 可显式提前启动 PDF 驱动。
 
 **前期进度**。已完成[第 11 阶段导言区运行时审计扩容与原生 C 校验器](benchmarks/profiling/phase11.md)、[第 10 阶段格式/导言区边界常驻 Zygote（`fork()` CoW）守护进程](benchmarks/profiling/phase10.md)与[第 9 阶段预览压缩、`zlib-ng` 入树与 Clang/ThinLTO/全引擎 PGO/BOLT 发布切换](benchmarks/profiling/phase9.md)。引擎新增按需启用的运行时导言区副作用审计（`BANGTEX_PREAMBLE_AUDIT`）与零 `.fmt` 格式改动的 `contrib_head` `\special`/延迟 `\write` 原生保留，[bangtex_preamble.py](tools/bangtex_preamble.py) 新增 `"audit": true` 审计模式（含 PGF 默认随机种子跨日期重设、LaTeX2e/`expl3` 良性警告重放与本地输入自动追踪）及独立原生 C 校验器 [bangtex-preamble-check.c](tools/bangtex-preamble-check.c)（`libfontconfig` + 硬件 SHA-NI + `pthreads`，4 核全字节命中校验由 112–117 ms 降至 **45–46 ms**，提速 **2.44× 至 2.58×**）；并基于最新源码树同步重建切换通用 `x86-64` 发布版 `build/bangtex-pgo/bangtex`（SHA-256 `381c8a04...`）。7 个新解锁真实项目（`thu-dissertation` 含 `thusetup.tex`、`exam-table` 含 `exsheets`、`beamer-conference`、`chess-lecture`、`bilingual-thesis`、`section-bibliographies` 及 49 页 `XJTU-thesis-2025`）在全部 3 种模式下 **PDF SHA-256 100% 逐字节一致**，`taskset -c 6,7` 实测完整多轮提速 **1.08× 至 2.27×**（CLI）和 **1.13× 至 4.82×**（联合 `--zygote`，49 页西交学位论文由 10.19 s 压至 **5.17 s**，单轮正文编辑由 3.23 s 压至 **1.54 s**）；已通过 Clang ASan/UBSan、166 项 Python 测试、`full 77`（482 页含收敛）、Kpathsea (6/6)、`check-bangtex` (8/8) 及完整 Web2C 检查。默认冷调用路径保持不变。
 

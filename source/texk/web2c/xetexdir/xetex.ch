@@ -1022,6 +1022,12 @@ format_engine:=xmalloc_array(char,x+4);
 @y
 @z
 
+@x [50.1308] BangTex: release the initial table before loading a format.
+libc_free(yhash); libc_free(zeqtb); libc_free(yzmem);
+@y
+libc_free(yhash); bangtex_eqtb_free(zeqtb); libc_free(yzmem);
+@z
+
 @x [50.1308] l.23793 - texarray
 format_engine:=xmalloc_array(text_char, x);
 @y
@@ -1046,6 +1052,12 @@ format_engine:=xmalloc_array(char, x);
   hash:=yhash - hash_offset;
 @z
 
+@x [50.1308] BangTex: reserve independent storage for repeated Unicode ranges.
+  zeqtb:=xmalloc_array (memory_word,eqtb_top+1);
+@y
+  zeqtb:=bangtex_eqtb_new(eqtb_top+2);
+@z
+
 @x [50.1309] l.23814 - Make dumping/undumping more efficient.
 dump_things(str_start[0], str_ptr+1);
 @y
@@ -1056,6 +1068,25 @@ dump_things(str_start_macro(too_big_char), str_ptr+1-too_big_char);
 undump_checked_things(0, pool_ptr, str_start[0], str_ptr+1);@/
 @y
 undump_checked_things(0, pool_ptr, str_start_macro(too_big_char), str_ptr+1-too_big_char);@/
+@z
+
+@x [50.1317] BangTex: check lengths before adding them to the table index.
+if (x<1)or(k+x>eqtb_size+1) then goto bad_fmt;
+@y
+if (x<1)or(x>eqtb_size+1-k) then goto bad_fmt;
+@z
+
+@x [50.1317] BangTex: share complete pages in long runs until first write.
+if (x<0)or(k+x>eqtb_size+1) then goto bad_fmt;
+for j:=k to k+x-1 do eqtb[j]:=eqtb[k-1];
+@y
+if (x<0)or(x>eqtb_size+1-k) then goto bad_fmt;
+if x<32768 then begin
+  for j:=k to k+x-1 do eqtb[j]:=eqtb[k-1];
+end else begin
+  bangtex_eqtb_repeat(k,x);
+  eqtb:=zeqtb; {a failed fixed mapping can move the table back to the heap}
+end;
 @z
 
 @x [50.1322] l.24000 - Make dumping/undumping more efficient - tfm

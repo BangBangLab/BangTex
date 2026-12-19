@@ -37,6 +37,9 @@ authorization from the copyright holders.
 @define var bangtexbanner;
 @define function bangtexopenmetric();
 @define function bangtexreloadnativefonts;
+@define function bangtexeqtbnew();
+@define procedure bangtexeqtbfree();
+@define procedure bangtexeqtbrepeat();
 @define function bangtexzygotewarmup;
 @define function bangtexzygotechild;
 @define function bangtexzygotepark();

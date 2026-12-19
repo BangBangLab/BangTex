@@ -1,0 +1,22 @@
+#! /bin/sh
+# Unicode table pages must be independent after a format reload.
+set -eu
+LC_ALL=C; export LC_ALL
+TEXMFCNF=$(cd "$srcdir/../kpathsea" && pwd); export TEXMFCNF
+job=format-eqtb-$$
+mkdir "$job"
+trap 'rm -rf "$job"' 0
+cp "$srcdir/xetexdir/tests/format-eqtb.tex" "$job"
+cp "$srcdir/xetexdir/tests/format-eqtb.log" "$job/expected"
+(
+    cd "$job"
+    export TEXINPUTS=. TEXFORMATS=.
+    for plain in 0 1; do
+        BANGTEX_PLAIN_FMT=$plain ../xetex -ini -etex -no-pdf -halt-on-error format-eqtb
+        for cow in 0 1; do
+            BANGTEX_EQTB_COW=$cow ../xetex -no-pdf -halt-on-error -fmt=format-eqtb format-eqtb
+            grep '^BT-' format-eqtb.log >actual
+            diff expected actual
+        done
+    done
+)

@@ -1,0 +1,14 @@
+\catcode123=1 \catcode125=2 \catcode35=6
+\ifdefined\loaded
+\else
+  \def\loaded{1}
+  \expandafter\dump
+\fi
+% The three indices are one template apart in long constant Unicode ranges.
+\def\report#1{\immediate\write16{BT-#1=\the\catcode393216,\the\catcode425984,\the\catcode458752/\the\lccode393216,\the\lccode425984,\the\lccode458752}}
+\report{INITIAL}
+\catcode425984=11 \lccode425984=97
+\report{MIDDLE}
+{\catcode393216=13 \lccode458752=98 \report{LOCAL}}
+\report{RESTORED}
+\end

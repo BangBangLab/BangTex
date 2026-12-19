@@ -1,0 +1,156 @@
+{
+  "plain": {
+    "status": 0,
+    "sha256": "f0f10445e53d23fde20c1863bb90ac8e503399d37b901a80a86433492e2c8e3f",
+    "diagnostic": null,
+    "files": {
+      "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+      "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+    }
+  },
+  "bad-header": {
+    "status": 1,
+    "sha256": "4292ae84674799372ba9fad8a6dac640eecc005704ba4b4e28d8330651c01daa",
+    "diagnostic": "(Fatal format file error; I'm stymied)",
+    "files": {}
+  },
+  "bad-header-and-crc": {
+    "status": 1,
+    "sha256": "3575fd80281de6d77e56e655aff0700bd2ac20c844de992a373e4a82633799cd",
+    "diagnostic": "(Fatal format file error; I'm stymied)",
+    "files": {}
+  },
+  "bad-version": {
+    "status": 1,
+    "sha256": "0f43679e49c8949a8f6490e6263857863aa10217f8b6fbeba1071f03773eabe3",
+    "diagnostic": "(Fatal format file error; I'm stymied)",
+    "files": {}
+  },
+  "deflate-header": {
+    "status": 1,
+    "sha256": "bff5e5adaf188235b7a449a7a9bc3842633fe6574cdb83f1cc6ce9229a47a4c5",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc": {
+    "status": 1,
+    "sha256": "e1e6eee6a76e13db626d16de04fb5cbb63e920ab9171be0b3d3f2a819a1331ee",
+    "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "trailer": {
+    "status": 1,
+    "sha256": "c1085ce09297d37fee6f9c39878f5e4d500932754772c6f6e93bc988fa5dd5e0",
+    "diagnostic": "bangtex: fatal: Could not close format file current.fmt.",
+    "files": {}
+  },
+  "empty": {
+    "status": 1,
+    "sha256": "458c5a203299dd326aa747fee1bbc7709bfbd560507d1603459d9f7d9eb6be76",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "members": {
+    "status": 0,
+    "sha256": "b2356eac6fdd9ea9cb0f3b60d4bbe17a13b0e70126e8ae363ccf471c3ff34b4e",
+    "diagnostic": null,
+    "files": {
+      "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+      "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+    }
+  },
+  "unused-bad-member": {
+    "status": 0,
+    "sha256": "5b63df965c6884b5cdef97c84ecaf0e8ca7087d7474560193b359d3f75bb622a",
+    "diagnostic": null,
+    "files": {
+      "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+      "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+    }
+  },
+  "short-8": {
+    "status": 1,
+    "sha256": "87bcdd44f7d4d2605074cefe3f0a5e41dfdab2700c027148a4e8273fb1d4284a",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "short-1048576": {
+    "status": 1,
+    "sha256": "57c5f2f1e520c07ce828222f876b65f2f51d9795a845102440f606a7ed86aacb",
+    "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "short-2097152": {
+    "status": 1,
+    "sha256": "48c63d3aa069ab187473d7ac75c4fd207a98d836efde5cf04ec4df7c4dce7f6e",
+    "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "short-3145728": {
+    "status": 1,
+    "sha256": "7944e83896a40694344b6a021448df705485e46043e30b2f7d89c0fe0a447b5a",
+    "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "short-5593637": {
+    "status": 1,
+    "sha256": "fe22dc05a3f1c0d8cdd437f959edfbbffc30a3182ffe49ec1196f4e227ab94c2",
+    "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "short-11186762": {
+    "status": 1,
+    "sha256": "1e98bc8105a6806d70399a12314f822a04777eee665e7a8f0a6f120cd6f4246c",
+    "diagnostic": "bangtex: fatal: Could not undump 9543 2-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc-2097151": {
+    "status": 1,
+    "sha256": "0fe0d7b5b69c3b8ef76322f1b0adaea88c4ad79d91b6fa7be32de04647558f26",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc-2097152": {
+    "status": 1,
+    "sha256": "540ad6cb84699ac80427b31dde0018c8db7849530e9669c8bdc9d0eab20e63ad",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc-2097153": {
+    "status": 1,
+    "sha256": "b1197c9168c89a6a686f47cecff0698abd15153a8de4df74a9d8aac188cc3176",
+    "diagnostic": "bangtex: fatal: Could not undump 2085374 8-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc-17760968": {
+    "status": 1,
+    "sha256": "01e2a1764859e3dc3b2152790cc8a192f262830ddb4602c94026d67fb44a4d65",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc-29433464": {
+    "status": 1,
+    "sha256": "841e803f8f6f9ef79b7801208c4571c8e0ed83c8496e4ad445c04cf4bc6e282c",
+    "diagnostic": "bangtex: fatal: Could not undump 1 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "crc-39764756": {
+    "status": 1,
+    "sha256": "33a67fa32a8e2cb3aea30a93434cdfe5dc0414ad8ce8ab2376cffb6480318d25",
+    "diagnostic": "bangtex: fatal: Could not undump 578935 4-byte item(s) from current.fmt.",
+    "files": {}
+  },
+  "recovery": {
+    "status": 0,
+    "sha256": "d288cb3abd032966f80bb4cc5747f8b5c7b918547fdf57868ec7eac4996a729e",
+    "diagnostic": null,
+    "files": {
+      "aux": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "xdv": "2e60eabddac6b9d1c2eefbb848fa381315de0beb60fe2282bf3ca4c37920d3f0",
+      "log": "5eb1ccbf1dec24bc5db64371869d4823264f086757a9908eb1827346389d7708"
+    }
+  }
+}
